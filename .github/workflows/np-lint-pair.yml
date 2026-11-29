@@ -1,0 +1,41 @@
+name: PR 59 frozen lint comparison
+on:
+  push:
+    branches: [codex/np-pr59-lint-baseline]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.0'
+          cache: false
+      - name: Run the same analyzer on each frozen checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          go install github.com/golangci/golangci-lint/cmd/golangci-lint@v1.64.8
+          go version
+          golangci-lint version
+          for ref in d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7 05dfb408ee76a9eb8ec7a16cf34d306dbe9c73c4; do
+            dir="$RUNNER_TEMP/$ref"
+            git worktree add --detach "$dir" "$ref"
+            (
+              cd "$dir"
+              test "$(git rev-parse HEAD)" = "$ref"
+              echo "LINT_CONFIG $ref $(sha256sum .golangci.yml | cut -d' ' -f1)"
+              rc=0
+              golangci-lint run --timeout=5m --out-format=json > "$RUNNER_TEMP/$ref.json" || rc=$?
+              test "$rc" -eq 0 || test "$rc" -eq 1
+              jq -e '.Issues | type == "array"' "$RUNNER_TEMP/$ref.json" >/dev/null
+              jq -c --arg r "$ref" '.Issues[] | [$r,.Pos.Filename,.Pos.Line,.Pos.Column,.FromLinter,.Text]' "$RUNNER_TEMP/$ref.json" | sed 's/^/LINT_ROW /'
+              echo "LINT_END $ref $rc $(jq '.Issues|length' "$RUNNER_TEMP/$ref.json")"
+            )
+          done
