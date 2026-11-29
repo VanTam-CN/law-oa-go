@@ -1,0 +1,39 @@
+{
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46272848905/job/141377413523",
+  "sha256": "2a25c07be7b451f2e9ea12644d3a69445f04075746e5b664bb8722e5ed1c42d8",
+  "checkouts": {
+    "main": {
+      "sha": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+      "count": 4071,
+      "parsed_rows_sha256": "c5dc75475c38e5b7bf6a055c5318a1bc621d882027e8941354b424166b23c1a4"
+    },
+    "head": {
+      "sha": "05dfb408ee76a9eb8ec7a16cf34d306dbe9c73c4",
+      "count": 4225,
+      "parsed_rows_sha256": "eb0b8b72d23d606d898dc5079791e44da60b5f044f88793e9a6af24b2cde31d0"
+    }
+  },
+  "config_sha256": "95e541b5e48b7a4e07033889959cf7e27efc7dfde9bd8fa5017c458260e5c7ba",
+  "go": "1.25.0",
+  "analyzer": "v1.64.8",
+  "hermes": "t_2267861c",
+  "environment": "GitHub hosted, same ubuntu-latest runner, both normal repository checkouts, identical analyzer executable",
+  "output": "all native Go diagnostics including records without a column; counts are unwaived totals, not net new findings",
+  "comparison": {
+    "matching": "matched same file, rule and message at mapped unchanged line or same trimmed statement; unmatched records require review",
+    "matched": 3806,
+    "candidate_unmatched": 419,
+    "baseline_unmatched": 265
+  },
+  "first_instrumentation_attempt": {
+    "run": 46272368534,
+    "reason": "collector expected JSON; repository pins textual output",
+    "counted": false
+  },
+  "supplementary": {
+    "main": 5236,
+    "candidate": 5153,
+    "environment": "macOS, identical binary v1.64.8 built with Go 1.25.6; same rules with JSON and line deduplication off for both sides",
+    "use": "Distinguish existing findings hidden by another diagnostic on same line."
+  }
+}
