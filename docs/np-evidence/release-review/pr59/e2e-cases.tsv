@@ -1,0 +1,116 @@
+用例序号	spec	实际用例名
+1	approval-permission-consistency.spec.ts	独立冲突核查人可以进入审批中心处理被分配事项
+2	approval-layout.spec.ts	在 1366px 下操作列按钮可见或可滚动访问
+3	approval-layout.spec.ts	在 1200px 下操作列按钮可见或可滚动访问
+4	approval-permission-consistency.spec.ts	非当前审批人的律师应看到只读提示，无决策按钮
+5	approval-layout.spec.ts	审批详情不应出现含糊的更多操作按钮
+6	approval.spec.ts	应该显示审批队列
+7	approval-layout.spec.ts	1280px 下申请信息长文本保持可横向阅读
+8	approval.spec.ts	审批分类按钮应该可见
+9	auth.spec.ts	应该显示当前登录页面
+10	approval.spec.ts	应该能进入审批详情
+11	auth.spec.ts	登录失败应该显示错误信息
+12	approval.spec.ts	律师不是当前审批人时不应该显示审批决策按钮
+13	auth.spec.ts	密码显隐控件应支持键盘操作并同步状态
+14	approval.spec.ts	当前审批人同意审批后应该显示成案状态
+15	auth.spec.ts	律师账号登录后应该进入工作台
+16	approval.spec.ts	拒绝审批必须填写依据并二次确认，首次点击不得直接提交
+17	auth.spec.ts	账号登录应该发送保留大小写的 account 字段并返回 username
+18	approval.spec.ts	检测编号与旧快照不一致时应该显示权威结果并阻止审批
+19	auth.spec.ts	邮箱登录应该发送小写化 account 字段
+20	approval.spec.ts	终态审批应显示实际核查人和不可删除的处理依据
+21	auth.spec.ts	登出后应该返回登录页
+22	case-create-full-workflow.spec.ts	冲突检查后应留在 /case/create 并可进入团队与费用
+23	auth.spec.ts	未登录访问受保护页面应该重定向到登录页
+24	case-create-full-workflow.spec.ts	必填项缺失时运行冲突检查不得创建草稿
+25	auth.spec.ts	刷新后应该保持登录状态
+26	auth.spec.ts	空账号应该显示验证错误
+27	cases.spec.ts	应该显示案件管理页和数据库案件清单
+28	cases.spec.ts	应该能搜索案件
+29	auth.spec.ts	空密码应该显示验证错误
+30	cases.spec.ts	应该能按状态筛选案件
+31	auth.spec.ts	管理员应该能访问用户管理页
+32	cases.spec.ts	点击新建案件应该进入立案工作台
+33	auth.spec.ts	普通律师不应该能访问用户管理页
+34	cases.spec.ts	应该能从列表进入案件详情
+35	auth.spec.ts	帮助中心入口应该显示帮助反馈
+36	cases.spec.ts	在办案件可以提报全新对方并进入核查岗确认状态
+37	auth.spec.ts	通知为空时不应该展示全部已读动作
+38	auth.spec.ts	用户菜单应支持键盘打开、焦点管理和关闭
+39	cases.spec.ts	待处理案件详情应提供本案冲突复核下一步
+40	auth.spec.ts	用户菜单应支持仅键盘完成退出登录
+41	cases.spec.ts	应该显示五步立案流程
+42	auth.spec.ts	通知中心应支持键盘打开、关闭和焦点返回
+43	cases.spec.ts	初始新建页不应该预填样例案件数据
+44	client-profile-actions.spec.ts	编辑主联系人应保存到客户主档案
+45	cases.spec.ts	首次新建应显示最小必填路径并隐藏工程诊断
+46	client-profile-actions.spec.ts	上传附件应调用上传闭环并显示成功反馈
+47	cases.spec.ts	应该能暂存接案草稿
+48	client-profile-actions.spec.ts	导出客户档案应触发下载或反馈
+49	cases.spec.ts	重复保存应更新同一接案且刷新后可恢复完整草稿
+50	clients.spec.ts	新增客户入口应该打开新增客户表单
+51	clients.spec.ts	企业客户身份应按统一社会信用代码提交
+52	cases.spec.ts	摘要修改后直接审批：none
+53	clients.spec.ts	编辑主联系人应写入独立联系人接口且不污染客户主档案
+54	conflict-actions.spec.ts	核查岗可以从冲突清单处理新主体登记
+55	cases.spec.ts	摘要修改后直接审批：save
+56	conflict-actions.spec.ts	WAIVED 只允许按批准条件继续，不出现审批或再次豁免
+57	cases.spec.ts	摘要修改后直接审批：result
+58	conflict-actions.spec.ts	CLEAR/LOW/零命中明确可提交立案审批且无冲突处置入口
+59	conflict-actions.spec.ts	人工 confirmed_conflict 终态不重复发起复核且只保留一个豁免入口
+60	cases.spec.ts	摘要修改后直接审批：review
+61	conflict-actions.spec.ts	STALE 隐藏旧严重处置，只显示结果过期
+62	conflict-actions.spec.ts	完整 evidence 回填风险汇总且区分冲突类型与匹配方式
+63	cases.spec.ts	摘要修改后直接审批：waiver
+64	conflict-actions.spec.ts	范围受限记录明确归入待人工复核，不显示为可忽略提示
+65	conflict-actions.spec.ts	普通律师可为机器自动 BLOCKED 发起首次复核并进入后端复用的审批
+66	cases.spec.ts	创建重放保留本地输入，重开前不能用服务端新版本继续写
+67	conflict-actions.spec.ts	首次创建冲突审批显示新建提示并保持审批导航
+68	cases.spec.ts	缺少版本的旧本机草稿保留输入并阻止原生 PUT
+69	conflict-actions.spec.ts	打印检测报告包含归档字段并转义动态文本
+70	conflict-actions.spec.ts	打印窗口被浏览器拦截时显示明确反馈
+71	cases.spec.ts	重复保存后服务端草稿恢复不应回传身份号或覆盖主体与材料
+72	conflict-actions.spec.ts	CLEAR/LOW/零命中在清单和打印报告中不把客户显示为命中主体
+73	cases.spec.ts	必填控件应具备可访问名称并可由标签定位
+74	conflict-actions.spec.ts	具有复核权限的角色对机器 BLOCKED 显示页面内人工复核区
+75	cases.spec.ts	应该能运行利益冲突检查并进入团队与费用
+76	conflict-actions.spec.ts	当前核查人从冲突详情直接进入已分配审批，不重复创建审批
+77	conflict-actions.spec.ts	技术管理员不能代替专业冲突复核人查看冲突详情
+78	cases.spec.ts	文档材料归档入口不应该中断当前立案流程
+79	conflict-actions.spec.ts	直接访问不可见冲突任务时应给出不泄密提示
+80	cases.spec.ts	提交审批后应该进入审批详情页
+81	conflict-actions.spec.ts	BLOCKED 检测完成后提交按钮预先禁用并显示原因
+82	dashboard-actions.spec.ts	查看全部冲突任务应跳转到冲突页
+83	conflict-actions.spec.ts	STALE 在步骤区和底栏统一过期，并可保存最新输入重新检测
+84	dashboard-actions.spec.ts	查看全部待办应跳转到收件箱
+85	dashboard-actions.spec.ts	律师工作台不得请求或展示财务指标
+86	conflict-actions.spec.ts	优先展示新快照顶层客户、对方和主要来源证据
+87	dashboard.spec.ts	快捷入口新建立案应支持键盘直达立案工作台
+88	dashboard-actions.spec.ts	全局搜索应展示可进入的业务结果
+89	dashboard.spec.ts	全局搜索应该展示结果反馈
+90	finance.spec.ts	财务角色访问财务管理时应该看到 MVP 不可用说明
+91	layout.spec.ts	冲突检测页面不应该撑破视口
+92	finance.spec.ts	律师访问财务管理时应该看到无权访问
+93	finance.spec.ts	不可用页可以返回工作台
+94	layout.spec.ts	窄屏下侧栏自动折叠且冲突清单仍保留可用宽度
+95	m1-r3-restore.spec.ts	M1 R3 historical alias remains visible for lawyer review
+96	layout.spec.ts	客户主档案页面不应该撑破视口
+97	m1-r3-restore.spec.ts	M1 R3 same-revision local recovery retains the related party
+98	layout.spec.ts	平板与小窗口下侧栏偏移和正文宽度保持一致
+99	m1-r3-restore.spec.ts	M1 R4 empty historical alias key falls through to the next legacy key
+100	m1-repair.spec.ts	本机草稿恢复后以原生 PUT 更新指定对方并确认检测
+101	m1-r3-restore.spec.ts	M1 R4 serialized empty historical array falls through to the next legacy key
+102	m1-r3-restore.spec.ts	M1 R4 explicit empty column wins over historical aliases
+103	m1-repair.spec.ts	服务端20行投影恢复后以原生 PUT 更新指定对方并确认检测
+104	m1-r3-restore.spec.ts	M1 R5 separator-only historical field falls through to the next alias
+105	m1-repair.spec.ts	本机别名恢复后以原生 PUT 更新指定对方并确认检测
+106	m1-save-order.spec.ts	切换草稿后忽略旧对象迟到的 save 回执
+107	m1-save-order.spec.ts	切换草稿后忽略旧对象迟到的 facts-confirmation 回执
+108	m1-repair.spec.ts	投影外对方恢复后以原生 PUT 更新指定对方并确认检测
+109	m1-repair.spec.ts	检测后保存恢复后以原生 PUT 更新指定对方并确认检测
+110	m1-save-order.spec.ts	切换草稿后忽略旧对象迟到的 conflict-check 回执
+111	m1-repair.spec.ts	投影对方有歧义恢复后以原生 PUT 更新指定对方并确认检测
+112	profile.spec.ts	修改密码空表单应该显示字段级校验
+113	m1-repair.spec.ts	本机版本已过期恢复后以原生 PUT 更新指定对方并确认检测
+114	m1-repair.spec.ts	本机未保存的对方名称恢复后以原生 PUT 更新指定对方并确认检测
+115	m1-repair.spec.ts	检测回执晚于新保存恢复后以原生 PUT 更新指定对方并确认检测
