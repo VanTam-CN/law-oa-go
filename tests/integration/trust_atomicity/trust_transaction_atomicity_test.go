@@ -92,6 +92,27 @@ func backends(t *testing.T) []backend {
 	return cases
 }
 
+// ensureSchema 只对缺失的表执行一次 AutoMigrate。对已有表重复调用会触发
+// MySQL 驱动把唯一索引误判为外键的 DROP 1091 错误；也不要对已有表做
+// AlterColumn，避免把破坏性操作扩散到外部数据库。
+func ensureSchema(t *testing.T, db *gorm.DB) {
+	t.Helper()
+	schemaModels := []interface{}{
+		&models.ClientTrustAccount{},
+		&models.ClientTrustTransaction{},
+	}
+	var missing []interface{}
+	for _, model := range schemaModels {
+		if !db.Migrator().HasTable(model) {
+			missing = append(missing, model)
+		}
+	}
+	if len(missing) == 0 {
+		return
+	}
+	require.NoError(t, db.AutoMigrate(missing...))
+}
+
 func trustSchema() []interface{} {
 	return []interface{}{
 		&models.ClientTrustAccount{},
@@ -139,7 +160,7 @@ func TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds(t *testing.
 			require.NoError(t, err, "连接 %s 失败", b.name)
 			defer cleanup()
 
-			require.NoError(t, db.AutoMigrate(trustSchema()...))
+			ensureSchema(t, db)
 			truncateAll(t, db)
 
 			_, txn := seedRow(t, db, 100)
@@ -205,7 +226,7 @@ func TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance(t *testing.T) 
 			require.NoError(t, err)
 			defer cleanup()
 
-			require.NoError(t, db.AutoMigrate(trustSchema()...))
+			ensureSchema(t, db)
 			truncateAll(t, db)
 
 			_, txn := seedRow(t, db, 50) // 余额 50，取款 80 必然不足
