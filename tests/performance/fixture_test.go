@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package performance
 
 import (
@@ -6,12 +9,12 @@ import (
 	"os"
 	"testing"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 	"golang.org/x/crypto/bcrypt"
 	"gorm.io/driver/postgres"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
 
 	"law-oa-go/internal/config"

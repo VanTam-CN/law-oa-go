@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package performance
 
 import (
@@ -10,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	prom "github.com/prometheus/client_golang/prometheus"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"

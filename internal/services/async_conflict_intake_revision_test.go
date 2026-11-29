@@ -1,8 +1,12 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package services
 
 import (
 	"context"
 	"errors"
+	"fmt"
 	"strings"
 	"sync"
 	"testing"
@@ -11,6 +15,9 @@ import (
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 )
+
+// errIntakeRevisionRecordLost 模拟生产仓库对缺失任务记录的返回形态。
+var errIntakeRevisionRecordLost = errors.New("conflict check record lost")
 
 // intakeRevisionAsyncRepo is a self-contained in-memory double for the async
 // service-level regression. linkRevision models the intake's current server
@@ -69,9 +76,8 @@ func (r *intakeRevisionAsyncRepo) GetCheckRecord(_ context.Context, checkID stri
 	defer r.mu.Unlock()
 	record, ok := r.records[checkID]
 	if !ok {
-		// Production GetCheckRecord maps gorm.ErrRecordNotFound to (nil, nil);
-		// the async service depends on that shape to detect a lost task.
-		return nil, nil
+		// Production GetCheckRecord maps gorm.ErrRecordNotFound to this sentinel.
+		return nil, errIntakeRevisionRecordLost
 	}
 	copyRecord := *record
 	return &copyRecord, nil
@@ -169,7 +175,7 @@ func (r *intakeRevisionAsyncRepo) UpdateConflictRule(context.Context, *models.Co
 }
 
 func (r *intakeRevisionAsyncRepo) GetMCPStandards(context.Context, bool) (*models.MCPStandards, error) {
-	return nil, nil
+	return nil, errIntakeRevisionRecordLost
 }
 
 func (r *intakeRevisionAsyncRepo) SaveMCPStandards(context.Context, *models.MCPStandards) error {
@@ -348,14 +354,14 @@ type timedOutDetector struct{ intakeRevisionAsyncDetector }
 
 func (*timedOutDetector) PerformConflictCheck(ctx context.Context, _ *models.ConflictCheckRequest) (*models.ConflictCheckResponse, error) {
 	<-ctx.Done()
-	return nil, ctx.Err()
+	return nil, fmt.Errorf("detector context done: %w", ctx.Err())
 }
 
 type contextCheckingRepo struct{ *intakeRevisionAsyncRepo }
 
 func (r contextCheckingRepo) FinalizeConflictCheck(ctx context.Context, record *models.ConflictCheckRecord) error {
 	if err := ctx.Err(); err != nil {
-		return err
+		return fmt.Errorf("receipt context done: %w", err)
 	}
 	if _, ok := ctx.Deadline(); !ok {
 		return errors.New("missing receipt deadline")
@@ -371,7 +377,8 @@ func TestAsyncConflictCheckServicePersistsTimeout(t *testing.T) {
 		t.Fatal(err)
 	}
 	record := waitForIntakeRevisionAsyncStatus(t, repo, task.CheckID, ConflictTaskStatusFailed)
-	if record.CheckResult["error"] != context.DeadlineExceeded.Error() || len(repo.acceptedAssociations()) != 0 {
+	storedError, _ := record.CheckResult["error"].(string)
+	if !strings.Contains(storedError, context.DeadlineExceeded.Error()) || len(repo.acceptedAssociations()) != 0 {
 		t.Fatal("timeout linked a business result or lost its reason")
 	}
 }

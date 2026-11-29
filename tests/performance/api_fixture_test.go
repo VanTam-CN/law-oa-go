@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package performance
 
 // api_fixture_test.go 提供 BenchmarkAPIRequest / BenchmarkConcurrentRequests
@@ -8,10 +11,11 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 )
 
 // BenchmarkAPIRequest 驱动 4 个 API 子项：3 个带 token 的 GET 与 1 个真实登录
@@ -46,7 +50,7 @@ func BenchmarkAPIRequest(b *testing.B) {
 			} else {
 				reqBody = loginBody
 			}
-			if code, _ := benchRequest(app, reqToken, tc.method, tc.path, reqBody); code != 200 {
+			if code, _ := benchRequest(app, reqToken, tc.method, tc.path, reqBody); code != http.StatusOK {
 				b.Fatalf("precheck %s status=%d", tc.path, code)
 			}
 

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package performance
 
 import (
@@ -8,7 +11,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 
 	"law-oa-go/internal/models"
 )
