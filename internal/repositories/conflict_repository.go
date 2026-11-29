@@ -13,7 +13,6 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-
 	"github.com/redis/go-redis/v9"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -75,6 +74,7 @@ type ConflictSubjectAssociation struct {
 	CheckedAt          time.Time
 }
 
+// ErrIntakeRevisionConflict 表示接案事实版本在检测期间发生变化。
 var ErrIntakeRevisionConflict = errors.New("接案事实版本已变化，请重新确认并检测")
 
 // ConflictSubjectLinker is optional on BasicConflictRepository so existing
@@ -350,7 +350,7 @@ func linkConflictCheckInTx(tx *gorm.DB, association ConflictSubjectAssociation) 
 			}
 			encoded, err := json.Marshal(metadata)
 			if err != nil {
-				return err
+				return fmt.Errorf("保存接案冲突检测关联失败: %w", err)
 			}
 			if err := tx.Table("case_intakes").Where("id = ?", association.IntakeID).Updates(map[string]interface{}{
 				"status":     "conflict_ready",
@@ -437,7 +437,7 @@ func mayReplaceIntakeCheck(tx *gorm.DB, previousID string, current ConflictSubje
 	}
 	var origin recordedAssociation
 	if err := json.Unmarshal([]byte(prior.SearchParameters), &origin); err != nil {
-		return false, err
+		return false, fmt.Errorf("解析原检测上下文失败: %w", err)
 	}
 	return origin.IntakeRevision != "" && origin.IntakeRevision != current.IntakeRevision &&
 		firstAssociationValue(origin.IntakeID, origin.IntakeIDSnake) == current.IntakeID &&
