@@ -320,8 +320,8 @@ func linkConflictCheckInTx(tx *gorm.DB, association ConflictSubjectAssociation) 
 					return errors.New("接案版本信息不可读")
 				}
 			}
-			revision, _ := metadata["draft_revision"].(string)
-			if revision == "" {
+			revision, ok := metadata["draft_revision"].(string)
+			if !ok || revision == "" {
 				revision = "legacy-" + association.IntakeID
 			}
 			if association.IntakeRevision == "" || association.IntakeRevision != context.IntakeRevision || association.IntakeRevision != revision || intake.Status != "lawyer_facts_confirmed" {

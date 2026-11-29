@@ -84,7 +84,7 @@ func BenchmarkConcurrentRequests(b *testing.B) {
 			b.SetParallelism(level)
 			b.RunParallel(func(pb *testing.PB) {
 				for pb.Next() {
-					req := httptest.NewRequest("GET", "/api/v1/dashboard/statistics", nil)
+					req := httptest.NewRequest(http.MethodGet, "/api/v1/dashboard/statistics", nil)
 					req.Header.Set("Authorization", "Bearer "+token)
 					w := httptest.NewRecorder()
 					app.ServeHTTP(w, req)
