@@ -7,6 +7,7 @@ cd "$dir"
 for target in "$@"; do
   [[ "$target" =~ ^Fuzz_[A-Za-z0-9_]+$ ]]
   grep -Eq "^--- PASS: ${target} [(]" "fuzz-$target.log" || { echo "Missing PASS for $target" >&2; exit 1; }
+  echo "FUZZ_TARGET_PASS $target"
   echo "- $target PASS" >> "$GITHUB_STEP_SUMMARY"
 done
 [[ $# -gt 0 ]]
