@@ -1,0 +1,341 @@
+{
+  "task": "t_8b6ad58f",
+  "candidate": "ee1db311682410653e6129c985c52efa3ef91a97",
+  "tree": "82a38945b80adf59aee952bfd13e1b965bcfc8f2",
+  "executor": "GLM-Flash",
+  "cache_initial": {
+    "run": 46215032710,
+    "job": 141197074963,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46215032710/job/141197074963",
+    "wrapper": "42f5c331a1c04169feeed12fe39a5b937927ce22",
+    "actual": "wrapper_guard_failed_before_tests",
+    "candidate_tests": "NOT_RUN",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Verify checkout and export both fixed trees",
+        "failure"
+      ],
+      [
+        "Run actions/setup-go@v5",
+        "skipped"
+      ],
+      [
+        "Require the original append failure",
+        "skipped"
+      ],
+      [
+        "Verify named candidate tests and package conclusions",
+        "skipped"
+      ],
+      [
+        "Run whole middleware package and build root binary",
+        "skipped"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "guard": "candidate~2 equals old PR head",
+    "required_ancestor": "b22736b693b5d12b521173bed1055245b095a456",
+    "actual_ancestor": "4cb293fcc0c654a3912745bb4c47b45fdef962c6"
+  },
+  "cache_positive": {
+    "run": 46215197510,
+    "attempt": 1,
+    "job": 141197607702,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46215197510/job/141197607702",
+    "workflow": ".github/workflows/np-cache-hit-check.yml",
+    "wrapper": "e5da8bad897f937a9421bbdcf1f7a6e671f553e6",
+    "wrapper_branch": "codex/np-combined-cache-positive-r2",
+    "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+    "started_at": "2026-11-29T02:18:52Z",
+    "completed_at": "2026-11-29T02:21:52Z",
+    "job_state": "success",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Verify wrapper commit and detach to pinned base",
+        "success"
+      ],
+      [
+        "Run actions/setup-go@v5",
+        "success"
+      ],
+      [
+        "Verify named candidate tests and package conclusions",
+        "success"
+      ],
+      [
+        "Run whole middleware package and build root binary",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-go@v5",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "artifact_count": 0,
+    "raw_job_log_sha256": "160ec8542f8ff93929fae07969c4cb194c636ee3740c1f6ea264ac655e4daf00",
+    "named": [
+      {
+        "package": "law-oa-go/internal/middleware",
+        "test": "TestCacheMiddlewareHitAbortsDownstream",
+        "passes": 3
+      },
+      {
+        "package": "law-oa-go/internal/middleware",
+        "test": "TestNarrowPilotCacheZeroReadWrite",
+        "passes": 3
+      },
+      {
+        "package": "law-oa-go",
+        "test": "TestIntakeEarlyResponsesNoStore",
+        "passes": 1
+      }
+    ],
+    "whole_middleware_race": "PASS",
+    "root_build": "PASS"
+  },
+  "i11_positive": {
+    "run": 46215025157,
+    "attempt": 1,
+    "job": 141197048529,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46215025157/job/141197048529",
+    "workflow": ".github/workflows/np-cache-full-i11.yml",
+    "wrapper": "2f390a3bbff768896f0dbb7a676cb950b4eef7f0",
+    "wrapper_branch": "codex/np-combined-i11-positive",
+    "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+    "started_at": "2026-11-29T02:16:37Z",
+    "completed_at": "2026-11-29T02:24:13Z",
+    "job_state": "success",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Verify wrapper commit and detach to pinned base",
+        "success"
+      ],
+      [
+        "Run actions/setup-go@v5",
+        "success"
+      ],
+      [
+        "Run actions/setup-node@v4",
+        "success"
+      ],
+      [
+        "Install locked dependencies and verify runner tools",
+        "success"
+      ],
+      [
+        "Run np-i11 full gate on pinned base",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-node@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-go@v5",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "artifact_count": 0,
+    "raw_job_log_sha256": "44372540efa1d644faacee6a6d3a12413c51787838a74b5257e39f6b8edef22d",
+    "stages": [
+      {
+        "phase": "fuzz-normal",
+        "start": "2026-11-29T02:18:35Z",
+        "end": "2026-11-29T02:18:37Z",
+        "exit": 0
+      },
+      {
+        "phase": "build",
+        "start": "2026-11-29T02:18:37Z",
+        "end": "2026-11-29T02:18:53Z",
+        "exit": 0
+      },
+      {
+        "phase": "redis",
+        "start": "2026-11-29T02:18:55Z",
+        "end": "2026-11-29T02:20:16Z",
+        "exit": 0
+      },
+      {
+        "phase": "go",
+        "start": "2026-11-29T02:20:16Z",
+        "end": "2026-11-29T02:20:36Z",
+        "exit": 0
+      },
+      {
+        "phase": "tagged",
+        "start": "2026-11-29T02:20:36Z",
+        "end": "2026-11-29T02:20:39Z",
+        "exit": 0
+      },
+      {
+        "phase": "typecheck",
+        "start": "2026-11-29T02:20:39Z",
+        "end": "2026-11-29T02:20:45Z",
+        "exit": 0
+      },
+      {
+        "phase": "jest",
+        "start": "2026-11-29T02:20:45Z",
+        "end": "2026-11-29T02:20:55Z",
+        "exit": 0
+      },
+      {
+        "phase": "frontend-build",
+        "start": "2026-11-29T02:20:55Z",
+        "end": "2026-11-29T02:21:06Z",
+        "exit": 0
+      },
+      {
+        "phase": "route-b",
+        "start": "2026-11-29T02:21:06Z",
+        "end": "2026-11-29T02:21:55Z",
+        "exit": 0
+      },
+      {
+        "phase": "selection",
+        "start": "2026-11-29T02:21:55Z",
+        "end": "2026-11-29T02:22:08Z",
+        "exit": 0
+      },
+      {
+        "phase": "storage",
+        "start": "2026-11-29T02:22:08Z",
+        "end": "2026-11-29T02:22:25Z",
+        "exit": 0
+      },
+      {
+        "phase": "navigation",
+        "start": "2026-11-29T02:22:25Z",
+        "end": "2026-11-29T02:22:43Z",
+        "exit": 0
+      },
+      {
+        "phase": "editing",
+        "start": "2026-11-29T02:22:43Z",
+        "end": "2026-11-29T02:23:04Z",
+        "exit": 0
+      },
+      {
+        "phase": "tabs",
+        "start": "2026-11-29T02:23:04Z",
+        "end": "2026-11-29T02:23:22Z",
+        "exit": 0
+      },
+      {
+        "phase": "legacy",
+        "start": "2026-11-29T02:23:22Z",
+        "end": "2026-11-29T02:23:40Z",
+        "exit": 0
+      },
+      {
+        "phase": "prod",
+        "start": "2026-11-29T02:23:40Z",
+        "end": "2026-11-29T02:23:47Z",
+        "exit": 0
+      },
+      {
+        "phase": "native",
+        "start": "2026-11-29T02:23:47Z",
+        "end": "2026-11-29T02:24:09Z",
+        "exit": 0
+      }
+    ],
+    "browser_groups": {
+      "route-b": 4,
+      "selection": 2,
+      "storage": 5,
+      "navigation": 5,
+      "editing": 3,
+      "tabs": 1,
+      "legacy": 2,
+      "prod": 2,
+      "native": 10
+    },
+    "named_tests": {
+      "go": 32,
+      "tagged": 11,
+      "jest": 124
+    },
+    "route_b_expected_and_passed": [
+      "真实服务：多轮核对，仅应用摘要，原生保存后新会话从原菜单重开来源",
+      "真实服务：A来源保存后，B旧版纯手工摘要不得覆盖并保留输入",
+      "真实上游断线：提交后断开TCP，重登按原键回查且重开来源",
+      "生成期间保留未发送输入；人工摘要不被候选静默覆盖"
+    ],
+    "pg": {
+      "protected_sha256": "67ef71ffa06cc48f9e5b3f531f7c5d6d9a624bea4db6a3d89c1c1150e385a4d3",
+      "sources_before": 0,
+      "sources_after": 3,
+      "receipts_before": 0,
+      "receipts_after": 4,
+      "linked": 3,
+      "manual": 1,
+      "scope": "target protected fields, control intake and associated party/material/client rows"
+    },
+    "full_pass": true
+  },
+  "pending": {
+    "eight_negative_I11": "NOT_RUN",
+    "authenticated_4173_read": "NOT_RUN"
+  },
+  "release": {
+    "merge": "HOLD",
+    "deploy": "HOLD",
+    "real_pilot": "HOLD"
+  },
+  "independent_review": {
+    "reviewer": "6.2 Astra",
+    "method": "read-only review of original job logs, fixed Git objects, named manifests and PG comparator",
+    "result": "PASS for the fixed candidate cache regression and full positive I11",
+    "pg_count_scope": "combined four-scenario window; zero baseline enforced by comparator",
+    "first_failure": "reference step returned 1; ancestor assertion mismatch reconstructed from Git objects"
+  }
+}

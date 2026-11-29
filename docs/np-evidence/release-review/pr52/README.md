@@ -66,3 +66,5 @@ PGO 本地采样实际报出性能包失败，其采样脚本把详细输出留�
 [PR #52 与普通 E2E 候选的集成差异](integration-delta/README.md)列出 PR、缓存和普通 E2E 三份证据分别适用的版本，以及七个工程路径合成后的待验门禁。
 
 [七路径集成候选的普通 Chromium 验收](combined-e2e/README.md)记录固定候选、115 个用例的实跑结果和其余待验门禁。
+
+[集成候选缓存与完整 I11 正向验收](combined-cache-i11/README.md)记录 ee1db31 的 17 个阶段、路线 B 四场景与 PG 保全结果。
