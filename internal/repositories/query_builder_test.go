@@ -523,4 +523,3 @@ func TestQueryBuilder_ComplexChaining(t *testing.T) {
 		}
 	})
 }
-
