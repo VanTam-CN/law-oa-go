@@ -14,16 +14,17 @@ import (
 	"time"
 	"unicode/utf8"
 
-	gin "github.com/gin-gonic/gin"
-	"github.com/google/uuid"
-	gorm "gorm.io/gorm"
-	"gorm.io/gorm/clause"
-	"gorm.io/gorm/logger"
 	"law-oa-go/internal/common"
 	"law-oa-go/internal/middleware"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
+
+	gin "github.com/gin-gonic/gin"
+	"github.com/google/uuid"
+	gorm "gorm.io/gorm"
+	"gorm.io/gorm/clause"
+	"gorm.io/gorm/logger"
 )
 
 // RequestBudget bounds assistant-turn requests with a server-side deadline.

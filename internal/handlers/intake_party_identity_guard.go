@@ -9,9 +9,10 @@ import (
 	"strings"
 	"time"
 
-	gorm "gorm.io/gorm"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/services"
+
+	gorm "gorm.io/gorm"
 )
 
 // lookupCaseIntakePartyRows reads party rows for one intake whose stored

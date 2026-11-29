@@ -14,13 +14,14 @@ import (
 	"testing"
 	"time"
 
-	gin "github.com/gin-gonic/gin"
-	"gorm.io/driver/sqlite"
-	gorm "gorm.io/gorm"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/security"
 	"law-oa-go/internal/services"
+
+	gin "github.com/gin-gonic/gin"
+	"gorm.io/driver/sqlite"
+	gorm "gorm.io/gorm"
 )
 
 type intakeRevisionStubService struct {

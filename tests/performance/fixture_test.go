@@ -9,6 +9,10 @@ import (
 	"os"
 	"testing"
 
+	"law-oa-go/internal/config"
+	"law-oa-go/internal/middleware"
+	"law-oa-go/internal/router"
+
 	gin "github.com/gin-gonic/gin"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
@@ -16,9 +20,6 @@ import (
 	"gorm.io/driver/postgres"
 	gorm "gorm.io/gorm"
 	gormlogger "gorm.io/gorm/logger"
-	"law-oa-go/internal/config"
-	"law-oa-go/internal/middleware"
-	"law-oa-go/internal/router"
 )
 
 const (

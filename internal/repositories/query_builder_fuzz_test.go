@@ -62,9 +62,9 @@ func queryBuilderWhereSemantics(t *testing.T, db *gorm.DB, condition, arg string
 	var want []*models.User
 	require.NoError(t, db.Where(condition, arg).Find(&want).Error)
 
-	real := NewQueryBuilder[models.User](db).Where(condition, arg)
+	builder := NewQueryBuilder[models.User](db).Where(condition, arg)
 	var got []*models.User
-	require.NoError(t, real.query.Find(&got).Error)
+	require.NoError(t, builder.query.Find(&got).Error)
 	require.Equal(t, userIDs(want), userIDs(got),
 		"QueryBuilder Where(%q, %q) diverged from the direct query", condition, arg)
 }
@@ -76,9 +76,9 @@ func queryBuilderLikeOrderSemantics(t *testing.T, db *gorm.DB, column, pattern, 
 	var want []*models.User
 	require.NoError(t, db.Where(column+" LIKE ?", pattern).Order("name "+direction).Find(&want).Error)
 
-	real := NewQueryBuilder[models.User](db).WhereLike(column, pattern).Order("name " + direction)
+	builder := NewQueryBuilder[models.User](db).WhereLike(column, pattern).Order("name " + direction)
 	var got []*models.User
-	require.NoError(t, real.query.Find(&got).Error)
+	require.NoError(t, builder.query.Find(&got).Error)
 	require.Equal(t, userIDs(want), userIDs(got),
 		"QueryBuilder WhereLike(%q, %q) + Order(%q) diverged from the direct query", column, pattern, direction)
 }
@@ -130,9 +130,9 @@ func Fuzz_QueryBuilder_Order(f *testing.F) {
 		var want []*models.User
 		require.NoError(t, db.Order("name "+direction).Find(&want).Error)
 
-		real := NewQueryBuilder[models.User](db).Order("name " + direction)
+		builder := NewQueryBuilder[models.User](db).Order("name " + direction)
 		var got []*models.User
-		require.NoError(t, real.query.Find(&got).Error)
+		require.NoError(t, builder.query.Find(&got).Error)
 		require.Equal(t, userIDs(want), userIDs(got),
 			"QueryBuilder Order(name %s) diverged from the direct query", direction)
 	})

@@ -7,9 +7,10 @@ import (
 	"fmt"
 	"strings"
 
-	gorm "gorm.io/gorm"
 	"law-oa-go/internal/security"
 	"law-oa-go/internal/services"
+
+	gorm "gorm.io/gorm"
 )
 
 // applyOpponentIdentityUpdate performs an in-place identity refresh for one

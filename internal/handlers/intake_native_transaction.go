@@ -14,9 +14,10 @@ import (
 	"slices"
 	"strings"
 
-	gorm "gorm.io/gorm"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
+
+	gorm "gorm.io/gorm"
 )
 
 func (h *DemoAggregateHandler) intakeWriteTransaction(tx *gorm.DB) *DemoAggregateHandler {

@@ -19,16 +19,17 @@ import (
 	"testing"
 	"time"
 
-	gin "github.com/gin-gonic/gin"
-	"github.com/google/uuid"
-	"gorm.io/driver/postgres"
-	gorm "gorm.io/gorm"
-	"gorm.io/gorm/logger"
 	"law-oa-go/internal/config"
 	"law-oa-go/internal/middleware"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
+
+	gin "github.com/gin-gonic/gin"
+	"github.com/google/uuid"
+	"gorm.io/driver/postgres"
+	gorm "gorm.io/gorm"
+	"gorm.io/gorm/logger"
 )
 
 // Frozen-source port of narrow_pilot_pg_test.go (np-v04-first-slice @ 58da474).

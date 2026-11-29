@@ -15,11 +15,12 @@ import (
 	"strings"
 	"time"
 
+	"law-oa-go/internal/common"
+	"law-oa-go/internal/database"
+
 	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	gorm "gorm.io/gorm"
-	"law-oa-go/internal/common"
-	"law-oa-go/internal/database"
 )
 
 type npWriteRequest struct {

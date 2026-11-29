@@ -7,9 +7,10 @@ import (
 	"encoding/json"
 	"testing"
 
-	gin "github.com/gin-gonic/gin"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
+
+	gin "github.com/gin-gonic/gin"
 )
 
 func TestUpdateIntakeNarrowIdentityRejectsUncertainTarget(t *testing.T) {

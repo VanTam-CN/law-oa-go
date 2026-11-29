@@ -16,8 +16,9 @@ import (
 	"strings"
 	"testing"
 
-	gorm "gorm.io/gorm"
 	"law-oa-go/internal/security"
+
+	gorm "gorm.io/gorm"
 )
 
 func assertIntakeDraftPartiesUntouched(t *testing.T, db *gorm.DB) {
