@@ -1,0 +1,175 @@
+{
+  "head": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "method": "local unmasked same rules; location candidates, not a net count of regressions",
+  "rows": [
+    {
+      "path": "internal/middleware/audit.go",
+      "line": 146,
+      "rule": "goconst",
+      "diagnostic": "string `POST` has 4 occurrences, make it a constant",
+      "impact": "字符串常量提示；出现次数或报告位置相对基线变化，需按字面值复核。"
+    },
+    {
+      "path": "internal/database/connection_pool.go",
+      "line": 74,
+      "rule": "goconst",
+      "diagnostic": "string `postgres` has 13 occurrences, make it a constant",
+      "impact": "字符串常量提示；出现次数或报告位置相对基线变化，需按字面值复核。"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 1935,
+      "rule": "goconst",
+      "diagnostic": "string `assistant_draft` has 4 occurrences, make it a constant",
+      "impact": "字符串常量提示；出现次数或报告位置相对基线变化，需按字面值复核。"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 2317,
+      "rule": "goconst",
+      "diagnostic": "string `client` has 3 occurrences, make it a constant",
+      "impact": "字符串常量提示；出现次数或报告位置相对基线变化，需按字面值复核。"
+    },
+    {
+      "path": "internal/handlers/intake_draft_revision.go",
+      "line": 11,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_material_noop_guard.go",
+      "line": 11,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "line": 16,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_opponent_identity_update.go",
+      "line": 9,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard.go",
+      "line": 11,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_context.go",
+      "line": 17,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "line": 18,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/demo_create_source_history_pg_test.go",
+      "line": 10,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_conflict_revision_test.go",
+      "line": 16,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_draft_revision_test.go",
+      "line": 13,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_draft_wall_test.go",
+      "line": 13,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard_test.go",
+      "line": 17,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_party_inplace_update_test.go",
+      "line": 19,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/intake_party_metadata_role_guard_test.go",
+      "line": 9,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_context_test.go",
+      "line": 16,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_pg_test.go",
+      "line": 22,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "internal/repositories/query_builder_fuzz_test.go",
+      "line": 13,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "tests/performance/fixture_test.go",
+      "line": 12,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "tests/performance/mechanisms_test.go",
+      "line": 16,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    },
+    {
+      "path": "tests/performance/storage_test.go",
+      "line": 12,
+      "rule": "gci",
+      "diagnostic": "File is not properly formatted",
+      "impact": "导入分组样式；同文件需同时满足现有 gci 和 goimports 排序。"
+    }
+  ]
+}

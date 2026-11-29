@@ -1,0 +1,702 @@
+{
+  "head": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "rows": [
+    {
+      "path": "internal/monitoring/performance.go",
+      "function": "NewPerformanceMetrics",
+      "line": 56,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'NewPerformanceMetrics' is too long (161 > 80)"
+      ],
+      "candidate_diagnostic": "Function 'NewPerformanceMetrics' is too long (154 > 80)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 250,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 92 of func `linkConflictCheckInTx` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/repositories/conflict_subject_index_repository.go",
+      "function": "matchConflictIndexSubject",
+      "line": 526,
+      "rule": "gocognit",
+      "baseline_diagnostics": [
+        "cognitive complexity 23 of func `matchConflictIndexSubject` is high (> 20)"
+      ],
+      "candidate_diagnostic": "cognitive complexity 29 of func `matchConflictIndexSubject` is high (> 20)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "UpdateCaseIntake",
+      "line": 2050,
+      "rule": "gocognit",
+      "baseline_diagnostics": [
+        "cognitive complexity 82 of func `(*DemoAggregateHandler).UpdateCaseIntake` is high (> 20)"
+      ],
+      "candidate_diagnostic": "cognitive complexity 161 of func `(*DemoAggregateHandler).UpdateCaseIntake` is high (> 20)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "StartIntakeConflictCheck",
+      "line": 2450,
+      "rule": "gocognit",
+      "baseline_diagnostics": [
+        "cognitive complexity 64 of func `(*DemoAggregateHandler).StartIntakeConflictCheck` is high (> 20)"
+      ],
+      "candidate_diagnostic": "cognitive complexity 77 of func `(*DemoAggregateHandler).StartIntakeConflictCheck` is high (> 20)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "CreateCaseIntake",
+      "line": 1890,
+      "rule": "gocognit",
+      "baseline_diagnostics": [
+        "cognitive complexity 78 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 20)"
+      ],
+      "candidate_diagnostic": "cognitive complexity 73 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 20)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard_test.go",
+      "function": "TestUpdateIntakeDraftIdentityInheritanceFailsClosed",
+      "line": 228,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 55 of func `TestUpdateIntakeDraftIdentityInheritanceFailsClosed` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "restoreMetadataArray",
+      "line": 279,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 49 of func `restoreMetadataArray` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "strictUpdate",
+      "line": 243,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 47 of func `(*NarrowPilotHandler).strictUpdate` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_draft_revision_contract_test.go",
+      "function": "TestUpdateIntakeInvalidatesConfirmedSnapshotAndRotatesRevision",
+      "line": 44,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 39 of func `TestUpdateIntakeInvalidatesConfirmedSnapshotAndRotatesRevision` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "IntakeWorkbench",
+      "line": 295,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 36 of func `(*DemoAggregateHandler).IntakeWorkbench` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_review_pg_test.go",
+      "function": "TestNPPostgresLegacyNullMetadataIsInitialized",
+      "line": 59,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 34 of func `TestNPPostgresLegacyNullMetadataIsInitialized` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard.go",
+      "function": "prepareCaseIntakeClientPartyRow",
+      "line": 158,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 32 of func `(*DemoAggregateHandler).prepareCaseIntakeClientPartyRow` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "ConfirmIntakeFacts",
+      "line": 2369,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 31 of func `(*DemoAggregateHandler).ConfirmIntakeFacts` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "restoreMetadataValue",
+      "line": 179,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 30 of func `restoreMetadataValue` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "matchesMetadataProjection",
+      "line": 429,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 28 of func `matchesMetadataProjection` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_draft_revision_test.go",
+      "function": "TestDraftRestoreReturnsOpponentPartyOnlyForTruncatedUniqueOpponent",
+      "line": 320,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 28 of func `TestDraftRestoreReturnsOpponentPartyOnlyForTruncatedUniqueOpponent` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_opponent_identity_update.go",
+      "function": "applyOpponentIdentityUpdate",
+      "line": 19,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 27 of func `applyOpponentIdentityUpdate` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard_test.go",
+      "function": "TestUpdateIntakeDraftIdentityInheritanceRequiresExactNameAndRole",
+      "line": 140,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 26 of func `TestUpdateIntakeDraftIdentityInheritanceRequiresExactNameAndRole` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_pg_test.go",
+      "function": "TestNPPostgresSaveReopenConcurrencyAndReceipts",
+      "line": 228,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 26 of func `TestNPPostgresSaveReopenConcurrencyAndReceipts` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/integration_handler.go",
+      "function": "validateStoredIntakeApproval",
+      "line": 237,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 25 of func `validateStoredIntakeApproval` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_party_metadata_role_guard_test.go",
+      "function": "TestUpdateIntakeNarrowIdentityRejectsUncertainTarget",
+      "line": 16,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 24 of func `TestUpdateIntakeNarrowIdentityRejectsUncertainTarget` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_party_inplace_update_test.go",
+      "function": "TestUpdateIntakeRealIdentityChangeUpdatesSameRow",
+      "line": 78,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 23 of func `TestUpdateIntakeRealIdentityChangeUpdatesSameRow` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "npParseUpdate",
+      "line": 118,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 22 of func `npParseUpdate` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_metadata_origins.go",
+      "function": "visitMetadataObjects",
+      "line": 80,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 21 of func `visitMetadataObjects` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "tests/performance/mechanisms_test.go",
+      "function": "BenchmarkMiddlewarePerformance",
+      "line": 122,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 26 of func `BenchmarkMiddlewarePerformance` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "tests/performance/storage_test.go",
+      "function": "BenchmarkRedisOperations",
+      "line": 61,
+      "rule": "gocognit",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cognitive complexity 23 of func `BenchmarkRedisOperations` is high (> 20)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "main.go",
+      "function": "main",
+      "line": 55,
+      "rule": "gocognit",
+      "baseline_diagnostics": [
+        "cognitive complexity 98 of func `main` is high (> 20)"
+      ],
+      "candidate_diagnostic": "cognitive complexity 99 of func `main` is high (> 20)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 250,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 60 of func `linkConflictCheckInTx` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/repositories/conflict_subject_index_repository.go",
+      "function": "matchConflictIndexSubject",
+      "line": 526,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 19 of func `matchConflictIndexSubject` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 23 of func `matchConflictIndexSubject` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "UpdateCaseIntake",
+      "line": 2050,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 56 of func `(*DemoAggregateHandler).UpdateCaseIntake` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 90 of func `(*DemoAggregateHandler).UpdateCaseIntake` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "StartIntakeConflictCheck",
+      "line": 2450,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 55 of func `(*DemoAggregateHandler).StartIntakeConflictCheck` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 58 of func `(*DemoAggregateHandler).StartIntakeConflictCheck` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "CreateCaseIntake",
+      "line": 1890,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 40 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 47 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "restoreMetadataArray",
+      "line": 279,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 30 of func `restoreMetadataArray` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/integration_handler.go",
+      "function": "validateStoredIntakeApproval",
+      "line": 237,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 28 of func `validateStoredIntakeApproval` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_opponent_identity_update.go",
+      "function": "applyOpponentIdentityUpdate",
+      "line": 19,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 28 of func `applyOpponentIdentityUpdate` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "IntakeWorkbench",
+      "line": 295,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 26 of func `(*DemoAggregateHandler).IntakeWorkbench` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "strictUpdate",
+      "line": 243,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 23 of func `(*NarrowPilotHandler).strictUpdate` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "npParseUpdate",
+      "line": 118,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 23 of func `npParseUpdate` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard.go",
+      "function": "prepareCaseIntakeClientPartyRow",
+      "line": 158,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 22 of func `(*DemoAggregateHandler).prepareCaseIntakeClientPartyRow` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_context.go",
+      "function": "prepareSource",
+      "line": 374,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 21 of func `(*NarrowPilotHandler).prepareSource` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_context.go",
+      "function": "Turn",
+      "line": 312,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 20 of func `(*NarrowPilotHandler).Turn` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "ConfirmIntakeFacts",
+      "line": 2369,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 16 of func `(*DemoAggregateHandler).ConfirmIntakeFacts` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 20 of func `(*DemoAggregateHandler).ConfirmIntakeFacts` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "matchesMetadataProjection",
+      "line": 429,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 18 of func `matchesMetadataProjection` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/intake_native_transaction.go",
+      "function": "restoreMetadataValue",
+      "line": 179,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 17 of func `restoreMetadataValue` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_context.go",
+      "function": "session",
+      "line": 74,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "cyclomatic complexity 16 of func `(*NarrowPilotHandler).session` is high (> 15)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "main.go",
+      "function": "main",
+      "line": 55,
+      "rule": "gocyclo",
+      "baseline_diagnostics": [
+        "cyclomatic complexity 51 of func `main` is high (> 15)"
+      ],
+      "candidate_diagnostic": "cyclomatic complexity 52 of func `main` is high (> 15)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "main.go",
+      "function": "main",
+      "line": 55,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'main' has too many statements (119 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'main' has too many statements (113 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "IntakeWorkbench",
+      "line": 295,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'IntakeWorkbench' has too many statements (58 > 50)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "CreateCaseIntake",
+      "line": 1890,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'CreateCaseIntake' has too many statements (71 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'CreateCaseIntake' has too many statements (84 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "UpdateCaseIntake",
+      "line": 2050,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'UpdateCaseIntake' has too many statements (83 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'UpdateCaseIntake' has too many statements (73 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "StartIntakeConflictCheck",
+      "line": 2450,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'StartIntakeConflictCheck' has too many statements (142 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'StartIntakeConflictCheck' has too many statements (147 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/intake_opponent_identity_update.go",
+      "function": "applyOpponentIdentityUpdate",
+      "line": 19,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'applyOpponentIdentityUpdate' has too many statements (62 > 50)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/integration_handler.go",
+      "function": "validateStoredIntakeApproval",
+      "line": 237,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'validateStoredIntakeApproval' has too many statements (58 > 50)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "strictUpdate",
+      "line": 243,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'strictUpdate' is too long (85 > 80)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 250,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'linkConflictCheckInTx' has too many statements (99 > 50)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/router/router.go",
+      "function": "Init",
+      "line": 24,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'Init' has too many statements (627 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'Init' has too many statements (626 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/services/async_conflict_check_service.go",
+      "function": "runTask",
+      "line": 148,
+      "rule": "funlen",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function 'runTask' has too many statements (51 > 50)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/services/conflict_p0_service.go",
+      "function": "normalizeConflictSubjects",
+      "line": 99,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'normalizeConflictSubjects' has too many statements (58 > 50)"
+      ],
+      "candidate_diagnostic": "Function 'normalizeConflictSubjects' has too many statements (59 > 50)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/services/offboarding_service.go",
+      "function": "InitiateOffboarding",
+      "line": 72,
+      "rule": "funlen",
+      "baseline_diagnostics": [
+        "Function 'InitiateOffboarding' is too long (93 > 80)"
+      ],
+      "candidate_diagnostic": "Function 'InitiateOffboarding' is too long (92 > 80)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "main.go",
+      "function": "main",
+      "line": 55,
+      "rule": "maintidx",
+      "baseline_diagnostics": [
+        "Function name: main, Cyclomatic Complexity: 51, Halstead Volume: 12712.71, Maintainability Index: 5"
+      ],
+      "candidate_diagnostic": "Function name: main, Cyclomatic Complexity: 52, Halstead Volume: 12254.89, Maintainability Index: 6",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "CreateCaseIntake",
+      "line": 1890,
+      "rule": "maintidx",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function name: CreateCaseIntake, Cyclomatic Complexity: 47, Halstead Volume: 6249.96, Maintainability Index: 19",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "UpdateCaseIntake",
+      "line": 2050,
+      "rule": "maintidx",
+      "baseline_diagnostics": [
+        "Function name: UpdateCaseIntake, Cyclomatic Complexity: 56, Halstead Volume: 6157.74, Maintainability Index: 17"
+      ],
+      "candidate_diagnostic": "Function name: UpdateCaseIntake, Cyclomatic Complexity: 90, Halstead Volume: 9601.63, Maintainability Index: 7",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "StartIntakeConflictCheck",
+      "line": 2450,
+      "rule": "maintidx",
+      "baseline_diagnostics": [
+        "Function name: StartIntakeConflictCheck, Cyclomatic Complexity: 55, Halstead Volume: 9986.30, Maintainability Index: 12"
+      ],
+      "candidate_diagnostic": "Function name: StartIntakeConflictCheck, Cyclomatic Complexity: 58, Halstead Volume: 10286.42, Maintainability Index: 12",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 250,
+      "rule": "maintidx",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "Function name: linkConflictCheckInTx, Cyclomatic Complexity: 60, Halstead Volume: 6209.00, Maintainability Index: 16",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/router/router.go",
+      "function": "Init",
+      "line": 24,
+      "rule": "maintidx",
+      "baseline_diagnostics": [
+        "Function name: Init, Cyclomatic Complexity: 14, Halstead Volume: 39427.09, Maintainability Index: 0"
+      ],
+      "candidate_diagnostic": "Function name: Init, Cyclomatic Complexity: 15, Halstead Volume: 39417.07, Maintainability Index: 0",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "UpdateCaseIntake",
+      "line": 2142,
+      "rule": "nestif",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "`if isAssistantRole(c)` has complex nested blocks (complexity: 6)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "function": "StartIntakeConflictCheck",
+      "line": 2565,
+      "rule": "nestif",
+      "baseline_diagnostics": [
+        "`if h.tableExists(\"case_intake_parties\")` has complex nested blocks (complexity: 6)"
+      ],
+      "candidate_diagnostic": "`if h.tableExists(\"case_intake_parties\")` has complex nested blocks (complexity: 9)",
+      "classification": "already_flagged_metric_changed"
+    },
+    {
+      "path": "internal/handlers/intake_party_identity_guard.go",
+      "function": "prepareCaseIntakeClientPartyRow",
+      "line": 173,
+      "rule": "nestif",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "`if sameClient` has complex nested blocks (complexity: 7)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/handlers/narrow_pilot_write.go",
+      "function": "strictUpdate",
+      "line": 299,
+      "rule": "nestif",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "`if existingDescription != desired || pack != nil` has complex nested blocks (complexity: 7)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 302,
+      "rule": "nestif",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "`if association.IntakeID != \"\"` has complex nested blocks (complexity: 17)",
+      "classification": "newly_flagged_in_this_path"
+    },
+    {
+      "path": "internal/repositories/conflict_repository.go",
+      "function": "linkConflictCheckInTx",
+      "line": 366,
+      "rule": "nestif",
+      "baseline_diagnostics": [],
+      "candidate_diagnostic": "`if association.SubjectCaseID != \"\"` has complex nested blocks (complexity: 15)",
+      "classification": "newly_flagged_in_this_path"
+    }
+  ]
+}

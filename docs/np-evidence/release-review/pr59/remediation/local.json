@@ -1,0 +1,35 @@
+{
+  "numbers": {
+    "top_level": [
+      "TestMetadataNumbersEqualDecimalMatrix",
+      "TestNPAdvisoryKeyKeepsLegacySignedMapping"
+    ],
+    "total_with_subtests": 32,
+    "sha256": "c27596a45770e03fd1c0601a62ba55680435ad7ee2ac6cce5dc81797d6fd85a4"
+  },
+  "query": {
+    "top_level": [
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_QueryBuilder_Where"
+    ],
+    "total_with_subtests": 16,
+    "sha256": "9eede4f18d69af0f22067ab328f1fd17fe3b09ac127aae63d15443fdce1af9b1"
+  },
+  "pg": {
+    "top_level": [
+      "TestM1R3ApprovalPartySnapshot",
+      "TestM1R3IndexIncomingAlias",
+      "TestM1R3NativeCheckUsesEditedAlias",
+      "TestM1R3SameIdentityEcho",
+      "TestM1R4LegacyMetadataEcho",
+      "TestM1R4NarrowSameIdentity",
+      "TestM1R5ArrayEditPreservesOriginalNumbers",
+      "TestM1R5TruncatedLegacyRoster",
+      "TestM1R7NestedArrayOrigin"
+    ],
+    "total_with_subtests": 75,
+    "sha256": "6d2911ace9f126e0ce7ba1a44b5646806ba1a151157c198e2b044e21c3bb7433"
+  },
+  "head": "9fb84799ab377f78bc42e4038d4f58e516edcc36"
+}
