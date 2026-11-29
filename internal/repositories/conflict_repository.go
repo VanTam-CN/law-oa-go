@@ -236,12 +236,15 @@ func (r *conflictRepository) FinalizeConflictCheckWithAssociation(ctx context.Co
 	if record.CheckStatus != "COMPLETED" {
 		return errors.New("冲突检测终态失败：带关联终态必须为 COMPLETED")
 	}
-	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	if err := r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if err := linkConflictCheckInTx(tx, association); err != nil {
 			return err
 		}
 		return finalizeRunningCheck(tx, record)
-	})
+	}); err != nil {
+		return fmt.Errorf("完成冲突检测关联失败: %w", err)
+	}
+	return nil
 }
 
 func linkConflictCheckInTx(tx *gorm.DB, association ConflictSubjectAssociation) error {
