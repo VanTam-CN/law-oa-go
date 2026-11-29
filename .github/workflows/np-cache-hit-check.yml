@@ -1,0 +1,61 @@
+name: np-combined-cache-positive
+
+on:
+  push:
+    branches:
+      - codex/np-combined-cache-positive-r2
+    paths:
+      - .github/workflows/np-cache-hit-check.yml
+
+jobs:
+  np-combined-cache-positive:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CANDIDATE: ee1db311682410653e6129c985c52efa3ef91a97
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify wrapper commit and detach to pinned base
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$CANDIDATE"
+          test -z "$(git status --porcelain)"
+          echo "WRAPPER_SHA=$GITHUB_SHA"
+          echo "BASE_SHA=$CANDIDATE"
+          test "$(git diff --name-only "$CANDIDATE" "$GITHUB_SHA")" = .github/workflows/np-cache-hit-check.yml
+          git checkout --detach "$CANDIDATE"
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test -z "$(git status --porcelain)"
+          echo "RUN_SHA=$(git rev-parse HEAD)"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Verify named candidate tests and package conclusions
+        run: |
+          go test -race -count=3 -json -run '^Test(CacheMiddlewareHitAbortsDownstream|NarrowPilotCacheZeroReadWrite)$' ./internal/middleware > "$RUNNER_TEMP/middleware.jsonl"
+          go test -race -count=1 -json -run '^TestIntakeEarlyResponsesNoStore$' . > "$RUNNER_TEMP/root.jsonl"
+          check_test() {
+            jq -es --arg p "$2" --arg t "$3" --argjson n "$4" '
+              if all(.[]; .Action=="build-output" or (.Package==$p and .Action!="skip" and .Action!="fail"))
+              then map(select(.Package==$p)) else [] end |
+              (map(select(.Action=="run" and .Test==$t)) | length)==$n and
+              (map(select(.Action=="pass" and .Test==$t)) | length)==$n and
+              (map(select(.Action=="pass" and .Test==null)) | length)==1
+              ' "$RUNNER_TEMP/$1.jsonl" >/dev/null
+            echo "CACHE_GREEN package=$2 test=$3 passes=$4"
+          }
+          check_test middleware law-oa-go/internal/middleware TestCacheMiddlewareHitAbortsDownstream 3
+          check_test middleware law-oa-go/internal/middleware TestNarrowPilotCacheZeroReadWrite 3
+          check_test root law-oa-go TestIntakeEarlyResponsesNoStore 1
+      - name: Run whole middleware package and build root binary
+        run: |
+          go test -race -count=1 ./internal/middleware > "$RUNNER_TEMP/package.log"
+          go build -o "$RUNNER_TEMP/law-oa-go" .
+          test -x "$RUNNER_TEMP/law-oa-go"
+          echo "CACHE_PACKAGE race=pass root_build=pass"
