@@ -1,0 +1,72 @@
+{
+  "scope": "PR #60 first-red remediation local fuzz evidence",
+  "branch": "codex/np-pr59-remediation",
+  "tested_commit": "4e45f0fc9acacfe9abd57ae87b9f229d5f86e202",
+  "generated_utc": "2026-11-29T15:24:31Z",
+  "targets": {
+    "Fuzz_QueryBuilder_Where": {
+      "seeds": 5,
+      "real_fuzz": {
+        "argv": ["go", "test", "-run=^Fuzz_QueryBuilder_Where$", "-fuzz=^Fuzz_QueryBuilder_Where$", "-fuzztime=2s", "-parallel=2", "./internal/repositories"],
+        "exit": 0,
+        "execs": 16911,
+        "execs_per_sec": 8147,
+        "log": "/tmp/np_fw.log"
+      }
+    },
+    "Fuzz_QueryBuilder_Like": {
+      "seeds": 6,
+      "real_fuzz": {
+        "argv": ["go", "test", "-run=^Fuzz_QueryBuilder_Like$", "-fuzz=^Fuzz_QueryBuilder_Like$", "-fuzztime=2s", "-parallel=2", "./internal/repositories"],
+        "exit": 0,
+        "execs": 16397,
+        "execs_per_sec": 7880,
+        "log": "/tmp/np_fl.log"
+      }
+    },
+    "Fuzz_QueryBuilder_Order": {
+      "seeds": 2,
+      "real_fuzz": {
+        "argv": ["go", "test", "-run=^Fuzz_QueryBuilder_Order$", "-fuzz=^Fuzz_QueryBuilder_Order$", "-fuzztime=2s", "-parallel=2", "./internal/repositories"],
+        "exit": 0,
+        "execs": 16656,
+        "execs_per_sec": 8128,
+        "log": "/tmp/np_fo.log"
+      }
+    }
+  },
+  "seed_mode": {
+    "argv": ["go", "test", "-run=Fuzz_QueryBuilder", "-v", "./internal/repositories"],
+    "exit": 0,
+    "results": [
+      {"target": "Fuzz_QueryBuilder_Where", "seeds_run": 5, "pass": true},
+      {"target": "Fuzz_QueryBuilder_Like", "seeds_run": 6, "pass": true},
+      {"target": "Fuzz_QueryBuilder_Order", "seeds_run": 2, "pass": true}
+    ]
+  },
+  "script_end_to_end": {
+    "argv": ["./scripts/fuzzing_test.sh", "-r", "-t", "2x", "-f", "2", "-o", "/tmp/np_e2e_final.zF4iWW"],
+    "exit": 0,
+    "output_dir": "/tmp/np_e2e_final.zF4iWW",
+    "pass_receipt_pattern": "^--- PASS: <target> [(]",
+    "per_target_receipt": {
+      "Fuzz_QueryBuilder_Where": 1,
+      "Fuzz_QueryBuilder_Like": 1,
+      "Fuzz_QueryBuilder_Order": 1
+    }
+  },
+  "static_checks": {
+    "go_vet": "pass",
+    "gofmt": "clean",
+    "go_build_all": "pass"
+  },
+  "semantics": {
+    "comparison": "expected row IDs come from a direct parameterized query over the same in-memory fixture; require.Equal on ID lists covers hit and zero-hit inputs, so empty results are valid outcomes",
+    "where_columns": ["name = ?", "status = ?", "role = ?"],
+    "like_columns": ["name", "status", "role"],
+    "order": "name ASC/DESC only",
+    "zero_hit_seeds": ["name = ? with 不存在", "name with %不存在%", "status with zz%", "role with ad%", "role = ? with admin"],
+    "db_isolation": "file::memory:?cache=private with MaxOpenConns=1 per fuzz target; Cleanup registered before seeding and checks the close error"
+  },
+  "commit_history_note": "fad0265 created the re-hosted targets; the comparison rewrite is recorded in user-accepted 4e45f0f; evidence is added by this follow-up commit only and no history is rewritten"
+}
