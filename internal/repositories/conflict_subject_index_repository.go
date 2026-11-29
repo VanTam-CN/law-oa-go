@@ -524,8 +524,9 @@ func (r *conflictRepository) SearchConflictSubjectIndex(ctx context.Context, sub
 // The third value is the incoming name or alias that actually produced the
 // match, so review records never attribute an alias hit to the primary name.
 func matchConflictIndexSubject(version models.ConflictSubjectVersion, aliases []string, subject models.ConflictNormalizedSubject, inputIDs map[string]string, storedIDs []models.ConflictSubjectIdentifier) (string, string, string) {
+	const personType = "PERSON"
 	for _, stored := range storedIDs {
-		if inputIDs[canonicalIndexIdentifier(stored.IdentifierType)] != "" && strings.EqualFold(inputIDs[canonicalIndexIdentifier(stored.IdentifierType)], stored.Digest) {
+		if digest := inputIDs[canonicalIndexIdentifier(stored.IdentifierType)]; digest != "" && strings.EqualFold(digest, stored.Digest) {
 			return "EXACT", "STRUCTURED_IDENTITY_EXACT", subject.OriginalName
 		}
 	}
@@ -554,7 +555,7 @@ func matchConflictIndexSubject(version models.ConflictSubjectVersion, aliases []
 			continue
 		}
 		switch {
-		case indexSubjectType(subject.EntityType) == "PERSON" && len(subject.Identifiers) == 0:
+		case indexSubjectType(subject.EntityType) == personType && len(subject.Identifiers) == 0:
 			return "CANDIDATE", "PERSON_NAME_ONLY_INSUFFICIENT", name
 		case version.SourceType == "RELATED_ENTITY":
 			return "RELATION", "RELATED_ENTITY_ADVERSE_REVIEW", name
