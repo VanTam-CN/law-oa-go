@@ -1,0 +1,166 @@
+{
+  "candidate": "ee1db311682410653e6129c985c52efa3ef91a97",
+  "wrapper": "8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+  "wrapper_file": ".github/workflows/np-cache-i11-neg8-hosted.yml",
+  "branch": "codex/np-combined-i11-neg8",
+  "run": 46237135642,
+  "run_attempt": 1,
+  "event": "push",
+  "conclusion": "failure",
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642",
+  "results": [
+    {
+      "command": "bash scripts/np-ci/early-pg.sh \"missing-pg\"",
+      "log_sha256": "9d0116618ec41ec5a70ceb9999e337983d1fc5cbdac2cac067058c9eca7b49c1",
+      "probe": "missing-pg",
+      "job": 141265543867,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543867",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "M2_PG_UNAVAILABLE",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "未启动专属 PostgreSQL，连接校验失败"
+    },
+    {
+      "command": "bash scripts/np-ci/early-pg.sh \"missing-dsn\"",
+      "log_sha256": "691649b258767e580fa2520c04acd22c1caa5214df4862bcc91057d1d36cb771",
+      "probe": "missing-dsn",
+      "job": 141265543913,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543913",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "M2_DSN_MISSING",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "移除测试 DSN，配置前置检查拒绝"
+    },
+    {
+      "command": "bash scripts/np-ci/early-pg.sh \"skip\"",
+      "log_sha256": "cff0133397728fa63a4111840d9148367998212a19d0ff5e355b62896511d6c9",
+      "probe": "skip",
+      "job": 141265543863,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543863",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "M2_REQUIRED_TEST_SKIPPED",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "临时编译覆盖使必需的并发草稿测试跳过"
+    },
+    {
+      "command": "bash scripts/np-ci/early-pg.sh \"partial\"",
+      "log_sha256": "0230221bfe972856326943b38095842a0328e2131c43d0531d4aeb6669f361ec",
+      "probe": "partial",
+      "job": 141265543859,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543859",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "M2_REQUIRED_TEST_MISSING",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "只选择 schema 测试，缺少必需的并发草稿用例"
+    },
+    {
+      "command": "bash scripts/np-ci/early-pg.sh \"none\"",
+      "log_sha256": "0851e7d4248c1347132de5ccd04ef405f8a112f00529f2918934e02372b9d8db",
+      "probe": "none",
+      "job": 141265543935,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543935",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "M2_NO_TESTS",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "选择不存在的测试名，实际运行集合为空"
+    },
+    {
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-unknown\"",
+      "log_sha256": "3e1d89e336e84044770610ce892a6019628fd49a2d8c5bf24270da0d3a77eda2",
+      "probe": "fuzz-unknown",
+      "job": 141265543708,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543708",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_PREFLIGHT_REJECTED",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "未登记的测试类型被预检拒绝"
+    },
+    {
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-selected-failed\"",
+      "log_sha256": "d503e87b2ba502bb05e2a74398c230fa2d42f7f63ba3ab382f09d9da33126b4e",
+      "probe": "fuzz-selected-failed",
+      "job": 141265543868,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543868",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "选中的 validators 作业报告失败，即使提供 verified 标志也被拒绝"
+    },
+    {
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-missing-proof\"",
+      "log_sha256": "53b99939e3abcc456b345d4800cae1a02445543a52c00c1dea9e876e5005843f",
+      "probe": "fuzz-missing-proof",
+      "job": 141265543912,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46237135642/job/141265543912",
+      "job_conclusion": "failure",
+      "failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-missing-proof",
+      "exit_code": 1,
+      "identity_lines": [
+        "WRAPPER_SHA=8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+        "BASE_SHA=ee1db311682410653e6129c985c52efa3ef91a97",
+        "RUN_SHA=ee1db311682410653e6129c985c52efa3ef91a97"
+      ],
+      "cause": "选中的 validators 作业报告成功，但缺少 verified 证明"
+    }
+  ],
+  "artifacts": 0,
+  "release": {
+    "merge": "HOLD",
+    "deployment": "HOLD",
+    "real_trial": "HOLD"
+  },
+  "task": "t_290fb86e",
+  "candidate_tree": "82a38945b80adf59aee952bfd13e1b965bcfc8f2",
+  "executor": "GLM-Flash",
+  "verification": "8/8 expected native failures",
+  "authenticated_4173_read": "NOT_RUN",
+  "independent_review": {
+    "reviewer": "6.2 Astra",
+    "scope": "read-only inspection of eight job logs, job steps, fixed checkout and probe scripts",
+    "result": "8/8 matched expected failure",
+    "fuzz_scope": "preflight and summary logic on synthetic inputs; live fuzz execution and end-to-end needs delivery not exercised"
+  }
+}
