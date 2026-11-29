@@ -25,17 +25,27 @@ jobs:
           go version
           golangci-lint version
           for ref in d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7 05dfb408ee76a9eb8ec7a16cf34d306dbe9c73c4; do
-            dir="$RUNNER_TEMP/$ref"
-            git worktree add --detach "$dir" "$ref"
-            (
-              cd "$dir"
-              test "$(git rev-parse HEAD)" = "$ref"
-              echo "LINT_CONFIG $ref $(sha256sum .golangci.yml | cut -d' ' -f1)"
-              rc=0
-              golangci-lint run --timeout=5m --out-format=json > "$RUNNER_TEMP/$ref.json" || rc=$?
-              test "$rc" -eq 0 || test "$rc" -eq 1
-              jq -e '.Issues | type == "array"' "$RUNNER_TEMP/$ref.json" >/dev/null
-              jq -c --arg r "$ref" '.Issues[] | [$r,.Pos.Filename,.Pos.Line,.Pos.Column,.FromLinter,.Text]' "$RUNNER_TEMP/$ref.json" | sed 's/^/LINT_ROW /'
-              echo "LINT_END $ref $rc $(jq '.Issues|length' "$RUNNER_TEMP/$ref.json")"
-            )
+            git checkout --detach "$ref"
+            test "$(git rev-parse HEAD)" = "$ref"
+            echo "LINT_CONFIG $ref $(sha256sum .golangci.yml | cut -d' ' -f1)"
+            rc=0
+            golangci-lint run --timeout=5m > "$RUNNER_TEMP/diagnostics" || rc=$?
+            test "$rc" -eq 0 || test "$rc" -eq 1
+            python3 - "$ref" "$rc" "$RUNNER_TEMP/diagnostics" <<'PYTHON'
+          import json, re, sys
+          from pathlib import Path
+          ref, rc, file = sys.argv[1:]
+          rows = []
+          for line in Path(file).read_text().splitlines():
+              line = re.sub(r"\x1b\[[0-9;]*m", "", line).removeprefix("##[error]")
+              match = re.fullmatch(r"(.+?\.go):(\d+):(\d+): (.*) \(([\w-]+)\)", line)
+              if match:
+                  path, n, col, msg, rule = match.groups()
+                  assert Path(path).is_file()
+                  rows.append([ref, path, int(n), int(col), rule, msg])
+          assert len(rows) > 1000, (len(rows), "incomplete checkout or unsupported output")
+          for row in rows:
+              print("LINT_ROW", json.dumps(row, ensure_ascii=False))
+          print("LINT_END", ref, rc, len(rows))
+          PYTHON
           done
