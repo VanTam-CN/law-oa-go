@@ -1,0 +1,1581 @@
+{
+  "as_of_utc": "2026-11-29T09:55:02.722435+00:00",
+  "hermes": "t_8d078948",
+  "evidence_baseline": "c0e98ba1f96c3288200d43e168fa0d8213d206e7",
+  "refs": {
+    "main": {
+      "sha": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+      "tree": "ac258f26db8a2a13edb23636350c1c87b02df48a"
+    },
+    "pr_head": {
+      "sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "tree": "128231bed2704726175e331b1984d63c5bfb1ca2"
+    },
+    "candidate": {
+      "sha": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "tree": "82a38945b80adf59aee952bfd13e1b965bcfc8f2"
+    },
+    "test_merge": {
+      "sha": "9883cb11b68aa80a9291e55719aef56d29e13aab",
+      "tree": "128231bed2704726175e331b1984d63c5bfb1ca2",
+      "parents": [
+        "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+        "b22736b693b5d12b521173bed1055245b095a456"
+      ]
+    }
+  },
+  "base_to_candidate": {
+    "commits": "132",
+    "diff": "374 files changed, 71910 insertions(+), 40689 deletions(-)"
+  },
+  "base_to_pr": {
+    "commits": "127",
+    "diff": "373 files changed, 71789 insertions(+), 40665 deletions(-)"
+  },
+  "pr_to_candidate": [
+    "M\t.github/workflows/tests.yml",
+    "M\tfrontend/e2e/cases.spec.ts",
+    "M\tfrontend/e2e/m1-repair.spec.ts",
+    "M\tfrontend/e2e/m1-save-order.spec.ts",
+    "M\tinternal/middleware/cache.go",
+    "A\tinternal/middleware/cache_hit_abort_test.go",
+    "M\tmain.go"
+  ],
+  "pr": {
+    "number": 52,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable_state": "unstable",
+    "counts": {
+      "skipping": 24,
+      "pass": 20,
+      "fail": 10,
+      "cancel": 6
+    }
+  },
+  "combined_evidence": [
+    {
+      "source": "../combined-e2e/verification.json",
+      "label": "combined-e2e",
+      "run": 46160296336,
+      "wrapper": "f1e5c87c9bb6e30a21dd0bf999d1c88734b8159a",
+      "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "jobs": [
+        141025887805
+      ],
+      "event": "push",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "source": "../combined-cache-i11/verification.json",
+      "label": "cache_positive",
+      "run": 46215197510,
+      "wrapper": "e5da8bad897f937a9421bbdcf1f7a6e671f553e6",
+      "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "jobs": [
+        141197607702
+      ],
+      "event": "push",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "source": "../combined-cache-i11/verification.json",
+      "label": "i11_positive",
+      "run": 46215025157,
+      "wrapper": "2f390a3bbff768896f0dbb7a676cb950b4eef7f0",
+      "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "jobs": [
+        141197048529
+      ],
+      "event": "push",
+      "conclusion": "success",
+      "attempt": 1
+    },
+    {
+      "source": "../combined-i11-negatives/verification.json",
+      "label": "combined-i11-negatives",
+      "run": 46237135642,
+      "wrapper": "8da5866d664b326c8fc06c3d0bc44dae76d7f81c",
+      "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "jobs": [
+        141265543867,
+        141265543913,
+        141265543863,
+        141265543859,
+        141265543935,
+        141265543708,
+        141265543868,
+        141265543912
+      ],
+      "event": "push",
+      "conclusion": "failure",
+      "attempt": 1
+    },
+    {
+      "source": "../combined-preview-auth-read/verification.json",
+      "label": "combined-preview-auth-read",
+      "run": 46238391179,
+      "wrapper": "94094b5e42361ee107cef802fd6fa874b7386841",
+      "checkout": "ee1db311682410653e6129c985c52efa3ef91a97",
+      "jobs": [
+        141269444855
+      ],
+      "event": "push",
+      "conclusion": "success",
+      "attempt": 1
+    }
+  ],
+  "non_green_runs": {
+    "45584687893": {
+      "id": 45584687893,
+      "event": "pull_request",
+      "head_sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "path": ".github/workflows/ci.yml",
+      "run_attempt": 1,
+      "conclusion": "failure"
+    },
+    "45584687926": {
+      "id": 45584687926,
+      "event": "pull_request",
+      "head_sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "path": ".github/workflows/ci-cd.yml",
+      "run_attempt": 1,
+      "conclusion": "failure"
+    },
+    "45584687934": {
+      "id": 45584687934,
+      "event": "pull_request",
+      "head_sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "path": ".github/workflows/tests.yml",
+      "run_attempt": 1,
+      "conclusion": "failure"
+    },
+    "45584688151": {
+      "id": 45584688151,
+      "event": "pull_request",
+      "head_sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "path": ".github/workflows/pgo.yml",
+      "run_attempt": 1,
+      "conclusion": "failure"
+    },
+    "45584688217": {
+      "id": 45584688217,
+      "event": "pull_request",
+      "head_sha": "b22736b693b5d12b521173bed1055245b095a456",
+      "path": ".github/workflows/fuzzing.yml",
+      "run_attempt": 1,
+      "conclusion": "failure"
+    }
+  },
+  "red_and_cancelled": [
+    {
+      "id": "139107230670",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139107230670",
+      "name": "🎭 E2E Tests",
+      "workflow": "🧪 Test Pipeline",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584687934,
+      "started_at": "2026-11-25T09:29:28Z",
+      "completed_at": "2026-11-25T09:31:39Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "Initialize containers",
+          "success"
+        ],
+        [
+          "📥 检出代码",
+          "success"
+        ],
+        [
+          "📦 设置Node.js环境",
+          "success"
+        ],
+        [
+          "🐹 设置Go环境",
+          "success"
+        ],
+        [
+          "📥 安装前端依赖",
+          "success"
+        ],
+        [
+          "🎭 安装Playwright浏览器",
+          "failure"
+        ],
+        [
+          "🏗️ 构建前端",
+          "skipped"
+        ],
+        [
+          "🚀 启动后端服务",
+          "skipped"
+        ],
+        [
+          "🚀 启动前端服务",
+          "skipped"
+        ],
+        [
+          "🧪 运行E2E测试",
+          "skipped"
+        ],
+        [
+          "📊 上传Playwright报告",
+          "skipped"
+        ],
+        [
+          "📸 上传测试截图",
+          "skipped"
+        ],
+        [
+          "Post 🐹 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 📦 设置Node.js环境",
+          "skipped"
+        ],
+        [
+          "Post 📥 检出代码",
+          "success"
+        ],
+        [
+          "Stop containers",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "af6d75fca675a2991ac50ba104907243ccbf5b534631ce7edaef222444e4c28c",
+      "observed": "Playwright 1.60.0 无法在 ubuntu26.04-x64 安装 Chromium，浏览器用例未启动。",
+      "close_when": "前端 CI：ee1db31 已固定 runner 并实跑 115 项；在拟合入树的 PR 事件复验 E2E。"
+    },
+    {
+      "id": "139106193572",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193572",
+      "name": "Fuzzing测试",
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584687926,
+      "started_at": "2026-11-25T09:27:32Z",
+      "completed_at": "2026-11-25T09:27:42Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "检查Fuzzing支持",
+          "failure"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行快速Fuzzing测试",
+          "skipped"
+        ],
+        [
+          "运行完整Fuzzing测试",
+          "skipped"
+        ],
+        [
+          "检查Crashers",
+          "skipped"
+        ],
+        [
+          "上传Fuzzing结果",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "4be2b4d8d58f9667c3b40a3d5e5ecb6f719c2d608ae18aabd8c9541e372a7e04",
+      "observed": "go help 未匹配 fuzz，能力探测退出 1，快速 fuzz 命令未执行。",
+      "close_when": "Go CI：修正探测并实跑快速 fuzz 目标。"
+    },
+    {
+      "id": "139106193542",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193542",
+      "name": "运行测试 (unit)",
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584687926,
+      "started_at": "2026-11-25T09:27:32Z",
+      "completed_at": "2026-11-25T09:27:50Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "设置数据库",
+          "cancelled"
+        ],
+        [
+          "设置Redis",
+          "skipped"
+        ],
+        [
+          "下载依赖",
+          "skipped"
+        ],
+        [
+          "运行unit测试",
+          "skipped"
+        ],
+        [
+          "生成测试覆盖率报告",
+          "skipped"
+        ],
+        [
+          "上传覆盖率报告",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "9f0efff6548c058f2f8ef07e1210d22805817d99f5bc80b816bba78e3356c37e",
+      "observed": "integration 失败引发矩阵取消；unit 的数据库准备日志也已出现 MySQL 1045。",
+      "close_when": "Go CI：修复 MySQL 初始化，取得 unit 自身测试结果。",
+      "platform_annotation": "The strategy configuration was canceled because \"test.integration\" failed"
+    },
+    {
+      "id": "139106193428",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193428",
+      "name": "运行测试 (integration)",
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584687926,
+      "started_at": "2026-11-25T09:27:32Z",
+      "completed_at": "2026-11-25T09:27:45Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "设置数据库",
+          "failure"
+        ],
+        [
+          "设置Redis",
+          "skipped"
+        ],
+        [
+          "下载依赖",
+          "skipped"
+        ],
+        [
+          "运行integration测试",
+          "skipped"
+        ],
+        [
+          "生成测试覆盖率报告",
+          "skipped"
+        ],
+        [
+          "上传覆盖率报告",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "29a3430c9d33cbc3cee612b578e420fe33b55b32552d6c26f9dfea89d61ef275",
+      "observed": "MySQL 初始化报 1045，数据库准备退出 1，集成测试未执行。",
+      "close_when": "Go CI：修复临时 MySQL 初始化凭据，复跑 integration 与 unit。"
+    },
+    {
+      "id": "139104980014",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139104980014",
+      "name": "Fuzzing测试汇总报告",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:25:18Z",
+      "completed_at": "2026-11-25T09:25:22Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "按选中类型核对job 完成状态",
+          "failure"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "a04023c1af903660af443d577fb45f788b5549a5ed42c9fbd80a067925ca9b63",
+      "observed": "TEST_TYPE=all；security、repositories、cache、comprehensive 上游失败，汇总校验退出 1。",
+      "close_when": "fuzz CI：先取得各选中目标的成功标记，再核对 all 汇总；八负向只证明门禁会拒绝异常。"
+    },
+    {
+      "id": "139103386201",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386201",
+      "name": "完整Fuzzing测试",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:22Z",
+      "completed_at": "2026-11-25T09:22:43Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "设置Redis",
+          "failure"
+        ],
+        [
+          "设置数据库",
+          "skipped"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行完整Fuzzing测试",
+          "skipped"
+        ],
+        [
+          "核实目标执行证据",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "83a18c67ac9160cc8bb73a0a822f06c48b4629de6321bc23698895a4b80897be",
+      "observed": "设置 Redis 时找不到 redis-server.service，退出 5，完整 fuzz 未运行。",
+      "close_when": "fuzz CI：提供可用隔离 Redis，复跑完整目标并核实成功证明。"
+    },
+    {
+      "id": "139103386216",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386216",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:21Z",
+      "completed_at": "2026-11-25T09:22:56Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "设置数据库",
+          "cancelled"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行选定目标",
+          "skipped"
+        ],
+        [
+          "核实目标执行证据",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "47f5ee4abc1246ba000106290190e8527ad6df43fc6f5fc886ea253b39831809",
+      "observed": "Where 失败引发矩阵取消；Order 的数据库准备日志也已出现 MySQL 1045。",
+      "close_when": "fuzz CI：数据库可用后独立核验 Order。",
+      "platform_annotation": "The strategy configuration was canceled because \"repositories-fuzzing.Fuzz_QueryBuilder_Where\" failed"
+    },
+    {
+      "id": "139103386275",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386275",
+      "name": "安全组件Fuzzing (jwt-validation)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:21Z",
+      "completed_at": "2026-11-25T09:22:40Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "设置Redis",
+          "failure"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行JWT验证Fuzzing",
+          "skipped"
+        ],
+        [
+          "核实目标执行证据",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "109757d5b1e1fbb938c6385058d163e4adaf4a28efbe2605efda1452bc6ea834",
+      "observed": "设置 Redis 时找不到 redis-server.service，退出 5，JWT 目标未运行。",
+      "close_when": "fuzz CI：修复 Redis 准备后复跑 jwt-validation。"
+    },
+    {
+      "id": "139103386178",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386178",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:21Z",
+      "completed_at": "2026-11-25T09:22:50Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "设置数据库",
+          "failure"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行选定目标",
+          "skipped"
+        ],
+        [
+          "核实目标执行证据",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "58b3e55a82e49208061a6d89350f720a5c2376408e7ea696916e5e5dacad3558",
+      "observed": "设置数据库时报 MySQL 1045，退出 1，Where 目标未运行。",
+      "close_when": "fuzz CI：修复数据库准备，按名复跑 Where、Order、Like。"
+    },
+    {
+      "id": "139103386353",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386353",
+      "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:21Z",
+      "completed_at": "2026-11-25T09:22:38Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "下载依赖",
+          "success"
+        ],
+        [
+          "设置Redis",
+          "failure"
+        ],
+        [
+          "设置脚本权限",
+          "skipped"
+        ],
+        [
+          "运行选定目标",
+          "skipped"
+        ],
+        [
+          "核实目标执行证据",
+          "skipped"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "066f286a08efad7e85fcb0c1d1bf837e41c177f94d967618bc81cb075291e166",
+      "observed": "设置 Redis 时找不到 redis-server.service，退出 5，LayeredCache_Get 未运行。",
+      "close_when": "fuzz CI：修复 Redis 准备，并分别取得缓存矩阵各目标结果。"
+    },
+    {
+      "id": "139103386321",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386321",
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:18Z",
+      "completed_at": "2026-11-25T09:22:38Z",
+      "steps": [],
+      "log_sha256": null,
+      "observed": "LayeredCache_Get 失败引发矩阵取消；步骤列表为空，无本目标执行证据。",
+      "close_when": "fuzz CI：Redis 可用后核验 SetWithExpiration。",
+      "platform_annotation": "The strategy configuration was canceled because \"cache-fuzzing.Fuzz_LayeredCache_Get\" failed"
+    },
+    {
+      "id": "139103386405",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386405",
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:18Z",
+      "completed_at": "2026-11-25T09:22:38Z",
+      "steps": [],
+      "log_sha256": null,
+      "observed": "LayeredCache_Get 失败引发矩阵取消；步骤列表为空，无本目标执行证据。",
+      "close_when": "fuzz CI：Redis 可用后核验 SetAndGet。",
+      "platform_annotation": "The strategy configuration was canceled because \"cache-fuzzing.Fuzz_LayeredCache_Get\" failed"
+    },
+    {
+      "id": "139103386356",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386356",
+      "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:18Z",
+      "completed_at": "2026-11-25T09:22:38Z",
+      "steps": [],
+      "log_sha256": null,
+      "observed": "LayeredCache_Get 失败引发矩阵取消；步骤列表为空，无本目标执行证据。",
+      "close_when": "fuzz CI：Redis 可用后核验 ConcurrentAccess。",
+      "platform_annotation": "The strategy configuration was canceled because \"cache-fuzzing.Fuzz_LayeredCache_Get\" failed"
+    },
+    {
+      "id": "139103386381",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386381",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+      "workflow": ".github/workflows/fuzzing.yml",
+      "bucket": "cancel",
+      "conclusion": "cancelled",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688217,
+      "started_at": "2026-11-25T09:22:18Z",
+      "completed_at": "2026-11-25T09:22:50Z",
+      "steps": [],
+      "log_sha256": null,
+      "observed": "Where 失败引发矩阵取消；步骤列表为空，未取得 Like 目标执行证据。",
+      "close_when": "fuzz CI：数据库可用后独立核验 Like。",
+      "platform_annotation": "The strategy configuration was canceled because \"repositories-fuzzing.Fuzz_QueryBuilder_Where\" failed"
+    },
+    {
+      "id": "139103174831",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139103174831",
+      "name": "🔍 Code Quality",
+      "workflow": "🚀 CI/CD Pipeline",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584687893,
+      "started_at": "2026-11-25T09:21:58Z",
+      "completed_at": "2026-11-25T09:26:01Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "📥 检出代码",
+          "success"
+        ],
+        [
+          "🐹 设置Go环境",
+          "success"
+        ],
+        [
+          "📦 缓存Go模块",
+          "skipped"
+        ],
+        [
+          "🔍 代码格式检查",
+          "success"
+        ],
+        [
+          "📋 静态分析",
+          "failure"
+        ],
+        [
+          "🔒 安全扫描",
+          "skipped"
+        ],
+        [
+          "📊 测试覆盖率",
+          "skipped"
+        ],
+        [
+          "🧪 运行测试",
+          "skipped"
+        ],
+        [
+          "📈 上传覆盖率报告",
+          "skipped"
+        ],
+        [
+          "Post 🐹 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 📥 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "3f3f9c1aeeccd3ee124898b38faeb11c9483a5d44c5e0cda38296a888b24716e",
+      "observed": "静态分析出现 errcheck、wrapcheck 等具体诊断，退出 1。逐行核对 4145 条带 Go 文件位置的 error 记录，其中 190 条位于相对 main 新增的 36 个文件。例如 intake_draft_revision.go 第 23、24 行有 errcheck 诊断，该文件在候选与 PR 头内容相同。计数按日志行，不是去重缺陷数；需在最终树重跑。",
+      "close_when": "质量负责人：同 linter 配置与工具版本对比 main/候选，修复新增诊断，存量逐项登记处置。",
+      "annotations_comparison": {
+        "go_error_log_lines": 4145,
+        "on_added_paths": 190,
+        "added_paths": 36,
+        "on_added_paths_identical_on_candidate": 190,
+        "example": [
+          [
+            "internal/handlers/intake_draft_revision.go",
+            "23",
+            "12",
+            "Error return value is not checked (errcheck)"
+          ],
+          [
+            "internal/handlers/intake_draft_revision.go",
+            "24",
+            "9",
+            "Error return value is not checked (errcheck)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "139103175887",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103175887",
+      "name": "检查PGO支持",
+      "workflow": "PGO优化工作流",
+      "bucket": "fail",
+      "conclusion": "failure",
+      "head": "b22736b693b5d12b521173bed1055245b095a456",
+      "run": 45584688151,
+      "started_at": "2026-11-25T09:21:58Z",
+      "completed_at": "2026-11-25T09:22:10Z",
+      "steps": [
+        [
+          "Set up job",
+          "success"
+        ],
+        [
+          "检出代码",
+          "success"
+        ],
+        [
+          "设置Go环境",
+          "success"
+        ],
+        [
+          "检查Go版本和PGO支持",
+          "failure"
+        ],
+        [
+          "Post 设置Go环境",
+          "skipped"
+        ],
+        [
+          "Post 检出代码",
+          "success"
+        ],
+        [
+          "Complete job",
+          "success"
+        ]
+      ],
+      "log_sha256": "3fe5a357049c95a46802791d35a865125c40b1bc182b14176503d413b2d4afae",
+      "observed": "Go 1.25.0 的 go build --help 管道未匹配 pgo，旧探测输出未启用后退出 1；试点 PGO 作业为绿。",
+      "close_when": "性能 CI：修复旧能力探测并运行依赖作业；试点采样、构建成功可作旁证。"
+    }
+  ],
+  "checks": [
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:38:16Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139112030962",
+      "name": "生成测试报告",
+      "startedAt": "2026-11-25T09:38:17Z",
+      "state": "SKIPPED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:31:49Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139108454644",
+      "name": "📋 Test Summary",
+      "startedAt": "2026-11-25T09:31:42Z",
+      "state": "SUCCESS",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:31:39Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139107230670",
+      "name": "🎭 E2E Tests",
+      "startedAt": "2026-11-25T09:29:28Z",
+      "state": "FAILURE",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:29:24Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139107234190",
+      "name": "📊 Coverage Check",
+      "startedAt": "2026-11-25T09:29:25Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:27:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106384455",
+      "name": "部署到生产环境",
+      "startedAt": "2026-11-25T09:27:50Z",
+      "state": "SKIPPED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:27:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106383977",
+      "name": "部署到测试环境",
+      "startedAt": "2026-11-25T09:27:50Z",
+      "state": "SKIPPED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:27:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106382976",
+      "name": "PGO优化构建",
+      "startedAt": "2026-11-25T09:27:50Z",
+      "state": "SKIPPED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:27:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106383638",
+      "name": "构建Docker镜像",
+      "startedAt": "2026-11-25T09:27:50Z",
+      "state": "SKIPPED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:27:42Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193572",
+      "name": "Fuzzing测试",
+      "startedAt": "2026-11-25T09:27:32Z",
+      "state": "FAILURE",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:38:16Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193495",
+      "name": "基准测试",
+      "startedAt": "2026-11-25T09:27:32Z",
+      "state": "SUCCESS",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:27:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193542",
+      "name": "运行测试 (unit)",
+      "startedAt": "2026-11-25T09:27:32Z",
+      "state": "CANCELLED",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:27:45Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139106193428",
+      "name": "运行测试 (integration)",
+      "startedAt": "2026-11-25T09:27:32Z",
+      "state": "FAILURE",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:26:02Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139105401833",
+      "name": "🎨 Frontend Build",
+      "startedAt": "2026-11-25T09:26:02Z",
+      "state": "SKIPPED",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:26:02Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139105402634",
+      "name": "🚀 Deploy to Production",
+      "startedAt": "2026-11-25T09:26:02Z",
+      "state": "SKIPPED",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:26:02Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139105403228",
+      "name": "🚀 Deploy to Staging",
+      "startedAt": "2026-11-25T09:26:02Z",
+      "state": "SKIPPED",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:26:02Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139105402782",
+      "name": "📢 Notification & Report",
+      "startedAt": "2026-11-25T09:26:02Z",
+      "state": "SKIPPED",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:26:02Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139105402699",
+      "name": "🏗️ Multi-Arch Build",
+      "startedAt": "2026-11-25T09:26:02Z",
+      "state": "SKIPPED",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:25:22Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139104980014",
+      "name": "Fuzzing测试汇总报告",
+      "startedAt": "2026-11-25T09:25:18Z",
+      "state": "FAILURE",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:23:42Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687881/job/139104066465",
+      "name": "生成安全测试报告",
+      "startedAt": "2026-11-25T09:23:37Z",
+      "state": "SUCCESS",
+      "workflow": "安全测试工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:25:15Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386526",
+      "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+      "startedAt": "2026-11-25T09:23:21Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:46Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386193",
+      "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+      "startedAt": "2026-11-25T09:22:59Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:33Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386469",
+      "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+      "startedAt": "2026-11-25T09:22:45Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:55Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386259",
+      "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+      "startedAt": "2026-11-25T09:22:42Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:53Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386238",
+      "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+      "startedAt": "2026-11-25T09:22:41Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:32Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386325",
+      "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+      "startedAt": "2026-11-25T09:22:31Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:22:43Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386201",
+      "name": "完整Fuzzing测试",
+      "startedAt": "2026-11-25T09:22:22Z",
+      "state": "FAILURE",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:24:25Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386233",
+      "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+      "startedAt": "2026-11-25T09:22:21Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:22:56Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386216",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+      "startedAt": "2026-11-25T09:22:21Z",
+      "state": "CANCELLED",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:22:40Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386275",
+      "name": "安全组件Fuzzing (jwt-validation)",
+      "startedAt": "2026-11-25T09:22:21Z",
+      "state": "FAILURE",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:22:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386178",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+      "startedAt": "2026-11-25T09:22:21Z",
+      "state": "FAILURE",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:22:38Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386353",
+      "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+      "startedAt": "2026-11-25T09:22:21Z",
+      "state": "FAILURE",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:22:38Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386321",
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+      "startedAt": "2026-11-25T09:22:18Z",
+      "state": "CANCELLED",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:22:38Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386405",
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+      "startedAt": "2026-11-25T09:22:18Z",
+      "state": "CANCELLED",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:22:38Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386356",
+      "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+      "startedAt": "2026-11-25T09:22:18Z",
+      "state": "CANCELLED",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "cancel",
+      "completedAt": "2026-11-25T09:22:50Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103386381",
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+      "startedAt": "2026-11-25T09:22:18Z",
+      "state": "CANCELLED",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:22:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103316811",
+      "name": "收集性能数据",
+      "startedAt": "2026-11-25T09:22:11Z",
+      "state": "SKIPPED",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:22:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103318165",
+      "name": "PGO优化构建",
+      "startedAt": "2026-11-25T09:22:11Z",
+      "state": "SKIPPED",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:22:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103318958",
+      "name": "生成PGO构建报告",
+      "startedAt": "2026-11-25T09:22:11Z",
+      "state": "SKIPPED",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:22:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103316771",
+      "name": "生成工作负载数据",
+      "startedAt": "2026-11-25T09:22:11Z",
+      "state": "SKIPPED",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:22:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103318693",
+      "name": "性能基准测试",
+      "startedAt": "2026-11-25T09:22:11Z",
+      "state": "SKIPPED",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:22:18Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103231153",
+      "name": "检查Fuzzing支持",
+      "startedAt": "2026-11-25T09:22:04Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103228634",
+      "name": "🎨 Frontend Tests",
+      "startedAt": "2026-11-25T09:22:01Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:23:18Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687881/job/139103174197",
+      "name": "依赖安全扫描",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "安全测试工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:25:11Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139103175167",
+      "name": "🎨 Frontend Tests",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:26:01Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687893/job/139103174831",
+      "name": "🔍 Code Quality",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "FAILURE",
+      "workflow": "🚀 CI/CD Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:22:01Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688217/job/139103175662",
+      "name": "参数校验",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": ".github/workflows/fuzzing.yml"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:27:29Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687926/job/139103174996",
+      "name": "集成静态分析",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:29:24Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139103175199",
+      "name": "🐹 Go Tests",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:47:16Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103175374",
+      "name": "PGO local profiles and builds",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "fail",
+      "completedAt": "2026-11-25T09:22:10Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584688151/job/139103175887",
+      "name": "检查PGO支持",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "FAILURE",
+      "workflow": "PGO优化工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:23:34Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687881/job/139103174786",
+      "name": "安全组件冒烟测试",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "安全测试工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:29:01Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139103174713",
+      "name": "np-i11 (full)",
+      "startedAt": "2026-11-25T09:21:58Z",
+      "state": "SUCCESS",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:55Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687934/job/139103177058",
+      "name": "np-m2-early",
+      "startedAt": "2026-11-25T09:21:55Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:55Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584687881/job/139103176583",
+      "name": "扩展安全测试",
+      "startedAt": "2026-11-25T09:21:55Z",
+      "state": "SKIPPED",
+      "workflow": "安全测试工作流"
+    },
+    {
+      "bucket": "pass",
+      "completedAt": "2026-11-25T09:30:16Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103134191",
+      "name": "np-i11 (full)",
+      "startedAt": "2026-11-25T09:21:54Z",
+      "state": "SUCCESS",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103136943",
+      "name": "np-m2-early",
+      "startedAt": "2026-11-25T09:21:51Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103136897",
+      "name": "🎭 E2E Tests",
+      "startedAt": "2026-11-25T09:21:51Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103136790",
+      "name": "📋 Test Summary",
+      "startedAt": "2026-11-25T09:21:51Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103135739",
+      "name": "🐹 Go Tests",
+      "startedAt": "2026-11-25T09:21:51Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    },
+    {
+      "bucket": "skipping",
+      "completedAt": "2026-11-25T09:21:51Z",
+      "link": "https://github.com/VanTam-CN/law-oa-go/actions/runs/45584675005/job/139103137036",
+      "name": "📊 Coverage Check",
+      "startedAt": "2026-11-25T09:21:51Z",
+      "state": "SKIPPED",
+      "workflow": "🧪 Test Pipeline"
+    }
+  ],
+  "release": {
+    "merge": "HOLD",
+    "deploy": "HOLD",
+    "real_pilot": "HOLD"
+  },
+  "gate_conditions": {
+    "merge": [
+      "record actual PR base/head/test-merge and final tree, revalidate affected scope in PR context",
+      "triage 190 annotated lines on newly added files and compare remaining diagnostics against main",
+      "obtain results for all six cancelled targets or individually document maintainer-approved exceptions with basis",
+      "maintainer and independent review signoff, separate merge authorization"
+    ],
+    "deploy": [
+      "bind root binary and assets to target release",
+      "verify migration 86, PG and Redis, legacy writers, restorable backup, single-serving-instance upgrade/restart and safe rollback for selected builds",
+      "approved operations window and operator"
+    ],
+    "real_pilot": [
+      "authorized deployment, named lawyers, owned drafts, terminals and data access",
+      "verify source access, native save/reopen, receipt recovery, revocation, pilot disablement",
+      "exclude and document collision exposure or integrate and retest new-intake fix",
+      "separate trial authorization"
+    ]
+  },
+  "independent_review": {
+    "reviewer": "6.2 Astra",
+    "model_selection_source": "coordinator checked review turn model identifier gpt-6.2-astra",
+    "conclusion": "five bounded acceptance results supported; all three release decisions HOLD",
+    "feedback_applied": [
+      "static analysis annotations on new paths",
+      "all six cancelled jobs require individual disposition",
+      "one synthetic preflight and two synthetic fuzz summary inputs"
+    ]
+  }
+}

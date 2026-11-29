@@ -72,3 +72,5 @@ PGO 本地采样实际报出性能包失败，其采样脚本把详细输出留�
 [集成候选 I11 八项负向验收](combined-i11-negatives/README.md)逐项记录 ee1db31 在配置缺失、测试集合不完整及 fuzz 汇总条件异常时的失败原因和退出码。
 
 [集成候选的 4173 构建预览登录读取](combined-preview-auth-read/README.md)记录 ee1db31 的浏览器入口资产、本人草稿与 PG 的逐项对照及读后保全。
+
+[ee1db31 放行评审](combined-release-review/README.md)汇总同一候选五项验收、当前 PR 的十项失败与六项取消，并列出合并、部署和小范围试用的单独条件。
