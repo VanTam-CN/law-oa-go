@@ -5,7 +5,7 @@ name: 🧪 Test Pipeline
 
 on:
   push:
-    branches: [ main, develop, codex/np-main-m2, codex/np-main-i11 ]
+    branches: [ main, develop ]
   pull_request:
     branches: [ main, develop ]
   workflow_dispatch:
@@ -22,7 +22,7 @@ env:
 
 jobs:
   np-i11:
-    if: (github.ref == 'refs/heads/codex/np-main-i11' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) || (github.head_ref == 'codex/np-main-i11' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.head_ref == 'codex/np-integration-ee1db31' && github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
     runs-on: ubuntu-24.04
