@@ -308,6 +308,7 @@ func (n *NarrowPilotHandler) DeleteContext(c *gin.Context) {
 	response.data = gin.H{"ended": true}
 }
 
+// Turn runs one assistant turn inside the remaining request budget.
 func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 	var body struct {
 		Request string `json:"request_id"`

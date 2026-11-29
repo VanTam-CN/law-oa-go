@@ -90,7 +90,7 @@ func metadataNumbersEqual(a, b json.Number) bool {
 // trailing zeros fold into the exponent; the exponent stays a big.Int because
 // JSON numbers may carry wide exponents. Malformed literals report ok=false
 // exactly like the previous parser did.
-func parseDecimalNumber(literal string) (negative bool, digits string, exponent *big.Int, ok bool) {
+func parseDecimalNumber(literal string) (bool, string, *big.Int, bool) {
 	// json.Valid accepts exactly JSON number syntax, so malformed forms
 	// (missing exponents, repeated dots, leading pluses) are rejected before
 	// decomposition. Only '-' may start a signed number.
@@ -100,6 +100,7 @@ func parseDecimalNumber(literal string) (negative bool, digits string, exponent 
 	}
 	mantissa := literal
 	expText := ""
+	negative := false
 	if at := strings.IndexAny(mantissa, "eE"); at >= 0 {
 		mantissa, expText = mantissa[:at], mantissa[at+1:]
 	}
@@ -108,7 +109,7 @@ func parseDecimalNumber(literal string) (negative bool, digits string, exponent 
 		mantissa = mantissa[1:]
 	}
 	intPart, fracPart, _ := strings.Cut(mantissa, ".")
-	exponent = new(big.Int)
+	exponent := new(big.Int)
 	if expText != "" {
 		parsed, valid := new(big.Int).SetString(expText, 10)
 		if !valid {

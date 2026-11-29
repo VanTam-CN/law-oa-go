@@ -64,6 +64,18 @@ func checkMovedHiddenObjects(stored, wire, restored any) error {
 	})
 }
 
+// optionalAs returns value asserted to T, falling back to the type's zero
+// value when the shape differs. It keeps the assertion status explicit while
+// preserving the previous unchecked-assertion semantics for missing peers.
+func optionalAs[T any](value any) T {
+	typed, ok := value.(T)
+	if !ok {
+		var zero T
+		return zero
+	}
+	return typed
+}
+
 // Walk objects with the values at the same path in two other JSON trees.
 func visitMetadataObjects(value, peer, saved any, visit func(map[string]any, any, any) error) error {
 	switch v := value.(type) {
@@ -71,16 +83,17 @@ func visitMetadataObjects(value, peer, saved any, visit func(map[string]any, any
 		if err := visit(v, peer, saved); err != nil {
 			return err
 		}
-		other, _ := peer.(map[string]any)
-		result, _ := saved.(map[string]any)
+		// Missing peer/saved shapes leave an empty lookup target.
+		other := optionalAs[map[string]any](peer)
+		result := optionalAs[map[string]any](saved)
 		for k, item := range v {
 			if err := visitMetadataObjects(item, other[k], result[k], visit); err != nil {
 				return err
 			}
 		}
 	case []any:
-		other, _ := peer.([]any)
-		result, _ := saved.([]any)
+		other := optionalAs[[]any](peer)
+		result := optionalAs[[]any](saved)
 		for i, item := range v {
 			var previous, current any
 			if i < len(other) {

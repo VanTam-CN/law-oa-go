@@ -304,7 +304,7 @@ func (n *NarrowPilotHandler) strictUpdate(c *gin.Context, actor, key string, req
 			if pack != nil {
 				encoded, err := json.Marshal(pack)
 				if err != nil {
-					return err
+					return fmt.Errorf("save source pack: %w", err)
 				}
 				if err := tx.Exec("INSERT INTO case_intake_source_snapshots (intake_id,saved_revision,serverpack) VALUES (?,?,?::jsonb)", id, revision, string(encoded)).Error; err != nil {
 					return err
