@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -6,10 +9,9 @@ import (
 	"strings"
 	"time"
 
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/services"
-
-	"gorm.io/gorm"
 )
 
 // lookupCaseIntakePartyRows reads party rows for one intake whose stored

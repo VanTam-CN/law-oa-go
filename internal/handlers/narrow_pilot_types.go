@@ -1,11 +1,14 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"sync"
 	"time"
 
-	"github.com/gin-gonic/gin"
-	"gorm.io/gorm"
+	gin "github.com/gin-gonic/gin"
+	gorm "gorm.io/gorm"
 )
 
 // NarrowPilotHandler serves the first assistant slice: only the description

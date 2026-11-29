@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -11,7 +14,7 @@ import (
 	"slices"
 	"strings"
 
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
 )

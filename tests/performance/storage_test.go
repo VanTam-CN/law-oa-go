@@ -12,7 +12,6 @@ import (
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/sqlite"
 	gorm "gorm.io/gorm"
-
 	"law-oa-go/internal/models"
 )
 

@@ -18,7 +18,6 @@ import (
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
-
 	"law-oa-go/internal/logger"
 	"law-oa-go/internal/middleware"
 )

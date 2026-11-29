@@ -1,9 +1,12 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"strings"
 
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 )
 
 // The approval snapshot has its own allowlist. The editable detail view is paginated.

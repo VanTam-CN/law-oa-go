@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -11,9 +14,9 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"gorm.io/gorm/clause"
 	"gorm.io/gorm/logger"
 	"law-oa-go/internal/common"
@@ -133,6 +136,7 @@ func uintValue(s string) uint {
 	}
 	return uint(v)
 }
+
 func npDecode(c *gin.Context, target interface{}) bool {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 128*1024)
 	d := json.NewDecoder(c.Request.Body)

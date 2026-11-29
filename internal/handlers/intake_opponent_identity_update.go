@@ -1,10 +1,13 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"fmt"
 	"strings"
 
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/security"
 	"law-oa-go/internal/services"
 )
