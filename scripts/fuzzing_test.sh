@@ -83,6 +83,7 @@ fuzz_package_for() {
     esac
 }
 
+
 # 运行特定的Fuzzing测试
 run_fuzz_test() {
     local test_pattern=$1
@@ -106,11 +107,19 @@ run_fuzz_test() {
     mkdir -p "$output_dir"
 
     go test \
-        -run=^$ \
-        -fuzz="$test_pattern" \
+        -run="^$test_pattern$" \
+        -fuzz="^$test_pattern$" \
         -fuzztime="$fuzz_time" \
         -parallel="$fuzzers" \
         -v "$package" 2>&1 | tee "$output_dir/fuzz-$test_pattern.log"
+
+    # Anchored -run/-fuzz above must produce the target own PASS line in
+    # its per-target log; a missing line means the target did not run (or
+    # the pattern silently matched nothing), which must fail the script.
+    if ! grep -Eq -- "^--- PASS: ${test_pattern} [(]" "$output_dir/fuzz-$test_pattern.log"; then
+        log_error "缺少 ${test_pattern} 的 PASS 记录（目标可能缺失或被静默跳过）"
+        return 1
+    fi
 
     # 检查是否有crashers
     local crasher_count=$(find "$output_dir" -name "crashers*" 2>/dev/null | wc -l)

@@ -3,11 +3,26 @@ package middleware
 import (
 	"bytes"
 	"io"
+	"net/http"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"law-oa-go/internal/logger"
 )
+
+func readAuditRequestBody(req *http.Request) []byte {
+	if req.Body == nil || containsSensitiveData(req.URL.Path) {
+		return nil
+	}
+	switch req.Method {
+	case http.MethodPost, http.MethodPut, http.MethodPatch:
+		body, _ := io.ReadAll(req.Body)
+		req.Body = io.NopCloser(bytes.NewBuffer(body))
+		return body
+	default:
+		return nil
+	}
+}
 
 // AuditMiddleware 审计中间件
 func AuditMiddleware() gin.HandlerFunc {
@@ -21,14 +36,7 @@ func AuditMiddleware() gin.HandlerFunc {
 		c.Set("client_ip", c.ClientIP())
 		c.Set("user_agent", c.GetHeader("User-Agent"))
 
-		// 记录请求体（仅对POST/PUT/PATCH请求）
-		var requestBody []byte
-		if c.Request.Method == "POST" || c.Request.Method == "PUT" || c.Request.Method == "PATCH" {
-			if c.Request.Body != nil {
-				requestBody, _ = io.ReadAll(c.Request.Body)
-				c.Request.Body = io.NopCloser(bytes.NewBuffer(requestBody))
-			}
-		}
+		requestBody := readAuditRequestBody(c.Request)
 
 		// 处理请求
 		c.Next()
@@ -62,6 +70,10 @@ func AuditMiddleware() gin.HandlerFunc {
 			"client_ip":    c.ClientIP(),
 			"user_agent":   c.GetHeader("User-Agent"),
 			"content_type": c.GetHeader("Content-Type"),
+		}
+		if containsSensitiveData(c.Request.URL.Path) {
+			delete(auditDetails, "query")
+			delete(auditDetails, "user_agent")
 		}
 
 		// 添加请求体（敏感信息需要过滤）
@@ -109,6 +121,9 @@ func AuditMiddleware() gin.HandlerFunc {
 
 // containsSensitiveData 检查路径是否包含敏感数据
 func containsSensitiveData(path string) bool {
+	if isIntakeBusinessPath(path) {
+		return true
+	}
 	sensitivePaths := []string{
 		"/auth/login",
 		"/auth/register",
