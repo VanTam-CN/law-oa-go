@@ -38,11 +38,11 @@ jobs:
           rows = []
           for line in Path(file).read_text().splitlines():
               line = re.sub(r"\x1b\[[0-9;]*m", "", line).removeprefix("##[error]")
-              match = re.fullmatch(r"(.+?\.go):(\d+):(\d+): (.*) \(([\w-]+)\)", line)
+              match = re.fullmatch(r"(.+?\.go):(\d+)(?::(\d+))?: (.*) \(([\w-]+)\)", line)
               if match:
                   path, n, col, msg, rule = match.groups()
                   assert Path(path).is_file()
-                  rows.append([ref, path, int(n), int(col), rule, msg])
+                  rows.append([ref, path, int(n), int(col or 0), rule, msg])
           assert len(rows) > 1000, (len(rows), "incomplete checkout or unsupported output")
           for row in rows:
               print("LINT_ROW", json.dumps(row, ensure_ascii=False))
