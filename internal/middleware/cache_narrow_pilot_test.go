@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"encoding/json"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -31,7 +32,7 @@ func TestNarrowPilotCacheZeroReadWrite(t *testing.T) {
 	})
 
 	serve := func(path, access string) *httptest.ResponseRecorder {
-		req := httptest.NewRequest("GET", path, nil)
+		req := httptest.NewRequest(http.MethodGet, path, nil)
 		req.Header.Set("X-Fixture-Access", access)
 		r := httptest.NewRecorder()
 		engine.ServeHTTP(r, req)

@@ -3,11 +3,26 @@ package middleware
 import (
 	"bytes"
 	"io"
+	"net/http"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	"law-oa-go/internal/logger"
 )
+
+func readAuditRequestBody(req *http.Request) []byte {
+	if req.Body == nil || containsSensitiveData(req.URL.Path) {
+		return nil
+	}
+	switch req.Method {
+	case http.MethodPost, http.MethodPut, http.MethodPatch:
+		body, _ := io.ReadAll(req.Body)
+		req.Body = io.NopCloser(bytes.NewBuffer(body))
+		return body
+	default:
+		return nil
+	}
+}
 
 // AuditMiddleware 审计中间件
 func AuditMiddleware() gin.HandlerFunc {
@@ -21,14 +36,7 @@ func AuditMiddleware() gin.HandlerFunc {
 		c.Set("client_ip", c.ClientIP())
 		c.Set("user_agent", c.GetHeader("User-Agent"))
 
-		// 记录请求体（仅对POST/PUT/PATCH请求）
-		var requestBody []byte
-		if !containsSensitiveData(c.Request.URL.Path) && (c.Request.Method == "POST" || c.Request.Method == "PUT" || c.Request.Method == "PATCH") {
-			if c.Request.Body != nil {
-				requestBody, _ = io.ReadAll(c.Request.Body)
-				c.Request.Body = io.NopCloser(bytes.NewBuffer(requestBody))
-			}
-		}
+		requestBody := readAuditRequestBody(c.Request)
 
 		// 处理请求
 		c.Next()

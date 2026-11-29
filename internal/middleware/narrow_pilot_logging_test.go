@@ -2,6 +2,7 @@ package middleware
 
 import (
 	"io"
+	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
@@ -24,7 +25,7 @@ func TestNarrowPilotAuditSkipsSensitiveBodyBeforeRead(t *testing.T) {
 		t.Fatal("prefix boundary too broad")
 	}
 	body := &noAuditBodyRead{}
-	r := httptest.NewRequest("POST", "/api/v1/case-intake-assist/contexts", strings.NewReader(""))
+	r := httptest.NewRequest(http.MethodPost, "/api/v1/case-intake-assist/contexts", strings.NewReader(""))
 	r.Body = body
 	gin.SetMode(gin.TestMode)
 	engine := gin.New()
