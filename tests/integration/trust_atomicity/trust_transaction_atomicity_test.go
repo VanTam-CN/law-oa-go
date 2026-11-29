@@ -113,13 +113,6 @@ func ensureSchema(t *testing.T, db *gorm.DB) {
 	require.NoError(t, db.AutoMigrate(missing...))
 }
 
-func trustSchema() []interface{} {
-	return []interface{}{
-		&models.ClientTrustAccount{},
-		&models.ClientTrustTransaction{},
-	}
-}
-
 func truncateAll(t *testing.T, db *gorm.DB) {
 	t.Helper()
 	require.NoError(t, db.Exec("DELETE FROM client_trust_transactions").Error)
