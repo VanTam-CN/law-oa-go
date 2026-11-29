@@ -1,0 +1,167 @@
+{
+  "base": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "checked": 20,
+  "changed": 19,
+  "files": [
+    {
+      "file": "internal/handlers/demo_create_source_history_pg_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "e8d62ee02e79aa91cdca8a294a516f82d2a0b5446ed6034604829931dfdde51e",
+      "import_count": 6,
+      "imports_with_aliases_sha256": "000b0db7945ed33df1f8931b3e939b772860aafb9c7ac957dd263a8a1878541a"
+    },
+    {
+      "file": "internal/handlers/intake_conflict_revision_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "1e4c7010e846d3cc6b406b298bc69a7c09e67ce44f65370e4202bccdefb471aa",
+      "import_count": 16,
+      "imports_with_aliases_sha256": "b816e6642c4ef4718d1fcd99283789594f097422aa296f72c2e9be0110927a10"
+    },
+    {
+      "file": "internal/handlers/intake_draft_revision.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "1f68c463452141ebc2e114cb067fc0c1cfab197052939fc107e4748f2e9f5721",
+      "import_count": 6,
+      "imports_with_aliases_sha256": "229a2fcacf9fccd62a45a901f7328fb6396b3001c11a1994fac9f2e1eba43c10"
+    },
+    {
+      "file": "internal/handlers/intake_draft_revision_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "643c9d6b88fd3195ddafac9e605146000208b61b7a1c714711b942ca5dd797f7",
+      "import_count": 13,
+      "imports_with_aliases_sha256": "5c89ec16c38493d8c8c0573bb15b5f367b24b850886ac5cb685d9e957767f47e"
+    },
+    {
+      "file": "internal/handlers/intake_draft_wall_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "624bbcb9c2ad210c41f0cd250b8e73270a883ac029e409f34481ab95430eb8fe",
+      "import_count": 11,
+      "imports_with_aliases_sha256": "94b2ada24bea0e96a16552fc2cfd9d18981511113913688dd4b3c3733bbcffb8"
+    },
+    {
+      "file": "internal/handlers/intake_material_noop_guard.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "04649b2d14bd2ac32f6c65967c6a09a7d97dda82cc91ba3a56d79b1377e4b30d",
+      "import_count": 5,
+      "imports_with_aliases_sha256": "0fe9e81afa3735f00ac04e95fd09c1b8a5bf9fe12fc82d9134bbe9ed788ffdd1"
+    },
+    {
+      "file": "internal/handlers/intake_native_transaction.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "8b6ad29ea6058f04e73f7c4b1dc028c56de23e1682396e17e5b78ed04e8a47b8",
+      "import_count": 12,
+      "imports_with_aliases_sha256": "b8f6b901cce77ee93399fd4cf8a760e12f3853fc2dd0a6947356ab4f16504eb1"
+    },
+    {
+      "file": "internal/handlers/intake_opponent_identity_update.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "fee8149125de16637b5862c705230be4bacd6237b70edf9ac0da2ff7479d9775",
+      "import_count": 5,
+      "imports_with_aliases_sha256": "e03e9fc432f3a35e0436239506585220df19b8e7a60d89a86b15a62eaed4d04a"
+    },
+    {
+      "file": "internal/handlers/intake_party_identity_guard.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "59b04c8b4322b58aa3268e7ba7c4a23ccc83c7a27b4ed31f658ae799fb99d39b",
+      "import_count": 7,
+      "imports_with_aliases_sha256": "a0bc862db53e7ce1a0b1bb4ed3cac9fc2459772fd419d2306fac99b8957e7ac9"
+    },
+    {
+      "file": "internal/handlers/intake_party_identity_guard_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "1a1c2fbc0a5340ee3525f34ce4ae306275e7de7b691f57afc0d73483b7f87501",
+      "import_count": 13,
+      "imports_with_aliases_sha256": "755a7462898d45211d048d517b9627b9f289d528ed580a47517e15b35bcd3d4c"
+    },
+    {
+      "file": "internal/handlers/intake_party_inplace_update_test.go",
+      "changed": true,
+      "prefix_sha256": "e8531572a478911282e9f4ba75992d25c3a320e8da4a37f25d1da8932be7936d",
+      "suffix_sha256": "6777f9f5f6ecb8604374b4aa40f89cce4fe4d9c25fa775e0b9053e20daaac9c3",
+      "import_count": 6,
+      "imports_with_aliases_sha256": "7bb9e091b944944e63cc9c1704868989b616ee732975167148d03a65f2a1eeb0"
+    },
+    {
+      "file": "internal/handlers/intake_party_metadata_role_guard_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "2379b2e39f6954e3eb75a5003339094159508d6e2e80aa52c83115cbe1eec9f3",
+      "import_count": 5,
+      "imports_with_aliases_sha256": "e113440b0b114c266c0eb50261cbb3aa2815b9dbda20e9b5ca8eac422e30a693"
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_context.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "5c818d2c2726fc34ee94b92ca10bcba8e8c03d64c4f29caae6ca591894abdaaa",
+      "import_count": 19,
+      "imports_with_aliases_sha256": "809b4fa89cbea8bdbc3670e069d7532d7e814977447f2aaeeeee0e0ccd7e1349"
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_context_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "9e1989ba1f16a21a680fdcdaf9360bb2ac8b311d21049996b84a81c7e8d57e64",
+      "import_count": 14,
+      "imports_with_aliases_sha256": "d4ea3d30b4b0837bc94ab30c55352d39bc04039b0ce2e961346dab130939b407"
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_pg_test.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "c241ebb8339050c6ced47fd32847223659d8cecacac614c9d18a74764454d482",
+      "import_count": 24,
+      "imports_with_aliases_sha256": "3114127be37e35d2851770d97f748e7b03b9dcb22411d69d77abe421043fe333"
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_write.go",
+      "changed": true,
+      "prefix_sha256": "d64f29900a9faf50d73577cc6ec13e645e4c0c8cc3237de86dca9efa05aeea48",
+      "suffix_sha256": "9ad1ca2c48837baa705f57bf03dc5d5d862d97208b276a91210f384d6a4bd9b1",
+      "import_count": 15,
+      "imports_with_aliases_sha256": "ff5d9efdb0199d5bf83d30ea4925f0b7ff4a3a7514404be531b71603f988e936"
+    },
+    {
+      "file": "internal/repositories/query_builder_fuzz_test.go",
+      "changed": false,
+      "prefix_sha256": "f4b8b1a184f64fe6b1324346429210871f083193c36c7c11698989d0bac70d19",
+      "suffix_sha256": "a536ba51a994fb1c6c8e8ef78813460aa504c0f7dbad7d01491c4a32e1c32eb8",
+      "import_count": 6,
+      "imports_with_aliases_sha256": "e44180d989f485ea9394f86ef434c5bf35d69f03fad1b2eb4af8899b85da79e3"
+    },
+    {
+      "file": "tests/performance/fixture_test.go",
+      "changed": true,
+      "prefix_sha256": "d0fea2ae6e3e7b5a1b1a2ecf09e6341c57245ac2d5a02c74bece315d9b02c52b",
+      "suffix_sha256": "014f92b9ac3dda50acb7ef2505c6dc5a2bd8df3327457879f01e141f8bee7ff1",
+      "import_count": 14,
+      "imports_with_aliases_sha256": "95c8e3ada3e1d4e511fae9c1d907c343cd55815162ff1de136e5dc0f6bdb85b9"
+    },
+    {
+      "file": "tests/performance/mechanisms_test.go",
+      "changed": true,
+      "prefix_sha256": "d0fea2ae6e3e7b5a1b1a2ecf09e6341c57245ac2d5a02c74bece315d9b02c52b",
+      "suffix_sha256": "52b6901f8a9121ab2b62f1343f30112c6d8c0701cb451df9d961a7d690557612",
+      "import_count": 15,
+      "imports_with_aliases_sha256": "65cc737f7d334012d77673900779b692f8617216e7ce40ca78ce3f1465eef3ec"
+    },
+    {
+      "file": "tests/performance/storage_test.go",
+      "changed": true,
+      "prefix_sha256": "d0fea2ae6e3e7b5a1b1a2ecf09e6341c57245ac2d5a02c74bece315d9b02c52b",
+      "suffix_sha256": "cd3056bccedb54dd2b0fb2c2eada7fbe702850ca59c6fa10e78d63d7420195ff",
+      "import_count": 8,
+      "imports_with_aliases_sha256": "2b5eb8af855ce17eddbb501c5c3a1a772033c5054e484491617fa0a1c00d553e"
+    }
+  ]
+}

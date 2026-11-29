@@ -1,0 +1,16 @@
+{
+  "proposed_change": "gci.local-prefixes: law-oa-go",
+  "unchanged_goimports": 20,
+  "probe": {
+    "whole_packages_exit": 1,
+    "target_diagnostics": {
+      "gci": [],
+      "goimports": []
+    },
+    "counts": {
+      "gci": 0,
+      "goimports": 0
+    }
+  },
+  "cfg_sha256": "f2fb4ed1d333d0205527d28b59a4cc51fd73a30a36cab69540e86e50ec9be1c2"
+}

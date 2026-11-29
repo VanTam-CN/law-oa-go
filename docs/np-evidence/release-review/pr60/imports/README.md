@@ -1,0 +1,18 @@
+# PR #60 导入分组复核
+
+基线 `9fb84799ab377f78bc42e4038d4f58e516edcc36`，分支 `codex/np-pr60-imports`，Hermes 任务 `t_85be7ea8`。目标取自上轮静态明细的全部 20 个 gci 文件。
+
+| 隔离副本中的排版 | 目标文件 gci 告警 | 目标文件 goimports 告警 |
+| --- | ---: | ---: |
+| 原提交及原配置 | 20 | 0 |
+| 原配置，应用 gci 指定的分组 | 0 | 20 |
+| 再应用 goimports | 20 | 0 |
+| 仅在临时配置将 gci 的 local-prefixes 修正为 law-oa-go，并按新前缀分组 | 0 | 0 |
+
+原配置使用 github.com/your-org/law-oa-go。gci 把实际的 law-oa-go 导入和其他第三方路径排在同一组，goimports 对无点号的首段采用不同的排序。固定导入路径及别名时，gci 产生的目标布局仍被同版本 goimports 改写。[逐文件结果](original-conflict.json)
+
+最小配置实验只修改 gci 的前缀。20 个文件逐一执行 gci 与 goimports 后内容稳定。19 个文件需重排，另一个文件的原分组已经符合修正后的规则。独立比对每个 import 块内的路径与别名集合，以及块前后全部字节。[前缀实验](minimal-prefix.json) · [分组外字节核对](probe-import-only.json)
+
+本机另对 ./... 运行 gci，对比不同配置下出现告警的文件集合。目标之外有 125 个文件新出现告警、25 个文件原告警消失；全仓有诊断的文件数为 88→168。此为设置变化引起的静态检查影响，不代表这些文件发生源码变动。[文件清单](scope.json)
+
+工具为 golangci-lint v1.64.8、gci v0.13.5、golang.org/x/tools v0.31.0，本机 Go 1.25.6。两个 linter 单独选取、保留原仓库规则，诊断不按行折叠，并按冻结的目标文件集合统计。上述实验只验证排版和规则，运行态门禁需绑定新的测试合并树。

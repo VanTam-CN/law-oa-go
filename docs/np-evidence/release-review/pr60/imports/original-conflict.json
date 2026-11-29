@@ -1,0 +1,202 @@
+{
+  "base": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "config_sha256": "95e541b5e48b7a4e07033889959cf7e27efc7dfde9bd8fa5017c458260e5c7ba",
+  "original": {
+    "whole_packages_exit": 1,
+    "target_diagnostics": {
+      "gci": [
+        "internal/handlers/demo_create_source_history_pg_test.go",
+        "internal/handlers/intake_conflict_revision_test.go",
+        "internal/handlers/intake_draft_revision.go",
+        "internal/handlers/intake_draft_revision_test.go",
+        "internal/handlers/intake_draft_wall_test.go",
+        "internal/handlers/intake_material_noop_guard.go",
+        "internal/handlers/intake_native_transaction.go",
+        "internal/handlers/intake_opponent_identity_update.go",
+        "internal/handlers/intake_party_identity_guard.go",
+        "internal/handlers/intake_party_identity_guard_test.go",
+        "internal/handlers/intake_party_inplace_update_test.go",
+        "internal/handlers/intake_party_metadata_role_guard_test.go",
+        "internal/handlers/narrow_pilot_context.go",
+        "internal/handlers/narrow_pilot_context_test.go",
+        "internal/handlers/narrow_pilot_pg_test.go",
+        "internal/handlers/narrow_pilot_write.go",
+        "internal/repositories/query_builder_fuzz_test.go",
+        "tests/performance/fixture_test.go",
+        "tests/performance/mechanisms_test.go",
+        "tests/performance/storage_test.go"
+      ],
+      "goimports": []
+    },
+    "counts": {
+      "gci": 20,
+      "goimports": 0
+    }
+  },
+  "gci_canonical": {
+    "whole_packages_exit": 1,
+    "target_diagnostics": {
+      "gci": [],
+      "goimports": [
+        "internal/handlers/demo_create_source_history_pg_test.go",
+        "internal/handlers/intake_conflict_revision_test.go",
+        "internal/handlers/intake_draft_revision.go",
+        "internal/handlers/intake_draft_revision_test.go",
+        "internal/handlers/intake_draft_wall_test.go",
+        "internal/handlers/intake_material_noop_guard.go",
+        "internal/handlers/intake_native_transaction.go",
+        "internal/handlers/intake_opponent_identity_update.go",
+        "internal/handlers/intake_party_identity_guard.go",
+        "internal/handlers/intake_party_identity_guard_test.go",
+        "internal/handlers/intake_party_inplace_update_test.go",
+        "internal/handlers/intake_party_metadata_role_guard_test.go",
+        "internal/handlers/narrow_pilot_context.go",
+        "internal/handlers/narrow_pilot_context_test.go",
+        "internal/handlers/narrow_pilot_pg_test.go",
+        "internal/handlers/narrow_pilot_write.go",
+        "internal/repositories/query_builder_fuzz_test.go",
+        "tests/performance/fixture_test.go",
+        "tests/performance/mechanisms_test.go",
+        "tests/performance/storage_test.go"
+      ]
+    },
+    "counts": {
+      "gci": 0,
+      "goimports": 20
+    }
+  },
+  "after_goimports": {
+    "whole_packages_exit": 1,
+    "target_diagnostics": {
+      "gci": [
+        "internal/handlers/demo_create_source_history_pg_test.go",
+        "internal/handlers/intake_conflict_revision_test.go",
+        "internal/handlers/intake_draft_revision.go",
+        "internal/handlers/intake_draft_revision_test.go",
+        "internal/handlers/intake_draft_wall_test.go",
+        "internal/handlers/intake_material_noop_guard.go",
+        "internal/handlers/intake_native_transaction.go",
+        "internal/handlers/intake_opponent_identity_update.go",
+        "internal/handlers/intake_party_identity_guard.go",
+        "internal/handlers/intake_party_identity_guard_test.go",
+        "internal/handlers/intake_party_inplace_update_test.go",
+        "internal/handlers/intake_party_metadata_role_guard_test.go",
+        "internal/handlers/narrow_pilot_context.go",
+        "internal/handlers/narrow_pilot_context_test.go",
+        "internal/handlers/narrow_pilot_pg_test.go",
+        "internal/handlers/narrow_pilot_write.go",
+        "internal/repositories/query_builder_fuzz_test.go",
+        "tests/performance/fixture_test.go",
+        "tests/performance/mechanisms_test.go",
+        "tests/performance/storage_test.go"
+      ],
+      "goimports": []
+    },
+    "counts": {
+      "gci": 20,
+      "goimports": 0
+    }
+  },
+  "files": {
+    "internal/handlers/demo_create_source_history_pg_test.go": {
+      "original": "3b48e419a157d0ac1de2ac8982c676997f47d70e0b543d8020eb50adf254e6d1",
+      "gci": "4dcba7ebe42c52fefd0facf2d53e6650f7871da54b7e4e5b2b9c9d8f3e50eae0",
+      "roundtrip": "3b48e419a157d0ac1de2ac8982c676997f47d70e0b543d8020eb50adf254e6d1"
+    },
+    "internal/handlers/intake_conflict_revision_test.go": {
+      "original": "fd86c42918d700bbdd357a892e8a2e8cbfb0cc08a78b6d5a8baffa1d4aa7085c",
+      "gci": "3248926fdbf749bd19456826f34e428804b80e2a333f2c03b5b54047d1714ba8",
+      "roundtrip": "fd86c42918d700bbdd357a892e8a2e8cbfb0cc08a78b6d5a8baffa1d4aa7085c"
+    },
+    "internal/handlers/intake_draft_revision.go": {
+      "original": "ac0fff611d72a4a4eda681eaa0be8e9cd917f17e49653c209bd0dbfd40dc3b9d",
+      "gci": "a133857500c591fd413a2b7f0e95ee145c9ddbe2d3e583f71b4a27cdc2573261",
+      "roundtrip": "ac0fff611d72a4a4eda681eaa0be8e9cd917f17e49653c209bd0dbfd40dc3b9d"
+    },
+    "internal/handlers/intake_draft_revision_test.go": {
+      "original": "ab6d83b913c6d5b8a3b1e22845e99a597e697581581a96142dfe85d421811bc3",
+      "gci": "81fc00be55a701f304c634952938002930287b19728368d4f6be7c78f82ca7b3",
+      "roundtrip": "ab6d83b913c6d5b8a3b1e22845e99a597e697581581a96142dfe85d421811bc3"
+    },
+    "internal/handlers/intake_draft_wall_test.go": {
+      "original": "a26b48cc1b86185cb139de231d9222335acb4ed8191d05f9599d08f4cfea3637",
+      "gci": "d6cde85f5477e8b79dd0cce10a0a47124475692ed1938d3724552c84946bf11f",
+      "roundtrip": "a26b48cc1b86185cb139de231d9222335acb4ed8191d05f9599d08f4cfea3637"
+    },
+    "internal/handlers/intake_material_noop_guard.go": {
+      "original": "8a7d5b89c7e40e1777e5b6f0a58b0b845907cd026efce3f9139b06b1ed3d0268",
+      "gci": "26187bdf9e52e9d56291df0c8de5da5da5bc8f8767ed97634581a5829f7cf9eb",
+      "roundtrip": "8a7d5b89c7e40e1777e5b6f0a58b0b845907cd026efce3f9139b06b1ed3d0268"
+    },
+    "internal/handlers/intake_native_transaction.go": {
+      "original": "0832cba03255741f018ff2428eba9c037ccd66d578bd21d851e73213141a055c",
+      "gci": "f8b909ee9eb409acb6d0aa3f62ca96e9a97571b3c899c6b29a511125e3de5e2c",
+      "roundtrip": "0832cba03255741f018ff2428eba9c037ccd66d578bd21d851e73213141a055c"
+    },
+    "internal/handlers/intake_opponent_identity_update.go": {
+      "original": "38b03ebf14aa2e11e790d7d82497e6043554a9ecf2df019eebc9eed5e8b988e8",
+      "gci": "86951394cb568302736f67a1bc9e462fc93b54f4d25323221a0cffd94b68b7e2",
+      "roundtrip": "38b03ebf14aa2e11e790d7d82497e6043554a9ecf2df019eebc9eed5e8b988e8"
+    },
+    "internal/handlers/intake_party_identity_guard.go": {
+      "original": "631485eb74f5569a0f3aad0b20a08e1d13ceed5a48dc6117466be6e03f773725",
+      "gci": "6293ebdb268d9bb0c55a419b123713a76ad50579613f3cecb5733a4db119d737",
+      "roundtrip": "631485eb74f5569a0f3aad0b20a08e1d13ceed5a48dc6117466be6e03f773725"
+    },
+    "internal/handlers/intake_party_identity_guard_test.go": {
+      "original": "090dd7b3f20f68bf750d7d9d39eb9cb9dd3697e03069e9c7b9315f4ba97cb55b",
+      "gci": "3a6985137f2278029b5a11b3424979bbf653ab210eb02808d305bacf5e155cf1",
+      "roundtrip": "090dd7b3f20f68bf750d7d9d39eb9cb9dd3697e03069e9c7b9315f4ba97cb55b"
+    },
+    "internal/handlers/intake_party_inplace_update_test.go": {
+      "original": "b3a824ca1cef96b2142df4c48a9f3b1164f27f9110b3c088b77a747ea9523272",
+      "gci": "7333099dfaccbb1932a23470a6151fdc4b77fffb090b75bc4a1175c0fc09a470",
+      "roundtrip": "b3a824ca1cef96b2142df4c48a9f3b1164f27f9110b3c088b77a747ea9523272"
+    },
+    "internal/handlers/intake_party_metadata_role_guard_test.go": {
+      "original": "1c73bebde57317612c2dfac3ceb8c595db635c2e7f89009f5266c9eca425cf7d",
+      "gci": "2d19a40828543109dd3580a7d927bbf6e54791d80997746e18bdca0c6b8a7978",
+      "roundtrip": "1c73bebde57317612c2dfac3ceb8c595db635c2e7f89009f5266c9eca425cf7d"
+    },
+    "internal/handlers/narrow_pilot_context.go": {
+      "original": "93bfd7ec4229db6d87e50886efaffea4bdd893fbbf868c94236c85b3f1289c9d",
+      "gci": "5e62821d19682dcc7cb5524fe9725b1e78be0fc6d0ed9b00aafa6e134bd2dfad",
+      "roundtrip": "93bfd7ec4229db6d87e50886efaffea4bdd893fbbf868c94236c85b3f1289c9d"
+    },
+    "internal/handlers/narrow_pilot_context_test.go": {
+      "original": "e89497ecb682ce8b81cca59ea3461ae122f7af545f01fa30012b82d9379e5daa",
+      "gci": "bc0864c8261ce38b084080304e9d0e653276703b783a81fcc29b5372adf247ee",
+      "roundtrip": "e89497ecb682ce8b81cca59ea3461ae122f7af545f01fa30012b82d9379e5daa"
+    },
+    "internal/handlers/narrow_pilot_pg_test.go": {
+      "original": "3e12aab1bb48c61ad2c6254c755631ac17f1808a2f355de4234409e09acae4d8",
+      "gci": "4b294efdab1a2d19f2572ce0a01ae6b8491ca1f9b60dfe39259a8e522f246fe5",
+      "roundtrip": "3e12aab1bb48c61ad2c6254c755631ac17f1808a2f355de4234409e09acae4d8"
+    },
+    "internal/handlers/narrow_pilot_write.go": {
+      "original": "3b056b88c253d66270f06d058d5492dddb3009a37ae8a801ad008f96246188a7",
+      "gci": "06b42e40fe70903205bf42c9ae0a36663d910d0aef8824df51ecd38167b2acfc",
+      "roundtrip": "3b056b88c253d66270f06d058d5492dddb3009a37ae8a801ad008f96246188a7"
+    },
+    "internal/repositories/query_builder_fuzz_test.go": {
+      "original": "7c6d4bdcd8e939a4f03f2de04e1fcc2e1f79b5437983f55d4a9e3e2e912a72a9",
+      "gci": "ec0536d52c9fda2cf0e02c5bd6fe37e99781587468e0614c47a57c50a8d833fa",
+      "roundtrip": "10b2f4776b03e785b39b3bc74de5fdd320472b46cef711b966950256fb750c10"
+    },
+    "tests/performance/fixture_test.go": {
+      "original": "a6cdf57f1c8b86ccea0132065dac8d7180bbf492849e64c5bb8c2950972f49e0",
+      "gci": "f755c38ec1a17b0df7919c6fd541a4b207fa97b8aa50cf61f0857013aa1350e6",
+      "roundtrip": "a6cdf57f1c8b86ccea0132065dac8d7180bbf492849e64c5bb8c2950972f49e0"
+    },
+    "tests/performance/mechanisms_test.go": {
+      "original": "077ac2ba6dca6842b7996591739f75ff365909b3f22d0c3f95df2b56420a3568",
+      "gci": "90f1dbbc67e71344085344e56033b30a2f5ba420f8cd9b65de5330f5eb8b1c60",
+      "roundtrip": "077ac2ba6dca6842b7996591739f75ff365909b3f22d0c3f95df2b56420a3568"
+    },
+    "tests/performance/storage_test.go": {
+      "original": "ac70d7757391b8bb84579b0f961618d83def1a7a20992ea1f3a1763347a449fa",
+      "gci": "cad2ff7024655947927159b9567c0c40665cccb1effe14490d7d3cf556626165",
+      "roundtrip": "ac70d7757391b8bb84579b0f961618d83def1a7a20992ea1f3a1763347a449fa"
+    }
+  }
+}
