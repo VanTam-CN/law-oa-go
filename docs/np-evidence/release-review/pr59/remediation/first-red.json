@@ -1,0 +1,71 @@
+{
+  "refs": {
+    "pr": 60,
+    "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+    "head": "f7e9114d11a21f43b8e3b6c3e866f69ef5e4745e",
+    "merge": "0dff80a1b33c526e9870aa2be414a3fa4e4a4a01",
+    "tree": "d95abd17944c1af2ed30053b763f5e116a34cc8b",
+    "candidate": "f7e9114d11a21f43b8e3b6c3e866f69ef5e4745e",
+    "parent_candidate": "05dfb408ee76a9eb8ec7a16cf34d306dbe9c73c4",
+    "hermes": "t_2267861c"
+  },
+  "results": [
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+      "id": 141384165096,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46274967395/job/141384165096",
+      "sha256": "0a3fb81b9f7b56861119b23c13571811f584c2bb2f07ebf4b1b1964da9cee157",
+      "result": "failure",
+      "failed_step": [
+        "核实目标执行证据"
+      ],
+      "missing": [
+        "Missing PASS for Fuzz_QueryBuilder_Like"
+      ]
+    },
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+      "id": 141384165177,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46274967395/job/141384165177",
+      "sha256": "c6f3f01969ee10a6b98cd844374c6900db320923cc27935163fd1fa4d976c244",
+      "result": "failure",
+      "failed_step": [
+        "核实目标执行证据"
+      ],
+      "missing": [
+        "Missing PASS for Fuzz_QueryBuilder_Where"
+      ]
+    },
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+      "id": 141384165220,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46274967395/job/141384165220",
+      "sha256": "9d3694da0f95c42af6603092d497e3369baf3036d89eba10bf210bf054d9235c",
+      "result": "failure",
+      "failed_step": [
+        "核实目标执行证据"
+      ],
+      "missing": [
+        "Missing PASS for Fuzz_QueryBuilder_Order"
+      ]
+    }
+  ],
+  "counts": {
+    "success": 28,
+    "failure": 7,
+    "skipped": 18,
+    "cancelled": 0
+  },
+  "mysql": {
+    "job": 141386237607,
+    "log_sha256": "a97f5284c8326bc2f92a300e23404be67c7784c2de0263a81188689c790dccbc",
+    "observation": "Authenticated fixture reached the dialect test. Historical-client selection and repeat schema migration required fixture fixes."
+  },
+  "intermediate_format": {
+    "head": "4e45f0fc9acacfe9abd57ae87b9f229d5f86e202",
+    "job": 141394347948,
+    "log_sha256": "cf6c11b17031cf4776ca244e6f21665e6918ec821d60d2ea4918fb9d9a442c41",
+    "first_failure": "gofumpt detected one trailing empty line in internal/repositories/query_builder_test.go; analyzer did not run",
+    "fix": "d5fde4e"
+  }
+}
