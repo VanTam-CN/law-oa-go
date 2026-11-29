@@ -9,6 +9,7 @@ import (
 	"math/big"
 	"reflect"
 	"slices"
+	"strings"
 
 	"gorm.io/gorm"
 	"law-oa-go/internal/repositories"
@@ -57,7 +58,10 @@ func browserNumber(n json.Number) json.Number {
 	if f == 0 {
 		return "0"
 	}
-	encoded, _ := json.Marshal(f)
+	encoded, err := json.Marshal(f)
+	if err != nil {
+		return ""
+	}
 	return json.Number(encoded)
 }
 
@@ -65,12 +69,60 @@ func metadataNumbersEqual(a, b json.Number) bool {
 	if a == b {
 		return true
 	}
-	left, ok := new(big.Rat).SetString(a.String())
-	if !ok {
+	leftNegative, leftDigits, leftExponent, leftOK := parseDecimalNumber(a.String())
+	rightNegative, rightDigits, rightExponent, rightOK := parseDecimalNumber(b.String())
+	if !leftOK || !rightOK {
 		return false
 	}
-	right, valid := new(big.Rat).SetString(b.String())
-	return valid && left.Cmp(right) == 0
+	if leftDigits == "" || rightDigits == "" {
+		return leftDigits == rightDigits
+	}
+	return leftNegative == rightNegative && leftDigits == rightDigits && leftExponent.Cmp(rightExponent) == 0
+}
+
+// parseDecimalNumber normalizes a decimal literal into its sign, significant
+// digits, and power-of-ten exponent without building a rational or a float,
+// so exact equality survives arbitrary magnitude and scale. Leading and
+// trailing zeros fold into the exponent; the exponent stays a big.Int because
+// JSON numbers may carry wide exponents. Malformed literals report ok=false
+// exactly like the previous parser did.
+func parseDecimalNumber(literal string) (negative bool, digits string, exponent *big.Int, ok bool) {
+	// json.Valid accepts exactly JSON number syntax, so malformed forms
+	// (missing exponents, repeated dots, leading pluses) are rejected before
+	// decomposition. Only '-' may start a signed number.
+	if !json.Valid([]byte(literal)) || literal == "" ||
+		(literal[0] != '-' && (literal[0] < '0' || literal[0] > '9')) {
+		return false, "", nil, false
+	}
+	mantissa := literal
+	expText := ""
+	if at := strings.IndexAny(mantissa, "eE"); at >= 0 {
+		mantissa, expText = mantissa[:at], mantissa[at+1:]
+	}
+	if strings.HasPrefix(mantissa, "-") {
+		negative = true
+		mantissa = mantissa[1:]
+	}
+	intPart, fracPart, _ := strings.Cut(mantissa, ".")
+	exponent = new(big.Int)
+	if expText != "" {
+		parsed, valid := new(big.Int).SetString(expText, 10)
+		if !valid {
+			return false, "", nil, false
+		}
+		exponent = parsed
+	}
+	allDigits := intPart + fracPart
+	exponent.Sub(exponent, big.NewInt(int64(len(fracPart))))
+	// Only trailing zeros change the exponent. Leading zeros contribute
+	// nothing, so strip them first or 0.0000001 would be misread as 1.
+	noLeading := strings.TrimLeft(allDigits, "0")
+	significant := strings.TrimRight(noLeading, "0")
+	if significant == "" {
+		return negative, "", new(big.Int), true
+	}
+	exponent.Add(exponent, big.NewInt(int64(len(noLeading)-len(significant))))
+	return negative, significant, exponent, true
 }
 
 // Compare exact restore candidates with JSON numeric semantics. Browser
@@ -232,7 +284,7 @@ func restoreMetadataArray(old, values []any) ([]any, error) {
 		}
 	})
 	// A raw wire number can denote either a rounded old value or its exact
-	// neighbour. Guard every possible source slot as well as its destination.
+	// neighbor. Guard every possible source slot as well as its destination.
 	echoes := make(map[json.Number]bool)
 	if len(rounded) != 0 {
 		visitMetadataNumbers(values, func(n json.Number) {
@@ -340,7 +392,7 @@ func checkDisplacedMetadataSlots(old, values, result []any) error {
 }
 
 // Find the earliest deletion compatible with an unchanged prefix, surviving
-// neighbours shifted left by one, and a new tail. Every later compatible
+// neighbors shifted left by one, and a new tail. Every later compatible
 // deletion shares a suffix of this shift, so one comparison covers them all.
 func possibleMetadataDrop(old, wire []any) int {
 	if len(old) < 2 || len(wire) < len(old) {

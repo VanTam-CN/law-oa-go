@@ -23,6 +23,7 @@ import (
 	"law-oa-go/internal/services"
 )
 
+// RequestBudget bounds assistant-turn requests with a server-side deadline.
 func (n *NarrowPilotHandler) RequestBudget(c *gin.Context) {
 	ctx, cancel := context.WithTimeout(c.Request.Context(), 45*time.Second)
 	defer cancel()
@@ -53,6 +54,7 @@ type npContext struct {
 	timer                                   *time.Timer
 }
 
+// NewNarrowPilotHandler registers the assistant surface on the aggregate handler.
 func NewNarrowPilotHandler(h *DemoAggregateHandler) *NarrowPilotHandler {
 	n := &NarrowPilotHandler{h: h, db: h.db.Session(&gorm.Session{Logger: logger.Default.LogMode(logger.Silent)}), allowed: map[string]bool{}, contexts: map[string]*npContext{}}
 	for _, id := range strings.Split(os.Getenv("NP_ASSISTANT_ACTORS"), ",") {
@@ -123,7 +125,14 @@ func (n *NarrowPilotHandler) authorize(c *gin.Context, db *gorm.DB, id string, r
 	return row, nil
 }
 
-func uintValue(s string) uint { v, _ := strconv.ParseUint(s, 10, 64); return uint(v) }
+func uintValue(s string) uint {
+	v, err := strconv.ParseUint(s, 10, 64)
+	if err != nil {
+		// Best-effort owner id; parse failure yields zero and closes access.
+		v = 0
+	}
+	return uint(v)
+}
 func npDecode(c *gin.Context, target interface{}) bool {
 	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 128*1024)
 	d := json.NewDecoder(c.Request.Body)
@@ -140,6 +149,7 @@ func npDecode(c *gin.Context, target interface{}) bool {
 	return true
 }
 
+// Capabilities reports whether the caller's actor is enabled for the assistant.
 func (n *NarrowPilotHandler) Capabilities(c *gin.Context) {
 	actor, _, _, e := n.session(c, n.db)
 	common.APISuccess(c, gin.H{"enabled": e == nil && n.allowed[actor]})
@@ -159,6 +169,7 @@ func npView(x *npContext) gin.H {
 	return gin.H{"id": x.ID, "context_version": x.Version, "expires_at": npExpiry(x), "candidate": x.Candidate, "saving": x.Saving}
 }
 
+// CreateContext opens a new assistant context for one draft revision.
 func (n *NarrowPilotHandler) CreateContext(c *gin.Context) {
 	var body struct {
 		Intake   string `json:"intake_id"`
@@ -247,6 +258,7 @@ func (n *NarrowPilotHandler) contextAccess(c *gin.Context) (string, string, *npE
 	return actor, access, nil
 }
 
+// GetContext returns the caller's live assistant context view.
 func (n *NarrowPilotHandler) GetContext(c *gin.Context) {
 	actor, access, e := n.contextAccess(c)
 	if e != nil {
@@ -267,6 +279,7 @@ func (n *NarrowPilotHandler) GetContext(c *gin.Context) {
 	response.data = view
 }
 
+// DeleteContext ends the caller's assistant context after a version check.
 func (n *NarrowPilotHandler) DeleteContext(c *gin.Context) {
 	var body struct {
 		Version int `json:"expected_context_version"`
@@ -327,7 +340,7 @@ func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 		response.err = &npError{"CONTEXT_STALE", 409}
 		return
 	}
-	if len(x.Sources) >= 8 || npExpiry(x).Sub(time.Now()) < 45*time.Second {
+	if len(x.Sources) >= 8 || time.Until(npExpiry(x)) < 45*time.Second {
 		response.err = &npError{"CONTEXT_BUDGET_EXHAUSTED", 409}
 		return
 	}

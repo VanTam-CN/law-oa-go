@@ -8,7 +8,8 @@ import (
 	"gorm.io/gorm"
 )
 
-// The first slice only admits the description of an existing owned draft.
+// NarrowPilotHandler serves the first assistant slice: only the description
+// of an existing owned draft is admitted.
 type NarrowPilotHandler struct {
 	h        *DemoAggregateHandler
 	db       *gorm.DB

@@ -567,6 +567,11 @@ func (h *DemoAggregateHandler) todoRows(c *gin.Context, limit int) []gin.H {
 	return items
 }
 
+const (
+	// npDraftStatus is the workflow status of an editable assistant-owned draft.
+	npDraftStatus = "draft"
+)
+
 func (h *DemoAggregateHandler) riskRows(c *gin.Context, limit int, includeAll bool) []gin.H {
 	if !canReadConflictQueue(c) {
 		return []gin.H{}
@@ -2090,7 +2095,7 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", "没有可更新的字段")
 		return
 	}
-	expected, _ := rawPayload["expected_revision"].(string)
+	expected := stringValue(rawPayload["expected_revision"], "")
 	expected = strings.TrimSpace(expected)
 	if _, strict := rawPayload["changed_fields"]; strict {
 		common.APIBadRequest(c, "不支持此保存协议", "请使用原生接案表单")
@@ -2210,11 +2215,11 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 			metadata["conflict_invalidated_at"] = now.UTC().Format(time.RFC3339)
 			metadata["conflict_invalidated_by"] = actorID
 			metadata["conflict_invalidation_reason"] = "接案事实发生变化，必须重新确认并检测"
-			payload["status"] = "draft"
+			payload["status"] = npDraftStatus
 		}
 		if takeover {
 			payload["created_by"] = actorID
-			payload["status"] = "draft"
+			payload["status"] = npDraftStatus
 		}
 		metadata[intakeDraftRevisionKey] = next
 		payload["metadata"] = jsonStringValue(metadata)

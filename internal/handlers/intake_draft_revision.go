@@ -11,17 +11,28 @@ import (
 	"gorm.io/gorm"
 )
 
-// intakeDraftRevisionKey is the server-owned draft revision token stored in
-// the intake metadata. Reading paths only consume the token; the locked
-// update/confirm paths own rotation.
-const intakeDraftRevisionKey = "draft_revision"
+const (
+	// intakeDraftRevisionKey is the server-owned draft revision token stored
+	// in the intake metadata. Reading paths only consume the token; the
+	// locked update/confirm paths own rotation.
+	intakeDraftRevisionKey = "draft_revision"
+
+	// intakePostgresDialect is the GORM dialector name for PostgreSQL.
+	intakePostgresDialect = "postgres"
+)
 
 // intakeDraftRevision reads the server-owned draft revision token from a raw
 // metadata value (map, JSON string, or JSON bytes). Missing or malformed
 // metadata yields an empty token.
 func intakeDraftRevision(raw interface{}) string {
-	metadata, _ := decodeIntakeMetadata(raw)
-	value, _ := metadata[intakeDraftRevisionKey].(string)
+	metadata, err := decodeIntakeMetadata(raw)
+	if err != nil {
+		return ""
+	}
+	value := ""
+	if typed, ok := metadata[intakeDraftRevisionKey].(string); ok {
+		value = typed
+	}
 	return strings.TrimSpace(value)
 }
 
@@ -139,7 +150,7 @@ func (h *DemoAggregateHandler) completedCaseCreationPredicate() string {
 // workbench count into 500/0; casting the uuid side to text restores the
 // portable comparison without converting arbitrary tracking text into uuid.
 func (h *DemoAggregateHandler) intakeIDMatchExpr(intakeIDColumn string) string {
-	if h.db != nil && h.db.Config != nil && h.db.Config.Dialector != nil && h.db.Config.Dialector.Name() == "postgres" {
+	if h.db != nil && h.db.Config != nil && h.db.Config.Dialector != nil && h.db.Config.Dialector.Name() == intakePostgresDialect {
 		return "CAST(" + intakeIDColumn + " AS TEXT)"
 	}
 	return intakeIDColumn

@@ -22,7 +22,10 @@ func validateIntakeMaterialEcho(tx *gorm.DB, intakeID string, echo []map[string]
 	}
 	byName := make(map[string][]map[string]interface{}, len(stored))
 	for _, row := range stored {
-		name, _ := row["name"].(string)
+		name := ""
+		if typed, ok := row["name"].(string); ok {
+			name = typed
+		}
 		byName[name] = append(byName[name], row)
 	}
 	for _, item := range echo {

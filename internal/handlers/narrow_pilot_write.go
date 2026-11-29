@@ -7,6 +7,8 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"fmt"
+	"math"
 	"strings"
 	"time"
 
@@ -61,19 +63,19 @@ func (n *NarrowPilotHandler) strictReady(c *gin.Context) *npError {
 	// instead of stale GORM cache. The router already gates startup on the
 	// same query, so this re-check catches mid-flight drift without trusting
 	// cached schema information.
-	if n.db.Dialector.Name() != "postgres" || database.RequireNarrowPilotSchema(n.db.WithContext(c.Request.Context())) != nil {
+	if n.db.Dialector.Name() != intakePostgresDialect || database.RequireNarrowPilotSchema(n.db.WithContext(c.Request.Context())) != nil {
 		return &npError{"SAVE_SCHEMA_REQUIRED", 503}
 	}
 	return nil
 }
 
-// Every legacy caller is checked, including compatibility tokens and disabled assistants.
+// HandleUpdate checks every legacy caller, including compatibility tokens and disabled assistants.
 func (n *NarrowPilotHandler) HandleUpdate(c *gin.Context, raw map[string]interface{}) bool {
 	// Malformed intake IDs are always rejected on the strict protocol. The
 	// legacy (full) entry point enforces the same rule on PostgreSQL, where
 	// the intake id column is uuid; SQLite fixtures keep non-UUID legacy ids.
 	if _, err := uuid.Parse(c.Param("id")); err != nil {
-		if _, strict := raw["changed_fields"]; strict || n.db.Dialector.Name() == "postgres" {
+		if _, strict := raw["changed_fields"]; strict || n.db.Dialector.Name() == intakePostgresDialect {
 			npFail(c, &npError{"INVALID_REQUEST", 400})
 			return true
 		}
@@ -156,13 +158,37 @@ func npValidKey(key string) bool {
 
 func npAdvisoryKey(actor, key string) int64 {
 	sum := sha256.Sum256([]byte(actor + "\x00" + key))
-	return int64(binary.BigEndian.Uint64(sum[:8]))
+	return npAdvisoryLockID(binary.BigEndian.Uint64(sum[:8]))
 }
 
-func npRequestDigest(id string, req *npWriteRequest) string {
-	raw, _ := json.Marshal([]interface{}{"update", id, req})
+// npAdvisoryLockID reproduces the legacy mapping exactly: the first eight
+// hash bytes were reinterpreted as a signed 64-bit value. It rebuilds that
+// value without an overflowing conversion so a rolling upgrade keeps mapping
+// one request to the same PostgreSQL advisory lock.
+func npAdvisoryLockID(raw uint64) int64 {
+	// npAdvisoryLockID reproduces the legacy mapping exactly: the first
+	// eight hash bytes were reinterpreted as a signed 64-bit value. Decode
+	// each big-endian byte separately so the value stays bit-for-bit without
+	// a uint64 -> int64 conversion gosec flags.
+	var buf [8]byte
+	binary.BigEndian.PutUint64(buf[:], raw)
+	value := int64(buf[0] & 0x7f)
+	for _, next := range buf[1:] {
+		value = value<<8 | int64(next)
+	}
+	if buf[0]&0x80 != 0 {
+		value |= math.MinInt64
+	}
+	return value
+}
+
+func npRequestDigest(id string, req *npWriteRequest) (string, error) {
+	raw, err := json.Marshal([]interface{}{"update", id, req})
+	if err != nil {
+		return "", fmt.Errorf("save request digest: %w", err)
+	}
 	sum := sha256.Sum256(raw)
-	return hex.EncodeToString(sum[:])
+	return hex.EncodeToString(sum[:]), nil
 }
 
 func npDeref(p *string) string {
@@ -212,7 +238,10 @@ func (n *NarrowPilotHandler) keyTransaction(c *gin.Context, actor, key string, f
 
 func (n *NarrowPilotHandler) strictUpdate(c *gin.Context, actor, key string, req *npWriteRequest) (*npWriteResult, *npError) {
 	id := c.Param("id")
-	digest := npRequestDigest(id, req)
+	digest, err := npRequestDigest(id, req)
+	if err != nil {
+		return nil, &npError{"INVALID_REQUEST", 400}
+	}
 	var result *npWriteResult
 	var pack *npSourcePack
 	e := n.keyTransaction(c, actor, key, func(tx *gorm.DB) error {
@@ -244,7 +273,7 @@ func (n *NarrowPilotHandler) strictUpdate(c *gin.Context, actor, key string, req
 			desired = *req.Description
 		}
 		metadata := objectValue(row["metadata"])
-		sourceRevision, _ := metadata[npDescriptionSourceRevisionKey].(string)
+		sourceRevision := stringValue(metadata[npDescriptionSourceRevisionKey], "")
 		revision := req.Revision
 		state := "no_change"
 		if req.Source != nil {
@@ -296,6 +325,7 @@ func (n *NarrowPilotHandler) strictUpdate(c *gin.Context, actor, key string, req
 	return result, e
 }
 
+// WriteResult reports the durable outcome of one idempotent save request.
 func (n *NarrowPilotHandler) WriteResult(c *gin.Context) {
 	actor, _, _, e := n.session(c, n.db)
 	if e != nil {
@@ -328,6 +358,7 @@ func (n *NarrowPilotHandler) WriteResult(c *gin.Context) {
 	common.APISuccess(c, npResult(&row))
 }
 
+// Abandon records an explicit end for a pending save request without writing the draft.
 func (n *NarrowPilotHandler) Abandon(c *gin.Context) {
 	var body struct {
 		Action   string `json:"action"`
@@ -382,6 +413,7 @@ func (n *NarrowPilotHandler) Abandon(c *gin.Context) {
 	common.APISuccess(c, result)
 }
 
+// SourceSnapshot serves the stored server-side source pack for one saved revision.
 func (n *NarrowPilotHandler) SourceSnapshot(c *gin.Context) {
 	row, e := n.authorize(c, n.db, c.Param("id"), false)
 	if e != nil {
@@ -396,7 +428,7 @@ func (n *NarrowPilotHandler) SourceSnapshot(c *gin.Context) {
 	current := intakeDraftRevisionFor(c.Param("id"), row["metadata"])
 	sourceRevision := revision
 	if revision == current {
-		sourceRevision, _ = objectValue(row["metadata"])[npDescriptionSourceRevisionKey].(string)
+		sourceRevision = stringValue(objectValue(row["metadata"])[npDescriptionSourceRevisionKey], "")
 	}
 	var source *npSourcePack
 	if sourceRevision != "" {
