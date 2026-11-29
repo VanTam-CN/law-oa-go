@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 // Package dbmetrics 持有 db_connection_wait_seconds 的唯一收集器实例。
 // internal/database 在包初始化时取用（保持立即注册），
 // internal/monitoring 在 NewPerformanceMetrics 时取用（保持延迟注册），

@@ -1,10 +1,13 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package main
 
 import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 )
 
 func TestIntakeEarlyResponsesNoStore(t *testing.T) {

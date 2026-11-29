@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package database
 
 import (
@@ -5,7 +8,7 @@ import (
 	"errors"
 	"fmt"
 
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 )
 
 //go:embed narrow_pilot_schema.sql
