@@ -1,0 +1,575 @@
+{
+  "scope": "pr59 remediation crosswalk: old non_green jobs vs new final run",
+  "pr": 60,
+  "head": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "merge": "f327153da0f0bce1e0cf163604610952442db68a",
+  "inputs": {
+    "refs": "refs.json",
+    "jobs": "jobs.json",
+    "old_verification": "../verification.json"
+  },
+  "old_non_green_count": 15,
+  "crosswalk": [
+    {
+      "old": {
+        "job_id": 141362979308,
+        "name": "Fuzzing测试",
+        "run": 46267515789,
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141401030870,
+        "name": "Fuzzing测试",
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "run_id": 46279806900,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806900/job/141401030870",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141362979348,
+        "name": "运行测试 (unit)",
+        "run": 46267515789,
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141401030911,
+        "name": "运行测试 (unit)",
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "run_id": 46279806900,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806900/job/141401030911",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141362979386,
+        "name": "运行测试 (integration)",
+        "run": 46267515789,
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141401030943,
+        "name": "运行测试 (integration)",
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "run_id": 46279806900,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806900/job/141401030943",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829891,
+        "name": "完整Fuzzing测试",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399510760,
+        "name": "完整Fuzzing测试",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510760",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829917,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399510823,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510823",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829932,
+        "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141399510839,
+        "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510839",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829937,
+        "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399510759,
+        "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510759",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829955,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141399510784,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510784",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829956,
+        "name": "安全组件Fuzzing (jwt-validation)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399510720,
+        "name": "安全组件Fuzzing (jwt-validation)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510720",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829964,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141399510820,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510820",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360829984,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141399510779,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510779",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360830013,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "cancelled"
+      },
+      "new": {
+        "job_id": 141399510797,
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141399510797",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141361519861,
+        "name": "Fuzzing测试汇总报告",
+        "run": 46267515693,
+        "workflow": "Fuzzing测试工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141404498267,
+        "name": "Fuzzing测试汇总报告",
+        "workflow": "Fuzzing测试工作流",
+        "run_id": 46279806909,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806909/job/141404498267",
+        "result": "success"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360723115,
+        "name": "🔍 Code Quality",
+        "run": 46267515686,
+        "workflow": "🚀 CI/CD Pipeline",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399257825,
+        "name": "🔍 Code Quality",
+        "workflow": "🚀 CI/CD Pipeline",
+        "run_id": 46279806954,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806954/job/141399257825",
+        "result": "failure"
+      }
+    },
+    {
+      "old": {
+        "job_id": 141360723688,
+        "name": "检查PGO支持",
+        "run": 46267515866,
+        "workflow": "PGO优化工作流",
+        "result": "failure"
+      },
+      "new": {
+        "job_id": 141399172748,
+        "name": "检查PGO支持",
+        "workflow": "PGO优化工作流",
+        "run_id": 46279806854,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806854/job/141399172748",
+        "result": "success"
+      }
+    }
+  ],
+  "mysql": {
+    "expected_tests": [
+      "TestConflictDetectionDialects_CaseInsensitiveMatchOnRealDBs",
+      "TestConflictDetectionDialects_ServicePropagatesDBError",
+      "TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds",
+      "TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance"
+    ],
+    "integration_job": {
+      "job_id": 141401030943,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806900/job/141401030943",
+      "result": "success",
+      "verify_service_step": "success",
+      "tests": {
+        "TestConflictDetectionDialects_CaseInsensitiveMatchOnRealDBs": {
+          "job_id": 141401030943,
+          "evidence_regex": "^--- PASS: TestConflictDetectionDialects_CaseInsensitiveMatchOnRealDBs \\(",
+          "match_count": 1,
+          "log_sha256": "eab0cf37962cb27d25d2e53110de3f8a03219f96648d42f2c70ada0ca8dee89f"
+        },
+        "TestConflictDetectionDialects_ServicePropagatesDBError": {
+          "job_id": 141401030943,
+          "evidence_regex": "^--- PASS: TestConflictDetectionDialects_ServicePropagatesDBError \\(",
+          "match_count": 1,
+          "log_sha256": "eab0cf37962cb27d25d2e53110de3f8a03219f96648d42f2c70ada0ca8dee89f"
+        },
+        "TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds": {
+          "job_id": 141401030943,
+          "evidence_regex": "^--- PASS: TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds \\(",
+          "match_count": 1,
+          "log_sha256": "eab0cf37962cb27d25d2e53110de3f8a03219f96648d42f2c70ada0ca8dee89f"
+        },
+        "TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance": {
+          "job_id": 141401030943,
+          "evidence_regex": "^--- PASS: TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance \\(",
+          "match_count": 1,
+          "log_sha256": "eab0cf37962cb27d25d2e53110de3f8a03219f96648d42f2c70ada0ca8dee89f"
+        }
+      }
+    },
+    "unit_job_controlled_skip": {
+      "job_id": 141401030911,
+      "result": "success",
+      "skips": {
+        "TestConflictDetectionDialects_CaseInsensitiveMatchOnRealDBs": {
+          "job_id": 141401030911,
+          "evidence_regex": "^--- SKIP: TestConflictDetectionDialects_CaseInsensitiveMatchOnRealDBs \\(",
+          "match_count": 0,
+          "log_sha256": "6b50d29bcdb61436841336d4a6d626b3d306a8b247a1cb9c6eb01ddeb6a99801"
+        },
+        "TestConflictDetectionDialects_ServicePropagatesDBError": {
+          "job_id": 141401030911,
+          "evidence_regex": "^--- SKIP: TestConflictDetectionDialects_ServicePropagatesDBError \\(",
+          "match_count": 0,
+          "log_sha256": "6b50d29bcdb61436841336d4a6d626b3d306a8b247a1cb9c6eb01ddeb6a99801"
+        },
+        "TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds": {
+          "job_id": 141401030911,
+          "evidence_regex": "^--- SKIP: TestTrustTransactionAtomicity_ConcurrentApprovesOnlyOneSucceeds \\(",
+          "match_count": 0,
+          "log_sha256": "6b50d29bcdb61436841336d4a6d626b3d306a8b247a1cb9c6eb01ddeb6a99801"
+        },
+        "TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance": {
+          "job_id": 141401030911,
+          "evidence_regex": "^--- SKIP: TestTrustTransactionAtomicity_RollsBackOnInsufficientBalance \\(",
+          "match_count": 0,
+          "log_sha256": "6b50d29bcdb61436841336d4a6d626b3d306a8b247a1cb9c6eb01ddeb6a99801"
+        }
+      }
+    }
+  },
+  "redis": {
+    "cache_matrix": {
+      "Fuzz_CacheService_ConcurrentAccess": {
+        "job_id": 141399510759,
+        "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+        "result": "success",
+        "verify_redis_step": "success",
+        "fuzz_receipt": {
+          "job_id": 141399510759,
+          "evidence_regex": "^FUZZ_TARGET_PASS \\(Fuzz_CacheService_ConcurrentAccess$",
+          "match_count": 0,
+          "log_sha256": "01d157beb4d647dac624c951da9c2c5c671370ff5b58944c619e94d0c4287413"
+        }
+      },
+      "Fuzz_CacheService_SetWithExpiration": {
+        "job_id": 141399510784,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+        "result": "success",
+        "verify_redis_step": "success",
+        "fuzz_receipt": {
+          "job_id": 141399510784,
+          "evidence_regex": "^FUZZ_TARGET_PASS \\(Fuzz_CacheService_SetWithExpiration$",
+          "match_count": 0,
+          "log_sha256": "749939adf4a76c3588fef31497da91acfd80f506500ef9ddf0d7f7068a895e0a"
+        }
+      },
+      "Fuzz_CacheService_SetAndGet": {
+        "job_id": 141399510820,
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+        "result": "success",
+        "verify_redis_step": "success",
+        "fuzz_receipt": {
+          "job_id": 141399510820,
+          "evidence_regex": "^FUZZ_TARGET_PASS \\(Fuzz_CacheService_SetAndGet$",
+          "match_count": 0,
+          "log_sha256": "90c51b67c024c7c76d559d11049ab765953b49ac1dcc7296988761da4c0f7975"
+        }
+      },
+      "Fuzz_LayeredCache_Get": {
+        "job_id": 141399510839,
+        "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+        "result": "success",
+        "verify_redis_step": "success",
+        "fuzz_receipt": {
+          "job_id": 141399510839,
+          "evidence_regex": "^FUZZ_TARGET_PASS \\(Fuzz_LayeredCache_Get$",
+          "match_count": 0,
+          "log_sha256": "177a12d002aa56786f75b5e6caed7518f4594f94dbe2cec8ecddb8d125472656"
+        }
+      }
+    },
+    "unobservable": [
+      "PONG value is inside $(docker exec ... redis-cli ping) command substitution; not a bare log line - proven by the '核实Redis服务' step result=success and job-owned service container"
+    ]
+  },
+  "go_fuzz": {
+    "expected_targets": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "matrix_receipts": {
+      "Fuzz_JWTKeyManager_ValidateToken": {
+        "job_id": 141399510720,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_JWTKeyManager_ValidateToken$",
+        "match_count": 1,
+        "log_sha256": "b9b180bbc45b0620872b137e92f14dd523559cdbd88f0d742410b5bf36f374d7"
+      },
+      "Fuzz_CaseValidator_Validate": {
+        "job_id": 141399510822,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_CaseValidator_Validate$",
+        "match_count": 1,
+        "log_sha256": "048f99975dc26f93177b75c8565c833aea1e259839c9de54f8e72987bac9af1c"
+      },
+      "Fuzz_ClientValidator_Validate": {
+        "job_id": 141399510826,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_ClientValidator_Validate$",
+        "match_count": 1,
+        "log_sha256": "2e4932ae40743fcd9246ae3d8dc1e18a06a3a2528b83ee843e1d316bd80a256b"
+      },
+      "Fuzz_LawyerValidator_Validate": {
+        "job_id": 141399510950,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_LawyerValidator_Validate$",
+        "match_count": 1,
+        "log_sha256": "2f43629e5fcd943209ca9d65557e13d26490142539c519eea13cfb333bc9b759"
+      },
+      "Fuzz_QueryBuilder_Where": {
+        "job_id": 141399510779,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_QueryBuilder_Where$",
+        "match_count": 1,
+        "log_sha256": "b06c82a33f03a65abb31418529a2e34980d193eb4558bf4630e4168dd5d85e29"
+      },
+      "Fuzz_QueryBuilder_Like": {
+        "job_id": 141399510797,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_QueryBuilder_Like$",
+        "match_count": 1,
+        "log_sha256": "f4b4ed327eb85ad19da205a18cb4f2efd9f77ca112e1b8dd04d1d1a06d849f02"
+      },
+      "Fuzz_QueryBuilder_Order": {
+        "job_id": 141399510823,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_QueryBuilder_Order$",
+        "match_count": 1,
+        "log_sha256": "eb881ef0b6df89262acb84eb81e2c01ac8ac4059ae6b296f23b6daae0b940679"
+      },
+      "Fuzz_CacheService_SetAndGet": {
+        "job_id": 141399510820,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_CacheService_SetAndGet$",
+        "match_count": 1,
+        "log_sha256": "90c51b67c024c7c76d559d11049ab765953b49ac1dcc7296988761da4c0f7975"
+      },
+      "Fuzz_CacheService_SetWithExpiration": {
+        "job_id": 141399510784,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_CacheService_SetWithExpiration$",
+        "match_count": 1,
+        "log_sha256": "749939adf4a76c3588fef31497da91acfd80f506500ef9ddf0d7f7068a895e0a"
+      },
+      "Fuzz_CacheService_ConcurrentAccess": {
+        "job_id": 141399510759,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_CacheService_ConcurrentAccess$",
+        "match_count": 1,
+        "log_sha256": "01d157beb4d647dac624c951da9c2c5c671370ff5b58944c619e94d0c4287413"
+      },
+      "Fuzz_LayeredCache_Get": {
+        "job_id": 141399510839,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_LayeredCache_Get$",
+        "match_count": 1,
+        "log_sha256": "177a12d002aa56786f75b5e6caed7518f4594f94dbe2cec8ecddb8d125472656"
+      },
+      "Fuzz_WorkerPool_SubmitTask": {
+        "job_id": 141399510966,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_WorkerPool_SubmitTask$",
+        "match_count": 1,
+        "log_sha256": "b7e0983d2934ec1d8968ea07525f5207d043c2d29332b6424cabca45f9bf7003"
+      },
+      "Fuzz_CircuitBreaker_Execute": {
+        "job_id": 141399510812,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_CircuitBreaker_Execute$",
+        "match_count": 1,
+        "log_sha256": "99ae19c1b2ffa287e5ccf9d78bb3545461ad554b258f9006b5545ee2806503a3"
+      },
+      "Fuzz_RateLimiter_Allow": {
+        "job_id": 141399510764,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_RateLimiter_Allow$",
+        "match_count": 1,
+        "log_sha256": "f26f976e06acd0546697ef189bfe1462718691da69230143ce2c38353bedacec"
+      },
+      "Fuzz_ConcurrentService_SubmitTask": {
+        "job_id": 141399510807,
+        "evidence_regex": "^FUZZ_TARGET_PASS Fuzz_ConcurrentService_SubmitTask$",
+        "match_count": 1,
+        "log_sha256": "da34b8dc30a1c450291f6851a85b42b1a8d44e206a3465b338ecbbb5e3240613"
+      }
+    },
+    "comprehensive_receipts": {
+      "job_id": 141399510760,
+      "result": "success",
+      "receipt_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "count": 15,
+      "log_sha256": "0d0a774e41b15cb223653c2083ccf9401a07e1facf360fff15a70f36a3cdf0e9"
+    },
+    "summary_job": {
+      "job_id": 141404498267,
+      "result": "success"
+    },
+    "summary_line_unobservable": "'Verified selected fuzz jobs: ...' is written to the step summary, not the job log; proven by summary job result=success",
+    "coordinator_check": "Exact 15 runtime receipt lines from the comprehensive job; command echoes excluded."
+  },
+  "pgo": {
+    "check_pgo": {
+      "job_id": 141399172748,
+      "result": "success",
+      "go_version_bare": null,
+      "unobservable": [
+        "go build -pgo=off success is silent; probe binary path go-pgo-flag-probe only appears inside the echoed run block, so success is proven by job result=success with go version as the bare anchor"
+      ]
+    },
+    "skip_chain": {
+      "生成工作负载数据": {
+        "result": "skipped"
+      },
+      "收集性能数据": {
+        "result": "skipped"
+      },
+      "PGO优化构建": {
+        "result": "skipped"
+      },
+      "性能基准测试": {
+        "result": "skipped"
+      }
+    },
+    "isolated_pr_profile_and_build": {
+      "id": 141399172527,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46279806854/job/141399172527",
+      "result": "success",
+      "steps": [
+        {
+          "name": "Profile existing Go test and benchmark packages",
+          "result": "success"
+        },
+        {
+          "name": "Build and exercise both application binaries",
+          "result": "success"
+        }
+      ],
+      "sha256": "750e6e7468ee7295f61c980abc32d01f9d9281a36410d9b7afa82ad079c0f364"
+    },
+    "scope": "The profile and dual-build job passed for this PR. The artifact-sharing jobs were skipped by the workflow head guard."
+  }
+}
