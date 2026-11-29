@@ -1,10 +1,13 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"encoding/json"
 	"testing"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
 )

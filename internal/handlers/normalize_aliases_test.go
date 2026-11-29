@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (

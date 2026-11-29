@@ -1,7 +1,11 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -9,9 +13,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/config"
 	"law-oa-go/internal/middleware"
 	"law-oa-go/internal/models"
@@ -66,25 +70,51 @@ func npCall(t *testing.T, r http.Handler, token, method, path string, body inter
 
 func npData(t *testing.T, code int, out map[string]interface{}) map[string]interface{} {
 	t.Helper()
-	if code != 200 {
+	if code != http.StatusOK {
 		t.Fatalf("status %d: %v", code, out)
 	}
-	return out["data"].(map[string]interface{})
+	data, ok := out["data"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("payload data is not an object: %v", out)
+	}
+	return data
+}
+
+func npTestCandidate(t *testing.T, out map[string]interface{}) map[string]interface{} {
+	t.Helper()
+	candidate, ok := out["candidate"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("payload has no candidate: %v", out)
+	}
+	return candidate
+}
+
+func npString(t *testing.T, value interface{}, label string) string {
+	t.Helper()
+	text, ok := value.(string)
+	if !ok {
+		t.Fatalf("%s is not a string: %v", label, value)
+	}
+	return text
 }
 
 func TestNPMultiTurnInvalidationAndSessionExpiry(t *testing.T) {
 	n, r, token, db := npContextFixture(t)
 	code, out := npCall(t, r, token, "POST", "/contexts", map[string]interface{}{"intake_id": "intake-rev", "expected_revision": "legacy-intake-rev"})
 	ctx := npData(t, code, out)
-	id := ctx["id"].(string)
-	expiry, _ := time.Parse(time.RFC3339Nano, ctx["expires_at"].(string))
+	id := npString(t, ctx["id"], "context id")
+	expiresAt := npString(t, ctx["expires_at"], "context expiry")
+	expiry, err := time.Parse(time.RFC3339Nano, expiresAt)
+	if err != nil {
+		t.Fatalf("parse context expiry: %v", err)
+	}
 	if time.Until(expiry) > 16*time.Minute {
 		t.Fatal("expiry exceeded actual access session")
 	}
 	turn := map[string]interface{}{"request_id": uuid.NewString(), "expected_context_version": 1, "text": "虚构：交付日期尚待核对。"}
 	code, out = npCall(t, r, token, "POST", "/contexts/"+id+"/turns", turn)
 	first := npData(t, code, out)
-	oldID := first["candidate"].(map[string]interface{})["id"].(string)
+	oldID := npString(t, npTestCandidate(t, first)["id"], "candidate id")
 	code, out = npCall(t, r, token, "POST", "/contexts/"+id+"/turns", turn)
 	if npData(t, code, out)["context_version"] != float64(2) {
 		t.Fatal("duplicate accepted twice")
@@ -95,30 +125,34 @@ func TestNPMultiTurnInvalidationAndSessionExpiry(t *testing.T) {
 		t.Fatal("reused turn key not rejected")
 	}
 	code, out = npCall(t, r, token, "POST", "/contexts/"+id+"/turns", map[string]interface{}{"request_id": uuid.NewString(), "expected_context_version": 2, "text": "补充：尚未确认具体日期。"})
-	latest := npData(t, code, out)["candidate"].(map[string]interface{})
-	if latest["id"] == oldID || len(latest["sources"].([]interface{})) != 2 {
+	latest := npTestCandidate(t, npData(t, code, out))
+	sources, ok := latest["sources"].([]interface{})
+	if !ok {
+		t.Fatalf("candidate has no source list: %v", latest)
+	}
+	if latest["id"] == oldID || len(sources) != 2 {
 		t.Fatal("candidate not replaced or accepted sources lost")
 	}
 	c, _ := gin.CreateTestContext(httptest.NewRecorder())
-	c.Request = httptest.NewRequest("PUT", "/", nil)
+	c.Request = httptest.NewRequest(http.MethodPut, "/", nil).WithContext(context.Background())
 	c.Request.Header.Set("Authorization", "Bearer "+token)
 	c.Set("user_id", uint(7))
 	selection := &npSourceSelection{ContextID: id, ExpectedContextVersion: 2, Fields: map[string]npFieldSelection{"description": {CandidateID: oldID, RequestedMode: "candidate_sources", Reviewed: true}}}
 	row := map[string]interface{}{"id": "intake-rev", "client_id": 33, "metadata": "{}"}
-	if _, err := n.prepareSource(c, row, selection, first["candidate"].(map[string]interface{})["description"].(string)); err == nil {
+	if _, err := n.prepareSource(c, row, selection, npString(t, npTestCandidate(t, first)["description"], "old candidate description")); err == nil {
 		t.Fatal("old candidate retained eligibility")
 	}
 	selection.ExpectedContextVersion = 3
-	if _, err := n.prepareSource(c, row, selection, latest["description"].(string)); err == nil {
+	if _, err := n.prepareSource(c, row, selection, npString(t, latest["description"], "candidate description")); err == nil {
 		t.Fatal("old candidate accepted with a forged latest context version")
 	}
-	selection.Fields["description"] = npFieldSelection{CandidateID: latest["id"].(string), RequestedMode: "candidate_sources", Reviewed: true}
-	if _, err := n.prepareSource(c, row, selection, latest["description"].(string)+"人工变化"); err == nil {
+	selection.Fields["description"] = npFieldSelection{CandidateID: npString(t, latest["id"], "candidate id"), RequestedMode: "candidate_sources", Reviewed: true}
+	if _, err := n.prepareSource(c, row, selection, npString(t, latest["description"], "candidate description")+"人工变化"); err == nil {
 		t.Fatal("manual edit falsely inherited candidate sources")
 	}
-	pack, err := n.prepareSource(c, row, selection, latest["description"].(string))
-	if err != nil || len(pack.Sources) != 2 {
-		t.Fatal("valid latest candidate rejected", err)
+	pack, prepErr := n.prepareSource(c, row, selection, npString(t, latest["description"], "candidate description"))
+	if prepErr != nil || len(pack.Sources) != 2 {
+		t.Fatal("valid latest candidate rejected", prepErr)
 	}
 	n.finishSource(pack, false)
 	if err := db.Table("auth_token_sessions").Where("user_id = ?", 7).Update("access_revoked_at", time.Now()).Error; err != nil {
@@ -133,7 +167,7 @@ func TestNPMultiTurnInvalidationAndSessionExpiry(t *testing.T) {
 func TestNPContextExpiryAndChangedDraft(t *testing.T) {
 	n, r, token, db := npContextFixture(t)
 	code, out := npCall(t, r, token, "POST", "/contexts", map[string]interface{}{"intake_id": "intake-rev", "expected_revision": "legacy-intake-rev"})
-	id := npData(t, code, out)["id"].(string)
+	id := npString(t, npData(t, code, out)["id"], "context id")
 	n.mu.Lock()
 	n.contexts[id].Touched = time.Now().Add(-31 * time.Minute)
 	n.mu.Unlock()
@@ -142,7 +176,7 @@ func TestNPContextExpiryAndChangedDraft(t *testing.T) {
 		t.Fatal("idle context read succeeded")
 	}
 	code, out = npCall(t, r, token, "POST", "/contexts", map[string]interface{}{"intake_id": "intake-rev", "expected_revision": "legacy-intake-rev"})
-	id = npData(t, code, out)["id"].(string)
+	id = npString(t, npData(t, code, out)["id"], "context id")
 	stampDraftRevision(t, db, "new-revision")
 	code, _ = npCall(t, r, token, "GET", "/contexts/"+id, nil)
 	if code != 409 {
@@ -153,7 +187,7 @@ func TestNPContextExpiryAndChangedDraft(t *testing.T) {
 func TestNPContextEndReleasesExpiryTimer(t *testing.T) {
 	n, r, token, _ := npContextFixture(t)
 	code, out := npCall(t, r, token, "POST", "/contexts", map[string]interface{}{"intake_id": "intake-rev", "expected_revision": "legacy-intake-rev"})
-	id := npData(t, code, out)["id"].(string)
+	id := npString(t, npData(t, code, out)["id"], "context id")
 	n.mu.Lock()
 	prior := n.contexts[id]
 	n.mu.Unlock()

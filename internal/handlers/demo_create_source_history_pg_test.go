@@ -1,12 +1,15 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/middleware"
 )
 
@@ -51,7 +54,7 @@ func TestNPPostgresCreateReplayCarriesSourceHistoryFact(t *testing.T) {
 		text, selection := f.candidate(t)
 		code, out := f.request(t, "PUT", "/api/v1/case-intakes/"+f.id, uuid.NewString(), f.body(text, selection))
 		saved := npData(t, code, out)
-		rev := saved["revision"].(string)
+		rev := npString(t, saved["revision"], "saved revision")
 		exec("UPDATE pg_temp.case_intakes SET metadata=(SELECT metadata FROM public.case_intakes WHERE id=?)", f.id)
 		if replay(rev)["has_source_history"] != true {
 			t.Fatal("source pointer missing on replay")

@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 // In-place update contract for legacy native full saves. These tests pin
@@ -13,8 +16,7 @@ import (
 	"strings"
 	"testing"
 
-	"gorm.io/gorm"
-
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/security"
 )
 

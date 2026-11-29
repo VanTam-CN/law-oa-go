@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -25,8 +28,8 @@ func TestNPPostgresNativeCannotForgeSourcePointer(t *testing.T) {
 	if code != 201 {
 		t.Fatalf("create failed: %d %v", code, out)
 	}
-	created := out["data"].(map[string]interface{})
-	assertNoPointer(created["id"].(string))
+	created := npData2(t, out["data"], "created payload")
+	assertNoPointer(npString(t, created["id"], "created id"))
 	for _, status := range []string{"draft", "lawyer_facts_confirmed", "conflict_ready"} {
 		t.Run(status, func(t *testing.T) {
 			if err := f.db.Table("case_intakes").Where("id=?", f.id).Update("status", status).Error; err != nil {

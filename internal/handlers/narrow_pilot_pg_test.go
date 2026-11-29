@@ -1,7 +1,11 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
@@ -15,10 +19,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	"gorm.io/driver/postgres"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 	"gorm.io/gorm/logger"
 	"law-oa-go/internal/config"
 	"law-oa-go/internal/middleware"
@@ -139,7 +143,7 @@ func (f *npPGFixture) request(t *testing.T, method, path, key string, body inter
 	if err != nil {
 		t.Fatal(err)
 	}
-	req, err := http.NewRequest(method, f.server.URL+path, bytes.NewReader(raw))
+	req, err := http.NewRequestWithContext(context.Background(), method, f.server.URL+path, bytes.NewReader(raw))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -160,17 +164,26 @@ func (f *npPGFixture) request(t *testing.T, method, path, key string, body inter
 	return res.StatusCode, out
 }
 
+func npData2(t *testing.T, value interface{}, label string) map[string]interface{} {
+	t.Helper()
+	m, ok := value.(map[string]interface{})
+	if !ok {
+		t.Fatalf("%s is not an object: %v", label, value)
+	}
+	return m
+}
+
 func (f *npPGFixture) candidate(t *testing.T) (string, map[string]interface{}) {
 	t.Helper()
 	code, out := f.request(t, "POST", "/api/v1/case-intake-assist/contexts", "", map[string]interface{}{"intake_id": f.id, "expected_revision": f.revision})
 	ctx := npData(t, code, out)
-	id := ctx["id"].(string)
+	id := npString(t, ctx["id"], "context id")
 	for i, text := range []string{"这是虚构资料。因对方未按时交货，我方要求确认交付时间。", "补充：交付日期尚未核对，不能写成已确认。"} {
 		code, out = f.request(t, "POST", "/api/v1/case-intake-assist/contexts/"+id+"/turns", "", map[string]interface{}{"request_id": uuid.NewString(), "expected_context_version": i + 1, "text": text})
 		ctx = npData(t, code, out)
 	}
-	candidate := ctx["candidate"].(map[string]interface{})
-	return candidate["description"].(string), map[string]interface{}{"context_id": id, "expected_context_version": 3, "fields": map[string]interface{}{"description": map[string]interface{}{"candidate_id": candidate["id"], "requested_mode": "candidate_sources", "reviewed": true}}}
+	candidate := npData2(t, ctx["candidate"], "candidate")
+	return npString(t, candidate["description"], "candidate description"), map[string]interface{}{"context_id": id, "expected_context_version": 3, "fields": map[string]interface{}{"description": map[string]interface{}{"candidate_id": candidate["id"], "requested_mode": "candidate_sources", "reviewed": true}}}
 }
 
 func (f *npPGFixture) body(text string, source interface{}) map[string]interface{} {
@@ -222,7 +235,7 @@ func TestNPPostgresSaveReopenConcurrencyAndReceipts(t *testing.T) {
 	path := "/api/v1/case-intakes/" + f.id
 	code, out := f.request(t, "PUT", path, key, body)
 	saved := npData(t, code, out)
-	newRev := saved["revision"].(string)
+	newRev := npString(t, saved["revision"], "saved revision")
 	if newRev == f.revision || saved["id"] != f.id {
 		t.Fatal("not actual saved revision", saved)
 	}
@@ -231,12 +244,15 @@ func TestNPPostgresSaveReopenConcurrencyAndReceipts(t *testing.T) {
 	}
 	code, out = f.request(t, "GET", path, "", nil)
 	restored := npData(t, code, out)
-	if restored["revision"] != newRev || restored["intake"].(map[string]interface{})["description"] != text {
+	if restored["revision"] != newRev || npData2(t, restored["intake"], "restored intake")["description"] != text {
 		t.Fatal("native reopen differs", restored)
 	}
 	code, out = f.request(t, "GET", path+"/source-snapshots/"+newRev, "", nil)
 	source := npData(t, code, out)
-	encoded, _ := json.Marshal(source)
+	encoded, err := json.Marshal(source)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if !bytes.Contains(encoded, []byte("交付日期尚未核对")) {
 		t.Fatal("saved source missing", source)
 	}
@@ -298,7 +314,7 @@ func TestNPPostgresSaveReopenConcurrencyAndReceipts(t *testing.T) {
 	if rebound["state"] != "committed" || rebound["revision"] == newRev {
 		t.Fatal("source-only rebinding did not advance version", rebound)
 	}
-	f.revision = rebound["revision"].(string)
+	f.revision = npString(t, rebound["revision"], "rebound revision")
 	code, out = f.request(t, "PUT", path, uuid.NewString(), f.body(text, nil))
 	if npData(t, code, out)["state"] != "no_change" {
 		t.Fatal("identical manual text should be no change")
@@ -306,7 +322,7 @@ func TestNPPostgresSaveReopenConcurrencyAndReceipts(t *testing.T) {
 	manualKey := uuid.NewString()
 	code, out = f.request(t, "PUT", path, manualKey, f.body("律师手工修改摘要", nil))
 	manual := npData(t, code, out)
-	code, out = f.request(t, "GET", path+"/source-snapshots/"+manual["revision"].(string), "", nil)
+	code, out = f.request(t, "GET", path+"/source-snapshots/"+npString(t, manual["revision"], "manual revision"), "", nil)
 	manualSource := npData(t, code, out)
 	if manualSource["source_revision"] != "" && manualSource["source_revision"] != nil {
 		t.Fatal("manual edits retained automatic linkage", manualSource)
@@ -326,7 +342,7 @@ func TestNPPostgresActualDisconnectAfterCommit(t *testing.T) {
 	committed := make(chan struct{})
 	release := make(chan struct{})
 	proxy.ModifyResponse = func(r *http.Response) error {
-		if r.StatusCode == 200 {
+		if r.StatusCode == http.StatusOK {
 			close(committed)
 			<-release
 		}
@@ -340,7 +356,10 @@ func TestNPPostgresActualDisconnectAfterCommit(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	raw, _ := json.Marshal(body)
+	raw, err := json.Marshal(body)
+	if err != nil {
+		t.Fatal(err)
+	}
 	_, err = fmt.Fprintf(conn, "PUT /api/v1/case-intakes/%s HTTP/1.1\r\nHost: %s\r\nAuthorization: Bearer %s\r\nIdempotency-Key: %s\r\nContent-Type: application/json\r\nContent-Length: %d\r\n\r\n%s", f.id, u.Host, f.token, key, len(raw), raw)
 	if err != nil {
 		t.Fatal(err)
@@ -394,7 +413,10 @@ func TestNPPostgresActualDisconnectBeforeCommit(t *testing.T) {
 		t.Fatal(err)
 	}
 	body := f.body("断线前未提交的虚构摘要", nil)
-	raw, _ := json.Marshal(body)
+	raw, err := json.Marshal(body)
+	if err != nil {
+		t.Fatal(err)
+	}
 	if _, err := fmt.Fprintf(conn, "PUT /api/v1/case-intakes/%s HTTP/1.1\r\nHost: %s\r\nAuthorization: Bearer %s\r\nIdempotency-Key: %s\r\nContent-Type: application/json\r\nContent-Length: %d\r\n\r\n%s", f.id, u.Host, f.token, key, len(raw), raw); err != nil {
 		conn.Close()
 		t.Fatal(err)
@@ -433,21 +455,21 @@ func TestNPPostgresActualDisconnectBeforeCommit(t *testing.T) {
 	}
 	code, out := f.request(t, "GET", "/api/v1/case-intakes/write-results/"+key, "", nil)
 	if npData(t, code, out)["state"] != "unknown" {
-		t.Fatal("cancelled uncommitted save gained receipt", out)
+		t.Fatal("canceled uncommitted save gained receipt", out)
 	}
 	code, out = f.request(t, "POST", "/api/v1/case-intakes/write-results/"+key+"/abandon", "", map[string]interface{}{"action": "update", "intake_id": f.id})
 	if npData(t, code, out)["state"] != "abandoned" {
-		t.Fatal("cancelled save not explicitly closed")
+		t.Fatal("canceled save not explicitly closed")
 	}
 	code, _ = f.request(t, "PUT", "/api/v1/case-intakes/"+f.id, key, body)
 	if code != 409 {
-		t.Fatal("cancelled then abandoned request resurrected")
+		t.Fatal("canceled then abandoned request resurrected")
 	}
 	var text string
 	if err := f.db.Table("case_intakes").Select("description").Where("id=?", f.id).Scan(&text).Error; err != nil || text != "原摘要标记" {
 		t.Fatal("precommit disconnect changed draft", text, err)
 	}
-	t.Log("Observed real PG row-lock wait; client TCP close cancelled transaction; read-only unknown, explicit tombstone and late retry verified")
+	t.Log("Observed real PG row-lock wait; client TCP close canceled transaction; read-only unknown, explicit tombstone and late retry verified")
 }
 
 func TestNPPostgresParallelWritersAndBusyAbandon(t *testing.T) {
@@ -458,8 +480,16 @@ func TestNPPostgresParallelWritersAndBusyAbandon(t *testing.T) {
 	for _, text := range []string{"并发手工摘要A", "并发手工摘要B"} {
 		go func(text string) {
 			<-start
-			raw, _ := json.Marshal(f.body(text, nil))
-			req, _ := http.NewRequest("PUT", f.server.URL+path, bytes.NewReader(raw))
+			raw, err := json.Marshal(f.body(text, nil))
+			if err != nil {
+				statuses <- 0
+				return
+			}
+			req, err := http.NewRequestWithContext(context.Background(), http.MethodPut, f.server.URL+path, bytes.NewReader(raw))
+			if err != nil {
+				statuses <- 0
+				return
+			}
 			req.Header.Set("Authorization", "Bearer "+f.token)
 			req.Header.Set("Content-Type", "application/json")
 			req.Header.Set("Idempotency-Key", uuid.NewString())
@@ -515,7 +545,7 @@ func TestNPPostgresSourcePermissionsAndStrictBoundary(t *testing.T) {
 	}
 	text, selection := f.candidate(t)
 	code, out := f.request(t, "PUT", path, uuid.NewString(), f.body(text, selection))
-	revision := npData(t, code, out)["revision"].(string)
+	revision := npString(t, npData(t, code, out)["revision"], "snapshot revision")
 	if err := f.db.Model(&models.User{}).Where("id=?", f.owner).Update("role", "admin").Error; err != nil {
 		t.Fatal(err)
 	}

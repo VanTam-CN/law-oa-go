@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -11,10 +14,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"gorm.io/driver/sqlite"
-	"gorm.io/gorm"
-
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/security"
@@ -44,7 +46,7 @@ func (s *intakeRevisionStubService) PerformConflictCheck(ctx context.Context, re
 	})
 	if err != nil {
 		s.mu.Unlock()
-		return nil, err
+		return nil, fmt.Errorf("marshal conflict check parameters: %w", err)
 	}
 	if err := s.db.WithContext(ctx).Exec(
 		"INSERT INTO conflict_check_records (check_id, client_id, search_parameters, check_status) VALUES (?, ?, ?, ?)",
@@ -76,7 +78,7 @@ func (s *intakeRevisionStubService) GetConflictStats(context.Context, string) (*
 	return &repositories.ConflictStats{}, nil
 }
 
-func newIntakeRevisionWorld(t *testing.T) (*DemoAggregateHandler, *gin.Engine, *gorm.DB, *intakeRevisionStubService) {
+func newIntakeRevisionWorld(t *testing.T) (*gin.Engine, *gorm.DB, *intakeRevisionStubService) {
 	t.Helper()
 	t.Setenv("SUBJECT_DATA_KEY", strings.Repeat("i", 32))
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
@@ -160,7 +162,7 @@ func newIntakeRevisionWorld(t *testing.T) (*DemoAggregateHandler, *gin.Engine, *
 	router.POST("/api/v1/case-intakes/:id/facts-confirmation", handler.ConfirmIntakeFacts)
 	router.PUT("/api/v1/case-intakes/:id", handler.UpdateCaseIntake)
 	router.POST("/api/v1/case-intakes/:id/conflict-check", handler.StartIntakeConflictCheck)
-	return handler, router, db, stub
+	return router, db, stub
 }
 
 func intakeRevisionRequest(t *testing.T, router *gin.Engine, method, path, body, revisionHeader string) (int, map[string]interface{}) {
@@ -229,7 +231,7 @@ func intakeRevisionData(t *testing.T, payload map[string]interface{}) map[string
 }
 
 func TestStartIntakeConflictCheckFreshRevisionLinksOnce(t *testing.T) {
-	_, router, db, stub := newIntakeRevisionWorld(t)
+	router, db, stub := newIntakeRevisionWorld(t)
 	code, payload := intakeRevisionRequest(t, router, http.MethodPost, "/api/v1/case-intakes/intake-revision/facts-confirmation", "{}", "legacy-intake-revision")
 	if code != http.StatusOK {
 		t.Fatalf("confirm status=%d body=%v", code, payload)
@@ -258,7 +260,7 @@ func TestStartIntakeConflictCheckFreshRevisionLinksOnce(t *testing.T) {
 }
 
 func TestStartIntakeConflictCheckRejectsStaleRevisionAfterNativeEdit(t *testing.T) {
-	_, router, db, stub := newIntakeRevisionWorld(t)
+	router, db, stub := newIntakeRevisionWorld(t)
 	code, payload := intakeRevisionRequest(t, router, http.MethodPost, "/api/v1/case-intakes/intake-revision/facts-confirmation", "{}", "legacy-intake-revision")
 	if code != http.StatusOK {
 		t.Fatalf("confirm status=%d body=%v", code, payload)
@@ -309,7 +311,7 @@ func TestStartIntakeConflictCheckRejectsStaleRevisionAfterNativeEdit(t *testing.
 }
 
 func TestStartIntakeConflictCheckRejectsSecondSubmissionWithOldRevision(t *testing.T) {
-	_, router, db, stub := newIntakeRevisionWorld(t)
+	router, db, stub := newIntakeRevisionWorld(t)
 	code, payload := intakeRevisionRequest(t, router, http.MethodPost, "/api/v1/case-intakes/intake-revision/facts-confirmation", "{}", "legacy-intake-revision")
 	if code != http.StatusOK {
 		t.Fatalf("confirm status=%d body=%v", code, payload)
@@ -344,7 +346,7 @@ func (s *intakeRevisionStubService) insertCount() int {
 }
 
 func TestStartIntakeConflictCheckLateResultAfterNativeEdit(t *testing.T) {
-	_, r, db, stub := newIntakeRevisionWorld(t)
+	r, db, stub := newIntakeRevisionWorld(t)
 	path := "/api/v1/case-intakes/intake-revision"
 	code, body := intakeRevisionRequest(t, r, http.MethodPost, path+"/facts-confirmation", "{}", "legacy-intake-revision")
 	if code != 200 {
@@ -381,7 +383,7 @@ func TestStartIntakeConflictCheckUsesSavedAliases(t *testing.T) {
 		want   string
 	}{{"legacy without column value", nil, "historic"}, {"explicit clear", "", ""}, {"explicit replacement", "updated", "updated"}} {
 		t.Run(tc.name, func(t *testing.T) {
-			_, r, db, stub := newIntakeRevisionWorld(t)
+			r, db, stub := newIntakeRevisionWorld(t)
 			if err := db.Exec(`UPDATE case_intake_parties SET metadata='{"aliases":["historic"]}',aliases=? WHERE party_role='opposing_party'`, tc.stored).Error; err != nil {
 				t.Fatal(err)
 			}

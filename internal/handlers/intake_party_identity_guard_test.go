@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Law OA Go Project
+// Licensed under MIT
+
 package handlers
 
 import (
@@ -11,9 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
-
-	"gorm.io/gorm"
+	gin "github.com/gin-gonic/gin"
+	gorm "gorm.io/gorm"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/services"
 )
