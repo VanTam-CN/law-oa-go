@@ -84,6 +84,13 @@ fuzz_package_for() {
 }
 
 
+# CI keeps raw output private and opens fd 3 for fixed target events.
+fuzz_event() {
+    if [[ ${FUZZ_CI_EVENTS:-0} == 1 ]]; then
+        printf '%s\n' "$1" >&3
+    fi
+}
+
 # 运行特定的Fuzzing测试
 run_fuzz_test() {
     local test_pattern=$1
@@ -106,17 +113,37 @@ run_fuzz_test() {
     # 创建输出目录
     mkdir -p "$output_dir"
 
+    fuzz_event "FUZZ_TARGET_START $test_pattern"
+    local -a pipeline_status
+    local reason rc
     go test \
         -run="^$test_pattern$" \
         -fuzz="^$test_pattern$" \
         -fuzztime="$fuzz_time" \
         -parallel="$fuzzers" \
-        -v "$package" 2>&1 | tee "$output_dir/fuzz-$test_pattern.log"
+        -v "$package" 3>&- 2>&1 | tee "$output_dir/fuzz-$test_pattern.log" 3>&- || {
+        pipeline_status=("${PIPESTATUS[@]}")
+        if (( pipeline_status[1] != 0 )); then
+            reason=log_write_failed
+            rc=${pipeline_status[1]}
+        else
+            reason=go_test_nonzero
+            rc=${pipeline_status[0]}
+            if grep -Eq '^panic: test timed out after [0-9]' "$output_dir/fuzz-$test_pattern.log"; then
+                reason=go_test_timeout
+            elif grep -Eq "^--- FAIL: ${test_pattern} [(]" "$output_dir/fuzz-$test_pattern.log"; then
+                reason=target_failed
+            fi
+        fi
+        fuzz_event "FUZZ_TARGET_FAIL $test_pattern reason=$reason exit=$rc"
+        return "$rc"
+    }
 
     # Anchored -run/-fuzz above must produce the target own PASS line in
     # its per-target log; a missing line means the target did not run (or
     # the pattern silently matched nothing), which must fail the script.
     if ! grep -Eq -- "^--- PASS: ${test_pattern} [(]" "$output_dir/fuzz-$test_pattern.log"; then
+        fuzz_event "FUZZ_TARGET_FAIL $test_pattern reason=missing_pass exit=1"
         log_error "缺少 ${test_pattern} 的 PASS 记录（目标可能缺失或被静默跳过）"
         return 1
     fi

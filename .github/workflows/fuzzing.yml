@@ -372,9 +372,12 @@ jobs:
       run: |
         chmod +x scripts/fuzzing_test.sh
 
+    - name: 验证完整 fuzz 合成失败诊断
+      run: bash scripts/np-ci/fuzz-evidence-regression.sh
+
     - name: 运行完整Fuzzing测试
       run: |
-        ./scripts/fuzzing_test.sh -a -t "${FUZZ_SECONDS}s" -f "$FUZZERS" -o "$RUNNER_TEMP/comprehensive-fuzzing-results" >"$RUNNER_TEMP/fuzz-run.log" 2>&1
+        FUZZ_CI_EVENTS=1 ./scripts/fuzzing_test.sh -a -t "${FUZZ_SECONDS}s" -f "$FUZZERS" -o "$RUNNER_TEMP/comprehensive-fuzzing-results" 3>&1 >"$RUNNER_TEMP/fuzz-run.log" 2>&1
 
     - name: 核实目标执行证据
       id: proof
