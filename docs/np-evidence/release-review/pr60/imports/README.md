@@ -16,3 +16,9 @@
 本机另对 ./... 运行 gci，对比不同配置下出现告警的文件集合。目标之外有 125 个文件新出现告警、25 个文件原告警消失；全仓有诊断的文件数为 88→168。此为设置变化引起的静态检查影响，不代表这些文件发生源码变动。[文件清单](scope.json)
 
 工具为 golangci-lint v1.64.8、gci v0.13.5、golang.org/x/tools v0.31.0，本机 Go 1.25.6。两个 linter 单独选取、保留原仓库规则，诊断不按行折叠，并按冻结的目标文件集合统计。上述实验只验证排版和规则，运行态门禁需绑定新的测试合并树。
+
+## 用户确认后的候选
+
+[Draft PR #61](https://github.com/VanTam-CN/law-oa-go/pull/61) 包含三个独立提交。647e660 仅把分支名加入六个工作流的 46 条既有条件；5905deb 仅修正 gci 的一行本地前缀；7885c5d 仅重排 19 个 Go 文件的导入。query_builder_fuzz_test.go 维持原分组即可通过新配置。20 个文件再次运行两种格式化器和仓库检查均得到共同定点。每个文件的路径、别名和 import 块外字节均已复核。[提交与工具检查](candidate-check.json) · [导入边界](final-import-only.json) · [CI 条件](ci-diff.json)
+
+GitHub 测试合并提交 72145b53，父提交为 main d9c92fbd 与候选 7885c5d；其树 d3d23175 与本地 merge-tree 相符。[冻结引用](refs.json)

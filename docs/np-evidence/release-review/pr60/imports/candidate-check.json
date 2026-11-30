@@ -1,0 +1,67 @@
+{
+  "base": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "head": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "config_sha256": "f2fb4ed1d333d0205527d28b59a4cc51fd73a30a36cab69540e86e50ec9be1c2",
+  "golangci_lint": "v1.64.8",
+  "gci": "v0.13.5",
+  "goimports": "x/tools v0.31.0",
+  "target_output": {
+    "whole_packages_exit": 1,
+    "target_diagnostics": {
+      "gci": [],
+      "goimports": []
+    },
+    "counts": {
+      "gci": 0,
+      "goimports": 0
+    }
+  },
+  "gci_and_goimports_fixed_points": 20,
+  "local_go_version": "go version go1.25.6 darwin/amd64",
+  "commits": [
+    {
+      "sha": "647e660cae78279710278624b34a8534f6aaa1b0",
+      "subject": "ci: include the import review branch in existing isolated PR routing",
+      "paths": [
+        ".github/workflows/ci-cd.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/fuzzing.yml",
+        ".github/workflows/pgo.yml",
+        ".github/workflows/security.yml",
+        ".github/workflows/tests.yml"
+      ]
+    },
+    {
+      "sha": "5905deb26107f305d537ab27d8a08c2cfe03e780",
+      "subject": "fix(lint): set gci local-prefixes to actual module path law-oa-go",
+      "paths": [
+        ".golangci.yml"
+      ]
+    },
+    {
+      "sha": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+      "subject": "style(imports): regroup imports per fixed gci sections in 19 flagged files",
+      "paths": [
+        "internal/handlers/demo_create_source_history_pg_test.go",
+        "internal/handlers/intake_conflict_revision_test.go",
+        "internal/handlers/intake_draft_revision.go",
+        "internal/handlers/intake_draft_revision_test.go",
+        "internal/handlers/intake_draft_wall_test.go",
+        "internal/handlers/intake_material_noop_guard.go",
+        "internal/handlers/intake_native_transaction.go",
+        "internal/handlers/intake_opponent_identity_update.go",
+        "internal/handlers/intake_party_identity_guard.go",
+        "internal/handlers/intake_party_identity_guard_test.go",
+        "internal/handlers/intake_party_inplace_update_test.go",
+        "internal/handlers/intake_party_metadata_role_guard_test.go",
+        "internal/handlers/narrow_pilot_context.go",
+        "internal/handlers/narrow_pilot_context_test.go",
+        "internal/handlers/narrow_pilot_pg_test.go",
+        "internal/handlers/narrow_pilot_write.go",
+        "tests/performance/fixture_test.go",
+        "tests/performance/mechanisms_test.go",
+        "tests/performance/storage_test.go"
+      ]
+    }
+  ]
+}

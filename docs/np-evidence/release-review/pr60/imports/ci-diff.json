@@ -1,0 +1,36 @@
+{
+  "files_and_comparisons": [
+    [
+      ".github/workflows/ci-cd.yml",
+      12
+    ],
+    [
+      ".github/workflows/ci.yml",
+      5
+    ],
+    [
+      ".github/workflows/fuzzing.yml",
+      2
+    ],
+    [
+      ".github/workflows/pgo.yml",
+      6
+    ],
+    [
+      ".github/workflows/security.yml",
+      7
+    ],
+    [
+      ".github/workflows/tests.yml",
+      14
+    ]
+  ],
+  "all_inverse_to_original": true,
+  "truth_table": "workflow files 6 changed scalar guards 46 truth tables passed",
+  "contexts": [
+    "same-repository and fork PR",
+    "ordinary and five prior named branches plus current branch",
+    "push and workflow_dispatch",
+    "success, failure and cancellation"
+  ]
+}
