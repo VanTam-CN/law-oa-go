@@ -1,0 +1,614 @@
+{
+  "job": 141657020812,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671950/job/141657020812",
+  "run": 46360671950,
+  "attempt": 1,
+  "event": "pull_request",
+  "state": "success",
+  "step_results": {
+    "Set up job": "success",
+    "Initialize containers": "success",
+    "📥 检出代码": "success",
+    "📦 设置Node.js环境": "success",
+    "🐹 设置Go环境": "success",
+    "📥 安装前端依赖": "success",
+    "🎭 安装Playwright浏览器": "success",
+    "🏗️ 构建前端": "success",
+    "🚀 启动后端服务": "success",
+    "🚀 启动前端服务": "success",
+    "🧪 运行E2E测试": "success",
+    "📊 上传Playwright报告": "skipped",
+    "📸 上传测试截图": "skipped",
+    "Post 🐹 设置Go环境": "success",
+    "Post 📦 设置Node.js环境": "success",
+    "Post 📥 检出代码": "success",
+    "Stop containers": "success",
+    "Complete job": "success"
+  },
+  "log_sha256": "8d7f8d6f890cbcd145a02f8fba6fd780fa1e2e381160aea26aab32c851075686",
+  "checked_out": "9e9f75dca1536b171dbff9d54e40b900887df730",
+  "passed": 115,
+  "skipped": 0,
+  "failed": 0,
+  "retries": 0,
+  "project": "chromium",
+  "backend_ready": true,
+  "preview_http": 200,
+  "cases": [
+    {
+      "ordinal": 1,
+      "spec": "approval-layout.spec.ts",
+      "title": "在 1366px 下操作列按钮可见或可滚动访问"
+    },
+    {
+      "ordinal": 2,
+      "spec": "approval-permission-consistency.spec.ts",
+      "title": "独立冲突核查人可以进入审批中心处理被分配事项"
+    },
+    {
+      "ordinal": 3,
+      "spec": "approval-layout.spec.ts",
+      "title": "在 1200px 下操作列按钮可见或可滚动访问"
+    },
+    {
+      "ordinal": 4,
+      "spec": "approval-permission-consistency.spec.ts",
+      "title": "非当前审批人的律师应看到只读提示，无决策按钮"
+    },
+    {
+      "ordinal": 5,
+      "spec": "approval-layout.spec.ts",
+      "title": "审批详情不应出现含糊的更多操作按钮"
+    },
+    {
+      "ordinal": 6,
+      "spec": "approval.spec.ts",
+      "title": "应该显示审批队列"
+    },
+    {
+      "ordinal": 7,
+      "spec": "approval-layout.spec.ts",
+      "title": "1280px 下申请信息长文本保持可横向阅读"
+    },
+    {
+      "ordinal": 8,
+      "spec": "approval.spec.ts",
+      "title": "审批分类按钮应该可见"
+    },
+    {
+      "ordinal": 10,
+      "spec": "auth.spec.ts",
+      "title": "应该显示当前登录页面"
+    },
+    {
+      "ordinal": 9,
+      "spec": "approval.spec.ts",
+      "title": "应该能进入审批详情"
+    },
+    {
+      "ordinal": 11,
+      "spec": "auth.spec.ts",
+      "title": "登录失败应该显示错误信息"
+    },
+    {
+      "ordinal": 12,
+      "spec": "approval.spec.ts",
+      "title": "律师不是当前审批人时不应该显示审批决策按钮"
+    },
+    {
+      "ordinal": 13,
+      "spec": "auth.spec.ts",
+      "title": "密码显隐控件应支持键盘操作并同步状态"
+    },
+    {
+      "ordinal": 14,
+      "spec": "approval.spec.ts",
+      "title": "当前审批人同意审批后应该显示成案状态"
+    },
+    {
+      "ordinal": 15,
+      "spec": "auth.spec.ts",
+      "title": "律师账号登录后应该进入工作台"
+    },
+    {
+      "ordinal": 16,
+      "spec": "approval.spec.ts",
+      "title": "拒绝审批必须填写依据并二次确认，首次点击不得直接提交"
+    },
+    {
+      "ordinal": 17,
+      "spec": "auth.spec.ts",
+      "title": "账号登录应该发送保留大小写的 account 字段并返回 username"
+    },
+    {
+      "ordinal": 18,
+      "spec": "approval.spec.ts",
+      "title": "检测编号与旧快照不一致时应该显示权威结果并阻止审批"
+    },
+    {
+      "ordinal": 19,
+      "spec": "auth.spec.ts",
+      "title": "邮箱登录应该发送小写化 account 字段"
+    },
+    {
+      "ordinal": 20,
+      "spec": "approval.spec.ts",
+      "title": "终态审批应显示实际核查人和不可删除的处理依据"
+    },
+    {
+      "ordinal": 21,
+      "spec": "auth.spec.ts",
+      "title": "登出后应该返回登录页"
+    },
+    {
+      "ordinal": 22,
+      "spec": "case-create-full-workflow.spec.ts",
+      "title": "冲突检查后应留在 /case/create 并可进入团队与费用"
+    },
+    {
+      "ordinal": 23,
+      "spec": "auth.spec.ts",
+      "title": "未登录访问受保护页面应该重定向到登录页"
+    },
+    {
+      "ordinal": 24,
+      "spec": "case-create-full-workflow.spec.ts",
+      "title": "必填项缺失时运行冲突检查不得创建草稿"
+    },
+    {
+      "ordinal": 25,
+      "spec": "auth.spec.ts",
+      "title": "刷新后应该保持登录状态"
+    },
+    {
+      "ordinal": 26,
+      "spec": "cases.spec.ts",
+      "title": "应该显示案件管理页和数据库案件清单"
+    },
+    {
+      "ordinal": 27,
+      "spec": "auth.spec.ts",
+      "title": "空账号应该显示验证错误"
+    },
+    {
+      "ordinal": 28,
+      "spec": "cases.spec.ts",
+      "title": "应该能搜索案件"
+    },
+    {
+      "ordinal": 29,
+      "spec": "auth.spec.ts",
+      "title": "空密码应该显示验证错误"
+    },
+    {
+      "ordinal": 30,
+      "spec": "cases.spec.ts",
+      "title": "应该能按状态筛选案件"
+    },
+    {
+      "ordinal": 31,
+      "spec": "auth.spec.ts",
+      "title": "管理员应该能访问用户管理页"
+    },
+    {
+      "ordinal": 32,
+      "spec": "cases.spec.ts",
+      "title": "点击新建案件应该进入立案工作台"
+    },
+    {
+      "ordinal": 33,
+      "spec": "auth.spec.ts",
+      "title": "普通律师不应该能访问用户管理页"
+    },
+    {
+      "ordinal": 34,
+      "spec": "cases.spec.ts",
+      "title": "应该能从列表进入案件详情"
+    },
+    {
+      "ordinal": 35,
+      "spec": "auth.spec.ts",
+      "title": "帮助中心入口应该显示帮助反馈"
+    },
+    {
+      "ordinal": 37,
+      "spec": "auth.spec.ts",
+      "title": "通知为空时不应该展示全部已读动作"
+    },
+    {
+      "ordinal": 36,
+      "spec": "cases.spec.ts",
+      "title": "在办案件可以提报全新对方并进入核查岗确认状态"
+    },
+    {
+      "ordinal": 38,
+      "spec": "auth.spec.ts",
+      "title": "用户菜单应支持键盘打开、焦点管理和关闭"
+    },
+    {
+      "ordinal": 39,
+      "spec": "cases.spec.ts",
+      "title": "待处理案件详情应提供本案冲突复核下一步"
+    },
+    {
+      "ordinal": 40,
+      "spec": "auth.spec.ts",
+      "title": "用户菜单应支持仅键盘完成退出登录"
+    },
+    {
+      "ordinal": 41,
+      "spec": "cases.spec.ts",
+      "title": "应该显示五步立案流程"
+    },
+    {
+      "ordinal": 42,
+      "spec": "auth.spec.ts",
+      "title": "通知中心应支持键盘打开、关闭和焦点返回"
+    },
+    {
+      "ordinal": 43,
+      "spec": "cases.spec.ts",
+      "title": "初始新建页不应该预填样例案件数据"
+    },
+    {
+      "ordinal": 44,
+      "spec": "client-profile-actions.spec.ts",
+      "title": "编辑主联系人应保存到客户主档案"
+    },
+    {
+      "ordinal": 45,
+      "spec": "cases.spec.ts",
+      "title": "首次新建应显示最小必填路径并隐藏工程诊断"
+    },
+    {
+      "ordinal": 46,
+      "spec": "client-profile-actions.spec.ts",
+      "title": "上传附件应调用上传闭环并显示成功反馈"
+    },
+    {
+      "ordinal": 47,
+      "spec": "cases.spec.ts",
+      "title": "应该能暂存接案草稿"
+    },
+    {
+      "ordinal": 48,
+      "spec": "client-profile-actions.spec.ts",
+      "title": "导出客户档案应触发下载或反馈"
+    },
+    {
+      "ordinal": 50,
+      "spec": "clients.spec.ts",
+      "title": "新增客户入口应该打开新增客户表单"
+    },
+    {
+      "ordinal": 49,
+      "spec": "cases.spec.ts",
+      "title": "重复保存应更新同一接案且刷新后可恢复完整草稿"
+    },
+    {
+      "ordinal": 51,
+      "spec": "clients.spec.ts",
+      "title": "企业客户身份应按统一社会信用代码提交"
+    },
+    {
+      "ordinal": 53,
+      "spec": "clients.spec.ts",
+      "title": "编辑主联系人应写入独立联系人接口且不污染客户主档案"
+    },
+    {
+      "ordinal": 52,
+      "spec": "cases.spec.ts",
+      "title": "摘要修改后直接审批：none"
+    },
+    {
+      "ordinal": 54,
+      "spec": "conflict-actions.spec.ts",
+      "title": "核查岗可以从冲突清单处理新主体登记"
+    },
+    {
+      "ordinal": 55,
+      "spec": "cases.spec.ts",
+      "title": "摘要修改后直接审批：save"
+    },
+    {
+      "ordinal": 56,
+      "spec": "conflict-actions.spec.ts",
+      "title": "WAIVED 只允许按批准条件继续，不出现审批或再次豁免"
+    },
+    {
+      "ordinal": 58,
+      "spec": "conflict-actions.spec.ts",
+      "title": "CLEAR/LOW/零命中明确可提交立案审批且无冲突处置入口"
+    },
+    {
+      "ordinal": 57,
+      "spec": "cases.spec.ts",
+      "title": "摘要修改后直接审批：result"
+    },
+    {
+      "ordinal": 59,
+      "spec": "conflict-actions.spec.ts",
+      "title": "人工 confirmed_conflict 终态不重复发起复核且只保留一个豁免入口"
+    },
+    {
+      "ordinal": 61,
+      "spec": "conflict-actions.spec.ts",
+      "title": "STALE 隐藏旧严重处置，只显示结果过期"
+    },
+    {
+      "ordinal": 60,
+      "spec": "cases.spec.ts",
+      "title": "摘要修改后直接审批：review"
+    },
+    {
+      "ordinal": 62,
+      "spec": "conflict-actions.spec.ts",
+      "title": "完整 evidence 回填风险汇总且区分冲突类型与匹配方式"
+    },
+    {
+      "ordinal": 64,
+      "spec": "conflict-actions.spec.ts",
+      "title": "范围受限记录明确归入待人工复核，不显示为可忽略提示"
+    },
+    {
+      "ordinal": 63,
+      "spec": "cases.spec.ts",
+      "title": "摘要修改后直接审批：waiver"
+    },
+    {
+      "ordinal": 65,
+      "spec": "conflict-actions.spec.ts",
+      "title": "普通律师可为机器自动 BLOCKED 发起首次复核并进入后端复用的审批"
+    },
+    {
+      "ordinal": 66,
+      "spec": "cases.spec.ts",
+      "title": "创建重放保留本地输入，重开前不能用服务端新版本继续写"
+    },
+    {
+      "ordinal": 67,
+      "spec": "conflict-actions.spec.ts",
+      "title": "首次创建冲突审批显示新建提示并保持审批导航"
+    },
+    {
+      "ordinal": 69,
+      "spec": "conflict-actions.spec.ts",
+      "title": "打印检测报告包含归档字段并转义动态文本"
+    },
+    {
+      "ordinal": 68,
+      "spec": "cases.spec.ts",
+      "title": "缺少版本的旧本机草稿保留输入并阻止原生 PUT"
+    },
+    {
+      "ordinal": 70,
+      "spec": "conflict-actions.spec.ts",
+      "title": "打印窗口被浏览器拦截时显示明确反馈"
+    },
+    {
+      "ordinal": 71,
+      "spec": "cases.spec.ts",
+      "title": "重复保存后服务端草稿恢复不应回传身份号或覆盖主体与材料"
+    },
+    {
+      "ordinal": 72,
+      "spec": "conflict-actions.spec.ts",
+      "title": "CLEAR/LOW/零命中在清单和打印报告中不把客户显示为命中主体"
+    },
+    {
+      "ordinal": 73,
+      "spec": "cases.spec.ts",
+      "title": "必填控件应具备可访问名称并可由标签定位"
+    },
+    {
+      "ordinal": 74,
+      "spec": "conflict-actions.spec.ts",
+      "title": "具有复核权限的角色对机器 BLOCKED 显示页面内人工复核区"
+    },
+    {
+      "ordinal": 76,
+      "spec": "conflict-actions.spec.ts",
+      "title": "当前核查人从冲突详情直接进入已分配审批，不重复创建审批"
+    },
+    {
+      "ordinal": 75,
+      "spec": "cases.spec.ts",
+      "title": "应该能运行利益冲突检查并进入团队与费用"
+    },
+    {
+      "ordinal": 77,
+      "spec": "conflict-actions.spec.ts",
+      "title": "技术管理员不能代替专业冲突复核人查看冲突详情"
+    },
+    {
+      "ordinal": 78,
+      "spec": "cases.spec.ts",
+      "title": "文档材料归档入口不应该中断当前立案流程"
+    },
+    {
+      "ordinal": 79,
+      "spec": "conflict-actions.spec.ts",
+      "title": "直接访问不可见冲突任务时应给出不泄密提示"
+    },
+    {
+      "ordinal": 80,
+      "spec": "cases.spec.ts",
+      "title": "提交审批后应该进入审批详情页"
+    },
+    {
+      "ordinal": 81,
+      "spec": "conflict-actions.spec.ts",
+      "title": "BLOCKED 检测完成后提交按钮预先禁用并显示原因"
+    },
+    {
+      "ordinal": 82,
+      "spec": "dashboard-actions.spec.ts",
+      "title": "查看全部冲突任务应跳转到冲突页"
+    },
+    {
+      "ordinal": 84,
+      "spec": "dashboard-actions.spec.ts",
+      "title": "查看全部待办应跳转到收件箱"
+    },
+    {
+      "ordinal": 83,
+      "spec": "conflict-actions.spec.ts",
+      "title": "STALE 在步骤区和底栏统一过期，并可保存最新输入重新检测"
+    },
+    {
+      "ordinal": 86,
+      "spec": "conflict-actions.spec.ts",
+      "title": "优先展示新快照顶层客户、对方和主要来源证据"
+    },
+    {
+      "ordinal": 85,
+      "spec": "dashboard-actions.spec.ts",
+      "title": "律师工作台不得请求或展示财务指标"
+    },
+    {
+      "ordinal": 87,
+      "spec": "dashboard.spec.ts",
+      "title": "快捷入口新建立案应支持键盘直达立案工作台"
+    },
+    {
+      "ordinal": 88,
+      "spec": "dashboard-actions.spec.ts",
+      "title": "全局搜索应展示可进入的业务结果"
+    },
+    {
+      "ordinal": 89,
+      "spec": "dashboard.spec.ts",
+      "title": "全局搜索应该展示结果反馈"
+    },
+    {
+      "ordinal": 90,
+      "spec": "finance.spec.ts",
+      "title": "财务角色访问财务管理时应该看到 MVP 不可用说明"
+    },
+    {
+      "ordinal": 91,
+      "spec": "layout.spec.ts",
+      "title": "冲突检测页面不应该撑破视口"
+    },
+    {
+      "ordinal": 92,
+      "spec": "finance.spec.ts",
+      "title": "律师访问财务管理时应该看到无权访问"
+    },
+    {
+      "ordinal": 93,
+      "spec": "layout.spec.ts",
+      "title": "窄屏下侧栏自动折叠且冲突清单仍保留可用宽度"
+    },
+    {
+      "ordinal": 94,
+      "spec": "finance.spec.ts",
+      "title": "不可用页可以返回工作台"
+    },
+    {
+      "ordinal": 95,
+      "spec": "layout.spec.ts",
+      "title": "客户主档案页面不应该撑破视口"
+    },
+    {
+      "ordinal": 96,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R3 historical alias remains visible for lawyer review"
+    },
+    {
+      "ordinal": 97,
+      "spec": "layout.spec.ts",
+      "title": "平板与小窗口下侧栏偏移和正文宽度保持一致"
+    },
+    {
+      "ordinal": 98,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R3 same-revision local recovery retains the related party"
+    },
+    {
+      "ordinal": 100,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R4 empty historical alias key falls through to the next legacy key"
+    },
+    {
+      "ordinal": 99,
+      "spec": "m1-repair.spec.ts",
+      "title": "本机草稿恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 101,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R4 serialized empty historical array falls through to the next legacy key"
+    },
+    {
+      "ordinal": 103,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R4 explicit empty column wins over historical aliases"
+    },
+    {
+      "ordinal": 102,
+      "spec": "m1-repair.spec.ts",
+      "title": "服务端20行投影恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 104,
+      "spec": "m1-r3-restore.spec.ts",
+      "title": "M1 R5 separator-only historical field falls through to the next alias"
+    },
+    {
+      "ordinal": 106,
+      "spec": "m1-save-order.spec.ts",
+      "title": "切换草稿后忽略旧对象迟到的 save 回执"
+    },
+    {
+      "ordinal": 105,
+      "spec": "m1-repair.spec.ts",
+      "title": "本机别名恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 108,
+      "spec": "m1-repair.spec.ts",
+      "title": "投影外对方恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 107,
+      "spec": "m1-save-order.spec.ts",
+      "title": "切换草稿后忽略旧对象迟到的 facts-confirmation 回执"
+    },
+    {
+      "ordinal": 109,
+      "spec": "m1-repair.spec.ts",
+      "title": "检测后保存恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 110,
+      "spec": "m1-save-order.spec.ts",
+      "title": "切换草稿后忽略旧对象迟到的 conflict-check 回执"
+    },
+    {
+      "ordinal": 111,
+      "spec": "m1-repair.spec.ts",
+      "title": "投影对方有歧义恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 112,
+      "spec": "profile.spec.ts",
+      "title": "修改密码空表单应该显示字段级校验"
+    },
+    {
+      "ordinal": 113,
+      "spec": "m1-repair.spec.ts",
+      "title": "本机版本已过期恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 114,
+      "spec": "m1-repair.spec.ts",
+      "title": "本机未保存的对方名称恢复后以原生 PUT 更新指定对方并确认检测"
+    },
+    {
+      "ordinal": 115,
+      "spec": "m1-repair.spec.ts",
+      "title": "检测回执晚于新保存恢复后以原生 PUT 更新指定对方并确认检测"
+    }
+  ]
+}
