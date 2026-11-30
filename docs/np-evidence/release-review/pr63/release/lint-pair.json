@@ -1,0 +1,2517 @@
+{
+  "host": "darwin/amd64",
+  "go": "go1.25.0",
+  "analyzer": "v1.64.8",
+  "analyzer_built_with": "go1.25.6",
+  "analyzer_sha256": "2c29d2fdd083e165385795f829787d840d99f693840d40162c2e3cfe9298cc26",
+  "config_sha256": "f2fb4ed1d333d0205527d28b59a4cc51fd73a30a36cab69540e86e50ec9be1c2",
+  "effective_json_config_sha256": "bd0c8093238599b334ee1f608ac8a0ea7635ffba7979de8b938b66ed92b2f760",
+  "command": "GOMAXPROCS=5 GOTOOLCHAIN=go1.25.0 GOPROXY=off golangci-lint run --timeout=5m --config \"$PWD/.np-review-config.yml\" ./...",
+  "scope": "Both inputs use the candidate config with only the diagnostic output format changed from colored-line-number to json. Local run with configured line deduplication; linter selection for collocated findings can vary.",
+  "matching": "Same repository-relative path, Git-mapped unchanged source line, linter and message; unmatched is not a claim of newly introduced defects.",
+  "matched_on_unchanged_lines": 3059,
+  "main_unmatched": 1071,
+  "candidate_unmatched": 1063,
+  "candidate_unmatched_by_rule": {
+    "bodyclose": 1,
+    "containedctx": 2,
+    "contextcheck": 12,
+    "dupl": 47,
+    "errcheck": 127,
+    "errorlint": 38,
+    "forcetypeassert": 6,
+    "funlen": 9,
+    "gci": 28,
+    "gocognit": 41,
+    "goconst": 43,
+    "gocritic": 17,
+    "gocyclo": 6,
+    "goheader": 79,
+    "goimports": 18,
+    "gosec": 22,
+    "gosimple": 2,
+    "importas": 30,
+    "ineffassign": 1,
+    "misspell": 13,
+    "nestif": 10,
+    "nilnil": 21,
+    "nonamedreturns": 4,
+    "prealloc": 10,
+    "promlinter": 4,
+    "revive": 302,
+    "rowserrcheck": 7,
+    "staticcheck": 3,
+    "stylecheck": 7,
+    "unconvert": 2,
+    "unparam": 4,
+    "unused": 32,
+    "usestdlibvars": 7,
+    "wrapcheck": 108
+  },
+  "main_unmatched_by_rule": {
+    "bodyclose": 1,
+    "containedctx": 2,
+    "contextcheck": 12,
+    "dupl": 49,
+    "errcheck": 133,
+    "errchkjson": 1,
+    "errorlint": 39,
+    "forcetypeassert": 6,
+    "funlen": 9,
+    "gci": 82,
+    "gocognit": 22,
+    "goconst": 42,
+    "gocritic": 17,
+    "gocyclo": 4,
+    "gofmt": 8,
+    "goimports": 1,
+    "gosec": 22,
+    "gosimple": 2,
+    "importas": 46,
+    "ineffassign": 1,
+    "misspell": 13,
+    "nestif": 8,
+    "nilnil": 21,
+    "nonamedreturns": 4,
+    "prealloc": 10,
+    "promlinter": 4,
+    "revive": 303,
+    "rowserrcheck": 7,
+    "staticcheck": 3,
+    "stylecheck": 7,
+    "unconvert": 2,
+    "unparam": 4,
+    "unused": 32,
+    "usestdlibvars": 13,
+    "whitespace": 33,
+    "wrapcheck": 108
+  },
+  "main": {
+    "commit": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+    "exit": 1,
+    "visible": 4130,
+    "rules": {
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "dupl": 89,
+      "errcheck": 508,
+      "errchkjson": 8,
+      "errorlint": 217,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 222,
+      "gocognit": 100,
+      "goconst": 130,
+      "gocritic": 48,
+      "gocyclo": 34,
+      "gofmt": 8,
+      "goheader": 237,
+      "goimports": 112,
+      "gosec": 37,
+      "gosimple": 8,
+      "importas": 146,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 40,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "promlinter": 13,
+      "revive": 1203,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unconvert": 3,
+      "unparam": 12,
+      "unused": 79,
+      "usestdlibvars": 62,
+      "wastedassign": 1,
+      "whitespace": 34,
+      "wrapcheck": 428
+    },
+    "protected_paths_with_gci": 122,
+    "report_error": "gomnd: This linter is fully inactivated: it will not produce any reports.",
+    "report_warning_count": 32,
+    "inactive_linters_logged": [
+      "exportloopref",
+      "gomnd"
+    ]
+  },
+  "candidate": {
+    "commit": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+    "exit": 1,
+    "visible": 4122,
+    "rules": {
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "dupl": 87,
+      "errcheck": 502,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocritic": 48,
+      "gocyclo": 36,
+      "goheader": 316,
+      "goimports": 129,
+      "gosec": 37,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "promlinter": 13,
+      "revive": 1202,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unconvert": 3,
+      "unparam": 12,
+      "unused": 79,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    },
+    "protected_paths_with_gci": 125,
+    "report_error": "gomnd: This linter is fully inactivated: it will not produce any reports.",
+    "report_warning_count": 32,
+    "inactive_linters_logged": [
+      "exportloopref",
+      "gomnd"
+    ]
+  },
+  "candidate_unmatched_by_file_and_rule": [
+    {
+      "file": "cmd/gen_password/gen_password.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "cmd/gen_password/gen_password.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "frontend/migrate/main.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/auth/claims.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/auth/claims.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/auth/claims.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/auth/context.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/auth/context.go",
+      "rule": "gosec",
+      "count": 2
+    },
+    {
+      "file": "internal/auth/context.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/database/cache_manager.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/database/cache_manager.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/database/cache_manager.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/database/cache_manager.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/database/connection_pool.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/database/connection_pool.go",
+      "rule": "unused",
+      "count": 1
+    },
+    {
+      "file": "internal/database/elasticsearch_optimizer.go",
+      "rule": "errcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/database/elasticsearch_optimizer.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/database/elasticsearch_optimizer.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/database/elasticsearch_optimizer.go",
+      "rule": "stylecheck",
+      "count": 5
+    },
+    {
+      "file": "internal/database/elasticsearch_optimizer.go",
+      "rule": "unused",
+      "count": 2
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "errcheck",
+      "count": 8
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "unconvert",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "unparam",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_monitor.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "contextcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/database/performance_optimizer.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "containedctx",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/database/query_builder.go",
+      "rule": "wrapcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/database/repository.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/database/repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/database/repository.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "errcheck",
+      "count": 8
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "nonamedreturns",
+      "count": 1
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/errors/error_handler.go",
+      "rule": "wrapcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/errors/simple_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/analytics_handler.go",
+      "rule": "dupl",
+      "count": 5
+    },
+    {
+      "file": "internal/handlers/analytics_handler.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/analytics_handler.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/approval_subject_authorization.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/case_handler.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_handler_simple.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/conflict_v2_handler.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/conflict_v2_handler.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_v2_handler.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_v2_handler.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/demo_aggregate_handler.go",
+      "rule": "dupl",
+      "count": 3
+    },
+    {
+      "file": "internal/handlers/demo_aggregate_handler.go",
+      "rule": "gocognit",
+      "count": 5
+    },
+    {
+      "file": "internal/handlers/demo_aggregate_handler.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/demo_aggregate_handler.go",
+      "rule": "nestif",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/document_version_handler.go",
+      "rule": "errcheck",
+      "count": 12
+    },
+    {
+      "file": "internal/handlers/document_version_handler.go",
+      "rule": "forcetypeassert",
+      "count": 4
+    },
+    {
+      "file": "internal/handlers/document_version_handler.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/document_version_handler.go",
+      "rule": "importas",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/intake_draft_revision_contract_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_draft_revision_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_metadata_origins.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_native_transaction.go",
+      "rule": "gocognit",
+      "count": 3
+    },
+    {
+      "file": "internal/handlers/intake_opponent_identity_update.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_party_identity_guard.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_party_identity_guard.go",
+      "rule": "nestif",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_party_identity_guard_test.go",
+      "rule": "gocognit",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/intake_party_inplace_update_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/intake_party_metadata_role_guard_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/integration_handler.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/integration_handler.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/integration_test_handler.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/integration_test_handler.go",
+      "rule": "importas",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_context.go",
+      "rule": "gocyclo",
+      "count": 3
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_pg_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_review_pg_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_write.go",
+      "rule": "gocognit",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/narrow_pilot_write.go",
+      "rule": "nestif",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/onlyoffice_handler.go",
+      "rule": "gosec",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/trust_account_handler.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/trust_account_handler.go",
+      "rule": "forcetypeassert",
+      "count": 2
+    },
+    {
+      "file": "internal/handlers/trust_account_handler.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/trust_account_handler.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/trust_account_handler.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/user_handler.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/logger/logger.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/logger/logger.go",
+      "rule": "gosec",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/audit.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/audit.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "gosec",
+      "count": 4
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "revive",
+      "count": 3
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "usestdlibvars",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/performance_cache.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/signature.go",
+      "rule": "errcheck",
+      "count": 9
+    },
+    {
+      "file": "internal/middleware/trust_balance_middleware.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/trust_balance_middleware.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/trust_balance_middleware.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/trust_balance_middleware.go",
+      "rule": "nonamedreturns",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/trust_balance_middleware.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "dupl",
+      "count": 3
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_middleware_factory.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "gosec",
+      "count": 4
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "unused",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/v2/v2_performance_middleware.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "errcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/middleware/v2/v2_security_middleware.go",
+      "rule": "usestdlibvars",
+      "count": 1
+    },
+    {
+      "file": "internal/models/analytics_models.go",
+      "rule": "revive",
+      "count": 21
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "nilnil",
+      "count": 2
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "revive",
+      "count": 3
+    },
+    {
+      "file": "internal/models/approval_conflict_integration.go",
+      "rule": "wrapcheck",
+      "count": 6
+    },
+    {
+      "file": "internal/models/basic_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/models/basic_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/basic_test.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/complete_models.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/complete_models.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/complete_models.go",
+      "rule": "nilnil",
+      "count": 1
+    },
+    {
+      "file": "internal/models/complete_models.go",
+      "rule": "revive",
+      "count": 21
+    },
+    {
+      "file": "internal/models/conflict_rules.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "errcheck",
+      "count": 18
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "errorlint",
+      "count": 10
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "unparam",
+      "count": 1
+    },
+    {
+      "file": "internal/models/elasticsearch/legal_statutes.go",
+      "rule": "usestdlibvars",
+      "count": 1
+    },
+    {
+      "file": "internal/models/enhanced_case_models.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/enhanced_case_models.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/enhanced_case_models.go",
+      "rule": "revive",
+      "count": 25
+    },
+    {
+      "file": "internal/models/enhanced_case_models.go",
+      "rule": "wrapcheck",
+      "count": 21
+    },
+    {
+      "file": "internal/models/legal_statutes.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/models/legal_statutes.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/legal_statutes.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/legal_statutes.go",
+      "rule": "revive",
+      "count": 9
+    },
+    {
+      "file": "internal/models/legal_statutes.go",
+      "rule": "wrapcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/models/rbac_models.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/rbac_models.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/models/rbac_models.go",
+      "rule": "revive",
+      "count": 3
+    },
+    {
+      "file": "internal/models/testing_models_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models_test.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/monitoring/metrics.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/monitoring/metrics.go",
+      "rule": "promlinter",
+      "count": 4
+    },
+    {
+      "file": "internal/monitoring/metrics.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/monitoring/performance.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/monitoring/performance.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "funlen",
+      "count": 2
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "gocyclo",
+      "count": 1
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/optimizations/query_optimizer.go",
+      "rule": "staticcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/performance/performance_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/analytics_repository.go",
+      "rule": "dupl",
+      "count": 4
+    },
+    {
+      "file": "internal/repositories/analytics_repository.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/analytics_repository.go",
+      "rule": "misspell",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/analytics_repository.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/approval_workflow_repository.go",
+      "rule": "errorlint",
+      "count": 8
+    },
+    {
+      "file": "internal/repositories/approval_workflow_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/approval_workflow_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/approval_workflow_repository.go",
+      "rule": "nilnil",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/commission_rule_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/commission_rule_repository.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "errcheck",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "rowserrcheck",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/conflict_extended_repository.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_repository.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_repository.go",
+      "rule": "nestif",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/conflict_repository.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_subject_index_repository.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/conflict_subject_index_repository.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/contract_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/contract_repository.go",
+      "rule": "gocyclo",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/contract_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/contract_repository.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/contract_repository.go",
+      "rule": "nilnil",
+      "count": 10
+    },
+    {
+      "file": "internal/repositories/db_adapter.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/db_adapter.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "contextcheck",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "errorlint",
+      "count": 4
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "revive",
+      "count": 10
+    },
+    {
+      "file": "internal/repositories/elasticsearch_legal_statutes.go",
+      "rule": "wrapcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/enhanced_conflict_repository.go",
+      "rule": "errorlint",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/enhanced_conflict_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/enhanced_conflict_repository.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/enhanced_conflict_repository.go",
+      "rule": "revive",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/interfaces.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/lawyer_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/lawyer_repository.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_categories.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_categories.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_statutes.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_statutes.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_statutes.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_tags.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/legal_tags.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/memory_cache_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/memory_cache_repository.go",
+      "rule": "revive",
+      "count": 5
+    },
+    {
+      "file": "internal/repositories/repositories.go",
+      "rule": "dupl",
+      "count": 4
+    },
+    {
+      "file": "internal/repositories/repositories.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/repositories.go",
+      "rule": "revive",
+      "count": 7
+    },
+    {
+      "file": "internal/repositories/statistics_repository.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/statistics_repository.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/statistics_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/statistics_repository.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/test_repository.go",
+      "rule": "dupl",
+      "count": 4
+    },
+    {
+      "file": "internal/repositories/test_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/test_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/test_repository.go",
+      "rule": "revive",
+      "count": 8
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "nilnil",
+      "count": 4
+    },
+    {
+      "file": "internal/repositories/trust_account_repository.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/router/analytics_routes.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/router/analytics_routes.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/router/analytics_routes.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/router/router.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/security/security_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/security/security_test.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "goconst",
+      "count": 3
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "gocritic",
+      "count": 4
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "nonamedreturns",
+      "count": 1
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "unconvert",
+      "count": 1
+    },
+    {
+      "file": "internal/services/analytics_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "errorlint",
+      "count": 3
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_assigner.go",
+      "rule": "wrapcheck",
+      "count": 5
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "nestif",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "nilnil",
+      "count": 2
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "nonamedreturns",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_state_machine.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/async_conflict_check_service.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/services/authorization_service.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/services/bad_debt_service.go",
+      "rule": "errcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/bad_debt_service.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/services/bad_debt_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/bad_debt_service.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/case_state_machine_test.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "contextcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "dupl",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "goconst",
+      "count": 4
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "gocritic",
+      "count": 3
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "gocyclo",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "misspell",
+      "count": 3
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "prealloc",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "rule": "wrapcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/services/common_types.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "contextcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "goconst",
+      "count": 3
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "revive",
+      "count": 14
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "usestdlibvars",
+      "count": 1
+    },
+    {
+      "file": "internal/services/company_api_service.go",
+      "rule": "wrapcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/services/conflict_classification_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/conflict_classification_service.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/services/conflict_classification_service.go",
+      "rule": "wrapcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/conflict_detection_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/deadline_calculator.go",
+      "rule": "errcheck",
+      "count": 5
+    },
+    {
+      "file": "internal/services/deadline_calculator.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/deadline_calculator.go",
+      "rule": "gosimple",
+      "count": 1
+    },
+    {
+      "file": "internal/services/deadline_calculator.go",
+      "rule": "revive",
+      "count": 3
+    },
+    {
+      "file": "internal/services/deadline_calculator.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_permission_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_permission_service.go",
+      "rule": "revive",
+      "count": 10
+    },
+    {
+      "file": "internal/services/document_permission_service.go",
+      "rule": "unused",
+      "count": 2
+    },
+    {
+      "file": "internal/services/document_preview_service.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_preview_service.go",
+      "rule": "errorlint",
+      "count": 3
+    },
+    {
+      "file": "internal/services/document_preview_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_preview_service.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "revive",
+      "count": 7
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "unused",
+      "count": 4
+    },
+    {
+      "file": "internal/services/document_recycle_service.go",
+      "rule": "wrapcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "gocritic",
+      "count": 2
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "nestif",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "revive",
+      "count": 11
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "unused",
+      "count": 8
+    },
+    {
+      "file": "internal/services/document_search_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_service.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "prealloc",
+      "count": 3
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "revive",
+      "count": 15
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "unused",
+      "count": 9
+    },
+    {
+      "file": "internal/services/document_stats_service.go",
+      "rule": "wrapcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "errcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "gosec",
+      "count": 1
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "revive",
+      "count": 7
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "unused",
+      "count": 2
+    },
+    {
+      "file": "internal/services/document_version_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/enhanced_case_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/enhanced_case_service.go",
+      "rule": "prealloc",
+      "count": 4
+    },
+    {
+      "file": "internal/services/enhanced_case_service.go",
+      "rule": "revive",
+      "count": 8
+    },
+    {
+      "file": "internal/services/enhanced_case_service.go",
+      "rule": "unused",
+      "count": 1
+    },
+    {
+      "file": "internal/services/enhanced_conflict_detection_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/enhanced_conflict_detection_service.go",
+      "rule": "revive",
+      "count": 8
+    },
+    {
+      "file": "internal/services/escalation_service.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/escalation_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/escalation_service.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/escalation_service.go",
+      "rule": "wrapcheck",
+      "count": 6
+    },
+    {
+      "file": "internal/services/ethical_wall_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/ethical_wall_service.go",
+      "rule": "revive",
+      "count": 5
+    },
+    {
+      "file": "internal/services/ethical_wall_service.go",
+      "rule": "wrapcheck",
+      "count": 6
+    },
+    {
+      "file": "internal/services/finance_types.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/inbox_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/inbox_service.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/services/inbox_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/inbox_service.go",
+      "rule": "nestif",
+      "count": 2
+    },
+    {
+      "file": "internal/services/inbox_service.go",
+      "rule": "wrapcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "dupl",
+      "count": 1
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "errcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "gocognit",
+      "count": 2
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "goconst",
+      "count": 5
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/invoice_service.go",
+      "rule": "misspell",
+      "count": 3
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "bodyclose",
+      "count": 1
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "errcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "errorlint",
+      "count": 1
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "usestdlibvars",
+      "count": 2
+    },
+    {
+      "file": "internal/services/mcp_client.go",
+      "rule": "wrapcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/services/notification_queue_service.go",
+      "rule": "dupl",
+      "count": 2
+    },
+    {
+      "file": "internal/services/notification_queue_service.go",
+      "rule": "goconst",
+      "count": 3
+    },
+    {
+      "file": "internal/services/notification_queue_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/notification_queue_service.go",
+      "rule": "misspell",
+      "count": 5
+    },
+    {
+      "file": "internal/services/notification_queue_service.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/services/notification_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/notification_service.go",
+      "rule": "revive",
+      "count": 3
+    },
+    {
+      "file": "internal/services/notification_template_service.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/notification_template_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/offboarding_service.go",
+      "rule": "dupl",
+      "count": 4
+    },
+    {
+      "file": "internal/services/payment_service.go",
+      "rule": "dupl",
+      "count": 1
+    },
+    {
+      "file": "internal/services/payment_service.go",
+      "rule": "errcheck",
+      "count": 5
+    },
+    {
+      "file": "internal/services/payment_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "errcheck",
+      "count": 4
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "errorlint",
+      "count": 2
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "funlen",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "goconst",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "gosec",
+      "count": 2
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "unparam",
+      "count": 2
+    },
+    {
+      "file": "internal/services/pdf_report_service.go",
+      "rule": "wrapcheck",
+      "count": 10
+    },
+    {
+      "file": "internal/services/risk_assessment_service_v2.go",
+      "rule": "goconst",
+      "count": 2
+    },
+    {
+      "file": "internal/services/risk_assessment_service_v2.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/risk_assessment_service_v2.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/services/risk_assessor.go",
+      "rule": "gocritic",
+      "count": 2
+    },
+    {
+      "file": "internal/services/risk_assessor.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/risk_assessor.go",
+      "rule": "revive",
+      "count": 4
+    },
+    {
+      "file": "internal/services/risk_assessor.go",
+      "rule": "unused",
+      "count": 1
+    },
+    {
+      "file": "internal/services/security_control_test.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/security_control_test.go",
+      "rule": "gosimple",
+      "count": 1
+    },
+    {
+      "file": "internal/services/security_control_test.go",
+      "rule": "revive",
+      "count": 14
+    },
+    {
+      "file": "internal/services/sensitive_word_filter_service.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/sensitive_word_filter_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/sensitive_word_filter_service.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "dupl",
+      "count": 3
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "errcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "ineffassign",
+      "count": 1
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "misspell",
+      "count": 1
+    },
+    {
+      "file": "internal/services/trust_account_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/services/types.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "errcheck",
+      "count": 3
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "gci",
+      "count": 1
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "goimports",
+      "count": 1
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "revive",
+      "count": 2
+    },
+    {
+      "file": "internal/services/v2_conflict_detection_service.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/shutdown/shutdown.go",
+      "rule": "containedctx",
+      "count": 1
+    },
+    {
+      "file": "internal/shutdown/shutdown.go",
+      "rule": "contextcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/shutdown/shutdown.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/shutdown/shutdown.go",
+      "rule": "prealloc",
+      "count": 1
+    },
+    {
+      "file": "internal/shutdown/shutdown.go",
+      "rule": "revive",
+      "count": 9
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "gocritic",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "importas",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/middleware.go",
+      "rule": "wrapcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "errcheck",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "prealloc",
+      "count": 1
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "revive",
+      "count": 7
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "staticcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "stylecheck",
+      "count": 2
+    },
+    {
+      "file": "internal/tracing/tracer.go",
+      "rule": "wrapcheck",
+      "count": 6
+    },
+    {
+      "file": "internal/validators/test_validator_simple.go",
+      "rule": "errcheck",
+      "count": 2
+    },
+    {
+      "file": "internal/validators/test_validator_simple.go",
+      "rule": "goheader",
+      "count": 1
+    },
+    {
+      "file": "internal/validators/test_validator_simple.go",
+      "rule": "revive",
+      "count": 1
+    },
+    {
+      "file": "main.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "tests/performance/mechanisms_test.go",
+      "rule": "gocognit",
+      "count": 1
+    },
+    {
+      "file": "tests/performance/storage_test.go",
+      "rule": "gocognit",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "observed_utc": "2026-11-30T07:24:40.529090+00:00",
+  "pr": 63,
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "test_merge": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+  "tree": "e1dc59a0895f69834dfb562f2ed846c00652bfd7",
+  "pr_status": {
+    "autoMergeRequest": null,
+    "isDraft": true,
+    "mergeStateStatus": "UNSTABLE",
+    "mergeable": "MERGEABLE",
+    "reviewDecision": ""
+  },
+  "pr_rollup_counts": {
+    "FAILURE": 1,
+    "SUCCESS": 34,
+    "SKIPPED": 18
+  },
+  "pr_job_counts": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "runs": [
+    {
+      "id": 46368448477,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 46368448370,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 46368448454,
+      "attempt": 1,
+      "conclusion": "failure"
+    },
+    {
+      "id": 46368448390,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 46368448380,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "id": 46368448376,
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ],
+  "protected": false,
+  "classic_protection": {
+    "status": 404,
+    "message": "Branch not protected"
+  },
+  "effective_rules": [],
+  "cli_required_checks": [],
+  "files_vs_main": 384,
+  "commits_vs_main": 166,
+  "scope_ref": "61246f1:docs/np-evidence/release-review/pr63/integration/scope.json",
+  "collision_branch_tip": "a7ded858f83714c32a24e6c903c9bc6bae424a67",
+  "collision_tip_in_head": false,
+  "frozen_paths_by_comparison": {
+    "d6490da..61bcc9f": {
+      "both_present": 125,
+      "identical_tree_entries": 125,
+      "different_tree_entries": 0
+    },
+    "d9c92fb..61bcc9f": {
+      "both_present": 125,
+      "identical_tree_entries": 81,
+      "different_tree_entries": 44
+    }
+  }
+}
