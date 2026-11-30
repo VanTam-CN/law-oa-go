@@ -1,0 +1,1245 @@
+{
+  "refs": {
+    "pr": 61,
+    "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+    "head": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+    "merge": "72145b53e341e1998be58d03357c1e9b0a5f1653",
+    "tree": "d3d2317501bd434db701055057993bcfe4f83dd9",
+    "candidate": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+    "parent_candidate": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+    "hermes": "t_85be7ea8"
+  },
+  "terminal_job_counts": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "artifacts": 0,
+  "pr_merge_ref_caches": 0,
+  "non_green": [
+    {
+      "id": 141581681376,
+      "name": "🔍 Code Quality",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141581681376",
+      "status": "completed",
+      "result": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "result": "success"
+        },
+        {
+          "name": "📥 检出代码",
+          "result": "success"
+        },
+        {
+          "name": "🐹 设置Go环境",
+          "result": "success"
+        },
+        {
+          "name": "📦 缓存Go模块",
+          "result": "skipped"
+        },
+        {
+          "name": "🔍 代码格式检查",
+          "result": "success"
+        },
+        {
+          "name": "📋 静态分析",
+          "result": "failure"
+        },
+        {
+          "name": "🔒 安全扫描",
+          "result": "skipped"
+        },
+        {
+          "name": "📊 测试覆盖率",
+          "result": "skipped"
+        },
+        {
+          "name": "🧪 运行测试",
+          "result": "skipped"
+        },
+        {
+          "name": "📈 上传覆盖率报告",
+          "result": "skipped"
+        },
+        {
+          "name": "Post 🐹 设置Go环境",
+          "result": "skipped"
+        },
+        {
+          "name": "Post 📥 检出代码",
+          "result": "success"
+        },
+        {
+          "name": "Complete job",
+          "result": "success"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "workflow": "安全测试工作流",
+      "run_id": 46337675274,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675274",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141581680899,
+          "name": "依赖安全扫描",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675274/job/141581680899",
+          "result": "success"
+        },
+        {
+          "id": 141581681158,
+          "name": "安全组件冒烟测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675274/job/141581681158",
+          "result": "success"
+        },
+        {
+          "id": 141581682946,
+          "name": "扩展安全测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675274/job/141581682946",
+          "result": "skipped"
+        },
+        {
+          "id": 141582270355,
+          "name": "生成安全测试报告",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675274/job/141582270355",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "run_id": 46337675215,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215",
+      "conclusion": "failure",
+      "jobs": [
+        {
+          "id": 141581681376,
+          "name": "🔍 Code Quality",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141581681376",
+          "result": "failure"
+        },
+        {
+          "id": 141582679274,
+          "name": "🏗️ Multi-Arch Build",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141582679274",
+          "result": "skipped"
+        },
+        {
+          "id": 141582679781,
+          "name": "🎨 Frontend Build",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141582679781",
+          "result": "skipped"
+        },
+        {
+          "id": 141582679831,
+          "name": "🚀 Deploy to Staging",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141582679831",
+          "result": "skipped"
+        },
+        {
+          "id": 141582680136,
+          "name": "🚀 Deploy to Production",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141582680136",
+          "result": "skipped"
+        },
+        {
+          "id": 141582680460,
+          "name": "📢 Notification & Report",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675215/job/141582680460",
+          "result": "skipped"
+        }
+      ]
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "run_id": 46337675262,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141581680901,
+          "name": "🐹 Go Tests",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581680901",
+          "result": "success"
+        },
+        {
+          "id": 141581681234,
+          "name": "🎨 Frontend Tests",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681234",
+          "result": "success"
+        },
+        {
+          "id": 141581681298,
+          "name": "np-i11 (full)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681298",
+          "result": "success"
+        },
+        {
+          "id": 141581682307,
+          "name": "np-m2-early",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581682307",
+          "result": "skipped"
+        },
+        {
+          "id": 141583607252,
+          "name": "🎭 E2E Tests",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141583607252",
+          "result": "success"
+        },
+        {
+          "id": 141583608588,
+          "name": "📊 Coverage Check",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141583608588",
+          "result": "skipped"
+        },
+        {
+          "id": 141585968815,
+          "name": "📋 Test Summary",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141585968815",
+          "result": "success"
+        }
+      ]
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "run_id": 46337675275,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141581680787,
+          "name": "集成静态分析",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141581680787",
+          "result": "success"
+        },
+        {
+          "id": 141584113269,
+          "name": "运行测试 (integration)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141584113269",
+          "result": "success"
+        },
+        {
+          "id": 141584113295,
+          "name": "运行测试 (unit)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141584113295",
+          "result": "success"
+        },
+        {
+          "id": 141584113301,
+          "name": "基准测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141584113301",
+          "result": "success"
+        },
+        {
+          "id": 141584113352,
+          "name": "Fuzzing测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141584113352",
+          "result": "success"
+        },
+        {
+          "id": 141585283629,
+          "name": "构建Docker镜像",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141585283629",
+          "result": "skipped"
+        },
+        {
+          "id": 141585283837,
+          "name": "PGO优化构建",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141585283837",
+          "result": "skipped"
+        },
+        {
+          "id": 141585284852,
+          "name": "部署到测试环境",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141585284852",
+          "result": "skipped"
+        },
+        {
+          "id": 141587250480,
+          "name": "部署到生产环境",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141587250480",
+          "result": "skipped"
+        },
+        {
+          "id": 141587572736,
+          "name": "生成测试报告",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675275/job/141587572736",
+          "result": "skipped"
+        }
+      ]
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "run_id": 46337675364,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141581680992,
+          "name": "PGO local profiles and builds",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581680992",
+          "result": "success"
+        },
+        {
+          "id": 141581681223,
+          "name": "检查PGO支持",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581681223",
+          "result": "success"
+        },
+        {
+          "id": 141581798591,
+          "name": "生成工作负载数据",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581798591",
+          "result": "skipped"
+        },
+        {
+          "id": 141581798688,
+          "name": "收集性能数据",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581798688",
+          "result": "skipped"
+        },
+        {
+          "id": 141581799038,
+          "name": "PGO优化构建",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581799038",
+          "result": "skipped"
+        },
+        {
+          "id": 141581799196,
+          "name": "性能基准测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581799196",
+          "result": "skipped"
+        },
+        {
+          "id": 141581799355,
+          "name": "生成PGO构建报告",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675364/job/141581799355",
+          "result": "skipped"
+        }
+      ]
+    },
+    {
+      "workflow": "Fuzzing测试工作流",
+      "run_id": 46337675309,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 141585095457,
+          "name": "完整Fuzzing测试",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585095457",
+          "result": "success"
+        },
+        {
+          "id": 141585096767,
+          "name": "参数校验",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585096767",
+          "result": "success"
+        },
+        {
+          "id": 141585097378,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585097378",
+          "result": "success"
+        },
+        {
+          "id": 141585097728,
+          "name": "安全组件Fuzzing (jwt-validation)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585097728",
+          "result": "success"
+        },
+        {
+          "id": 141585097781,
+          "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585097781",
+          "result": "success"
+        },
+        {
+          "id": 141585127447,
+          "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585127447",
+          "result": "success"
+        },
+        {
+          "id": 141585129200,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585129200",
+          "result": "success"
+        },
+        {
+          "id": 141585132372,
+          "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585132372",
+          "result": "success"
+        },
+        {
+          "id": 141585132975,
+          "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585132975",
+          "result": "success"
+        },
+        {
+          "id": 141585133002,
+          "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585133002",
+          "result": "success"
+        },
+        {
+          "id": 141585133629,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585133629",
+          "result": "success"
+        },
+        {
+          "id": 141585140831,
+          "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585140831",
+          "result": "success"
+        },
+        {
+          "id": 141585143716,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585143716",
+          "result": "success"
+        },
+        {
+          "id": 141585144943,
+          "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585144943",
+          "result": "success"
+        },
+        {
+          "id": 141585146304,
+          "name": "检查Fuzzing支持",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585146304",
+          "result": "success"
+        },
+        {
+          "id": 141585146794,
+          "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585146794",
+          "result": "success"
+        },
+        {
+          "id": 141585148933,
+          "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585148933",
+          "result": "success"
+        },
+        {
+          "id": 141585149020,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141585149020",
+          "result": "success"
+        },
+        {
+          "id": 141590807454,
+          "name": "Fuzzing测试汇总报告",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141590807454",
+          "result": "success"
+        }
+      ]
+    }
+  ],
+  "gates": {
+    "e2e": {
+      "job": 141583607252,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141583607252",
+      "run": 46337675262,
+      "attempt": 1,
+      "event": "pull_request",
+      "state": "success",
+      "step_results": {
+        "Set up job": "success",
+        "Initialize containers": "success",
+        "📥 检出代码": "success",
+        "📦 设置Node.js环境": "success",
+        "🐹 设置Go环境": "success",
+        "📥 安装前端依赖": "success",
+        "🎭 安装Playwright浏览器": "success",
+        "🏗️ 构建前端": "success",
+        "🚀 启动后端服务": "success",
+        "🚀 启动前端服务": "success",
+        "🧪 运行E2E测试": "success",
+        "📊 上传Playwright报告": "skipped",
+        "📸 上传测试截图": "skipped",
+        "Post 🐹 设置Go环境": "success",
+        "Post 📦 设置Node.js环境": "success",
+        "Post 📥 检出代码": "success",
+        "Stop containers": "success",
+        "Complete job": "success"
+      },
+      "log_sha256": "1059b988a543312aa753fc5ea33dd3f9daee1cbe91b3fa77c5237b8984710b91",
+      "checked_out": "72145b53e341e1998be58d03357c1e9b0a5f1653",
+      "passed": 115,
+      "skipped": 0,
+      "failed": 0,
+      "retries": 0,
+      "project": "chromium",
+      "backend_ready": true,
+      "preview_http": 200,
+      "cases": [
+        {
+          "ordinal": 2,
+          "spec": "approval-layout.spec.ts",
+          "title": "在 1366px 下操作列按钮可见或可滚动访问"
+        },
+        {
+          "ordinal": 1,
+          "spec": "approval-permission-consistency.spec.ts",
+          "title": "独立冲突核查人可以进入审批中心处理被分配事项"
+        },
+        {
+          "ordinal": 3,
+          "spec": "approval-layout.spec.ts",
+          "title": "在 1200px 下操作列按钮可见或可滚动访问"
+        },
+        {
+          "ordinal": 4,
+          "spec": "approval-permission-consistency.spec.ts",
+          "title": "非当前审批人的律师应看到只读提示，无决策按钮"
+        },
+        {
+          "ordinal": 5,
+          "spec": "approval-layout.spec.ts",
+          "title": "审批详情不应出现含糊的更多操作按钮"
+        },
+        {
+          "ordinal": 6,
+          "spec": "approval.spec.ts",
+          "title": "应该显示审批队列"
+        },
+        {
+          "ordinal": 7,
+          "spec": "approval-layout.spec.ts",
+          "title": "1280px 下申请信息长文本保持可横向阅读"
+        },
+        {
+          "ordinal": 8,
+          "spec": "approval.spec.ts",
+          "title": "审批分类按钮应该可见"
+        },
+        {
+          "ordinal": 9,
+          "spec": "auth.spec.ts",
+          "title": "应该显示当前登录页面"
+        },
+        {
+          "ordinal": 10,
+          "spec": "approval.spec.ts",
+          "title": "应该能进入审批详情"
+        },
+        {
+          "ordinal": 11,
+          "spec": "auth.spec.ts",
+          "title": "登录失败应该显示错误信息"
+        },
+        {
+          "ordinal": 12,
+          "spec": "approval.spec.ts",
+          "title": "律师不是当前审批人时不应该显示审批决策按钮"
+        },
+        {
+          "ordinal": 13,
+          "spec": "auth.spec.ts",
+          "title": "密码显隐控件应支持键盘操作并同步状态"
+        },
+        {
+          "ordinal": 14,
+          "spec": "approval.spec.ts",
+          "title": "当前审批人同意审批后应该显示成案状态"
+        },
+        {
+          "ordinal": 15,
+          "spec": "auth.spec.ts",
+          "title": "律师账号登录后应该进入工作台"
+        },
+        {
+          "ordinal": 16,
+          "spec": "approval.spec.ts",
+          "title": "拒绝审批必须填写依据并二次确认，首次点击不得直接提交"
+        },
+        {
+          "ordinal": 17,
+          "spec": "auth.spec.ts",
+          "title": "账号登录应该发送保留大小写的 account 字段并返回 username"
+        },
+        {
+          "ordinal": 18,
+          "spec": "approval.spec.ts",
+          "title": "检测编号与旧快照不一致时应该显示权威结果并阻止审批"
+        },
+        {
+          "ordinal": 19,
+          "spec": "auth.spec.ts",
+          "title": "邮箱登录应该发送小写化 account 字段"
+        },
+        {
+          "ordinal": 20,
+          "spec": "approval.spec.ts",
+          "title": "终态审批应显示实际核查人和不可删除的处理依据"
+        },
+        {
+          "ordinal": 21,
+          "spec": "auth.spec.ts",
+          "title": "登出后应该返回登录页"
+        },
+        {
+          "ordinal": 22,
+          "spec": "case-create-full-workflow.spec.ts",
+          "title": "冲突检查后应留在 /case/create 并可进入团队与费用"
+        },
+        {
+          "ordinal": 23,
+          "spec": "auth.spec.ts",
+          "title": "未登录访问受保护页面应该重定向到登录页"
+        },
+        {
+          "ordinal": 24,
+          "spec": "case-create-full-workflow.spec.ts",
+          "title": "必填项缺失时运行冲突检查不得创建草稿"
+        },
+        {
+          "ordinal": 25,
+          "spec": "auth.spec.ts",
+          "title": "刷新后应该保持登录状态"
+        },
+        {
+          "ordinal": 26,
+          "spec": "cases.spec.ts",
+          "title": "应该显示案件管理页和数据库案件清单"
+        },
+        {
+          "ordinal": 27,
+          "spec": "auth.spec.ts",
+          "title": "空账号应该显示验证错误"
+        },
+        {
+          "ordinal": 28,
+          "spec": "cases.spec.ts",
+          "title": "应该能搜索案件"
+        },
+        {
+          "ordinal": 29,
+          "spec": "auth.spec.ts",
+          "title": "空密码应该显示验证错误"
+        },
+        {
+          "ordinal": 30,
+          "spec": "cases.spec.ts",
+          "title": "应该能按状态筛选案件"
+        },
+        {
+          "ordinal": 31,
+          "spec": "auth.spec.ts",
+          "title": "管理员应该能访问用户管理页"
+        },
+        {
+          "ordinal": 32,
+          "spec": "cases.spec.ts",
+          "title": "点击新建案件应该进入立案工作台"
+        },
+        {
+          "ordinal": 33,
+          "spec": "auth.spec.ts",
+          "title": "普通律师不应该能访问用户管理页"
+        },
+        {
+          "ordinal": 34,
+          "spec": "cases.spec.ts",
+          "title": "应该能从列表进入案件详情"
+        },
+        {
+          "ordinal": 35,
+          "spec": "auth.spec.ts",
+          "title": "帮助中心入口应该显示帮助反馈"
+        },
+        {
+          "ordinal": 36,
+          "spec": "cases.spec.ts",
+          "title": "在办案件可以提报全新对方并进入核查岗确认状态"
+        },
+        {
+          "ordinal": 37,
+          "spec": "auth.spec.ts",
+          "title": "通知为空时不应该展示全部已读动作"
+        },
+        {
+          "ordinal": 39,
+          "spec": "auth.spec.ts",
+          "title": "用户菜单应支持键盘打开、焦点管理和关闭"
+        },
+        {
+          "ordinal": 38,
+          "spec": "cases.spec.ts",
+          "title": "待处理案件详情应提供本案冲突复核下一步"
+        },
+        {
+          "ordinal": 41,
+          "spec": "cases.spec.ts",
+          "title": "应该显示五步立案流程"
+        },
+        {
+          "ordinal": 40,
+          "spec": "auth.spec.ts",
+          "title": "用户菜单应支持仅键盘完成退出登录"
+        },
+        {
+          "ordinal": 42,
+          "spec": "cases.spec.ts",
+          "title": "初始新建页不应该预填样例案件数据"
+        },
+        {
+          "ordinal": 43,
+          "spec": "auth.spec.ts",
+          "title": "通知中心应支持键盘打开、关闭和焦点返回"
+        },
+        {
+          "ordinal": 44,
+          "spec": "cases.spec.ts",
+          "title": "首次新建应显示最小必填路径并隐藏工程诊断"
+        },
+        {
+          "ordinal": 45,
+          "spec": "client-profile-actions.spec.ts",
+          "title": "编辑主联系人应保存到客户主档案"
+        },
+        {
+          "ordinal": 47,
+          "spec": "client-profile-actions.spec.ts",
+          "title": "上传附件应调用上传闭环并显示成功反馈"
+        },
+        {
+          "ordinal": 46,
+          "spec": "cases.spec.ts",
+          "title": "应该能暂存接案草稿"
+        },
+        {
+          "ordinal": 48,
+          "spec": "client-profile-actions.spec.ts",
+          "title": "导出客户档案应触发下载或反馈"
+        },
+        {
+          "ordinal": 50,
+          "spec": "clients.spec.ts",
+          "title": "新增客户入口应该打开新增客户表单"
+        },
+        {
+          "ordinal": 49,
+          "spec": "cases.spec.ts",
+          "title": "重复保存应更新同一接案且刷新后可恢复完整草稿"
+        },
+        {
+          "ordinal": 51,
+          "spec": "clients.spec.ts",
+          "title": "企业客户身份应按统一社会信用代码提交"
+        },
+        {
+          "ordinal": 52,
+          "spec": "cases.spec.ts",
+          "title": "摘要修改后直接审批：none"
+        },
+        {
+          "ordinal": 53,
+          "spec": "clients.spec.ts",
+          "title": "编辑主联系人应写入独立联系人接口且不污染客户主档案"
+        },
+        {
+          "ordinal": 55,
+          "spec": "conflict-actions.spec.ts",
+          "title": "核查岗可以从冲突清单处理新主体登记"
+        },
+        {
+          "ordinal": 54,
+          "spec": "cases.spec.ts",
+          "title": "摘要修改后直接审批：save"
+        },
+        {
+          "ordinal": 56,
+          "spec": "conflict-actions.spec.ts",
+          "title": "WAIVED 只允许按批准条件继续，不出现审批或再次豁免"
+        },
+        {
+          "ordinal": 58,
+          "spec": "conflict-actions.spec.ts",
+          "title": "CLEAR/LOW/零命中明确可提交立案审批且无冲突处置入口"
+        },
+        {
+          "ordinal": 57,
+          "spec": "cases.spec.ts",
+          "title": "摘要修改后直接审批：result"
+        },
+        {
+          "ordinal": 59,
+          "spec": "conflict-actions.spec.ts",
+          "title": "人工 confirmed_conflict 终态不重复发起复核且只保留一个豁免入口"
+        },
+        {
+          "ordinal": 61,
+          "spec": "conflict-actions.spec.ts",
+          "title": "STALE 隐藏旧严重处置，只显示结果过期"
+        },
+        {
+          "ordinal": 60,
+          "spec": "cases.spec.ts",
+          "title": "摘要修改后直接审批：review"
+        },
+        {
+          "ordinal": 62,
+          "spec": "conflict-actions.spec.ts",
+          "title": "完整 evidence 回填风险汇总且区分冲突类型与匹配方式"
+        },
+        {
+          "ordinal": 63,
+          "spec": "cases.spec.ts",
+          "title": "摘要修改后直接审批：waiver"
+        },
+        {
+          "ordinal": 64,
+          "spec": "conflict-actions.spec.ts",
+          "title": "范围受限记录明确归入待人工复核，不显示为可忽略提示"
+        },
+        {
+          "ordinal": 65,
+          "spec": "cases.spec.ts",
+          "title": "创建重放保留本地输入，重开前不能用服务端新版本继续写"
+        },
+        {
+          "ordinal": 66,
+          "spec": "conflict-actions.spec.ts",
+          "title": "普通律师可为机器自动 BLOCKED 发起首次复核并进入后端复用的审批"
+        },
+        {
+          "ordinal": 68,
+          "spec": "conflict-actions.spec.ts",
+          "title": "首次创建冲突审批显示新建提示并保持审批导航"
+        },
+        {
+          "ordinal": 67,
+          "spec": "cases.spec.ts",
+          "title": "缺少版本的旧本机草稿保留输入并阻止原生 PUT"
+        },
+        {
+          "ordinal": 69,
+          "spec": "conflict-actions.spec.ts",
+          "title": "打印检测报告包含归档字段并转义动态文本"
+        },
+        {
+          "ordinal": 71,
+          "spec": "conflict-actions.spec.ts",
+          "title": "打印窗口被浏览器拦截时显示明确反馈"
+        },
+        {
+          "ordinal": 70,
+          "spec": "cases.spec.ts",
+          "title": "重复保存后服务端草稿恢复不应回传身份号或覆盖主体与材料"
+        },
+        {
+          "ordinal": 73,
+          "spec": "cases.spec.ts",
+          "title": "必填控件应具备可访问名称并可由标签定位"
+        },
+        {
+          "ordinal": 72,
+          "spec": "conflict-actions.spec.ts",
+          "title": "CLEAR/LOW/零命中在清单和打印报告中不把客户显示为命中主体"
+        },
+        {
+          "ordinal": 75,
+          "spec": "conflict-actions.spec.ts",
+          "title": "具有复核权限的角色对机器 BLOCKED 显示页面内人工复核区"
+        },
+        {
+          "ordinal": 74,
+          "spec": "cases.spec.ts",
+          "title": "应该能运行利益冲突检查并进入团队与费用"
+        },
+        {
+          "ordinal": 76,
+          "spec": "conflict-actions.spec.ts",
+          "title": "当前核查人从冲突详情直接进入已分配审批，不重复创建审批"
+        },
+        {
+          "ordinal": 77,
+          "spec": "cases.spec.ts",
+          "title": "文档材料归档入口不应该中断当前立案流程"
+        },
+        {
+          "ordinal": 78,
+          "spec": "conflict-actions.spec.ts",
+          "title": "技术管理员不能代替专业冲突复核人查看冲突详情"
+        },
+        {
+          "ordinal": 80,
+          "spec": "conflict-actions.spec.ts",
+          "title": "直接访问不可见冲突任务时应给出不泄密提示"
+        },
+        {
+          "ordinal": 79,
+          "spec": "cases.spec.ts",
+          "title": "提交审批后应该进入审批详情页"
+        },
+        {
+          "ordinal": 82,
+          "spec": "dashboard-actions.spec.ts",
+          "title": "查看全部冲突任务应跳转到冲突页"
+        },
+        {
+          "ordinal": 81,
+          "spec": "conflict-actions.spec.ts",
+          "title": "BLOCKED 检测完成后提交按钮预先禁用并显示原因"
+        },
+        {
+          "ordinal": 83,
+          "spec": "dashboard-actions.spec.ts",
+          "title": "查看全部待办应跳转到收件箱"
+        },
+        {
+          "ordinal": 84,
+          "spec": "conflict-actions.spec.ts",
+          "title": "STALE 在步骤区和底栏统一过期，并可保存最新输入重新检测"
+        },
+        {
+          "ordinal": 85,
+          "spec": "dashboard-actions.spec.ts",
+          "title": "律师工作台不得请求或展示财务指标"
+        },
+        {
+          "ordinal": 86,
+          "spec": "conflict-actions.spec.ts",
+          "title": "优先展示新快照顶层客户、对方和主要来源证据"
+        },
+        {
+          "ordinal": 87,
+          "spec": "dashboard-actions.spec.ts",
+          "title": "全局搜索应展示可进入的业务结果"
+        },
+        {
+          "ordinal": 88,
+          "spec": "dashboard.spec.ts",
+          "title": "快捷入口新建立案应支持键盘直达立案工作台"
+        },
+        {
+          "ordinal": 89,
+          "spec": "finance.spec.ts",
+          "title": "财务角色访问财务管理时应该看到 MVP 不可用说明"
+        },
+        {
+          "ordinal": 91,
+          "spec": "finance.spec.ts",
+          "title": "律师访问财务管理时应该看到无权访问"
+        },
+        {
+          "ordinal": 90,
+          "spec": "dashboard.spec.ts",
+          "title": "全局搜索应该展示结果反馈"
+        },
+        {
+          "ordinal": 92,
+          "spec": "finance.spec.ts",
+          "title": "不可用页可以返回工作台"
+        },
+        {
+          "ordinal": 93,
+          "spec": "layout.spec.ts",
+          "title": "冲突检测页面不应该撑破视口"
+        },
+        {
+          "ordinal": 95,
+          "spec": "layout.spec.ts",
+          "title": "窄屏下侧栏自动折叠且冲突清单仍保留可用宽度"
+        },
+        {
+          "ordinal": 94,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R3 historical alias remains visible for lawyer review"
+        },
+        {
+          "ordinal": 96,
+          "spec": "layout.spec.ts",
+          "title": "客户主档案页面不应该撑破视口"
+        },
+        {
+          "ordinal": 97,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R3 same-revision local recovery retains the related party"
+        },
+        {
+          "ordinal": 98,
+          "spec": "layout.spec.ts",
+          "title": "平板与小窗口下侧栏偏移和正文宽度保持一致"
+        },
+        {
+          "ordinal": 99,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R4 empty historical alias key falls through to the next legacy key"
+        },
+        {
+          "ordinal": 101,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R4 serialized empty historical array falls through to the next legacy key"
+        },
+        {
+          "ordinal": 102,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R4 explicit empty column wins over historical aliases"
+        },
+        {
+          "ordinal": 100,
+          "spec": "m1-repair.spec.ts",
+          "title": "本机草稿恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 103,
+          "spec": "m1-r3-restore.spec.ts",
+          "title": "M1 R5 separator-only historical field falls through to the next alias"
+        },
+        {
+          "ordinal": 104,
+          "spec": "m1-repair.spec.ts",
+          "title": "服务端20行投影恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 105,
+          "spec": "m1-save-order.spec.ts",
+          "title": "切换草稿后忽略旧对象迟到的 save 回执"
+        },
+        {
+          "ordinal": 106,
+          "spec": "m1-repair.spec.ts",
+          "title": "本机别名恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 107,
+          "spec": "m1-save-order.spec.ts",
+          "title": "切换草稿后忽略旧对象迟到的 facts-confirmation 回执"
+        },
+        {
+          "ordinal": 108,
+          "spec": "m1-repair.spec.ts",
+          "title": "投影外对方恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 109,
+          "spec": "m1-save-order.spec.ts",
+          "title": "切换草稿后忽略旧对象迟到的 conflict-check 回执"
+        },
+        {
+          "ordinal": 110,
+          "spec": "m1-repair.spec.ts",
+          "title": "检测后保存恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 111,
+          "spec": "profile.spec.ts",
+          "title": "修改密码空表单应该显示字段级校验"
+        },
+        {
+          "ordinal": 112,
+          "spec": "m1-repair.spec.ts",
+          "title": "投影对方有歧义恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 113,
+          "spec": "m1-repair.spec.ts",
+          "title": "本机版本已过期恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 114,
+          "spec": "m1-repair.spec.ts",
+          "title": "本机未保存的对方名称恢复后以原生 PUT 更新指定对方并确认检测"
+        },
+        {
+          "ordinal": 115,
+          "spec": "m1-repair.spec.ts",
+          "title": "检测回执晚于新保存恢复后以原生 PUT 更新指定对方并确认检测"
+        }
+      ]
+    },
+    "i11": {
+      "job": 141581681298,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681298",
+      "run": 46337675262,
+      "attempt": 1,
+      "event": "pull_request",
+      "state": "success",
+      "step_results": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Verify checkout and probe input": "success",
+        "Run actions/setup-go@v5": "success",
+        "Run actions/setup-node@v4": "success",
+        "Install locked dependencies and verify runner tools": "success",
+        "Run isolated PostgreSQL gate": "success",
+        "Run registered fuzz gate with controlled input": "skipped",
+        "Post Run actions/setup-node@v4": "success",
+        "Post Run actions/setup-go@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "log_sha256": "0156f27a304eeaa6a862596187923c4dd432e0055fe2645ec48382032d7afcd8",
+      "checked_out": "72145b53e341e1998be58d03357c1e9b0a5f1653",
+      "stages": [
+        {
+          "phase": "fuzz-normal",
+          "start": "2026-11-30T01:56:59Z",
+          "end": "2026-11-30T01:57:00Z",
+          "exit": 0
+        },
+        {
+          "phase": "build",
+          "start": "2026-11-30T01:57:00Z",
+          "end": "2026-11-30T01:57:16Z",
+          "exit": 0
+        },
+        {
+          "phase": "redis",
+          "start": "2026-11-30T01:57:18Z",
+          "end": "2026-11-30T01:58:37Z",
+          "exit": 0
+        },
+        {
+          "phase": "go",
+          "start": "2026-11-30T01:58:37Z",
+          "end": "2026-11-30T01:58:56Z",
+          "exit": 0
+        },
+        {
+          "phase": "tagged",
+          "start": "2026-11-30T01:58:56Z",
+          "end": "2026-11-30T01:59:00Z",
+          "exit": 0
+        },
+        {
+          "phase": "typecheck",
+          "start": "2026-11-30T01:59:00Z",
+          "end": "2026-11-30T01:59:05Z",
+          "exit": 0
+        },
+        {
+          "phase": "jest",
+          "start": "2026-11-30T01:59:05Z",
+          "end": "2026-11-30T01:59:16Z",
+          "exit": 0
+        },
+        {
+          "phase": "frontend-build",
+          "start": "2026-11-30T01:59:16Z",
+          "end": "2026-11-30T01:59:26Z",
+          "exit": 0
+        },
+        {
+          "phase": "route-b",
+          "start": "2026-11-30T01:59:26Z",
+          "end": "2026-11-30T02:00:15Z",
+          "exit": 0
+        },
+        {
+          "phase": "selection",
+          "start": "2026-11-30T02:00:15Z",
+          "end": "2026-11-30T02:00:28Z",
+          "exit": 0
+        },
+        {
+          "phase": "storage",
+          "start": "2026-11-30T02:00:28Z",
+          "end": "2026-11-30T02:00:46Z",
+          "exit": 0
+        },
+        {
+          "phase": "navigation",
+          "start": "2026-11-30T02:00:46Z",
+          "end": "2026-11-30T02:01:05Z",
+          "exit": 0
+        },
+        {
+          "phase": "editing",
+          "start": "2026-11-30T02:01:05Z",
+          "end": "2026-11-30T02:01:26Z",
+          "exit": 0
+        },
+        {
+          "phase": "tabs",
+          "start": "2026-11-30T02:01:26Z",
+          "end": "2026-11-30T02:01:44Z",
+          "exit": 0
+        },
+        {
+          "phase": "legacy",
+          "start": "2026-11-30T02:01:44Z",
+          "end": "2026-11-30T02:02:03Z",
+          "exit": 0
+        },
+        {
+          "phase": "prod",
+          "start": "2026-11-30T02:02:03Z",
+          "end": "2026-11-30T02:02:10Z",
+          "exit": 0
+        },
+        {
+          "phase": "native",
+          "start": "2026-11-30T02:02:10Z",
+          "end": "2026-11-30T02:02:34Z",
+          "exit": 0
+        }
+      ],
+      "browser_groups": {
+        "route-b": 4,
+        "selection": 2,
+        "storage": 5,
+        "navigation": 5,
+        "editing": 3,
+        "tabs": 1,
+        "legacy": 2,
+        "prod": 2,
+        "native": 10
+      },
+      "named_tests": {
+        "go": 32,
+        "tagged": 11,
+        "jest": 124
+      },
+      "route_b_expected_and_passed": [
+        "真实服务：多轮核对，仅应用摘要，原生保存后新会话从原菜单重开来源",
+        "真实服务：A来源保存后，B旧版纯手工摘要不得覆盖并保留输入",
+        "真实上游断线：提交后断开TCP，重登按原键回查且重开来源",
+        "生成期间保留未发送输入；人工摘要不被候选静默覆盖"
+      ],
+      "pg": {
+        "protected_sha256": "752251167ad0bdfd9b1341058a62f8e3197d7491ba3665ec331d329277254c9a",
+        "sources_before": 0,
+        "sources_after": 3,
+        "receipts_before": 0,
+        "receipts_after": 4,
+        "linked": 3,
+        "manual": 1,
+        "scope": "target protected fields, control intake and associated party/material/client rows"
+      },
+      "full_pass": true
+    }
+  },
+  "lint": {
+    "rule_source": "native code quality log, repository default diagnostics folding",
+    "job": "141581681376",
+    "log_sha256": "0bafe2294435b0c013d0592f9f8ff058bbd873f88afd88f4de8513891ff694c9",
+    "pr60_count": 4064,
+    "current_count": 4117,
+    "target_gci_goimports_diagnostics": [],
+    "complexity_diagnostic_counts_by_rule": {
+      "gocognit": 119,
+      "gocyclo": 36,
+      "funlen": 24,
+      "maintidx": 1,
+      "nestif": 42
+    },
+    "complexity_visible_added": 0,
+    "complexity_visible_removed": 0,
+    "folding_note": "Counts compare emitted diagnostics; a change in the diagnostic selected for a line does not imply a change in Go control flow."
+  }
+}

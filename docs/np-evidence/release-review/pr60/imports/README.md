@@ -30,3 +30,13 @@ GitHub 测试合并提交 72145b53，父提交为 main d9c92fbd 与候选 7885c5
 原生 Code Quality 仍红。20 文件的两项导入告警均清零，两次原生输出中的复杂度记录按文件、规则和诊断内容比较相同。全库可见诊断行数 4064→4117。此统计与单独启用 gci 时目标之外新增告警的文件数采用不同口径。[静态核对](native-lint.json)
 
 独审发现首次归档的目标外清单漏记了两个路径的 test/ 目录。我改为在两个冻结工作树全量重跑 gci，将每条诊断的完整相对路径与 Git 跟踪清单逐项比对。已更正为 test/swagger_test.go 和 test/testutils.go，其余 123 个新增项和 25 个消失项匹配，数量结论相同。[首次记录](https://github.com/VanTam-CN/law-oa-go/blob/12a864be889a9b8ed8efd07328b9dafc46857634/docs/np-evidence/release-review/pr60/imports/scope.json) · [勘误后的清单](scope.json)
+
+## 完整检查终态
+
+最终 53 个作业中 34 成功、18 按条件跳过、1 个静态失败、0 取消。六个 PR 工作流的产物数与 PR 合并引用的缓存数均为 0，步骤记录未见成功执行上传或通知。PGO 合成剖析及普通、优化双构建成功。[全量核对](verification.json)
+
+综合 fuzz 首轮脚本退出 1，汇总随之失败；可访问输出缺少具体失败目标。对同一 head 仅重跑失败作业后，综合作业与汇总成功，日志有 15 个具名目标的成功回执。首次失败原因仍未定位。[首轮](fuzz-attempt-1.json) · [同提交复跑](fuzz-attempt-2.json)
+
+## 独审与放行
+
+6.2 Astra 独立重跑格式化与 lint，复核 Git 和 GitHub 原生日志。三个增量提交通过本轮验收；路径勘误已复核。222 条原生可见复杂度诊断与 #60 逐条一致，静态红灯继续保留。PR 保持 Draft，合并、部署、小范围真实试用均 HOLD。[独立复审](astra.md)
