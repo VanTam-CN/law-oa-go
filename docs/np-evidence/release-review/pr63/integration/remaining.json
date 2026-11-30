@@ -1,0 +1,672 @@
+{
+  "same_location_and_rule": false,
+  "same_line_and_rule": true,
+  "total_check_jobs": 53,
+  "counts": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "non_green": [
+    {
+      "id": 141679496622,
+      "run": 46368448454,
+      "name": "🔍 Code Quality",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141679496622",
+      "result": "failure",
+      "stopped": [
+        {
+          "name": "📋 静态分析",
+          "result": "failure"
+        }
+      ],
+      "log_sha256": "539da9cb057986edcb550b48fe0be6db07ecbd91ade2c5fe05ad1b9ce5c26202",
+      "cancellation_note": []
+    }
+  ],
+  "skipped": [
+    {
+      "workflow": "安全测试工作流",
+      "job": "扩展安全测试",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448477/job/141679498013"
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "np-m2-early",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448370/job/141679497837"
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "📊 Coverage Check",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448370/job/141681643169"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🏗️ Multi-Arch Build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141681190617"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Staging",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141681190674"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🎨 Frontend Build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141681191015"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "📢 Notification & Report",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141681192252"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Production",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454/job/141681193669"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "构建Docker镜像",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141683204224"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "PGO优化构建",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141683204366"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到测试环境",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141683204565"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到生产环境",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141685593357"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "生成测试报告",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141685593791"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成工作负载数据",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380/job/141679628349"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "PGO优化构建",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380/job/141679629022"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "收集性能数据",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380/job/141679629262"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "性能基准测试",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380/job/141679630375"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成PGO构建报告",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380/job/141679631779"
+    }
+  ],
+  "current_lint_job": {
+    "raw_sha256": "539da9cb057986edcb550b48fe0be6db07ecbd91ade2c5fe05ad1b9ce5c26202",
+    "job": "141679496622",
+    "diagnostic_lines": 4117,
+    "counts_by_rule": {
+      "dupl": 87,
+      "errcheck": 502,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocyclo": 36,
+      "gosec": 39,
+      "promlinter": 13,
+      "revive": 1202,
+      "unconvert": 3,
+      "unused": 79,
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocritic": 48,
+      "goheader": 309,
+      "goimports": 129,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unparam": 12,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    }
+  },
+  "prior_lint_job": {
+    "raw_sha256": "88b65a879ed37910e5c29ce2556162f0aa829492e8955d0cc4eda85ed92038b4",
+    "job": "141654873870",
+    "diagnostic_lines": 4117,
+    "counts_by_rule": {
+      "dupl": 87,
+      "errcheck": 502,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocyclo": 36,
+      "gosec": 39,
+      "promlinter": 13,
+      "revive": 1202,
+      "unconvert": 3,
+      "unused": 79,
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocritic": 48,
+      "goheader": 309,
+      "goimports": 129,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unparam": 12,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    }
+  },
+  "new_visible_diagnostics": [
+    {
+      "file": "internal/services/approval_conflict_integration_service.go",
+      "line": 684,
+      "col": 22,
+      "rule": "goconst",
+      "message": "string `false_positive` has 10 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/authorization_service.go",
+      "line": 72,
+      "col": 54,
+      "rule": "goconst",
+      "message": "string `compliance` has 5 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 257,
+      "col": 35,
+      "rule": "goconst",
+      "message": "string `clients` has 4 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_handler_simple.go",
+      "line": 366,
+      "col": 17,
+      "rule": "goconst",
+      "message": "string `PERSON` has 6 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 248,
+      "col": 46,
+      "rule": "goconst",
+      "message": "string `risk_audit_events` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/auth_handler.go",
+      "line": 359,
+      "col": 41,
+      "rule": "goconst",
+      "message": "string `super_admin` has 5 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 320,
+      "col": 34,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_delegation.go",
+      "line": 33,
+      "col": 43,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 83,
+      "col": 40,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 325,
+      "col": 38,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 124,
+      "col": 41,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 330,
+      "col": 35,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 178,
+      "col": 39,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 335,
+      "col": 34,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 227,
+      "col": 43,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 340,
+      "col": 36,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 274,
+      "col": 45,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 345,
+      "col": 40,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 350,
+      "col": 37,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 355,
+      "col": 30,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 360,
+      "col": 42,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/inbox_repository.go",
+      "line": 203,
+      "col": 46,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/integration_repository.go",
+      "line": 247,
+      "col": 89,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'message' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "line": 237,
+      "col": 46,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "test/testutils.go",
+      "line": 113,
+      "col": 27,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'v' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 393,
+      "col": 35,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 462,
+      "col": 41,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 628,
+      "col": 37,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    }
+  ],
+  "missing_visible_diagnostics": [
+    {
+      "file": "internal/services/authorization_service.go",
+      "line": 72,
+      "col": 76,
+      "rule": "goconst",
+      "message": "string `risk_control` has 5 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_conflict_integration_service.go",
+      "line": 684,
+      "col": 7,
+      "rule": "goconst",
+      "message": "string `no_conflict` has 10 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/auth_handler.go",
+      "line": 359,
+      "col": 22,
+      "rule": "goconst",
+      "message": "string `admin` has 8 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 248,
+      "col": 14,
+      "rule": "goconst",
+      "message": "string `approval_requests` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 257,
+      "col": 15,
+      "rule": "goconst",
+      "message": "string `cases` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_handler_simple.go",
+      "line": 366,
+      "col": 27,
+      "rule": "goconst",
+      "message": "string `INDIVIDUAL` has 6 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 83,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalRequest.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_delegation.go",
+      "line": 33,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalDelegation.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 124,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalWorkflow.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 178,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalRecord.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 227,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalTemplateV2.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/approval_models.go",
+      "line": 274,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ApprovalNotification.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 320,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method TestSuite.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 325,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method TestExecution.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 330,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method TestResult.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 335,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method UserEvent.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 340,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method UserSession.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 345,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method AnalyticsReport.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 350,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method SystemMetric.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 355,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method Alert.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/models/testing_models.go",
+      "line": 360,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method AlertNotification.BeforeCreate should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/integration_repository.go",
+      "line": 247,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method IntegrationRepository.MarkCaseCreationFailed should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/repositories/inbox_repository.go",
+      "line": 203,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method InboxRepositoryImpl.DeleteByUserID should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "line": 237,
+      "col": 94,
+      "rule": "revive",
+      "message": "var-naming: don't use underscores in Go names; method parameter case_ should be case",
+      "count": 1
+    },
+    {
+      "file": "test/testutils.go",
+      "line": 113,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method AnyMatcher.Match should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 393,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method CacheHealthCheck.Check should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 462,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method ConcurrencyHealthCheck.Check should have comment or be unexported",
+      "count": 1
+    },
+    {
+      "file": "internal/health/health.go",
+      "line": 628,
+      "col": 1,
+      "rule": "revive",
+      "message": "exported: exported method StorageHealthCheck.Check should have comment or be unexported",
+      "count": 1
+    }
+  ],
+  "same_visible_diagnostics": false,
+  "outside_files_with_gci": 125,
+  "target_20_gci_goimports": 0,
+  "artifact_count": 0,
+  "pr_cache_count": 0
+}

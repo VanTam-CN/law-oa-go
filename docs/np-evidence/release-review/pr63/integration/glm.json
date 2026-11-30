@@ -1,0 +1,215 @@
+{
+  "generated_at_utc": "2026-11-30T07:06:16Z",
+  "executor": "GLM-Flash",
+  "source_head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "merge_commit": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+  "pr": 63,
+  "branch": "codex/np-pr62-integrate",
+  "evidence_basis": "pull_request 原生日志，未注入额外证明步骤",
+  "runs": {
+    "ci_cd": {
+      "id": 46368448390,
+      "conclusion": "success"
+    },
+    "test": {
+      "id": 46368448370,
+      "conclusion": "success"
+    },
+    "rocket": {
+      "id": 46368448454,
+      "conclusion": "failure"
+    },
+    "security": {
+      "id": 46368448477,
+      "conclusion": "success"
+    },
+    "fuzz": {
+      "id": 46368448376,
+      "conclusion": "success"
+    },
+    "pgo": {
+      "id": 46368448380,
+      "conclusion": "in_progress->completed,终态以 run list 为准"
+    }
+  },
+  "four_gates": {
+    "e2e": {
+      "run": 46368448370,
+      "job": 141681640611,
+      "job_name": "🎭 E2E Tests",
+      "conclusion": "success",
+      "started_at": "2026-11-30T06:49:42Z",
+      "completed_at": "2026-11-30T06:57:04Z",
+      "checkout_sha": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+      "playwright_passed": 115,
+      "playwright_failed": 0,
+      "schema_verified": true,
+      "log_sha256": "1106d551ec5df8c7d85ac26f1abeb5136fc09b4af50af538de2decc59a6c56a2"
+    },
+    "i11": {
+      "run": 46368448370,
+      "job": 141679496032,
+      "job_name": "np-i11 (full)",
+      "conclusion": "success",
+      "started_at": "2026-11-30T06:44:07Z",
+      "completed_at": "2026-11-30T06:53:38Z",
+      "checkout_sha": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+      "phases": [
+        {
+          "name": "fuzz-normal",
+          "rc": 0
+        },
+        {
+          "name": "build",
+          "rc": 0
+        },
+        {
+          "name": "redis",
+          "rc": 0
+        },
+        {
+          "name": "go",
+          "rc": 0,
+          "pass_group": "go required=32"
+        },
+        {
+          "name": "tagged",
+          "rc": 0,
+          "pass_group": "tagged required=11"
+        },
+        {
+          "name": "typecheck",
+          "rc": 0
+        },
+        {
+          "name": "jest",
+          "rc": 0,
+          "pass_group": "jest required=124"
+        },
+        {
+          "name": "frontend-build",
+          "rc": 0
+        },
+        {
+          "name": "route-b",
+          "rc": 0,
+          "browser_pass": "cases=4"
+        },
+        {
+          "name": "selection",
+          "rc": 0,
+          "browser_pass": "cases=2"
+        },
+        {
+          "name": "storage",
+          "rc": 0,
+          "browser_pass": "cases=5"
+        },
+        {
+          "name": "navigation",
+          "rc": 0,
+          "browser_pass": "cases=5"
+        },
+        {
+          "name": "editing",
+          "rc": 0,
+          "browser_pass": "cases=3"
+        },
+        {
+          "name": "tabs",
+          "rc": 0,
+          "browser_pass": "cases=1"
+        },
+        {
+          "name": "legacy",
+          "rc": 0,
+          "browser_pass": "cases=2"
+        },
+        {
+          "name": "prod",
+          "rc": 0,
+          "browser_pass": "cases=2"
+        },
+        {
+          "name": "native",
+          "rc": 0,
+          "browser_pass": "cases=10"
+        }
+      ],
+      "pg_preserved": "caee1c9518c6919548a82a9441929176d321912550625e4c6e7ac57172746a0a sources=3 receipts=4 linked=3 manual=1",
+      "final_marker": "I11_FULL_PASS",
+      "log_sha256": "7bdd8be1ac036eaa9b3eda482afe326add74915f217582532dcd956098f74cf7"
+    },
+    "quick_fuzz": {
+      "run": 46368448390,
+      "job": 141681833145,
+      "job_name": "Fuzzing测试",
+      "conclusion": "success",
+      "started_at": "2026-11-30T06:50:10Z",
+      "completed_at": "2026-11-30T06:59:53Z",
+      "checkout_sha": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+      "capability_probe_passes_before_step": 2,
+      "quick_step_start_line": 241,
+      "quick_step_cmd": "./scripts/fuzzing_test.sh -a -t 30s -f 2 -o fuzzing-results-pr",
+      "anchored_go_passes_in_step": 15,
+      "quick_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "log_sha256": "e3b71909daf591dc9de3577df02b82bd86277e2604275659c68fc04452f6938c"
+    },
+    "full_fuzz": {
+      "run": 46368448376,
+      "job": 141679598437,
+      "job_name": "完整Fuzzing测试",
+      "conclusion": "success",
+      "started_at": "2026-11-30T06:44:23Z",
+      "completed_at": "2026-11-30T07:02:07Z",
+      "checkout_sha": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+      "toolchain": "1.27.4",
+      "fuzz_seconds": 60,
+      "fuzzers": 4,
+      "target_start_events": 15,
+      "target_pass_receipts": 15,
+      "target_fail_receipts": 0,
+      "regression_pass": "nonzero=23 missing_pass=1 tee_fail=1 double_failure=23 cleanup_only=19 green_receipts=15",
+      "pass_order": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "log_sha256": "da2604953e27d01fb52d3ec02f16bb786ea1b26135ed7ac2bd63b48e70a51dd0"
+    }
+  },
+  "notes": [
+    "所有 checkout_sha 均来自各 job 原生日志中 'HEAD is now at 3c919c0 Merge 61bcc9f… into d9c92fb…' 的实际 checkout 记录",
+    "quick 15 条 PASS 来自 -a 步骤实际启动(第241行)之后的 --- PASS: Fuzz_ 行，不含前置能力探测的 2 条",
+    "full 15 条 FUZZ_TARGET_PASS 与 15 条 FUZZ_TARGET_START 一一对应，pass_order 与 START 顺序一致",
+    "🚀 CI/CD Pipeline 46368448454 结论为 failure，与四个门禁 job 无关，未纳入四门禁证据"
+  ]
+}

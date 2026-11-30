@@ -1,0 +1,86 @@
+{
+  "pr": 63,
+  "merge": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+  "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "source": "d6490da207d70640c05932eec51519de2f874399",
+  "jobs_by_result": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "cancelled_steps": 0,
+  "runs": [
+    {
+      "run": 46368448477,
+      "workflow": "安全测试工作流",
+      "conclusion": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448477",
+      "attempt": 1
+    },
+    {
+      "run": 46368448370,
+      "workflow": "🧪 Test Pipeline",
+      "conclusion": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448370",
+      "attempt": 1
+    },
+    {
+      "run": 46368448454,
+      "workflow": "🚀 CI/CD Pipeline",
+      "conclusion": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448454",
+      "attempt": 1
+    },
+    {
+      "run": 46368448390,
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "conclusion": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390",
+      "attempt": 1
+    },
+    {
+      "run": 46368448376,
+      "workflow": "Fuzzing测试工作流",
+      "conclusion": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448376",
+      "attempt": 1
+    },
+    {
+      "run": 46368448380,
+      "workflow": "PGO优化工作流",
+      "conclusion": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448380",
+      "attempt": 1
+    }
+  ],
+  "gate_logs": {
+    "e2e": {
+      "run": 46368448370,
+      "attempt": 1,
+      "job": 141681640611,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448370/job/141681640611",
+      "log_sha256": "1106d551ec5df8c7d85ac26f1abeb5136fc09b4af50af538de2decc59a6c56a2"
+    },
+    "i11": {
+      "run": 46368448370,
+      "attempt": 1,
+      "job": 141679496032,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448370/job/141679496032",
+      "log_sha256": "7bdd8be1ac036eaa9b3eda482afe326add74915f217582532dcd956098f74cf7"
+    },
+    "quick": {
+      "run": 46368448390,
+      "attempt": 1,
+      "job": 141681833145,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448390/job/141681833145",
+      "log_sha256": "e3b71909daf591dc9de3577df02b82bd86277e2604275659c68fc04452f6938c"
+    },
+    "fuzz": {
+      "run": 46368448376,
+      "attempt": 1,
+      "job": 141679598437,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46368448376/job/141679598437",
+      "log_sha256": "da2604953e27d01fb52d3ec02f16bb786ea1b26135ed7ac2bd63b48e70a51dd0"
+    }
+  }
+}
