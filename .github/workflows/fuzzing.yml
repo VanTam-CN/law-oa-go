@@ -37,7 +37,7 @@ permissions:
   contents: read
 
 env:
-  GO_VERSION: '1.25.0'
+  GO_VERSION: '1.27.4' # golang/go#75804: fuzz coordinator deadline race
 
 jobs:
   # 输入枚举校验与参数白名单，产出可信路由与数值参数
