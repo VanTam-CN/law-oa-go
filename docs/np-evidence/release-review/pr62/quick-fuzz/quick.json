@@ -1,0 +1,76 @@
+{
+  "run": 46365119807,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365119807",
+  "result": "success",
+  "dispatch_head": "f83ee2583877bb9d71aa6df59c65672bc41e6edf",
+  "checked_source": "d6490da207d70640c05932eec51519de2f874399",
+  "attempt": 1,
+  "artifacts": 0,
+  "jobs": [
+    {
+      "id": 141668933082,
+      "name": "quick",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365119807/job/141668933082",
+      "started_at": "2026-11-30T06:16:10Z",
+      "completed_at": "2026-11-30T06:26:27Z",
+      "log_sha256": "9a5e42960ca5b215a5e4c074a75fe796789887a43680c16a2750f7c9d0b3696b",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "Checkout fixed candidate": "success",
+        "设置Go环境": "success",
+        "Confirm candidate and toolchain": "success",
+        "下载依赖": "success",
+        "检查Fuzzing支持": "success",
+        "运行快速Fuzzing测试": "success",
+        "Verify quick target receipts": "success",
+        "Verify genuine target failure stays red": "success",
+        "Post 设置Go环境": "success",
+        "Post Checkout fixed candidate": "success",
+        "Complete job": "success"
+      },
+      "starts": [],
+      "receipts": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "go_passes": [
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "control": true,
+      "go_versions": [
+        "go1.27.4"
+      ]
+    }
+  ]
+}

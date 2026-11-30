@@ -1,0 +1,217 @@
+{
+  "run": 46365070573,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573",
+  "result": "success",
+  "dispatch_head": "d6490da207d70640c05932eec51519de2f874399",
+  "checked_source": "d6490da207d70640c05932eec51519de2f874399",
+  "attempt": 1,
+  "artifacts": 0,
+  "jobs": [
+    {
+      "id": 141668772961,
+      "name": "参数校验",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668772961",
+      "started_at": "2026-11-30T06:15:42Z",
+      "completed_at": "2026-11-30T06:15:44Z"
+    },
+    {
+      "id": 141668801823,
+      "name": "检查Fuzzing支持",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668801823",
+      "started_at": "2026-11-30T06:15:47Z",
+      "completed_at": "2026-11-30T06:15:53Z"
+    },
+    {
+      "id": 141668858015,
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858015",
+      "started_at": "2026-11-30T06:15:57Z",
+      "completed_at": "2026-11-30T06:19:15Z"
+    },
+    {
+      "id": 141668858027,
+      "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858027",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:07Z"
+    },
+    {
+      "id": 141668858030,
+      "name": "安全组件Fuzzing (jwt-validation)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858030",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:01Z"
+    },
+    {
+      "id": 141668858034,
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858034",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:36Z"
+    },
+    {
+      "id": 141668858040,
+      "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858040",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:21Z"
+    },
+    {
+      "id": 141668858041,
+      "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858041",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:17:56Z"
+    },
+    {
+      "id": 141668858059,
+      "name": "完整Fuzzing测试",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858059",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:33:00Z",
+      "log_sha256": "2d7b4359034984da92f8631c8aaf974f87c5ae80924edd7ce941b6116d973364",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "检出代码": "success",
+        "设置Go环境": "success",
+        "下载依赖": "success",
+        "设置脚本权限": "success",
+        "验证完整 fuzz 合成失败诊断": "success",
+        "运行完整Fuzzing测试": "success",
+        "核实目标执行证据": "success",
+        "Post 设置Go环境": "success",
+        "Post 检出代码": "success",
+        "Complete job": "success"
+      },
+      "starts": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "receipts": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "go_passes": [],
+      "control": false,
+      "go_versions": [
+        "go1.27.4"
+      ]
+    },
+    {
+      "id": 141668858076,
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858076",
+      "started_at": "2026-11-30T06:15:57Z",
+      "completed_at": "2026-11-30T06:18:44Z"
+    },
+    {
+      "id": 141668858078,
+      "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858078",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:02Z"
+    },
+    {
+      "id": 141668858083,
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858083",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:03Z"
+    },
+    {
+      "id": 141668858102,
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858102",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:18:01Z"
+    },
+    {
+      "id": 141668858115,
+      "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858115",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:17:57Z"
+    },
+    {
+      "id": 141668858195,
+      "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858195",
+      "started_at": "2026-11-30T06:15:57Z",
+      "completed_at": "2026-11-30T06:17:53Z"
+    },
+    {
+      "id": 141668858229,
+      "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858229",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:17:48Z"
+    },
+    {
+      "id": 141668858285,
+      "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858285",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:17:38Z"
+    },
+    {
+      "id": 141668858395,
+      "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141668858395",
+      "started_at": "2026-11-30T06:15:56Z",
+      "completed_at": "2026-11-30T06:17:41Z"
+    },
+    {
+      "id": 141675283290,
+      "name": "Fuzzing测试汇总报告",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46365070573/job/141675283290",
+      "started_at": "2026-11-30T06:33:02Z",
+      "completed_at": "2026-11-30T06:33:05Z"
+    }
+  ]
+}
