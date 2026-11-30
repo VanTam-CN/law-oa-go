@@ -1,0 +1,14 @@
+{
+  "executor": "GLM-Flash",
+  "platform": "darwin/amd64",
+  "toolchain": "go1.25.14",
+  "target": "Fuzz_CacheService_ConcurrentAccess",
+  "seconds": 30,
+  "parallel": 2,
+  "result": "PASS",
+  "exit_code": 0,
+  "receipt": "--- PASS: Fuzz_CacheService_ConcurrentAccess (30.07s)",
+  "log_sha256": "d8a5308e2d5dd01411d4e1a71045e39c1b9480d8fbac81ec2904389de2e31af0",
+  "execution": "start=2026-11-30T06:34:52Z end=2026-11-30T06:35:42Z rc=0",
+  "scope": "Single uninstrumented local execution"
+}
