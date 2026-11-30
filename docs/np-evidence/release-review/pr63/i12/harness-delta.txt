@@ -1,0 +1,25 @@
+diff --git a/scripts/np-m5/environment.sh b/scripts/np-m5/environment.sh
+index 8f37810..3c7a019 100644
+--- a/scripts/np-m5/environment.sh
++++ b/scripts/np-m5/environment.sh
+@@ -134 +134,2 @@ SQL
+-    cp "$(go env GOROOT)/lib/time/zoneinfo.zip" "$work/bin/zoneinfo.zip"
++    cp "$(go env GOROOT)/lib/time/zoneinfo.zip" "$work/bin/zoneinfo.zip.next"
++    mv "$work/bin/zoneinfo.zip.next" "$work/bin/zoneinfo.zip"
+diff --git a/scripts/np-m6/evidence.py b/scripts/np-m6/evidence.py
+index d620e1b..d996594 100644
+--- a/scripts/np-m6/evidence.py
++++ b/scripts/np-m6/evidence.py
+@@ -65 +65 @@ assert (
+-    == "213bb27532851e03bcc17ee630665e6fd2edd914cc1b711b477269decfae48d0"
++    == "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+diff --git a/scripts/np-m6/rehearse.sh b/scripts/np-m6/rehearse.sh
+index e01e796..5a227af 100755
+--- a/scripts/np-m6/rehearse.sh
++++ b/scripts/np-m6/rehearse.sh
+@@ -9 +9 @@ m5=scripts/np-m5/environment.sh
+-candidate=49e5c153c01fd4d21abea99f2792eea279628a5b
++candidate=61bcc9fb8b49e78f1c2df68563a290277b9f473f
+@@ -23 +23 @@ if [[ "${1:-}" == prepare ]]; then
+-  [[ $(cut -d' ' -f1 "$work/candidate/binary.sha256") == 213bb27532851e03bcc17ee630665e6fd2edd914cc1b711b477269decfae48d0 ]]
++  [[ $(cut -d' ' -f1 "$work/candidate/binary.sha256") == 3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757 ]]

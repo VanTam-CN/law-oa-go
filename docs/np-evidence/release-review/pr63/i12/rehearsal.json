@@ -1,0 +1,201 @@
+{
+  "gate": "I12",
+  "scope": "synthetic root upgrade / restart / protected rollback",
+  "status": "PASS",
+  "app_runtime": [
+    {
+      "stage": "legacy",
+      "embedded_commit": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+      "running_binary_sha256": "8c5b22d68ae078aae38646a12ba4d56b19af64a5795a33acd7540c35709771c8"
+    },
+    {
+      "stage": "candidate",
+      "embedded_commit": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+      "running_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+    },
+    {
+      "stage": "restart",
+      "embedded_commit": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+      "running_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+    },
+    {
+      "stage": "rollback",
+      "embedded_commit": "89f2eb9eace9a2f72f31375a83cc34d97289c4dc",
+      "running_binary_sha256": "427b17ecd2564a55d1e20161d8f7b953119b8cc33342145691af48258aad6db0"
+    }
+  ],
+  "migration_observations": {
+    "partial": "partial 000086 state",
+    "permission": "permission denied for table case_intakes",
+    "append": "first apply: appending frozen 000086",
+    "mismatch": "shared catalog check returned not-ready",
+    "repeat": "repeat: verify-only mode"
+  },
+  "frozen_migration_sha256": "415ef4f4b4a0437a403988810c52c3dca213fd0f6a9d9654d8161106fb7c3be2",
+  "shared_catalog_check_sha256": "22e2322716e7945b5b38fff5a9e1991dc129cf5c9f0df35b0c742d6678ddc55a",
+  "baseline_public_table_names_and_oids_sha256": "2f2b7161020d373e7b121e280222f2e815d8a3bf77ec90cd6d1b167a61c52e3d",
+  "np_table_oids_retained": true,
+  "business_api": [
+    {
+      "step": "legacy-create",
+      "old_native_save_and_reopen": true,
+      "pg_row_sha256": "31c5fe30745a76bfb5c21dd564ae22be8dd9c94314f1df82ef65cf305784f7df"
+    },
+    {
+      "step": "legacy-verify",
+      "stale_revision": 409,
+      "valid_version_save_on_unprotected_draft": false,
+      "old_tab_native_get": 200,
+      "old_full_save": 409,
+      "whole_pg_row_unchanged_after_rejected_requests": true
+    },
+    {
+      "step": "open",
+      "assistant_enabled": true,
+      "fresh_context_http": 200,
+      "previous_context_http": null
+    },
+    {
+      "step": "restarted",
+      "assistant_enabled": true,
+      "fresh_context_http": 200,
+      "previous_context_http": 409
+    },
+    {
+      "step": "disabled",
+      "assistant_enabled": false,
+      "fresh_context_http": 403,
+      "previous_context_http": 409
+    },
+    {
+      "step": "legacy-final",
+      "stale_revision": 409,
+      "valid_version_save_on_unprotected_draft": true,
+      "old_tab_native_get": 200,
+      "old_full_save": 409,
+      "whole_pg_row_unchanged_after_rejected_requests": true
+    }
+  ],
+  "lifecycle": {
+    "gate": "M6-I12-switch-evidence",
+    "stages": [
+      "legacy",
+      "candidate",
+      "restart",
+      "rollback"
+    ],
+    "lifecycles": 4,
+    "distinct_ids": 3,
+    "restart_reuses_candidate_id": true,
+    "events_after_dedupe": 8,
+    "duplicates_removed": 0,
+    "same_image_all_generations": true,
+    "image": "alpine:3.20",
+    "peak_concurrent_roots": 1,
+    "generations": [
+      {
+        "stage": "legacy",
+        "occurrence": 0,
+        "start_ms": 0.0,
+        "end_ms": 2948.972,
+        "duration_ms": 2948.972
+      },
+      {
+        "stage": "candidate",
+        "occurrence": 0,
+        "start_ms": 6560.254,
+        "end_ms": 10145.453,
+        "duration_ms": 3585.199
+      },
+      {
+        "stage": "restart",
+        "occurrence": 1,
+        "start_ms": 11149.547,
+        "end_ms": 13515.567,
+        "duration_ms": 2366.02
+      },
+      {
+        "stage": "rollback",
+        "occurrence": 0,
+        "start_ms": 15893.19,
+        "end_ms": 20240.188,
+        "duration_ms": 4346.998
+      }
+    ],
+    "transition_gaps_ms": {
+      "legacy:candidate": 3611.283,
+      "candidate:restart": 1004.094,
+      "restart:rollback": 2377.623
+    },
+    "all_checks_pass": true
+  },
+  "stopped_root_empty_http_windows": 4,
+  "database_snapshots_equal": [
+    "seeded",
+    "verify-only",
+    "restarted",
+    "rolled-back"
+  ],
+  "ledger": {
+    "source_rows": 1,
+    "draft_sha256": "f7bca4073cf901aedaf2c98abd22e8d57c2b8903b6f04f532a03cc97104720ae",
+    "receipt_rows": 3,
+    "abandoned_rows": 1,
+    "committed_rows": 2,
+    "sources_sha256": "d9ccc50cf6d116508f60e275189f318ad0ecfc156ad2c82a122a27a6c91a5962",
+    "receipts_sha256": "2b5507886ba466671da7f74bb012ebf0b4f558ae6f9553f41791aea71227f8de",
+    "tombstones_sha256": "9265b81e4276aa60f14a4e37d768c0a57905ad4b9fe84b95c35ba5bf06231cfb",
+    "current_pointer_empty": true
+  },
+  "protocol": {
+    "seed": {
+      "passed_checks": [
+        "S01 pristine ledger",
+        "S02 reviewed candidate with source",
+        "S03 source commit identity",
+        "S04 current reviewed source",
+        "S05 manual commit clears current source",
+        "S06 unknown before explicit abandon",
+        "S07 persisted abandon identity"
+      ],
+      "raw_sha256": "5be43af7b23abc1d1ef94a4682eb557b4c416bfb6e24f3c369286a7f9947a8cd"
+    },
+    "repeat": {
+      "passed_checks": [
+        "V01 current draft after manual save",
+        "V02 historical source exact",
+        "V03 original receipt identities and revisions",
+        "V04 replay committed result",
+        "V05 changed payload on same key rejected",
+        "V06 tombstone blocks late original",
+        "V07 legacy save blocked by historical source"
+      ],
+      "raw_sha256": "148636f84c6d80a9ff0155fe8bf28ec05862a3f31472a053585d9ece0a285a90"
+    },
+    "restart": {
+      "passed_checks": [
+        "V01 current draft after manual save",
+        "V02 historical source exact",
+        "V03 original receipt identities and revisions",
+        "V04 replay committed result",
+        "V05 changed payload on same key rejected",
+        "V06 tombstone blocks late original",
+        "V07 legacy save blocked by historical source"
+      ],
+      "raw_sha256": "148636f84c6d80a9ff0155fe8bf28ec05862a3f31472a053585d9ece0a285a90"
+    },
+    "rollback": {
+      "passed_checks": [
+        "V01 current draft after manual save",
+        "V02 historical source exact",
+        "V03 original receipt identities and revisions",
+        "V04 replay committed result",
+        "V05 changed payload on same key rejected",
+        "V06 tombstone blocks late original",
+        "V07 legacy save blocked by historical source"
+      ],
+      "raw_sha256": "148636f84c6d80a9ff0155fe8bf28ec05862a3f31472a053585d9ece0a285a90"
+    }
+  },
+  "container_events_raw_sha256": "9d71262bd91e411ec58bcbddd3b1032ba811805159325436f515a3e9f0271cc6"
+}

@@ -1,0 +1,46 @@
+{
+  "hermes": "t_dfb6a497",
+  "candidate": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "candidate_tree": "e1dc59a0895f69834dfb562f2ed846c00652bfd7",
+  "harness_base": "4b6fb433883a1788a6b97cda1f559f6619324c64",
+  "harness_files": {
+    "scripts/np-m5/environment.sh": "f8996b0b1cfe7af0bf370be00afdb598998631239e189e16ad93e17192fc736a",
+    "scripts/np-m6/rehearse.sh": "fedc607730f8a93a6870665082869ece5a1a1a1d77502d0a80922841660002ce",
+    "scripts/np-m6/evidence.py": "c5bffead1836265b1ba24544d8a1f9408dfc05e5303c0ec1126dad0ef8bce357"
+  },
+  "harness_diff_sha256": "a28a49986d5e6dfbe3b6d94fda5079a965c001cb1182caeb43e980965b968c42",
+  "reference_build": {
+    "go": "1.25.0",
+    "os": "linux",
+    "arch": "arm64",
+    "cgo": false,
+    "flags": [
+      "-trimpath"
+    ],
+    "vcs_modified": false,
+    "sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+  },
+  "first_attempt": {
+    "prepare_exit": 0,
+    "exercise_exit": 1,
+    "classification": "fixture failed copying read-only zoneinfo.zip before candidate start",
+    "evidence_published": false
+  },
+  "fresh_fixture": {
+    "prepare_exit": 0,
+    "exercise_exit": 0,
+    "switch_self_test": true,
+    "zoneinfo_matches_toolchain": true,
+    "reexport_matches": true,
+    "rehearsal_sha256": "b945e11e632a22b4bae301673ec07cdf432a6e65515cf1365157c83fad3b00ef",
+    "switch_reexport_matches": true,
+    "owned_containers_remaining_each_attempt": [
+      0,
+      0
+    ],
+    "owned_networks_remaining_each_attempt": [
+      0,
+      0
+    ]
+  }
+}
