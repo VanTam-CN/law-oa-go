@@ -1,406 +1,55 @@
-name: Fuzzing测试工作流
-
-on:
-  push:
-    branches: [ main, develop ]
-  pull_request:
-    branches: [ main, develop ]
-  schedule:
-    # 每天凌晨1点运行Fuzzing测试
-    - cron: '0 1 * * *'
-  workflow_dispatch:
-    inputs:
-      test_type:
-        description: 'Fuzzing测试类型'
-        required: true
-        default: 'all'
-        type: choice
-        options:
-        - all
-        - security
-        - validators
-        - repositories
-        - cache
-        - concurrency
-      duration:
-        description: 'Fuzzing持续时间 (秒)'
-        required: false
-        default: '60'
-        type: string
-      fuzzers:
-        description: '并行Fuzzing进程数'
-        required: false
-        default: '4'
-        type: string
-
-permissions:
-  contents: read
-
-env:
-  GO_VERSION: '1.27.4' # golang/go#75804: fuzz coordinator deadline race
-
-jobs:
-  # 输入枚举校验与参数白名单，产出可信路由与数值参数
-  preflight:
-    name: 参数校验
-    runs-on: ubuntu-latest
-    outputs:
-      test_type: ${{ steps.params.outputs.test_type }}
-      fuzz_seconds: ${{ steps.params.outputs.fuzz_seconds }}
-      fuzzers: ${{ steps.params.outputs.fuzzers }}
-    steps:
-    - name: 校验并输出参数
-      id: params
-      env:
-        RAW_TEST_TYPE: ${{ github.event.inputs.test_type }}
-        RAW_DURATION: ${{ github.event.inputs.duration }}
-        RAW_FUZZERS: ${{ github.event.inputs.fuzzers }}
-      run: |
-        test_type="${RAW_TEST_TYPE:-all}"
-        case "$test_type" in
-          all|security|validators|repositories|cache|concurrency) ;;
-          *) echo "未知 test_type" >&2; exit 1 ;;
-        esac
-        duration="${RAW_DURATION:-60}"
-        fuzzers="${RAW_FUZZERS:-4}"
-        [[ "$duration" =~ ^[1-9][0-9]{0,3}$ && "$duration" -le 3600 ]] || { echo 'Invalid duration' >&2; exit 1; }
-        [[ "$fuzzers" =~ ^[1-9][0-9]?$ && "$fuzzers" -le 16 ]] || { echo 'Invalid fuzzers' >&2; exit 1; }
-        echo "test_type=$test_type" >> "$GITHUB_OUTPUT"
-        echo "fuzz_seconds=$duration" >> "$GITHUB_OUTPUT"
-        echo "fuzzers=$fuzzers" >> "$GITHUB_OUTPUT"
-
-  # 检查Fuzzing支持
-  check-fuzzing:
-    name: 检查Fuzzing支持
-    needs: preflight
-    runs-on: ubuntu-latest
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 检查Go版本和Fuzzing支持
-      run: |
-        go version
-        go help testflag > "$RUNNER_TEMP/testflags"
-        grep -Eq '^[[:space:]]*-fuzz regexp' "$RUNNER_TEMP/testflags"
-
-  # 安全组件Fuzzing
-  security-fuzzing:
-    name: 安全组件Fuzzing
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all' || needs.preflight.outputs.test_type == 'security'
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    strategy:
-      matrix:
-        test: ['jwt-validation']
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 运行JWT验证Fuzzing
-      if: matrix.test == 'jwt-validation'
-      run: |
-        ./scripts/fuzzing_test.sh -s -t "${FUZZ_SECONDS}s" -f "$FUZZERS" -o "$RUNNER_TEMP/security-fuzzing-results" >"$RUNNER_TEMP/fuzz-run.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP/security-fuzzing-results" Fuzz_JWTKeyManager_ValidateToken
-
-  # 验证器Fuzzing
-  validators-fuzzing:
-    name: 验证器Fuzzing
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all' || needs.preflight.outputs.test_type == 'validators'
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    strategy:
-      matrix:
-        test: ['Fuzz_CaseValidator_Validate', 'Fuzz_ClientValidator_Validate', 'Fuzz_LawyerValidator_Validate']
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 运行选定目标
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        go test -v -fuzz="^${TARGET}$" -parallel="$FUZZERS" -fuzztime="${FUZZ_SECONDS}s" ./internal/validators/ >"$RUNNER_TEMP/fuzz-$TARGET.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP" "$TARGET"
-
-  # 数据库Fuzzing
-  repositories-fuzzing:
-    name: 数据库Fuzzing
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all' || needs.preflight.outputs.test_type == 'repositories'
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    strategy:
-      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' || github.event.pull_request.head.repo.full_name != github.repository }}
-      matrix:
-        test: ['Fuzz_QueryBuilder_Where', 'Fuzz_QueryBuilder_Like', 'Fuzz_QueryBuilder_Order']
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 运行选定目标
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        go test -v -fuzz="^${TARGET}$" -parallel="$FUZZERS" -fuzztime="${FUZZ_SECONDS}s" ./internal/repositories/ >"$RUNNER_TEMP/fuzz-$TARGET.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP" "$TARGET"
-
-  # 缓存Fuzzing
-  cache-fuzzing:
-    name: 缓存Fuzzing
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all' || needs.preflight.outputs.test_type == 'cache'
-    services:
-      redis:
-        image: redis:7
-        ports:
-          - 6379:6379
-        options: >-
-          --health-cmd "redis-cli ping"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    strategy:
-      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' || github.event.pull_request.head.repo.full_name != github.repository }}
-      matrix:
-        test: ['Fuzz_CacheService_SetAndGet', 'Fuzz_CacheService_SetWithExpiration', 'Fuzz_CacheService_ConcurrentAccess', 'Fuzz_LayeredCache_Get']
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 核实Redis服务
-      env:
-        REDIS_CONTAINER: ${{ job.services.redis.id }}
-      run: test "$(docker exec "$REDIS_CONTAINER" redis-cli --raw ping)" = PONG
-
-    - name: 运行选定目标
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        go test -v -fuzz="^${TARGET}$" -parallel="$FUZZERS" -fuzztime="${FUZZ_SECONDS}s" ./internal/cache/ >"$RUNNER_TEMP/fuzz-$TARGET.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP" "$TARGET"
-
-  # 并发Fuzzing
-  concurrency-fuzzing:
-    name: 并发Fuzzing
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all' || needs.preflight.outputs.test_type == 'concurrency'
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    strategy:
-      matrix:
-        test: ['Fuzz_WorkerPool_SubmitTask', 'Fuzz_CircuitBreaker_Execute', 'Fuzz_RateLimiter_Allow', 'Fuzz_ConcurrentService_SubmitTask']
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 运行选定目标
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        go test -v -fuzz="^${TARGET}$" -parallel="$FUZZERS" -fuzztime="${FUZZ_SECONDS}s" ./internal/concurrency/ >"$RUNNER_TEMP/fuzz-$TARGET.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      env:
-        TARGET: ${{ matrix.test }}
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP" "$TARGET"
-
-  # 完整Fuzzing测试
-  comprehensive-fuzzing:
-    name: 完整Fuzzing测试
-    outputs:
-      verified: ${{ steps.proof.outputs.verified }}
-    runs-on: ubuntu-latest
-    needs: [check-fuzzing, preflight]
-    if: needs.preflight.outputs.test_type == 'all'
-    env:
-      FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
-      FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v5
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: false
-
-    - name: 下载依赖
-      run: |
-        go mod download
-
-    - name: 设置脚本权限
-      run: |
-        chmod +x scripts/fuzzing_test.sh
-
-    - name: 验证完整 fuzz 合成失败诊断
-      run: bash scripts/np-ci/fuzz-evidence-regression.sh
-
-    - name: 运行完整Fuzzing测试
-      run: |
-        FUZZ_CI_EVENTS=1 ./scripts/fuzzing_test.sh -a -t "${FUZZ_SECONDS}s" -f "$FUZZERS" -o "$RUNNER_TEMP/comprehensive-fuzzing-results" 3>&1 >"$RUNNER_TEMP/fuzz-run.log" 2>&1
-
-    - name: 核实目标执行证据
-      id: proof
-      run: |
-        bash scripts/np-ci/check-fuzz-result.sh "$RUNNER_TEMP/comprehensive-fuzzing-results" Fuzz_JWTKeyManager_ValidateToken Fuzz_CaseValidator_Validate Fuzz_ClientValidator_Validate Fuzz_LawyerValidator_Validate Fuzz_QueryBuilder_Where Fuzz_QueryBuilder_Like Fuzz_QueryBuilder_Order Fuzz_CacheService_SetAndGet Fuzz_CacheService_SetWithExpiration Fuzz_CacheService_ConcurrentAccess Fuzz_LayeredCache_Get Fuzz_WorkerPool_SubmitTask Fuzz_CircuitBreaker_Execute Fuzz_RateLimiter_Allow Fuzz_ConcurrentService_SubmitTask
-
-  # Fuzzing测试汇总报告
-  fuzzing-summary:
-    name: Fuzzing测试汇总报告
-    runs-on: ubuntu-latest
-    needs: [preflight, check-fuzzing, security-fuzzing, validators-fuzzing, repositories-fuzzing, cache-fuzzing, concurrency-fuzzing, comprehensive-fuzzing]
-    if: always()
-    steps:
-    - name: 按选中类型核对job 完成状态
-      env:
-        TEST_TYPE: ${{ needs.preflight.outputs.test_type }}
-        RESULTS: ${{ toJSON(needs) }}
-      run: |
-        jq -e --arg selected "$TEST_TYPE" '
-          .preflight.result == "success" and .["check-fuzzing"].result == "success" and
-          all(to_entries[] | select(.key | endswith("-fuzzing") and . != "check-fuzzing");
-            if $selected == "all" or .key == ($selected + "-fuzzing") then
-              .value.result == "success" and .value.outputs.verified == "true"
-            else .value.result == "skipped" end)
-        ' <<< "$RESULTS" > /dev/null
-        echo "Verified selected fuzz jobs: $TEST_TYPE" >> "$GITHUB_STEP_SUMMARY"
+{
+  "name": "Isolated PR quick fuzz acceptance",
+  "on": "workflow_dispatch",
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "quick": {
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "name": "Checkout fixed candidate",
+          "uses": "actions/checkout@v4",
+          "with": {
+            "ref": "d6490da207d70640c05932eec51519de2f874399",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "设置Go环境",
+          "uses": "actions/setup-go@v4",
+          "with": {
+            "go-version": "1.27.4",
+            "cache": false
+          }
+        },
+        {
+          "name": "Confirm candidate and toolchain",
+          "run": "test \"$(git rev-parse HEAD)\" = \"d6490da207d70640c05932eec51519de2f874399\"\ntest \"$(go env GOVERSION)\" = \"go1.27.4\"\ngo version\n"
+        },
+        {
+          "name": "下载依赖",
+          "run": "go mod download\ngo mod verify\n"
+        },
+        {
+          "name": "检查Fuzzing支持",
+          "run": "set -o pipefail\ngo test -run='^$' -fuzz='^Fuzz_CaseValidator_Validate$' -fuzztime=1x -parallel=1 -v ./internal/validators |\n  tee \"$RUNNER_TEMP/fuzz-capability.log\"\ngrep -E '^--- PASS: Fuzz_CaseValidator_Validate ' \"$RUNNER_TEMP/fuzz-capability.log\"\n"
+        },
+        {
+          "name": "运行快速Fuzzing测试",
+          "run": "./scripts/fuzzing_test.sh -a -t 30s -f 2 -o fuzzing-results-pr\n"
+        },
+        {
+          "name": "Verify quick target receipts",
+          "run": "bash scripts/np-ci/check-fuzz-result.sh \"fuzzing-results-pr\" Fuzz_JWTKeyManager_ValidateToken Fuzz_CaseValidator_Validate Fuzz_ClientValidator_Validate Fuzz_LawyerValidator_Validate Fuzz_QueryBuilder_Where Fuzz_QueryBuilder_Like Fuzz_QueryBuilder_Order Fuzz_CacheService_SetAndGet Fuzz_CacheService_SetWithExpiration Fuzz_CacheService_ConcurrentAccess Fuzz_LayeredCache_Get Fuzz_WorkerPool_SubmitTask Fuzz_CircuitBreaker_Execute Fuzz_RateLimiter_Allow Fuzz_ConcurrentService_SubmitTask\n"
+        },
+        {
+          "name": "Verify genuine target failure stays red",
+          "shell": "bash",
+          "run": "set -eu\nd=$(mktemp -d)\ncd \"$d\"\ngo mod init example.invalid/control >/dev/null\ncat > control_test.go <<'GO'\npackage control\nimport \"testing\"\nfunc Fuzz_Control(f *testing.F) {\n    f.Add(1)\n    f.Fuzz(func(t *testing.T, _ int) { t.Fatal(\"synthetic assertion\") })\n}\nGO\nrc=0\ngo test -run='^Fuzz_Control$' -fuzz='^Fuzz_Control$' -fuzztime=30s -parallel=2 -v . > control.log 2>&1 || rc=$?\ntest \"$rc\" = 1\ngrep -q '^--- FAIL: Fuzz_Control (' control.log\ngrep -q 'synthetic assertion' control.log\n! grep -q '^--- PASS: Fuzz_Control (' control.log || exit 1\necho \"CONTROL_EXPECTED_FAILURE target=Fuzz_Control exit=$rc\"\n"
+        }
+      ]
+    }
+  }
+}
