@@ -1,0 +1,30 @@
+{
+  "head": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "run": 46337675309,
+  "attempt": 1,
+  "counts": {
+    "success": 17,
+    "failure": 2
+  },
+  "failed": [
+    {
+      "id": 141581823793,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141581823793",
+      "name": "完整Fuzzing测试",
+      "step": [
+        "运行完整Fuzzing测试"
+      ]
+    },
+    {
+      "id": 141584366053,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675309/job/141584366053",
+      "name": "Fuzzing测试汇总报告",
+      "step": [
+        "按选中类型核对job 完成状态"
+      ]
+    }
+  ],
+  "fuzz_step_exit": 1,
+  "description": "Combined fuzz script stdout/stderr redirected to the runner temporary file. No per-target failure message is present in retained output. Summary failed on its dependency.",
+  "fuzz_log_sha256": "1a8a17fbc8398c7e26eb5cb6bc6e04563778f7f09eba25291548d658d1e0f97d"
+}

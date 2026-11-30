@@ -1,0 +1,74 @@
+{
+  "candidate": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "previous_diagnostic_lines": 4064,
+  "current_diagnostic_lines": 4117,
+  "old_target_counts": {
+    "gci": 20,
+    "goimports": 0
+  },
+  "new_target_counts": {
+    "gci": 0,
+    "goimports": 0
+  },
+  "visible_complexity_multiset_equal": true,
+  "comparison_key": [
+    "source_path",
+    "rule",
+    "complete_message"
+  ],
+  "complexity_rules": [
+    "funlen",
+    "gocognit",
+    "gocyclo",
+    "maintidx",
+    "nestif"
+  ],
+  "hosted_job": {
+    "raw_sha256": "0bafe2294435b0c013d0592f9f8ff058bbd873f88afd88f4de8513891ff694c9",
+    "job": "141581681376",
+    "diagnostic_lines": 4117,
+    "counts_by_rule": {
+      "dupl": 87,
+      "errcheck": 502,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocyclo": 36,
+      "gosec": 39,
+      "promlinter": 13,
+      "revive": 1202,
+      "unconvert": 3,
+      "unused": 79,
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocritic": 48,
+      "goheader": 309,
+      "goimports": 129,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unparam": 12,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    }
+  }
+}

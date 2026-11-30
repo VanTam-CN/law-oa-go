@@ -22,3 +22,9 @@
 [Draft PR #61](https://github.com/VanTam-CN/law-oa-go/pull/61) 包含三个独立提交。647e660 仅把分支名加入六个工作流的 46 条既有条件；5905deb 仅修正 gci 的一行本地前缀；7885c5d 仅重排 19 个 Go 文件的导入。query_builder_fuzz_test.go 维持原分组即可通过新配置。20 个文件再次运行两种格式化器和仓库检查均得到共同定点。每个文件的路径、别名和 import 块外字节均已复核。[提交与工具检查](candidate-check.json) · [导入边界](final-import-only.json) · [CI 条件](ci-diff.json)
 
 GitHub 测试合并提交 72145b53，父提交为 main d9c92fbd 与候选 7885c5d；其树 d3d23175 与本地 merge-tree 相符。[冻结引用](refs.json)
+
+## 新测试合并树的原生门禁
+
+普通 Chromium 用例 115/115，逐项对照原清单，无跳过或重试。完整 I11 的 17 个阶段和路线 B 四场景通过。PG 来源 0→3、回执 0→4，包含 3 个关联来源和 1 个手工回执。目标受保护字段、对照草稿及相关主体、客户、材料行摘要一致。[E2E 运行](https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141583607252) · [I11 运行](https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681298) · [数据库范围](i11.json)
+
+原生 Code Quality 仍红。20 文件的两项导入告警均清零，两次原生输出中的复杂度记录按文件、规则和诊断内容比较相同。全库可见诊断行数 4064→4117。此统计与单独启用 gci 时目标之外新增告警的文件数采用不同口径。[静态核对](native-lint.json)

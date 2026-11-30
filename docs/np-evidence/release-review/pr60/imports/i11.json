@@ -1,0 +1,161 @@
+{
+  "job": 141581681298,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681298",
+  "run": 46337675262,
+  "attempt": 1,
+  "event": "pull_request",
+  "state": "success",
+  "step_results": {
+    "Set up job": "success",
+    "Run actions/checkout@v4": "success",
+    "Verify checkout and probe input": "success",
+    "Run actions/setup-go@v5": "success",
+    "Run actions/setup-node@v4": "success",
+    "Install locked dependencies and verify runner tools": "success",
+    "Run isolated PostgreSQL gate": "success",
+    "Run registered fuzz gate with controlled input": "skipped",
+    "Post Run actions/setup-node@v4": "success",
+    "Post Run actions/setup-go@v5": "success",
+    "Post Run actions/checkout@v4": "success",
+    "Complete job": "success"
+  },
+  "log_sha256": "0156f27a304eeaa6a862596187923c4dd432e0055fe2645ec48382032d7afcd8",
+  "checked_out": "72145b53e341e1998be58d03357c1e9b0a5f1653",
+  "stages": [
+    {
+      "phase": "fuzz-normal",
+      "start": "2026-11-30T01:56:59Z",
+      "end": "2026-11-30T01:57:00Z",
+      "exit": 0
+    },
+    {
+      "phase": "build",
+      "start": "2026-11-30T01:57:00Z",
+      "end": "2026-11-30T01:57:16Z",
+      "exit": 0
+    },
+    {
+      "phase": "redis",
+      "start": "2026-11-30T01:57:18Z",
+      "end": "2026-11-30T01:58:37Z",
+      "exit": 0
+    },
+    {
+      "phase": "go",
+      "start": "2026-11-30T01:58:37Z",
+      "end": "2026-11-30T01:58:56Z",
+      "exit": 0
+    },
+    {
+      "phase": "tagged",
+      "start": "2026-11-30T01:58:56Z",
+      "end": "2026-11-30T01:59:00Z",
+      "exit": 0
+    },
+    {
+      "phase": "typecheck",
+      "start": "2026-11-30T01:59:00Z",
+      "end": "2026-11-30T01:59:05Z",
+      "exit": 0
+    },
+    {
+      "phase": "jest",
+      "start": "2026-11-30T01:59:05Z",
+      "end": "2026-11-30T01:59:16Z",
+      "exit": 0
+    },
+    {
+      "phase": "frontend-build",
+      "start": "2026-11-30T01:59:16Z",
+      "end": "2026-11-30T01:59:26Z",
+      "exit": 0
+    },
+    {
+      "phase": "route-b",
+      "start": "2026-11-30T01:59:26Z",
+      "end": "2026-11-30T02:00:15Z",
+      "exit": 0
+    },
+    {
+      "phase": "selection",
+      "start": "2026-11-30T02:00:15Z",
+      "end": "2026-11-30T02:00:28Z",
+      "exit": 0
+    },
+    {
+      "phase": "storage",
+      "start": "2026-11-30T02:00:28Z",
+      "end": "2026-11-30T02:00:46Z",
+      "exit": 0
+    },
+    {
+      "phase": "navigation",
+      "start": "2026-11-30T02:00:46Z",
+      "end": "2026-11-30T02:01:05Z",
+      "exit": 0
+    },
+    {
+      "phase": "editing",
+      "start": "2026-11-30T02:01:05Z",
+      "end": "2026-11-30T02:01:26Z",
+      "exit": 0
+    },
+    {
+      "phase": "tabs",
+      "start": "2026-11-30T02:01:26Z",
+      "end": "2026-11-30T02:01:44Z",
+      "exit": 0
+    },
+    {
+      "phase": "legacy",
+      "start": "2026-11-30T02:01:44Z",
+      "end": "2026-11-30T02:02:03Z",
+      "exit": 0
+    },
+    {
+      "phase": "prod",
+      "start": "2026-11-30T02:02:03Z",
+      "end": "2026-11-30T02:02:10Z",
+      "exit": 0
+    },
+    {
+      "phase": "native",
+      "start": "2026-11-30T02:02:10Z",
+      "end": "2026-11-30T02:02:34Z",
+      "exit": 0
+    }
+  ],
+  "browser_groups": {
+    "route-b": 4,
+    "selection": 2,
+    "storage": 5,
+    "navigation": 5,
+    "editing": 3,
+    "tabs": 1,
+    "legacy": 2,
+    "prod": 2,
+    "native": 10
+  },
+  "named_tests": {
+    "go": 32,
+    "tagged": 11,
+    "jest": 124
+  },
+  "route_b_expected_and_passed": [
+    "真实服务：多轮核对，仅应用摘要，原生保存后新会话从原菜单重开来源",
+    "真实服务：A来源保存后，B旧版纯手工摘要不得覆盖并保留输入",
+    "真实上游断线：提交后断开TCP，重登按原键回查且重开来源",
+    "生成期间保留未发送输入；人工摘要不被候选静默覆盖"
+  ],
+  "pg": {
+    "protected_sha256": "752251167ad0bdfd9b1341058a62f8e3197d7491ba3665ec331d329277254c9a",
+    "sources_before": 0,
+    "sources_after": 3,
+    "receipts_before": 0,
+    "receipts_after": 4,
+    "linked": 3,
+    "manual": 1,
+    "scope": "target protected fields, control intake and associated party/material/client rows"
+  },
+  "full_pass": true
+}
