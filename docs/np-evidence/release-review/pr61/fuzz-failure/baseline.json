@@ -1,0 +1,58 @@
+{
+  "sha": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "workflow_command_sha256": "e4e9eb7336daa8a6e7f24225600c1eec29f2344e6ea4cc2594c90a3142b3c255",
+  "domain": "synthetic isolated fixtures",
+  "cases": [
+    {
+      "case": "nonzero_after_pass",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 23,
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "missing_pass",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 1,
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "real_assertion",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 1,
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [],
+      "raw_output_marker_visible": false,
+      "real_go_executed": true,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
