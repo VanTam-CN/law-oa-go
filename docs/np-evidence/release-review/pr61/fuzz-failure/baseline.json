@@ -7,6 +7,7 @@
       "case": "nonzero_after_pass",
       "target": "Fuzz_QueryBuilder_Where",
       "exit": 23,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
       "executed_targets": [
         "Fuzz_JWTKeyManager_ValidateToken",
         "Fuzz_CaseValidator_Validate",
@@ -24,6 +25,7 @@
       "case": "missing_pass",
       "target": "Fuzz_QueryBuilder_Where",
       "exit": 1,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
       "executed_targets": [
         "Fuzz_JWTKeyManager_ValidateToken",
         "Fuzz_CaseValidator_Validate",
@@ -41,6 +43,7 @@
       "case": "real_assertion",
       "target": "Fuzz_QueryBuilder_Where",
       "exit": 1,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
       "executed_targets": [
         "Fuzz_JWTKeyManager_ValidateToken",
         "Fuzz_CaseValidator_Validate",
