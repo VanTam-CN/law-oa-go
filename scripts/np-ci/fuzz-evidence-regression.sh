@@ -23,7 +23,7 @@ cat > "$TMP/bin/go" <<'STUB'
 #!/bin/bash
 case "$1" in
 version) echo 'go version go1.25.0 fixture' ;;
-clean) exit 0 ;;
+clean) exit "${CLEAN_RC:-0}" ;;
 test)
   name=''
   for arg in "$@"; do
@@ -67,7 +67,7 @@ run_case() {
   local rc=0
   (
     export PATH="$TMP/bin:$PATH"
-    export FUZZ_CI_EVENTS=1 MODE="$mode" CHOSEN="$chosen" CALLS="$out/calls.txt"
+    export CLEAN_RC=${4:-0} FUZZ_CI_EVENTS=1 MODE="$mode" CHOSEN="$chosen" CALLS="$out/calls.txt"
     bash "$SCRIPT" -a -t 1s -f 1 -o "$out/results" 3>"$out/events.txt" >"$out/private.txt" 2>&1
   ) || rc=$?
   echo "$rc" >"$out/rc.txt"
@@ -85,6 +85,8 @@ run_case nonzero_case nonzero_after_pass Fuzz_QueryBuilder_Where
 run_case missing_case missing_pass Fuzz_QueryBuilder_Where
 run_case tee_case tee_fail Fuzz_QueryBuilder_Where
 run_case green_case none NONE
+run_case double_case nonzero_after_pass Fuzz_QueryBuilder_Where 19
+run_case cleanup_case none NONE 19
 
 write_starts "$TMP/exp-nonzero.txt" 5
 echo "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=go_test_nonzero exit=23" >>"$TMP/exp-nonzero.txt"
@@ -93,6 +95,11 @@ echo "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=missing_pass exit=1" >>"$T
 write_starts "$TMP/exp-tee.txt" 5
 echo "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=log_write_failed exit=1" >>"$TMP/exp-tee.txt"
 write_starts "$TMP/exp-green.txt" 15
+for pair in 'nonzero double' 'green cleanup'; do
+  read -r base name <<< "$pair"
+  cp "$TMP/exp-$base.txt" "$TMP/exp-$name.txt"
+  echo "FUZZ_RUN_FAIL reason=cleanup_failed exit=19" >>"$TMP/exp-$name.txt"
+done
 
 assert_case() {
   local name=$1 expfile=$2 expect_rc=$3 expect_calls=$4
@@ -109,6 +116,8 @@ assert_case nonzero_case "$TMP/exp-nonzero.txt" 23 5
 assert_case missing_case "$TMP/exp-missing.txt" 1 5
 assert_case tee_case "$TMP/exp-tee.txt" 1 5
 assert_case green_case "$TMP/exp-green.txt" 0 15
+assert_case double_case "$TMP/exp-double.txt" 23 5
+assert_case cleanup_case "$TMP/exp-cleanup.txt" 19 15
 
 # Raw stub output must never enter the public event stream.
 if grep -q "SYNTHETIC_RAW_ERROR_MARKER" "$TMP/nonzero_case/events.txt"; then fail "raw_marker_in_events"; fi
@@ -127,4 +136,4 @@ grep -q "^verified=true$" "$ghout" || fail "verified_output_missing"
 [[ $(grep -c -- "- .* PASS" "$ghsum" || true) == "15" ]] || fail "summary_pass_lines"
 if grep -q "SYNTHETIC_RAW_ERROR_MARKER" "$public"; then fail "marker_in_public_receipt"; fi
 
-echo "REGRESSION_PASS nonzero=23 missing_pass=1 tee_fail=1 green_receipts=15"
+echo "REGRESSION_PASS nonzero=23 missing_pass=1 tee_fail=1 double_failure=23 cleanup_only=19 green_receipts=15"

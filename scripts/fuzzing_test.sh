@@ -53,10 +53,19 @@ show_usage() {
 
 # 清理函数
 cleanup() {
+    local run_rc=$1 clean_rc
     log_info "清理临时文件..."
     # 清理fuzzing缓存
-    go clean -fuzzcache
-    log_success "清理完成"
+    if go clean -fuzzcache 3>&-; then
+        log_success "清理完成"
+    else
+        clean_rc=$?
+        fuzz_event "FUZZ_RUN_FAIL reason=cleanup_failed exit=$clean_rc"
+        if (( run_rc == 0 )); then
+            run_rc=$clean_rc
+        fi
+    fi
+    exit "$run_rc"
 }
 
 # 根据 fuzz 函数名定位所属 Go 包；Go 的 -fuzz 不支持一次运行多个包。
@@ -322,7 +331,7 @@ main() {
     mkdir -p "$OUTPUT_DIR"
 
     # 设置退出时清理
-    trap cleanup EXIT
+    trap 'cleanup "$?"' EXIT
 
     # 运行测试
     if [ "$RUN_ALL" = true ] || [ "$RUN_SECURITY" = true ]; then
