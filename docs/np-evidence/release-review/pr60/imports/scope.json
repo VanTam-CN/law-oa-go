@@ -124,9 +124,9 @@
     "internal/services/waiver_workflow_service.go",
     "internal/validation/validator.go",
     "main.go",
-    "swagger_test.go",
-    "tests/integration/postgresql_elasticsearch_test.go",
-    "testutils.go"
+    "test/swagger_test.go",
+    "test/testutils.go",
+    "tests/integration/postgresql_elasticsearch_test.go"
   ],
   "cleared_outside_20": [
     "internal/auth/token_session_store_test.go",
@@ -155,5 +155,7 @@
     "tests/integration/trust_atomicity/trust_transaction_atomicity_test.go",
     "tests/performance/benchmark_test.go"
   ],
-  "method": "local go1.25.6, v1.64.8, packages ./..., gci only; comparison by file"
+  "method": "Verified each exact repository-relative linter path against tracked Git files in two clean, pinned worktrees. Go 1.25.6; original/patched config respectively; gci via golangci-lint v1.64.8 ./... without count limits.",
+  "original_sha": "9fb84799ab377f78bc42e4038d4f58e516edcc36",
+  "candidate_sha": "7885c5d3859cd578739cd85d234b26dc7ee15de1"
 }

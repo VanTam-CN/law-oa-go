@@ -28,3 +28,5 @@ GitHub 测试合并提交 72145b53，父提交为 main d9c92fbd 与候选 7885c5
 普通 Chromium 用例 115/115，逐项对照原清单，无跳过或重试。完整 I11 的 17 个阶段和路线 B 四场景通过。PG 来源 0→3、回执 0→4，包含 3 个关联来源和 1 个手工回执。目标受保护字段、对照草稿及相关主体、客户、材料行摘要一致。[E2E 运行](https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141583607252) · [I11 运行](https://github.com/VanTam-CN/law-oa-go/actions/runs/46337675262/job/141581681298) · [数据库范围](i11.json)
 
 原生 Code Quality 仍红。20 文件的两项导入告警均清零，两次原生输出中的复杂度记录按文件、规则和诊断内容比较相同。全库可见诊断行数 4064→4117。此统计与单独启用 gci 时目标之外新增告警的文件数采用不同口径。[静态核对](native-lint.json)
+
+独审发现首次归档的目标外清单漏记了两个路径的 test/ 目录。我改为在两个冻结工作树全量重跑 gci，将每条诊断的完整相对路径与 Git 跟踪清单逐项比对。已更正为 test/swagger_test.go 和 test/testutils.go，其余 123 个新增项和 25 个消失项匹配，数量结论相同。[首次记录](https://github.com/VanTam-CN/law-oa-go/blob/12a864be889a9b8ed8efd07328b9dafc46857634/docs/np-evidence/release-review/pr60/imports/scope.json) · [勘误后的清单](scope.json)
