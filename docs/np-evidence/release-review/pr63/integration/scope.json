@@ -1,0 +1,28 @@
+{
+  "pr": 63,
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "merge": "3c919c03615ccc2be4e04abbc4b86d37d8dd40ee",
+  "tree": "e1dc59a0895f69834dfb562f2ed846c00652bfd7",
+  "candidate": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "parent_candidate": "d6490da207d70640c05932eec51519de2f874399",
+  "hermes": "t_628bf4ef",
+  "tree_equivalent_to_pr_head": true,
+  "workflow_changes": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/fuzzing.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml"
+  ],
+  "scalar_conditions_verified": 46,
+  "guard_equivalence_tested": [
+    "success",
+    "failure",
+    "cancelled"
+  ],
+  "scope_manifest_blob": "37e43765a7dc11e19809497b1bd69125d0b0b002",
+  "identical_protected_entries": 125,
+  "code_and_test_fixtures_equal_to_d6490da": true
+}
