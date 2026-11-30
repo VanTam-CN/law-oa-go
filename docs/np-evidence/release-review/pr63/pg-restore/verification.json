@@ -1,0 +1,156 @@
+{
+  "candidate": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "hermes": "t_4ecd9459",
+  "executor": "GLM-Flash",
+  "scope": "one synthetic application database on two disposable PG clusters on the same Docker host",
+  "candidate_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757",
+  "initial_driver_exit": 1,
+  "initial_failure_stage": "verify_api (app joined source network; no successful restored-API receipt)",
+  "before_restore_public_application_table_count": 0,
+  "archive": {
+    "format": "PostgreSQL custom",
+    "size_bytes": 518503,
+    "sha256": "ee02ab0faccf9c76637a702c4ad27398620f192fb52903950fcfcacda0a00981",
+    "toc_entries": 1505,
+    "toc_sha256": "9638db97ddda05e7448b55524fff1d88ff64962e08b763f0c19c3753e408f640",
+    "table_data_checked": [
+      "case_intakes",
+      "case_intake_source_snapshots",
+      "case_intake_write_requests"
+    ]
+  },
+  "restore": {
+    "exit_code": 0,
+    "single_transaction": true,
+    "exit_on_error": true
+  },
+  "sql_review": {
+    "source": {
+      "cluster_identity_sha256": "d962d19c7e37e7e4b48bcc5a212c39abf60c18647423f7df94452af92b8f7c22",
+      "pg_version_num": "160014",
+      "schema_86_ready": true,
+      "public_table_count": 120,
+      "public_table_names_sha256": "2a6db3bd55b22704fa56f6523e23fe183e0334d1062b7e7ad3be9ada06397a69",
+      "ledger": {
+        "source_rows": 1,
+        "draft_sha256": "887a356087a2831269a20b4a407c7b5bbb08814d51efdedad919c378a471359c",
+        "receipt_rows": 3,
+        "abandoned_rows": 1,
+        "committed_rows": 2,
+        "sources_sha256": "706d0b9965114e49398ff629b101003b411f585605bd798db60cb8f9536b9c55",
+        "receipts_sha256": "299d5d918da6f7c3765bfe5e058cfa5475e3c6490c5715f7662923588c05ee2d",
+        "tombstones_sha256": "49cb7a2939ead2428f2dc864b4ce8c485f685b149a451c72205c850be2f1b280",
+        "current_pointer_empty": true
+      }
+    },
+    "restored": {
+      "cluster_identity_sha256": "fe9f3d079d14a2a91c7bf1acc3bd2e749b71cd24f95f37acfb35f5094332aff1",
+      "pg_version_num": "160014",
+      "schema_86_ready": true,
+      "public_table_count": 120,
+      "public_table_names_sha256": "2a6db3bd55b22704fa56f6523e23fe183e0334d1062b7e7ad3be9ada06397a69",
+      "ledger": {
+        "source_rows": 1,
+        "draft_sha256": "887a356087a2831269a20b4a407c7b5bbb08814d51efdedad919c378a471359c",
+        "receipt_rows": 3,
+        "abandoned_rows": 1,
+        "committed_rows": 2,
+        "sources_sha256": "706d0b9965114e49398ff629b101003b411f585605bd798db60cb8f9536b9c55",
+        "receipts_sha256": "299d5d918da6f7c3765bfe5e058cfa5475e3c6490c5715f7662923588c05ee2d",
+        "tombstones_sha256": "49cb7a2939ead2428f2dc864b4ce8c485f685b149a451c72205c850be2f1b280",
+        "current_pointer_empty": true
+      }
+    },
+    "distinct_clusters": true,
+    "snapshot_sql_sha256": "6f82fa4bd17a67485d3cb041f8277e4f9a96c739a8ef985cbf3ac9e5a11a5765",
+    "schema_check_sql_sha256": "22e2322716e7945b5b38fff5a9e1991dc129cf5c9f0df35b0c742d6678ddc55a"
+  },
+  "api_retry": {
+    "exit_code": 0,
+    "candidate_source_process_stopped": true,
+    "candidate_process_and_restored_pg_only_on_target_network": true,
+    "forwarder_cannot_reach_source_network": true,
+    "passed": [
+      "V01 current draft after manual save",
+      "V02 historical source exact",
+      "V03 original receipt identities and revisions",
+      "V04 replay committed result",
+      "V05 changed payload on same key rejected",
+      "V06 tombstone blocks late original",
+      "V07 legacy save blocked by historical source"
+    ],
+    "pre_post_ledger_equal": true
+  },
+  "receipts_sha256": {
+    "seed-result.json": "5be43af7b23abc1d1ef94a4682eb557b4c416bfb6e24f3c369286a7f9947a8cd",
+    "source.json": "dc78fa713172d17a34a8382b20541246c62171a2bdd352bee7865bbaed420671",
+    "restored.json": "dc78fa713172d17a34a8382b20541246c62171a2bdd352bee7865bbaed420671",
+    "src-final.json": "dc78fa713172d17a34a8382b20541246c62171a2bdd352bee7865bbaed420671",
+    "dst-final.json": "dc78fa713172d17a34a8382b20541246c62171a2bdd352bee7865bbaed420671",
+    "api-result.json": "148636f84c6d80a9ff0155fe8bf28ec05862a3f31472a053585d9ece0a285a90"
+  },
+  "cleanup": {
+    "owned_containers_removed": 7,
+    "owned_networks_removed": 3,
+    "remaining_owned_containers": 0,
+    "remaining_owned_networks": 0,
+    "remaining_attached_anonymous_volumes": 0
+  },
+  "fixture_provenance": {
+    "base": "4b6fb433883a1788a6b97cda1f559f6619324c64",
+    "source_seed_and_restored_verification": "scripts/np-m6/ledger.py",
+    "snapshot": "scripts/np-m6/snapshot.sql",
+    "candidate_schema_check": "internal/database/narrow_pilot_schema.sql",
+    "private_driver_sha256": {
+      "first-run.sh": "3c4b569afebeae30e77f7fb5d40897e89736c6de1b77b6d5044d934e60fa3e82",
+      "restore-root.sh": "d0e6a6e27ece721f36bdd1c477636b9bd244a933778554e8b34ca9c9b4d9cddb",
+      "verify-api.sh": "fc3a3b6c31cb4fcd1a8b62072349d41dcfc74bbdfe461b40a5e1788b64d4bb7a",
+      "verify.py": "e87cb58cdb4b10af7bbfbe719d1bbea93ac3190b989b81e5e89207f087660110"
+    }
+  },
+  "separate_startup_control": {
+    "archive_sha256": "ee02ab0faccf9c76637a702c4ad27398620f192fb52903950fcfcacda0a00981",
+    "empty_public_tables_before_restore": 0,
+    "startup_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757",
+    "after_restore_equals_immediately_before_start": true,
+    "no_business_api_requests": true,
+    "health_probe": "loopback /health/live",
+    "tables": {
+      "roles": {
+        "rows": 7,
+        "before_full_sha256": "3b453b9fc841f0e04d61fcfd7fab65c5134e04b41420b2c10b0f8f94dabff7a8",
+        "after_full_sha256": "c08811b1ce5ae572b23c43e61d9e1391943596b141516744488554f442d1f380",
+        "matching_selected_columns_sha256": "0c80af40dd9f3f91766a66baefd929dd775406ff9d5674d32418381d0d97c767",
+        "excluded_columns": [
+          "updated_at"
+        ]
+      },
+      "permissions": {
+        "rows": 36,
+        "before_full_sha256": "b1262e541cf44911766b8226549b514d79740ffe1cc57068da4f74d0f2c08eb6",
+        "after_full_sha256": "336ce7927cac8c0f6e03b708fa43818c2aac233ff41b66331a82ba4ab77b02ad",
+        "matching_selected_columns_sha256": "317894fb11dc9d688af4b3743bc1544e830d89416a32028115b11834216cf592",
+        "excluded_columns": [
+          "updated_at"
+        ]
+      },
+      "role_permissions": {
+        "rows": 105,
+        "before_full_sha256": "98d92cf1597205289df40714d892e4cdcf168c3a372a24e35a6b8b4c9f82214f",
+        "after_full_sha256": "8a57851bee7bdaa23c187e2d4637397c18cdb2bad19a54e999144e1ac601cf48",
+        "matching_selected_columns_sha256": "8bab65d73e5096f43b27b8a8dc489b75e769cc6484ce37301e90bb2f5890c3ae",
+        "excluded_columns": [
+          "id",
+          "created_at",
+          "updated_at"
+        ]
+      }
+    },
+    "role_permissions_sequence_before_after": [
+      105,
+      210
+    ],
+    "read_sql_sha256": "60e59d33623d44d47c31a253fd2ca7567ee6f81e3d20731a4b78815bb94c3627",
+    "dedicated_resources_cleaned": true
+  }
+}
