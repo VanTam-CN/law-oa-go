@@ -1,0 +1,135 @@
+{
+  "run": 46364783409,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46364783409",
+  "result": "success",
+  "dispatch_head": "f2c3e21d01395be08c13f54a1e0e81acf73e8ba7",
+  "checked_source": "efb824f38a7be6c70c299bd55fff7e95fc5e62f7",
+  "attempt": 1,
+  "artifacts": 0,
+  "jobs": [
+    {
+      "id": 141667842211,
+      "name": "original",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46364783409/job/141667842211",
+      "started_at": "2026-11-30T06:13:10Z",
+      "completed_at": "2026-11-30T06:14:14Z",
+      "log_sha256": "835a2e8429e5014e41d9381a6f6c0ae5538a41b121d17502698c296efcd4a806",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-go@v5": "success",
+        "Observe a synthetic deadline schedule on the unchanged target": "success",
+        "Post Run actions/setup-go@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "observations": [
+        {
+          "deadline": false,
+          "failed": false,
+          "go_rc": 0,
+          "log_sha256": "f2448a8f408638000a74a1c134f885ffeda3c05d3d5aab011da28cd52fe9a574",
+          "mode": "original",
+          "passed": true,
+          "window": false,
+          "workers2": true
+        }
+      ]
+    },
+    {
+      "id": 141667842509,
+      "name": "same-go-fix",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46364783409/job/141667842509",
+      "started_at": "2026-11-30T06:13:10Z",
+      "completed_at": "2026-11-30T06:14:10Z",
+      "log_sha256": "a6fa37689f2714cfdaf662064f5a583d17fc664eaf16383aae4738083ea2bb99",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-go@v5": "success",
+        "Observe a synthetic deadline schedule on the unchanged target": "success",
+        "Post Run actions/setup-go@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "observations": [
+        {
+          "deadline": false,
+          "failed": false,
+          "go_rc": 0,
+          "log_sha256": "9bacebb325008e0190ff21cf4dd731cb02ae640ff41d68a113e20e064f1e0a14",
+          "mode": "same-go-fix",
+          "passed": true,
+          "window": true,
+          "workers2": true
+        }
+      ]
+    },
+    {
+      "id": 141667842535,
+      "name": "old-window",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46364783409/job/141667842535",
+      "started_at": "2026-11-30T06:13:11Z",
+      "completed_at": "2026-11-30T06:14:20Z",
+      "log_sha256": "f0017a92c0e0010cb7bcd240e2e4854de19abfa89c6bae9a794f5c1e69407448",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-go@v5": "success",
+        "Observe a synthetic deadline schedule on the unchanged target": "success",
+        "Post Run actions/setup-go@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "observations": [
+        {
+          "deadline": true,
+          "failed": true,
+          "go_rc": 1,
+          "log_sha256": "07b07f2d76e3df3f09246daa5547e86e10c2bc8f8bf8d639a6166788f0bd4db0",
+          "mode": "old-window",
+          "passed": false,
+          "window": true,
+          "workers2": true
+        }
+      ]
+    },
+    {
+      "id": 141667842538,
+      "name": "released-fix",
+      "conclusion": "success",
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46364783409/job/141667842538",
+      "started_at": "2026-11-30T06:13:11Z",
+      "completed_at": "2026-11-30T06:14:27Z",
+      "log_sha256": "0ea5a900a844bde24b95563d56ff557d250134d64b33a82cd6d56a6233e80c09",
+      "sha_in_checkout": true,
+      "steps": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Run actions/setup-go@v5": "success",
+        "Observe a synthetic deadline schedule on the unchanged target": "success",
+        "Post Run actions/setup-go@v5": "success",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "observations": [
+        {
+          "deadline": false,
+          "failed": false,
+          "go_rc": 0,
+          "log_sha256": "0e8213423f70aa1a16d77d5c173369a4be178b13406461aec254919a2a001b55",
+          "mode": "released-fix",
+          "passed": true,
+          "window": true,
+          "workers2": true
+        }
+      ]
+    }
+  ]
+}

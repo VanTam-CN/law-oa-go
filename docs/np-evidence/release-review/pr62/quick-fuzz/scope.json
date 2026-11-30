@@ -1,0 +1,18 @@
+{
+  "base": "efb824f38a7be6c70c299bd55fff7e95fc5e62f7",
+  "candidate": "d6490da207d70640c05932eec51519de2f874399",
+  "changed_files": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/fuzzing.yml"
+  ],
+  "unchanged_protected_paths": 125,
+  "scope_manifest_blob": "37e43765a7dc11e19809497b1bd69125d0b0b002",
+  "quick_equivalent_command": "./scripts/fuzzing_test.sh -a -t 30s -f 2 -o fuzzing-results-pr",
+  "checks": [
+    "full workflow only fuzz Go version changed",
+    "quick fuzz job only Go version changed",
+    "quick verification uses unchanged PR shell command",
+    "frozen scope entries identical",
+    "all four Linux A/B modes expected results"
+  ]
+}
