@@ -53,10 +53,19 @@ show_usage() {
 
 # 清理函数
 cleanup() {
+    local run_rc=$1 clean_rc
     log_info "清理临时文件..."
     # 清理fuzzing缓存
-    go clean -fuzzcache
-    log_success "清理完成"
+    if go clean -fuzzcache 3>&-; then
+        log_success "清理完成"
+    else
+        clean_rc=$?
+        fuzz_event "FUZZ_RUN_FAIL reason=cleanup_failed exit=$clean_rc"
+        if (( run_rc == 0 )); then
+            run_rc=$clean_rc
+        fi
+    fi
+    exit "$run_rc"
 }
 
 # 根据 fuzz 函数名定位所属 Go 包；Go 的 -fuzz 不支持一次运行多个包。
@@ -83,6 +92,14 @@ fuzz_package_for() {
     esac
 }
 
+
+# CI keeps raw output private and opens fd 3 for fixed target events.
+fuzz_event() {
+    if [[ ${FUZZ_CI_EVENTS:-0} == 1 ]]; then
+        printf '%s\n' "$1" >&3
+    fi
+}
+
 # 运行特定的Fuzzing测试
 run_fuzz_test() {
     local test_pattern=$1
@@ -105,12 +122,40 @@ run_fuzz_test() {
     # 创建输出目录
     mkdir -p "$output_dir"
 
+    fuzz_event "FUZZ_TARGET_START $test_pattern"
+    local -a pipeline_status
+    local reason rc
     go test \
-        -run=^$ \
-        -fuzz="$test_pattern" \
+        -run="^$test_pattern$" \
+        -fuzz="^$test_pattern$" \
         -fuzztime="$fuzz_time" \
         -parallel="$fuzzers" \
-        -v "$package" 2>&1 | tee "$output_dir/fuzz-$test_pattern.log"
+        -v "$package" 3>&- 2>&1 | tee "$output_dir/fuzz-$test_pattern.log" 3>&- || {
+        pipeline_status=("${PIPESTATUS[@]}")
+        if (( pipeline_status[1] != 0 )); then
+            reason=log_write_failed
+            rc=${pipeline_status[1]}
+        else
+            reason=go_test_nonzero
+            rc=${pipeline_status[0]}
+            if grep -Eq '^panic: test timed out after [0-9]' "$output_dir/fuzz-$test_pattern.log"; then
+                reason=go_test_timeout
+            elif grep -Eq "^--- FAIL: ${test_pattern} [(]" "$output_dir/fuzz-$test_pattern.log"; then
+                reason=target_failed
+            fi
+        fi
+        fuzz_event "FUZZ_TARGET_FAIL $test_pattern reason=$reason exit=$rc"
+        return "$rc"
+    }
+
+    # Anchored -run/-fuzz above must produce the target own PASS line in
+    # its per-target log; a missing line means the target did not run (or
+    # the pattern silently matched nothing), which must fail the script.
+    if ! grep -Eq -- "^--- PASS: ${test_pattern} [(]" "$output_dir/fuzz-$test_pattern.log"; then
+        fuzz_event "FUZZ_TARGET_FAIL $test_pattern reason=missing_pass exit=1"
+        log_error "缺少 ${test_pattern} 的 PASS 记录（目标可能缺失或被静默跳过）"
+        return 1
+    fi
 
     # 检查是否有crashers
     local crasher_count=$(find "$output_dir" -name "crashers*" 2>/dev/null | wc -l)
@@ -286,7 +331,7 @@ main() {
     mkdir -p "$OUTPUT_DIR"
 
     # 设置退出时清理
-    trap cleanup EXIT
+    trap 'cleanup "$?"' EXIT
 
     # 运行测试
     if [ "$RUN_ALL" = true ] || [ "$RUN_SECURITY" = true ]; then
