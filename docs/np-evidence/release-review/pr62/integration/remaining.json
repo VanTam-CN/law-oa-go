@@ -1,0 +1,351 @@
+{
+  "same_location_and_rule": false,
+  "same_line_and_rule": true,
+  "total_check_jobs": 53,
+  "counts": {
+    "success": 33,
+    "skipped": 18,
+    "failure": 2
+  },
+  "non_green": [
+    {
+      "id": 141654873870,
+      "run": 46360671890,
+      "name": "🔍 Code Quality",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141654873870",
+      "result": "failure",
+      "stopped": [
+        {
+          "name": "📋 静态分析",
+          "result": "failure"
+        }
+      ],
+      "log_sha256": "88b65a879ed37910e5c29ce2556162f0aa829492e8955d0cc4eda85ed92038b4",
+      "cancellation_note": []
+    },
+    {
+      "id": 141657123432,
+      "run": 46360671888,
+      "name": "Fuzzing测试",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141657123432",
+      "result": "failure",
+      "stopped": [
+        {
+          "name": "运行快速Fuzzing测试",
+          "result": "failure"
+        }
+      ],
+      "log_sha256": "43d7ffbbf8ad7fba39167947d9fb71c8e0fc785ed754874a6b4eed8d70473f1e",
+      "cancellation_note": []
+    }
+  ],
+  "skipped": [
+    {
+      "workflow": "安全测试工作流",
+      "job": "扩展安全测试",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671844/job/141654875520"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🎨 Frontend Build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141656416696"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Production",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141656416998"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🏗️ Multi-Arch Build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141656417017"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Staging",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141656417174"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "📢 Notification & Report",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671890/job/141656417319"
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "np-m2-early",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671950/job/141654876112"
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "📊 Coverage Check",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671950/job/141657022735"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到测试环境",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141658514504"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "构建Docker镜像",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141658515043"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "PGO优化构建",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141658515326"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到生产环境",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141659618593"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "生成测试报告",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141660935840"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成工作负载数据",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671855/job/141655018375"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "收集性能数据",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671855/job/141655018788"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "PGO优化构建",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671855/job/141655018807"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成PGO构建报告",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671855/job/141655019122"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "性能基准测试",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671855/job/141655019348"
+    }
+  ],
+  "current_lint_job": {
+    "raw_sha256": "88b65a879ed37910e5c29ce2556162f0aa829492e8955d0cc4eda85ed92038b4",
+    "job": "141654873870",
+    "diagnostic_lines": 4117,
+    "counts_by_rule": {
+      "dupl": 87,
+      "errcheck": 502,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocyclo": 36,
+      "gosec": 39,
+      "promlinter": 13,
+      "revive": 1202,
+      "unconvert": 3,
+      "unused": 79,
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocritic": 48,
+      "goheader": 309,
+      "goimports": 129,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unparam": 12,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    }
+  },
+  "prior_lint_job": {
+    "raw_sha256": "0bafe2294435b0c013d0592f9f8ff058bbd873f88afd88f4de8513891ff694c9",
+    "job": "141581681376",
+    "diagnostic_lines": 4117,
+    "counts_by_rule": {
+      "dupl": 87,
+      "errcheck": 502,
+      "gocognit": 119,
+      "goconst": 131,
+      "gocyclo": 36,
+      "gosec": 39,
+      "promlinter": 13,
+      "revive": 1202,
+      "unconvert": 3,
+      "unused": 79,
+      "bodyclose": 1,
+      "containedctx": 9,
+      "contextcheck": 47,
+      "errchkjson": 7,
+      "errorlint": 216,
+      "forcetypeassert": 53,
+      "funlen": 24,
+      "gci": 168,
+      "gocritic": 48,
+      "goheader": 309,
+      "goimports": 129,
+      "gosimple": 8,
+      "importas": 130,
+      "ineffassign": 6,
+      "maintidx": 1,
+      "misspell": 45,
+      "nakedret": 2,
+      "nestif": 42,
+      "nilnil": 65,
+      "noctx": 33,
+      "nonamedreturns": 12,
+      "prealloc": 14,
+      "rowserrcheck": 15,
+      "staticcheck": 5,
+      "stylecheck": 12,
+      "tenv": 7,
+      "unparam": 12,
+      "usestdlibvars": 56,
+      "wastedassign": 1,
+      "whitespace": 1,
+      "wrapcheck": 428
+    }
+  },
+  "new_visible_diagnostics": [
+    {
+      "file": "internal/services/authorization_service.go",
+      "line": 72,
+      "col": 76,
+      "rule": "goconst",
+      "message": "string `risk_control` has 5 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_conflict_integration_service.go",
+      "line": 684,
+      "col": 7,
+      "rule": "goconst",
+      "message": "string `no_conflict` has 10 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/conflict_check_service.go",
+      "line": 254,
+      "col": 27,
+      "rule": "goconst",
+      "message": "string `IDENTITY_INSUFFICIENT` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_handler_simple.go",
+      "line": 364,
+      "col": 27,
+      "rule": "goconst",
+      "message": "string `COMPANY` has 6 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_review_handler.go",
+      "line": 213,
+      "col": 40,
+      "rule": "goconst",
+      "message": "string `MANAGER` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 257,
+      "col": 15,
+      "rule": "goconst",
+      "message": "string `cases` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "line": 237,
+      "col": 94,
+      "rule": "revive",
+      "message": "var-naming: don't use underscores in Go names; method parameter case_ should be case",
+      "count": 1
+    }
+  ],
+  "missing_visible_diagnostics": [
+    {
+      "file": "internal/services/authorization_service.go",
+      "line": 72,
+      "col": 31,
+      "rule": "goconst",
+      "message": "string `director` has 5 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/approval_conflict_integration_service.go",
+      "line": 684,
+      "col": 22,
+      "rule": "goconst",
+      "message": "string `false_positive` has 10 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/conflict_check_service.go",
+      "line": 254,
+      "col": 9,
+      "rule": "goconst",
+      "message": "string `NAME_CANDIDATE` has 4 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_handler_simple.go",
+      "line": 364,
+      "col": 38,
+      "rule": "goconst",
+      "message": "string `LEGAL_PERSON` has 4 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/dashboard_handler.go",
+      "line": 257,
+      "col": 35,
+      "rule": "goconst",
+      "message": "string `clients` has 4 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/handlers/conflict_review_handler.go",
+      "line": 213,
+      "col": 17,
+      "rule": "goconst",
+      "message": "string `ADMIN` has 3 occurrences, make it a constant",
+      "count": 1
+    },
+    {
+      "file": "internal/services/commission_service.go",
+      "line": 237,
+      "col": 46,
+      "rule": "revive",
+      "message": "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "count": 1
+    }
+  ],
+  "same_visible_diagnostics": false,
+  "outside_files_with_gci": 125,
+  "target_20_gci_goimports": 0,
+  "artifact_count": 0,
+  "pr_cache_count": 0
+}
