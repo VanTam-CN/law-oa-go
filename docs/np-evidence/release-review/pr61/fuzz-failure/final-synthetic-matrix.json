@@ -1,0 +1,148 @@
+{
+  "base": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "candidate": "d9d960f67bec9d123a62d64551e72ba7a21ef4eb",
+  "domain": "isolated synthetic fixtures; real Go process only for real_assertion",
+  "workflow_command_sha256": "23b44af4d9be7660d80f0d7e80eb0090b137ee524ee5877d064897a4453f232b",
+  "cases": [
+    {
+      "case": "nonzero_after_pass",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 23,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [
+        "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+        "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+        "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=go_test_nonzero exit=23"
+      ],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "29b93848e42a6a20f584647a8bf5d536902592c2799d6dfac132ec4cf538f523",
+      "reason": "go_test_nonzero",
+      "baseline_visible_bytes": 0,
+      "argv_and_target_sequence_match_baseline": true
+    },
+    {
+      "case": "missing_pass",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 1,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [
+        "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+        "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+        "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=missing_pass exit=1"
+      ],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "255d300710a49675657ece0bf00765919c83c2b1a15987b2ce11c8b50480a717",
+      "reason": "missing_pass",
+      "baseline_visible_bytes": 0,
+      "argv_and_target_sequence_match_baseline": true
+    },
+    {
+      "case": "real_assertion",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 1,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [
+        "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+        "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+        "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=target_failed exit=1"
+      ],
+      "raw_output_marker_visible": false,
+      "real_go_executed": true,
+      "output_sha256": "fa0184cc9cfd2389bdc81053a7bd82f39d535f2e4897963f6283657f40128f84",
+      "reason": "target_failed",
+      "baseline_visible_bytes": 0,
+      "argv_and_target_sequence_match_baseline": true
+    },
+    {
+      "case": "tee_failure",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 73,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [
+        "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+        "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+        "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=log_write_failed exit=73"
+      ],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "d71f3f3c80c185b159f087fab893c0551e254bd0ba65a6ef4ec149f1d9517762",
+      "reason": "log_write_failed",
+      "baseline_visible_bytes": 0,
+      "argv_and_target_sequence_match_baseline": true
+    },
+    {
+      "case": "timeout_signature",
+      "target": "Fuzz_QueryBuilder_Where",
+      "exit": 2,
+      "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+      "executed_targets": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where"
+      ],
+      "remaining_targets_not_started": 10,
+      "visible_lines": [
+        "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+        "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+        "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+        "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=go_test_timeout exit=2"
+      ],
+      "raw_output_marker_visible": false,
+      "real_go_executed": false,
+      "output_sha256": "f69a4e1fe0f9121813c3397a0078439059e496a96ddd7c504f0c54b389d6b527",
+      "reason": "go_test_timeout",
+      "baseline_visible_bytes": 0,
+      "argv_and_target_sequence_match_baseline": true
+    }
+  ]
+}

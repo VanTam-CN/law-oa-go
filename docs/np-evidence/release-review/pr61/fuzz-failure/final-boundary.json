@@ -1,0 +1,32 @@
+{
+  "base": "7885c5d3859cd578739cd85d234b26dc7ee15de1",
+  "head": "d9d960f67bec9d123a62d64551e72ba7a21ef4eb",
+  "changed_files": [
+    ".github/workflows/fuzzing.yml",
+    "scripts/fuzzing_test.sh",
+    "scripts/np-ci/fuzz-evidence-regression.sh"
+  ],
+  "outside_125_unchanged": true,
+  "protected_manifest_git_blob": "37e43765a7dc11e19809497b1bd69125d0b0b002",
+  "unchanged_jobs": [
+    "cache-fuzzing",
+    "check-fuzzing",
+    "concurrency-fuzzing",
+    "fuzzing-summary",
+    "preflight",
+    "repositories-fuzzing",
+    "security-fuzzing",
+    "validators-fuzzing"
+  ],
+  "unchanged_existing_steps": [
+    "检出代码",
+    "设置Go环境",
+    "下载依赖",
+    "设置脚本权限",
+    "核实目标执行证据"
+  ],
+  "added_comprehensive_steps": [
+    "验证完整 fuzz 合成失败诊断"
+  ],
+  "unchanged_triggers_permissions_and_job_dependencies": true
+}

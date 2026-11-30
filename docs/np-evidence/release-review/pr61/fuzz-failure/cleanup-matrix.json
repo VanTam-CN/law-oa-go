@@ -1,0 +1,157 @@
+{
+  "scope": "synthetic isolated full workflow command; fake go clean returns 19",
+  "before": {
+    "sha": "a76a6bfccfb230369c8746b8396876e3362c11d7",
+    "workflow_command_sha256": "23b44af4d9be7660d80f0d7e80eb0090b137ee524ee5877d064897a4453f232b",
+    "domain": "synthetic isolated fixtures",
+    "cases": [
+      {
+        "case": "nonzero_after_pass",
+        "target": "Fuzz_QueryBuilder_Where",
+        "exit": 19,
+        "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+        "executed_targets": [
+          "Fuzz_JWTKeyManager_ValidateToken",
+          "Fuzz_CaseValidator_Validate",
+          "Fuzz_ClientValidator_Validate",
+          "Fuzz_LawyerValidator_Validate",
+          "Fuzz_QueryBuilder_Where"
+        ],
+        "remaining_targets_not_started": 10,
+        "visible_lines": [
+          "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+          "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+          "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=go_test_nonzero exit=23"
+        ],
+        "raw_output_marker_visible": false,
+        "real_go_executed": false,
+        "output_sha256": "29b93848e42a6a20f584647a8bf5d536902592c2799d6dfac132ec4cf538f523"
+      },
+      {
+        "case": "cleanup_only",
+        "target": "Fuzz_QueryBuilder_Where",
+        "exit": 19,
+        "go_argv_trace_sha256": "0006779e8120f1e6e9e7223d3b9de312e351d76b0995d25193ac9ea22550efd1",
+        "executed_targets": [
+          "Fuzz_JWTKeyManager_ValidateToken",
+          "Fuzz_CaseValidator_Validate",
+          "Fuzz_ClientValidator_Validate",
+          "Fuzz_LawyerValidator_Validate",
+          "Fuzz_QueryBuilder_Where",
+          "Fuzz_QueryBuilder_Like",
+          "Fuzz_QueryBuilder_Order",
+          "Fuzz_CacheService_SetAndGet",
+          "Fuzz_CacheService_SetWithExpiration",
+          "Fuzz_CacheService_ConcurrentAccess",
+          "Fuzz_LayeredCache_Get",
+          "Fuzz_WorkerPool_SubmitTask",
+          "Fuzz_CircuitBreaker_Execute",
+          "Fuzz_RateLimiter_Allow",
+          "Fuzz_ConcurrentService_SubmitTask"
+        ],
+        "remaining_targets_not_started": 0,
+        "visible_lines": [
+          "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+          "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Like",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Order",
+          "FUZZ_TARGET_START Fuzz_CacheService_SetAndGet",
+          "FUZZ_TARGET_START Fuzz_CacheService_SetWithExpiration",
+          "FUZZ_TARGET_START Fuzz_CacheService_ConcurrentAccess",
+          "FUZZ_TARGET_START Fuzz_LayeredCache_Get",
+          "FUZZ_TARGET_START Fuzz_WorkerPool_SubmitTask",
+          "FUZZ_TARGET_START Fuzz_CircuitBreaker_Execute",
+          "FUZZ_TARGET_START Fuzz_RateLimiter_Allow",
+          "FUZZ_TARGET_START Fuzz_ConcurrentService_SubmitTask"
+        ],
+        "raw_output_marker_visible": false,
+        "real_go_executed": false,
+        "output_sha256": "9ed468bdd61beef75e1c7f592ff2188ec2dd2461efc76c9dd737083b0970e66a"
+      }
+    ]
+  },
+  "after": {
+    "sha": "d9d960f67bec9d123a62d64551e72ba7a21ef4eb",
+    "workflow_command_sha256": "23b44af4d9be7660d80f0d7e80eb0090b137ee524ee5877d064897a4453f232b",
+    "domain": "synthetic isolated fixtures",
+    "cases": [
+      {
+        "case": "nonzero_after_pass",
+        "target": "Fuzz_QueryBuilder_Where",
+        "exit": 23,
+        "go_argv_trace_sha256": "b769b0bf244cda8aefa2a1d396be64d2cd8e7a9429a4d24ecf654cc243ede5b9",
+        "executed_targets": [
+          "Fuzz_JWTKeyManager_ValidateToken",
+          "Fuzz_CaseValidator_Validate",
+          "Fuzz_ClientValidator_Validate",
+          "Fuzz_LawyerValidator_Validate",
+          "Fuzz_QueryBuilder_Where"
+        ],
+        "remaining_targets_not_started": 10,
+        "visible_lines": [
+          "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+          "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+          "FUZZ_TARGET_FAIL Fuzz_QueryBuilder_Where reason=go_test_nonzero exit=23",
+          "FUZZ_RUN_FAIL reason=cleanup_failed exit=19"
+        ],
+        "raw_output_marker_visible": false,
+        "real_go_executed": false,
+        "output_sha256": "43a8ccc1f34e8ed2d8d90fb9d753b761e28d04b6e07807428ed7c83b308a4049"
+      },
+      {
+        "case": "cleanup_only",
+        "target": "Fuzz_QueryBuilder_Where",
+        "exit": 19,
+        "go_argv_trace_sha256": "0006779e8120f1e6e9e7223d3b9de312e351d76b0995d25193ac9ea22550efd1",
+        "executed_targets": [
+          "Fuzz_JWTKeyManager_ValidateToken",
+          "Fuzz_CaseValidator_Validate",
+          "Fuzz_ClientValidator_Validate",
+          "Fuzz_LawyerValidator_Validate",
+          "Fuzz_QueryBuilder_Where",
+          "Fuzz_QueryBuilder_Like",
+          "Fuzz_QueryBuilder_Order",
+          "Fuzz_CacheService_SetAndGet",
+          "Fuzz_CacheService_SetWithExpiration",
+          "Fuzz_CacheService_ConcurrentAccess",
+          "Fuzz_LayeredCache_Get",
+          "Fuzz_WorkerPool_SubmitTask",
+          "Fuzz_CircuitBreaker_Execute",
+          "Fuzz_RateLimiter_Allow",
+          "Fuzz_ConcurrentService_SubmitTask"
+        ],
+        "remaining_targets_not_started": 0,
+        "visible_lines": [
+          "FUZZ_TARGET_START Fuzz_JWTKeyManager_ValidateToken",
+          "FUZZ_TARGET_START Fuzz_CaseValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_ClientValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_LawyerValidator_Validate",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Where",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Like",
+          "FUZZ_TARGET_START Fuzz_QueryBuilder_Order",
+          "FUZZ_TARGET_START Fuzz_CacheService_SetAndGet",
+          "FUZZ_TARGET_START Fuzz_CacheService_SetWithExpiration",
+          "FUZZ_TARGET_START Fuzz_CacheService_ConcurrentAccess",
+          "FUZZ_TARGET_START Fuzz_LayeredCache_Get",
+          "FUZZ_TARGET_START Fuzz_WorkerPool_SubmitTask",
+          "FUZZ_TARGET_START Fuzz_CircuitBreaker_Execute",
+          "FUZZ_TARGET_START Fuzz_RateLimiter_Allow",
+          "FUZZ_TARGET_START Fuzz_ConcurrentService_SubmitTask",
+          "FUZZ_RUN_FAIL reason=cleanup_failed exit=19"
+        ],
+        "raw_output_marker_visible": false,
+        "real_go_executed": false,
+        "output_sha256": "4bb04370c157de6798b05c15b5f77ab0abd8b216cc9492f40921acca76a7be22"
+      }
+    ]
+  }
+}
