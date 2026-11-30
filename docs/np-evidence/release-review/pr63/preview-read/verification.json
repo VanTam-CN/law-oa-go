@@ -1,0 +1,102 @@
+{
+  "candidate": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "candidate_tree": "e1dc59a0895f69834dfb562f2ed846c00652bfd7",
+  "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+  "historical_frontend_tree_ee1db31": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+  "root_entry": "main.go",
+  "root_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757",
+  "build": {
+    "cmd": "npm ci --prefer-offline --no-audit --no-fund && npm run build",
+    "node": "v22.17.0",
+    "npm": "11.13.0",
+    "vite_np_memory_only": true,
+    "lockfile_sha256": "9efa885d6ea029854c5cb6748e579fd95bb5af6e8679c18fff942b5092840435",
+    "dist_files": {
+      "assets/antd-DE71Qzwt.js": {
+        "bytes": 1120249,
+        "sha256": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70"
+      },
+      "assets/index-BqE5DKtm.css": {
+        "bytes": 83504,
+        "sha256": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924"
+      },
+      "assets/index-BsJQ0JOY.js": {
+        "bytes": 468364,
+        "sha256": "c7158a4391b6cdb58ddd949bba2c8496f0ee2280eedf47589f415532e1c4edcc"
+      },
+      "assets/router-IsX3GL04.js": {
+        "bytes": 81233,
+        "sha256": "c7facb796f8e483467d6fe3edf9065983bee57ac731133829c79cc4858c0d27c"
+      },
+      "assets/utils-DuKr6Dq_.js": {
+        "bytes": 28,
+        "sha256": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475"
+      },
+      "assets/vendor-DGvbWsQX.js": {
+        "bytes": 140344,
+        "sha256": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e"
+      },
+      "index.html": {
+        "bytes": 702,
+        "sha256": "4f038d4fbe1378f1b1f5bb6b9258d9910a6535c234b6777e7199814b04091015"
+      }
+    },
+    "local_ustar_sha256": "8000f3aac698a77ed543714cea987eb6ea823121aca3d68d1b4978b32ea2bfc4",
+    "local_ustar_bytes": 1904640
+  },
+  "browser": {
+    "chromium": "148.0.7778.96",
+    "playwright_core": "1.60.0",
+    "login_page_byte_compared_files": [
+      "assets/antd-DE71Qzwt.js",
+      "assets/index-BqE5DKtm.css",
+      "assets/index-BsJQ0JOY.js",
+      "assets/router-IsX3GL04.js",
+      "assets/vendor-DGvbWsQX.js",
+      "index.html"
+    ],
+    "probe_source": "291616e:scripts/np-ci/preview-auth-read.cjs",
+    "probe_sha256": "fefbc7acddf469a78d4a38f84ef5d666f6d6b630f1f92edc484b37a5196b36e0",
+    "probe_stdout_sha256": "104d7d60dba91b430cd204e803b7abd60d56aa6604919f0d2a68cbb2bb1e15a3",
+    "expected_markers": 14,
+    "login_http": 200,
+    "detail_http": 200,
+    "actor_matches_draft_creator": true,
+    "api_compared_to_postgres": [
+      "intake_id",
+      "title",
+      "description",
+      "revision",
+      "parties_count",
+      "materials_count"
+    ],
+    "dom_compared_to_postgres": [
+      "title",
+      "description"
+    ],
+    "parties": 1,
+    "materials": 2
+  },
+  "database": {
+    "pre_post_equal": true,
+    "before_target_sha256": "88e7d79f075b675e1bbfa44a5705f9d2a52801eaef3ffb0c4ee7044e43f07306",
+    "after_target_sha256": "88e7d79f075b675e1bbfa44a5705f9d2a52801eaef3ffb0c4ee7044e43f07306",
+    "protected_sha256": "3c56311aa8df32d773ea1d9436dd342aa8f63b6ab7317a3a613bae9042e1ac76",
+    "sources_before_after": [
+      0,
+      0
+    ],
+    "receipts_before_after": [
+      0,
+      0
+    ]
+  },
+  "hermes": "t_5ba90510",
+  "cleanup": {
+    "containers_removed": 4,
+    "networks_removed": 2,
+    "anonymous_volumes_removed": 1,
+    "owned_resources_remaining": 0,
+    "preview_listener_remaining": false
+  }
+}
