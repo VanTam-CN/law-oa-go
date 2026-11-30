@@ -8,10 +8,10 @@ import (
 	"strconv"
 	"strings"
 
-	"law-oa-go/internal/common"
-
 	gin "github.com/gin-gonic/gin"
 	gorm "gorm.io/gorm"
+
+	"law-oa-go/internal/common"
 )
 
 const (

@@ -8,9 +8,9 @@ import (
 	"encoding/json"
 	"reflect"
 
-	"law-oa-go/internal/services"
-
 	gorm "gorm.io/gorm"
+
+	"law-oa-go/internal/services"
 )
 
 // Legacy forms can echo materials on a native PUT. Only accept an unchanged

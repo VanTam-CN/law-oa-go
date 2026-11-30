@@ -7,11 +7,11 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"law-oa-go/internal/middleware"
-
 	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	gorm "gorm.io/gorm"
+
+	"law-oa-go/internal/middleware"
 )
 
 func TestNPPostgresCreateReplayCarriesSourceHistoryFact(t *testing.T) {

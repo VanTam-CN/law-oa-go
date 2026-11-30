@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
-	"law-oa-go/internal/config"
-	"law-oa-go/internal/middleware"
-	"law-oa-go/internal/models"
-
 	gin "github.com/gin-gonic/gin"
 	"github.com/google/uuid"
 	gorm "gorm.io/gorm"
+
+	"law-oa-go/internal/config"
+	"law-oa-go/internal/middleware"
+	"law-oa-go/internal/models"
 )
 
 func npContextFixture(t *testing.T) (*NarrowPilotHandler, *gin.Engine, string, *gorm.DB) {

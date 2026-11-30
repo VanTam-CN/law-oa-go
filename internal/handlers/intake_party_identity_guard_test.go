@@ -14,11 +14,11 @@ import (
 	"testing"
 	"time"
 
-	"law-oa-go/internal/repositories"
-	"law-oa-go/internal/services"
-
 	gin "github.com/gin-gonic/gin"
 	gorm "gorm.io/gorm"
+
+	"law-oa-go/internal/repositories"
+	"law-oa-go/internal/services"
 )
 
 func newPartyIdentityGuardDB(t *testing.T) *gorm.DB {

@@ -13,14 +13,14 @@ import (
 	"testing"
 	"time"
 
-	"law-oa-go/internal/logger"
-	"law-oa-go/internal/middleware"
-
 	gin "github.com/gin-gonic/gin"
 	prom "github.com/prometheus/client_golang/prometheus"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/require"
 	"go.uber.org/zap"
+
+	"law-oa-go/internal/logger"
+	"law-oa-go/internal/middleware"
 )
 
 // benchRedis 由 fixture_test.go 提供（b testing.TB -> *redis.Client）。
