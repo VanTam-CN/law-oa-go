@@ -1,0 +1,38 @@
+{
+  "job": 141657123432,
+  "run": 46360671888,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46360671888/job/141657123432",
+  "attempt": 1,
+  "checkout": "9e9f75dca1536b171dbff9d54e40b900887df730",
+  "seconds": 30,
+  "workers": 2,
+  "step": "运行快速Fuzzing测试",
+  "passed_before_failure": [
+    "Fuzz_JWTKeyManager_ValidateToken",
+    "Fuzz_CaseValidator_Validate",
+    "Fuzz_ClientValidator_Validate",
+    "Fuzz_LawyerValidator_Validate",
+    "Fuzz_QueryBuilder_Where",
+    "Fuzz_QueryBuilder_Like",
+    "Fuzz_QueryBuilder_Order",
+    "Fuzz_CacheService_SetAndGet",
+    "Fuzz_CacheService_SetWithExpiration"
+  ],
+  "failed_target": "Fuzz_CacheService_ConcurrentAccess",
+  "failed_ordinal": 10,
+  "observed": [
+    "--- FAIL: Fuzz_CacheService_ConcurrentAccess (30.05s)",
+    "context deadline exceeded",
+    "exit status 1"
+  ],
+  "remaining_targets_not_started": [
+    "Fuzz_LayeredCache_Get",
+    "Fuzz_WorkerPool_SubmitTask",
+    "Fuzz_CircuitBreaker_Execute",
+    "Fuzz_RateLimiter_Allow",
+    "Fuzz_ConcurrentService_SubmitTask"
+  ],
+  "cleanup_succeeded": true,
+  "conclusion": "failure",
+  "log_sha256": "43d7ffbbf8ad7fba39167947d9fb71c8e0fc785ed754874a6b4eed8d70473f1e"
+}
