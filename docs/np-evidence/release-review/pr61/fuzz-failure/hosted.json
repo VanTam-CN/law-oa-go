@@ -1,0 +1,265 @@
+{
+  "id": 46343872942,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942",
+  "head": "d9d960f67bec9d123a62d64551e72ba7a21ef4eb",
+  "branch": "codex/np-pr61-fuzz-evidence",
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "result": "success",
+  "requested_inputs": {
+    "test_type": "all",
+    "duration_seconds": 60,
+    "workers": 4
+  },
+  "checkout_verified": true,
+  "artifacts": 0,
+  "jobs": [
+    {
+      "name": "参数校验",
+      "id": 141601543096,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601543096",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "检查Fuzzing支持",
+      "id": 141601567749,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601567749",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+      "id": 141601662094,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662094",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "完整Fuzzing测试",
+      "id": 141601662104,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662104",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+      "id": 141601662113,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662113",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+      "id": 141601662120,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662120",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+      "id": 141601662121,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662121",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+      "id": 141601662126,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662126",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+      "id": 141601662127,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662127",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+      "id": 141601662140,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662140",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+      "id": 141601662148,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662148",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+      "id": 141601662160,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662160",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+      "id": 141601662166,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662166",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "安全组件Fuzzing (jwt-validation)",
+      "id": 141601662170,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662170",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+      "id": 141601662172,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662172",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+      "id": 141601662189,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662189",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+      "id": 141601662219,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662219",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+      "id": 141601662220,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662220",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Fuzzing测试汇总报告",
+      "id": 141607313622,
+      "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141607313622",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "comprehensive": {
+    "name": "完整Fuzzing测试",
+    "id": 141601662104,
+    "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141601662104",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "检出代码",
+        "success"
+      ],
+      [
+        "设置Go环境",
+        "success"
+      ],
+      [
+        "下载依赖",
+        "success"
+      ],
+      [
+        "设置脚本权限",
+        "success"
+      ],
+      [
+        "验证完整 fuzz 合成失败诊断",
+        "success"
+      ],
+      [
+        "运行完整Fuzzing测试",
+        "success"
+      ],
+      [
+        "核实目标执行证据",
+        "success"
+      ],
+      [
+        "Post 设置Go环境",
+        "success"
+      ],
+      [
+        "Post 检出代码",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "log_sha256": "da918a973c4acd8d9fb839606e8b509a96efb0d09ab299258a59ab625f1f8680",
+    "target_start_events": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "synthetic_regression_result": "REGRESSION_PASS nonzero=23 missing_pass=1 tee_fail=1 double_failure=23 cleanup_only=19 green_receipts=15",
+    "target_fail_events": 0
+  },
+  "summary": {
+    "name": "Fuzzing测试汇总报告",
+    "id": 141607313622,
+    "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46343872942/job/141607313622",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "manifest": [
+    "Fuzz_JWTKeyManager_ValidateToken",
+    "Fuzz_CaseValidator_Validate",
+    "Fuzz_ClientValidator_Validate",
+    "Fuzz_LawyerValidator_Validate",
+    "Fuzz_QueryBuilder_Where",
+    "Fuzz_QueryBuilder_Like",
+    "Fuzz_QueryBuilder_Order",
+    "Fuzz_CacheService_SetAndGet",
+    "Fuzz_CacheService_SetWithExpiration",
+    "Fuzz_CacheService_ConcurrentAccess",
+    "Fuzz_LayeredCache_Get",
+    "Fuzz_WorkerPool_SubmitTask",
+    "Fuzz_CircuitBreaker_Execute",
+    "Fuzz_RateLimiter_Allow",
+    "Fuzz_ConcurrentService_SubmitTask"
+  ],
+  "target_pass_receipts": [
+    "Fuzz_JWTKeyManager_ValidateToken",
+    "Fuzz_CaseValidator_Validate",
+    "Fuzz_ClientValidator_Validate",
+    "Fuzz_LawyerValidator_Validate",
+    "Fuzz_QueryBuilder_Where",
+    "Fuzz_QueryBuilder_Like",
+    "Fuzz_QueryBuilder_Order",
+    "Fuzz_CacheService_SetAndGet",
+    "Fuzz_CacheService_SetWithExpiration",
+    "Fuzz_CacheService_ConcurrentAccess",
+    "Fuzz_LayeredCache_Get",
+    "Fuzz_WorkerPool_SubmitTask",
+    "Fuzz_CircuitBreaker_Execute",
+    "Fuzz_RateLimiter_Allow",
+    "Fuzz_ConcurrentService_SubmitTask"
+  ]
+}
