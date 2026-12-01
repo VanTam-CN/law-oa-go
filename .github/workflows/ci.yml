@@ -132,6 +132,8 @@ jobs:
   # ================================
   build:
     name: 🏗️ Multi-Arch Build
+    env:
+      PUBLISH_IMAGE: ${{ github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref != 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     needs: quality
@@ -164,7 +166,7 @@ jobs:
 
       - name: 🔐 登录容器仓库
         uses: docker/login-action@v3
-        if: github.event_name != 'pull_request'
+        if: env.PUBLISH_IMAGE == 'true'
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ secrets.REGISTRY_USERNAME }}
@@ -189,7 +191,7 @@ jobs:
         with:
           context: .
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ env.PUBLISH_IMAGE == 'true' }}
           tags: ${{ steps.image-meta.outputs.ref }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
@@ -203,13 +205,14 @@ jobs:
             VERSION=${{ github.ref_name }}
           sbom: true
           provenance: true
-          outputs: type=image,name=metadata,format=gha-metadata
+          outputs: ${{ env.PUBLISH_IMAGE == 'true' && 'type=image,name=metadata,format=gha-metadata' || format('type=oci,dest={0}/backend-oci,tar=false', runner.temp) }}
 
       - name: 🔍 安全扫描镜像
         uses: aquasecurity/trivy-action@master
         if: github.event_name != 'pull_request'
         with:
-          image-ref: ${{ steps.image-meta.outputs.ref }}
+          image-ref: ${{ env.PUBLISH_IMAGE == 'true' && steps.image-meta.outputs.ref || '' }}
+          input: ${{ env.PUBLISH_IMAGE != 'true' && format('{0}/backend-oci', runner.temp) || '' }}
           format: 'sarif'
           output: 'trivy-results.sarif'
 
@@ -224,6 +227,8 @@ jobs:
   # ================================
   build-frontend:
     name: 🎨 Frontend Build
+    env:
+      PUBLISH_IMAGE: ${{ github.event_name != 'pull_request' && (github.event_name != 'push' || github.ref != 'refs/heads/main') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     needs: quality
@@ -274,7 +279,7 @@ jobs:
 
       - name: 🔐 登录容器仓库
         uses: docker/login-action@v3
-        if: github.event_name != 'pull_request'
+        if: env.PUBLISH_IMAGE == 'true'
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ secrets.REGISTRY_USERNAME }}
@@ -295,7 +300,7 @@ jobs:
           file: ./frontend/Dockerfile
           target: production
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ env.PUBLISH_IMAGE == 'true' }}
           tags: ${{ steps.image-meta.outputs.ref }}
           labels: |
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
