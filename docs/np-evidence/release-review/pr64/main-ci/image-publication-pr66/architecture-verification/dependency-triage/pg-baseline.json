@@ -1,0 +1,18 @@
+{
+  "source": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+  "case": "TestFixedDependencyPGTransaction",
+  "environment": "Darwin 测试程序，隔离 postgres:16.14，临时合成表",
+  "go": "go1.25.14",
+  "dependencies": "候选原依赖",
+  "entry": "internal/database.InitWithConfig",
+  "observations": {
+    "driver": "*stdlib.Driver",
+    "ping": "PASS",
+    "commit_rows": 1,
+    "rollback_rows": 0
+  },
+  "go_test": "PASS",
+  "raw_output_sha256": "1e82c786d8e8bd9afe198c33cd4eafb9f2668a2db18899f3e88d63e870f996c0",
+  "overlay_test_source_sha256": "418428996ece710464a568d735a6f1516cd70a034b217ad5acbaf91f539afba8",
+  "scope": "仅正常事务；升级、新镜像、迁移与线上条件均未验"
+}

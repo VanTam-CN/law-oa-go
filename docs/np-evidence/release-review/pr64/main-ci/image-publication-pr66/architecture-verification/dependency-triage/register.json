@@ -1,0 +1,1717 @@
+{
+  "source": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+  "scans": [
+    {
+      "arch": "amd64",
+      "entry": "server",
+      "scanner": "v1.3.0",
+      "go": "go1.25.14",
+      "db": "https://vuln.go.dev",
+      "db_last_modified": "2026-11-24T15:56:00Z",
+      "json_sha256": "17ea8d492031b97e3b20ece4cd41aa33d19e72634dd5b5c7b5a2be6319263791",
+      "findings": 874
+    },
+    {
+      "arch": "amd64",
+      "entry": "migrate",
+      "scanner": "v1.3.0",
+      "go": "go1.25.14",
+      "db": "https://vuln.go.dev",
+      "db_last_modified": "2026-11-24T15:56:00Z",
+      "json_sha256": "d2851e6c7b5928c63e0395bc899ad70d7b2958481ff1fc0319f19ce39eddf2a1",
+      "findings": 371
+    },
+    {
+      "arch": "arm64",
+      "entry": "server",
+      "scanner": "v1.3.0",
+      "go": "go1.25.14",
+      "db": "https://vuln.go.dev",
+      "db_last_modified": "2026-11-24T15:56:00Z",
+      "json_sha256": "8d2e59e81c7929dd5c2748bc6ef43049e93fe53b5258acb43573bd2435ae5651",
+      "findings": 874
+    },
+    {
+      "arch": "arm64",
+      "entry": "migrate",
+      "scanner": "v1.3.0",
+      "go": "go1.25.14",
+      "db": "https://vuln.go.dev",
+      "db_last_modified": "2026-11-24T15:56:00Z",
+      "json_sha256": "52c4d4a2ff6a062bf913481778e1ae9ac4943b337c43a0a2ae65c416c51806fb",
+      "findings": 371
+    }
+  ],
+  "rows": [
+    {
+      "id": "CVE-2025-30204",
+      "module": "github.com/golang-jwt/jwt/v5",
+      "installed": "v5.0.0",
+      "severity": "HIGH",
+      "fixed_metadata": "5.2.2",
+      "targets": [
+        "app/law-oa-go"
+      ],
+      "go_ids": [
+        "GO-2025-3553"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "no_match",
+        "arm64-server": "symbol",
+        "arm64-migrate": "no_match"
+      },
+      "highest": "symbol",
+      "suggested_owner": "身份认证维护方（待认领）",
+      "worker_priority": "P1",
+      "follow_up": "单列 v5 同主版本修复候选；回归登录、续签、正常/无效令牌与既有 claims、签名校验。无需因本条调整迁移程序接口。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2025-3553"
+      ]
+    },
+    {
+      "id": "CVE-2025-47911",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.45.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4440"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "保留包级发现；随 x/net 候选复核文档识别及正常 HTML 解析耗时。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4440"
+      ]
+    },
+    {
+      "id": "CVE-2025-47913",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.43.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2025-4116"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh/agent 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2025-4116"
+      ]
+    },
+    {
+      "id": "CVE-2025-47914",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.45.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2025-4135"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "复查 agent 功能清单；随 x/crypto 升级核对编译依赖与登录回归。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2025-4135"
+      ]
+    },
+    {
+      "id": "CVE-2025-58181",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.45.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2025-4134"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "业务目前未见 SSH 服务器；随 x/crypto 批次复查服务端依赖。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2025-4134"
+      ]
+    },
+    {
+      "id": "CVE-2025-58190",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.45.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4441"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "按包级跟踪，验证文档处理能够按既定预算结束；新增解析器时提前重评。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4441"
+      ]
+    },
+    {
+      "id": "CVE-2026-111943",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "HIGH",
+      "fixed_metadata": "1.26.10, 1.27.3",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6809"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "Go 工具链与镜像维护方（待认领）；平台证书与数据库接入协验",
+      "worker_priority": "P1",
+      "follow_up": "核对拟发布镜像 CA 来源、挂载与数据库/外连校验模式；联动工具链重建，验证正常证书通过且应拒证书按策略拒绝。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6809"
+      ]
+    },
+    {
+      "id": "CVE-2026-25680",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5028"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "与解析性能项一并选版；保留文档识别和处理时延的回归证据。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5028"
+      ]
+    },
+    {
+      "id": "CVE-2026-25681",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5029"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "Go 依赖维护方（待认领）；文档处理协验",
+      "worker_priority": "P3",
+      "follow_up": "核对文档类型节点解析后是否会重新渲染；随 x/net 批次处理，保留格式识别和正常文档处理回归。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5029"
+      ]
+    },
+    {
+      "id": "CVE-2026-26958",
+      "module": "filippo.io/edwards25519",
+      "installed": "v1.1.0",
+      "severity": "LOW",
+      "fixed_metadata": "1.1.1",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4503"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：数据库驱动维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "随 MySQL 驱动依赖批次评估补丁；回归合法凭据登录和签名校验。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4503"
+      ]
+    },
+    {
+      "id": "CVE-2026-27136",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5030"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "Go 依赖维护方（待认领）；文档处理协验",
+      "worker_priority": "P3",
+      "follow_up": "核对属性清理后是否会重新渲染；随 x/net 批次处理，保留格式识别和正常文档处理回归。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5030"
+      ]
+    },
+    {
+      "id": "CVE-2026-33814",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.53.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4918"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "后端网络集成维护方（待认领）",
+      "worker_priority": "P2",
+      "follow_up": "网络集成方确认出站客户端的实际 Transport；将 x/net 纳入联合候选，回归正常出站请求和超时。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4918"
+      ]
+    },
+    {
+      "id": "CVE-2026-33815",
+      "module": "github.com/jackc/pgx/v5",
+      "installed": "v5.6.0",
+      "severity": "CRITICAL",
+      "fixed_metadata": "5.9.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4771"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "后端 Go／数据库驱动维护方（待认领）",
+      "worker_priority": "优先排期",
+      "follow_up": "在隔离 PG 验证连接、事务、迁移及回滚，并复扫两个二进制。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4771"
+      ]
+    },
+    {
+      "id": "CVE-2026-33816",
+      "module": "github.com/jackc/pgx/v5",
+      "installed": "v5.6.0",
+      "severity": "CRITICAL",
+      "fixed_metadata": "5.9.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-4772"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "后端 Go／数据库驱动维护方（待认领）",
+      "worker_priority": "优先排期",
+      "follow_up": "在隔离 PG 验证连接、事务、迁移及回滚，并复扫两个二进制。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-4772"
+      ]
+    },
+    {
+      "id": "CVE-2026-39821",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.57.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5026"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "后端网络集成维护方（待认领）",
+      "worker_priority": "P2",
+      "follow_up": "确认域名授权是否依赖独立 IDNA 转换；联合评审 x/net，回归允许/拒绝域名和国际化域名的一致性。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5026"
+      ]
+    },
+    {
+      "id": "CVE-2026-39824",
+      "module": "golang.org/x/sys",
+      "installed": "v0.35.0",
+      "severity": "UNKNOWN",
+      "fixed_metadata": "0.44.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5024"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：构建平台维护方（协同安全复核）",
+      "worker_priority": "平台限定复评",
+      "follow_up": "登记“当前 Linux 不满足平台条件”，不关闭；拿到发布清单后确认无 Windows 目标。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5024"
+      ]
+    },
+    {
+      "id": "CVE-2026-39827",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5016"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "随 x/crypto 批次处置；若新增 SSH 服务优先核对通道释放。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5016"
+      ]
+    },
+    {
+      "id": "CVE-2026-39828",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5014"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5014"
+      ]
+    },
+    {
+      "id": "CVE-2026-39829",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5018"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5018"
+      ]
+    },
+    {
+      "id": "CVE-2026-39830",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5017"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5017"
+      ]
+    },
+    {
+      "id": "CVE-2026-39831",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5019"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5019"
+      ]
+    },
+    {
+      "id": "CVE-2026-39832",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5006"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh/agent 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5006"
+      ]
+    },
+    {
+      "id": "CVE-2026-39833",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5005"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "核对有无代理签名/确认功能；如引入，应先验证确认语义再开放。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5005"
+      ]
+    },
+    {
+      "id": "CVE-2026-39834",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5020"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "随 x/crypto 更新；如新增 SSH 传输，回归正常文件传输与取消。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5020"
+      ]
+    },
+    {
+      "id": "CVE-2026-39835",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5015"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5015"
+      ]
+    },
+    {
+      "id": "CVE-2026-41889",
+      "module": "github.com/jackc/pgx/v5",
+      "installed": "v5.6.0",
+      "severity": "LOW",
+      "fixed_metadata": "5.9.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5004"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端数据库访问维护方（协同 PostgreSQL/迁移维护方）",
+      "worker_priority": "优先复核",
+      "follow_up": "与两条 pgx 严重项共同评审，v5.9.0 不覆盖本条；以 v5.9.2 或经审核覆盖三项的版本为候选，回归参数化业务查询及生产 bootstrap。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5004"
+      ]
+    },
+    {
+      "id": "CVE-2026-42502",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5027"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "核对是否存在清洗后渲染链；随模块更新回归 HTML 显示和转义。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5027"
+      ]
+    },
+    {
+      "id": "CVE-2026-42506",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5025"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "与另一条 HTML 命名空间公告分别登记，同批验证富文本清洗和显示一致性。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5025"
+      ]
+    },
+    {
+      "id": "CVE-2026-42508",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5021"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh/knownhosts 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5021"
+      ]
+    },
+    {
+      "id": "CVE-2026-46597",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5013"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5013"
+      ]
+    },
+    {
+      "id": "CVE-2026-46598",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.52.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5033"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "如未使用代理，保留模块级记录；依赖更新后复核密钥处理依赖清单。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5033"
+      ]
+    },
+    {
+      "id": "CVE-2026-46600",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.56.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5942"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "后端网络集成维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/net 联动；在新 Go 线核对 DNS 子包来源与工具链修复，回归服务发现、数据库域名解析。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5942"
+      ]
+    },
+    {
+      "id": "CVE-2026-56851",
+      "module": "golang.org/x/text",
+      "installed": "v0.28.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.41.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6629"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "数据库接入维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/text 联动并回归正常 SCRAM 密码处理；如将来接入 Nickname 配置再单独评估。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6629"
+      ]
+    },
+    {
+      "id": "CVE-2026-56852",
+      "module": "golang.org/x/text",
+      "installed": "v0.28.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.39.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5970"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "数据库接入维护方（待认领）；Go 依赖维护方协验",
+      "worker_priority": "P2",
+      "follow_up": "核实规范化配置、输入编码与迭代器实际用途；联合 x/text 与 pgx，回归多语言凭据及字符规范化。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5970"
+      ]
+    },
+    {
+      "id": "CVE-2026-56854",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.55.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6303"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "Go 依赖维护方（待认领）",
+      "worker_priority": "P3",
+      "follow_up": "随 x/crypto 联动处理，回归密码和数据库认证；如新增 ssh 导入、构建标签或工具入口，重新判定。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6303"
+      ]
+    },
+    {
+      "id": "CVE-2026-56855",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.56.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6355"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "将 v0.56.0 的 Go 下限纳入工具链评审；复查是否有实际 SSH 连接器。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6355"
+      ]
+    },
+    {
+      "id": "CVE-2026-56857",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "LOW",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6604"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：构建平台维护方（协同安全复核）",
+      "worker_priority": "平台限定复评",
+      "follow_up": "保留 Windows 限定依据；发布 OS 或共享工具目标改变时，由平台重核目录操作。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6604"
+      ]
+    },
+    {
+      "id": "CVE-2026-56866",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6605"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：出站集成与代理维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核对出站代理契约和连接池；回归合法代理拒绝、后续正常请求隔离。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6605"
+      ]
+    },
+    {
+      "id": "CVE-2026-78659",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.60.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6603"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核对回源协议和内存限制；标准库与独立 x/net 分别重扫，不把网关支持 H2 等同于后端 H2。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6603"
+      ]
+    },
+    {
+      "id": "CVE-2026-78659",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6603"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核对回源协议和内存限制；标准库与独立 x/net 分别重扫，不把网关支持 H2 等同于后端 H2。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6603"
+      ]
+    },
+    {
+      "id": "CVE-2026-78660",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.60.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6610"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：网关与出站 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核实是否由 Go 转发响应；两份实现分别留存修复证据，回归代理协议转换。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6610"
+      ]
+    },
+    {
+      "id": "CVE-2026-78660",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6610"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与出站 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核实是否由 Go 转发响应；两份实现分别留存修复证据，回归代理协议转换。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6610"
+      ]
+    },
+    {
+      "id": "CVE-2026-78661",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.62.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6860"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "Go 依赖维护方（待认领）；文档处理协验",
+      "worker_priority": "P3",
+      "follow_up": "核对是否启用了外部 HTML 树解析；随 x/net 批次处理，保留格式识别和正常文档处理回归。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6860"
+      ]
+    },
+    {
+      "id": "CVE-2026-78662",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.56.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6354"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端 Go 依赖维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "核实是否有 SSH 通道协商；与已建立通道问题分别登记、同批更新。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6354"
+      ]
+    },
+    {
+      "id": "CVE-2026-78663",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.60.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6612"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "查清 Go 是否终止 HTTP/2；若启用，回归常规流取消、回收和并发资源指标。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6612"
+      ]
+    },
+    {
+      "id": "CVE-2026-78663",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6612"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "查清 Go 是否终止 HTTP/2；若启用，回归常规流取消、回收和并发资源指标。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6612"
+      ]
+    },
+    {
+      "id": "CVE-2026-78667",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "HIGH",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6609"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "highest": "symbol",
+      "suggested_owner": "Go 工具链与镜像维护方（待认领）；文件服务协验",
+      "worker_priority": "P1",
+      "follow_up": "随工具链候选重建两程序；重点回归静态文件和正常分段下载的状态、长度、内容；不能只升级 Gin。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6609"
+      ]
+    },
+    {
+      "id": "CVE-2026-78669",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "HIGH",
+      "fixed_metadata": "0.60.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6611"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "后端网络集成维护方（待认领）",
+      "worker_priority": "P2",
+      "follow_up": "与同 CVE 的 stdlib 组联审；核对实际 HTTP/2 实现及代理配置，单独核验 x/net 模块版本。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6611"
+      ]
+    },
+    {
+      "id": "CVE-2026-78669",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "HIGH",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6611"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "Go 工具链与镜像维护方（待认领）；网络集成协验",
+      "worker_priority": "P2",
+      "follow_up": "核对出站协商、入口 TLS 终止层与后台客户端；同一 CVE 两个修复组分别复核，不能以修一组代替另一组。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6611"
+      ]
+    },
+    {
+      "id": "CVE-2026-94439",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6613"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端 HTTP 与入口网关维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "由网关与服务一起确认方法处理、响应和隧道责任；回归合法不支持方法的拒绝语义。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6613"
+      ]
+    },
+    {
+      "id": "CVE-2026-94440",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6608"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端文件上传维护方（协同网关）",
+      "worker_priority": "优先复核",
+      "follow_up": "优先核对真实入口及服务的大小限制；候选工具链用代表性上传与已授权边界用例验证内存预算。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6608"
+      ]
+    },
+    {
+      "id": "CVE-2026-94448",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6599"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端页面渲染维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "核查实际模板有无相关语境及外部数据；升级后比对合法页面渲染与转义。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6599"
+      ]
+    },
+    {
+      "id": "CVE-2026-97030",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6600"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端页面渲染维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "区分 HTML/JS 模板与业务纯文本替换；核对实际模板版本并做输出快照回归。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6600"
+      ]
+    },
+    {
+      "id": "CVE-2026-97031",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "HIGH",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6607"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "Go 工具链与镜像维护方（待认领）；网关维护方协验",
+      "worker_priority": "P3",
+      "follow_up": "随工具链批次处理；核实实际 TLS 终止组件，若服务端终止方式或 ECH 密钥配置改变，重新评估。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6607"
+      ]
+    },
+    {
+      "id": "CVE-2026-97032",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.60.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6617"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "确认后端是否终止 HTTP/2；授权后对正常并发请求回归稳定性，并分别重扫 stdlib 与 x/net。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6617"
+      ]
+    },
+    {
+      "id": "CVE-2026-97032",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.9, 1.27.2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6617"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：网关与后端 HTTP 维护方",
+      "worker_priority": "核实部署条件",
+      "follow_up": "确认后端是否终止 HTTP/2；授权后对正常并发请求回归稳定性，并分别重扫 stdlib 与 x/net。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6617"
+      ]
+    },
+    {
+      "id": "CVE-2026-97045",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "severity": "MEDIUM",
+      "fixed_metadata": "0.62.0",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6866"
+      ],
+      "results": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "highest": "package",
+      "suggested_owner": "待认领：后端输入校验维护方",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "核实 Render 而非仅 Tokenizer；v0.62.0 要求较新工具链，纳入同批评审。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6866"
+      ]
+    },
+    {
+      "id": "CVE-2026-97054",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "severity": "MEDIUM",
+      "fixed_metadata": "1.26.11, 1.27.4",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-6859"
+      ],
+      "results": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "highest": "symbol",
+      "suggested_owner": "待认领：后端接案服务维护方（协同构建）",
+      "worker_priority": "优先复核",
+      "follow_up": "优先核对接案 JSON 处理和中间件并发模型；1.26.9/1.27.2 不覆盖本条，验证更高修复分支并回归正常限额响应。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-6859"
+      ]
+    },
+    {
+      "id": "GO-2026-5932",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "severity": "UNKNOWN",
+      "fixed_metadata": "0.58.1-0.20261009181718-2f1f834330b2",
+      "targets": [
+        "app/law-oa-go",
+        "app/law-oa-migrate"
+      ],
+      "go_ids": [
+        "GO-2026-5932"
+      ],
+      "results": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "highest": "module",
+      "suggested_owner": "待认领：后端加密依赖维护方（协同安全复核）",
+      "worker_priority": "随模块升级复评",
+      "follow_up": "不把切分伪版本当作 OpenPGP 已修复；复查无独立旧模块，若确有互操作需求另选维护中的实现并审查迁移。",
+      "upstream": [
+        "https://pkg.go.dev/vuln/GO-2026-5932"
+      ]
+    }
+  ],
+  "counts_by_unique_id": {
+    "CRITICAL": {
+      "package": 2
+    },
+    "HIGH": {
+      "symbol": 7,
+      "module": 11,
+      "package": 5
+    },
+    "MEDIUM": {
+      "package": 6,
+      "module": 8,
+      "symbol": 10
+    },
+    "LOW": {
+      "package": 2,
+      "symbol": 1
+    },
+    "UNKNOWN": {
+      "module": 2
+    }
+  },
+  "executions": [
+    {
+      "arch": "amd64",
+      "entry": "server",
+      "target": "./main.go",
+      "rc": 2,
+      "start": "2026-12-01T11:36:41.225182+00:00",
+      "end": "2026-12-01T11:36:41.289036+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arch": "amd64",
+      "entry": "migrate",
+      "target": "./cmd/migrate",
+      "rc": 0,
+      "start": "2026-12-01T11:36:41.225418+00:00",
+      "end": "2026-12-01T11:36:58.456678+00:00",
+      "sha256": "d2851e6c7b5928c63e0395bc899ad70d7b2958481ff1fc0319f19ce39eddf2a1"
+    },
+    {
+      "arch": "arm64",
+      "entry": "server",
+      "target": "./main.go",
+      "rc": 2,
+      "start": "2026-12-01T11:36:41.289314+00:00",
+      "end": "2026-12-01T11:36:41.311151+00:00",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "arch": "arm64",
+      "entry": "migrate",
+      "target": "./cmd/migrate",
+      "rc": 0,
+      "start": "2026-12-01T11:36:41.311401+00:00",
+      "end": "2026-12-01T11:37:01.892639+00:00",
+      "sha256": "52c4d4a2ff6a062bf913481778e1ae9ac4943b337c43a0a2ae65c416c51806fb"
+    },
+    {
+      "arch": "amd64",
+      "entry": "server",
+      "target": ".",
+      "rc": 0,
+      "start": "2026-12-01T11:38:50.120361+00:00",
+      "end": "2026-12-01T11:39:06.784689+00:00",
+      "sha256": "17ea8d492031b97e3b20ece4cd41aa33d19e72634dd5b5c7b5a2be6319263791"
+    },
+    {
+      "arch": "arm64",
+      "entry": "server",
+      "target": ".",
+      "rc": 0,
+      "start": "2026-12-01T11:38:50.120704+00:00",
+      "end": "2026-12-01T11:39:06.182407+00:00",
+      "sha256": "8d2e59e81c7929dd5c2748bc6ef43049e93fe53b5258acb43573bd2435ae5651"
+    }
+  ]
+}

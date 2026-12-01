@@ -1,0 +1,89 @@
+{
+  "source": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+  "scans": {
+    "amd64-server": {
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.3.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-11-24T15:56:00Z",
+        "go_version": "go1.25.14",
+        "scan_level": "symbol",
+        "scan_mode": "source"
+      },
+      "roots": [
+        "law-oa-go"
+      ],
+      "findings": 874
+    },
+    "arm64-server": {
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.3.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-11-24T15:56:00Z",
+        "go_version": "go1.25.14",
+        "scan_level": "symbol",
+        "scan_mode": "source"
+      },
+      "roots": [
+        "law-oa-go"
+      ],
+      "findings": 874
+    },
+    "amd64-migrate": {
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.3.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-11-24T15:56:00Z",
+        "go_version": "go1.25.14",
+        "scan_level": "symbol",
+        "scan_mode": "source"
+      },
+      "roots": [
+        "law-oa-go/cmd/migrate"
+      ],
+      "findings": 371
+    },
+    "arm64-migrate": {
+      "config": {
+        "protocol_version": "v1.0.0",
+        "scanner_name": "govulncheck",
+        "scanner_version": "v1.3.0",
+        "db": "https://vuln.go.dev",
+        "db_last_modified": "2026-11-24T15:56:00Z",
+        "go_version": "go1.25.14",
+        "scan_level": "symbol",
+        "scan_mode": "source"
+      },
+      "roots": [
+        "law-oa-go/cmd/migrate"
+      ],
+      "findings": 371
+    }
+  },
+  "trivy": "v0.76.2 / 46633041789",
+  "occurrences": 117,
+  "module_rows": 59,
+  "unique_ids": 54,
+  "mismatches": [],
+  "counts": {
+    "CRITICAL": {
+      "package": 2
+    },
+    "HIGH": {
+      "module": 11,
+      "package": 5,
+      "symbol": 7
+    }
+  },
+  "dedup": "CVE-2026-78669 涉及 stdlib 和 x/net，计数一次，两处均需修复。",
+  "entries": "Dockerfile ./main.go 与 ./cmd/migrate；服务首次文件入口 rc=2，复跑根包 .，唯一非测试 Go 文件 main.go。Linux amd64/arm64，CGO_ENABLED=0。",
+  "pgx": "两严重涉及 pgproto3.Backend.Receive 及 Bind.Decode / FunctionCall.Decode。internal/database/database.go:58 使用 postgres.Open，cmd/migrate/main.go:43 初始化数据库；pgx v5.6.0 pgconn.go:484 使用 frontend.Receive。四份结果均仅命中包。",
+  "upgrade": "pgx 两项严重 v5.9.0，含 LOW 需 v5.9.2。JWT v5.2.2。高危下限 x/net v0.62.0、x/text v0.41.0、x/crypto v0.55.0，完整升级另需核对 crypto 更高修复线及传递依赖。标准库高危最高 1.26.10 / 1.27.3，全量 1.26.11 / 1.27.4。需对应工具链重建两个二进制。fuzzing.yml 用 1.27.4，ci.yml 和 tests.yml 仍为 1.25.0。",
+  "limits": "独立复算已有静态证据，未验证运行时触发、升级兼容或新镜像。"
+}
