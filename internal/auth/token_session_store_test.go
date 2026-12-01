@@ -209,7 +209,13 @@ func TestUserLevelRevocationDoesNotRevokeLaterSession(t *testing.T) {
 	retrievedAfter, err := service.sessions.GetActiveByUUID(ctx, afterReset.AccessUUID)
 	require.NoError(t, err)
 	assert.Equal(t, afterReset.AccessUUID, retrievedAfter.AccessTokenUUID)
-	assert.True(t, service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, issuedAt))
+	// JWT issuance is second-granular while the recorded revocation can fall between seconds.
+	marker := logs[0].RevokedAt
+	second := marker.Truncate(time.Second)
+	assert.True(t, service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, second.Add(-time.Second)))
+	assert.Equal(t, marker.After(second), service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, second))
+	assert.False(t, service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, second.Add(time.Second)))
+	assert.Equal(t, marker.After(issuedAt), service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, issuedAt))
 	assert.False(t, service.sessions.HasUserTokensRevokedAtOrAfter(ctx, user.ID, issuedAt.Add(time.Second)))
 	assert.False(t, service.IsTokenRevokedForClaims(ctx, afterReset.AccessToken, user.ID, issuedAt))
 	_, err = tm.ValidateAccess(ctx, afterReset.AccessToken, nil)
