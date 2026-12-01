@@ -1,0 +1,61 @@
+---
+name: Main Dockerfile dry build
+'on':
+  push:
+    branches:
+    - codex/np-main-image-build-proof
+permissions:
+  contents: read
+env:
+  GO_VERSION: '1.25'
+jobs:
+  docker-build:
+    name: 构建Docker镜像
+    permissions:
+      contents: read
+    env:
+      PUBLISH_IMAGE: "${{ github.event_name != 'pull_request' && (github.event_name
+        != 'push' || github.ref != 'refs/heads/codex/np-main-image-build-proof') }}"
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      DOCKER_BUILD_SUMMARY: 'false'
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || github.event_name == 'release'
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+        ref: e5909fabdf58f02e0c9a41ad0352454c71a55592
+    - name: 设置Docker Buildx
+      uses: docker/setup-buildx-action@v3
+    - name: Login must be skipped
+      if: env.PUBLISH_IMAGE == 'true'
+      run: exit 91
+    - name: 提取元数据
+      id: meta
+      uses: docker/metadata-action@v5
+      with:
+        images: registry.invalid/law-oa/dry-build
+        tags: |
+          type=ref,event=branch
+          type=ref,event=pr
+          type=semver,pattern={{version}}
+          type=semver,pattern={{major}}.{{minor}}
+          type=raw,value=latest,enable={{is_default_branch}}
+    - name: Verify publication disabled
+      env:
+        PUSH_INPUT: "${{ env.PUBLISH_IMAGE == 'true' }}"
+      run: test "$PUSH_INPUT" = false
+    - name: 构建并推送Docker镜像
+      uses: docker/build-push-action@v5
+      with:
+        context: "."
+        platforms: linux/amd64,linux/arm64
+        push: "${{ env.PUBLISH_IMAGE == 'true' }}"
+        tags: "${{ steps.meta.outputs.tags }}"
+        labels: "${{ steps.meta.outputs.labels }}"
+        cache-from: type=gha
+        build-args: |
+          GO_VERSION=${{ env.GO_VERSION }}
+          BUILD_COMMIT=${{ github.sha }}
+          BUILD_DATE=${{ github.event.created_at }}
