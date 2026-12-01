@@ -31,6 +31,9 @@ type DemoAggregateHandler struct {
 	contactService  *services.ClientContactService
 	authz           *services.AuthorizationService
 	narrowPilot     *NarrowPilotHandler
+
+	// intakeCodeFn 仅供测试注入编号生成器；为 nil 时使用 generateIntakeCode。
+	intakeCodeFn func(time.Time) string
 }
 
 var allowedAssistantDraftFields = map[string]struct{}{
@@ -1949,7 +1952,7 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 	now := time.Now()
 	intakeID := uuid.NewString()
 	intakePayload["id"] = intakeID
-	intakePayload["intake_code"] = fmt.Sprintf("INT-%s", now.Format("20060102150405"))
+	intakePayload["intake_code"] = h.newIntakeCode(now)
 	intakePayload["status"] = stringValue(intakePayload["status"], "draft")
 	intakePayload["priority"] = stringValue(intakePayload["priority"], "medium")
 	metadata, err := decodeIntakeMetadata(intakePayload["metadata"])
@@ -1973,51 +1976,60 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 		common.NewAPIError(c, http.StatusServiceUnavailable, "INTAKE_SCHEMA_REQUIRED", "接案表不可用")
 		return
 	}
-	err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
-		bound := h.intakeWriteTransaction(tx)
-		if clientID := intakeClientID(intakePayload["client_id"]); clientID > 0 && !bound.authorizeIntakeClient(c, clientID) {
-			return gorm.ErrInvalidTransaction
-		}
-		if err := tx.Table("case_intakes").Create(intakePayload).Error; err != nil {
-			return err
-		}
-		if len(parties) > 0 {
-			for _, party := range parties {
-				var row map[string]interface{}
-				var err error
-				if caseIntakePartyIsClient(party) {
-					row, err = bound.prepareCaseIntakeClientPartyRow(tx, intakePayload["client_id"], party, intakeID, now, false)
-				} else {
-					row, err = bound.prepareCaseIntakePartyCreateRow(party, intakeID, now)
-				}
-				if err != nil {
-					return err
-				}
-				if err := tx.Table("case_intake_parties").Create(row).Error; err != nil {
-					return err
+	// 同秒并发建案会撞 intake_code 唯一约束（SQLSTATE 23505）：新编码已把概率压到
+	// 可忽略，此处仍按约束冲突换号重跑事务（parties/materials 随事务一并重放），
+	// 重试上限 intakeCodeMaxSuffixRetries，其余错误不重试、原样上抛。
+	for attempt := 0; ; attempt++ {
+		err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
+			bound := h.intakeWriteTransaction(tx)
+			if clientID := intakeClientID(intakePayload["client_id"]); clientID > 0 && !bound.authorizeIntakeClient(c, clientID) {
+				return gorm.ErrInvalidTransaction
+			}
+			if err := tx.Table("case_intakes").Create(intakePayload).Error; err != nil {
+				return err
+			}
+			if len(parties) > 0 {
+				for _, party := range parties {
+					var row map[string]interface{}
+					var err error
+					if caseIntakePartyIsClient(party) {
+						row, err = bound.prepareCaseIntakeClientPartyRow(tx, intakePayload["client_id"], party, intakeID, now, false)
+					} else {
+						row, err = bound.prepareCaseIntakePartyCreateRow(party, intakeID, now)
+					}
+					if err != nil {
+						return err
+					}
+					if err := tx.Table("case_intake_parties").Create(row).Error; err != nil {
+						return err
+					}
 				}
 			}
-		}
-		if len(materials) > 0 {
-			for _, material := range materials {
-				row := filterMap(material, allowedCaseMaterialFields)
-				row["intake_id"] = intakeID
-				row["name"] = stringValue(row["name"], "未命名材料")
-				row["material_type"] = stringValue(row["material_type"], "document")
-				row["status"] = stringValue(row["status"], "missing")
-				if _, ok := row["required"]; !ok {
-					row["required"] = true
-				}
-				row["metadata"] = jsonStringValue(row["metadata"])
-				row["created_at"] = now
-				row["updated_at"] = now
-				if err := tx.Table("case_materials").Create(row).Error; err != nil {
-					return err
+			if len(materials) > 0 {
+				for _, material := range materials {
+					row := filterMap(material, allowedCaseMaterialFields)
+					row["intake_id"] = intakeID
+					row["name"] = stringValue(row["name"], "未命名材料")
+					row["material_type"] = stringValue(row["material_type"], "document")
+					row["status"] = stringValue(row["status"], "missing")
+					if _, ok := row["required"]; !ok {
+						row["required"] = true
+					}
+					row["metadata"] = jsonStringValue(row["metadata"])
+					row["created_at"] = now
+					row["updated_at"] = now
+					if err := tx.Table("case_materials").Create(row).Error; err != nil {
+						return err
+					}
 				}
 			}
+			return nil
+		})
+		if err == nil || attempt >= intakeCodeMaxSuffixRetries || !isIntakeCodeDuplicateKeyError(err) {
+			break
 		}
-		return nil
-	})
+		intakePayload["intake_code"] = h.newIntakeCode(now)
+	}
 	if err != nil {
 		if c.Writer.Written() {
 			return
