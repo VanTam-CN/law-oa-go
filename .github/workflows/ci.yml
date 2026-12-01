@@ -182,7 +182,6 @@ jobs:
         with:
           buildkitd-flags: --allow-insecure-entitlement security.insecure
           driver-opts: |
-            image-optimize=true
             network=host
 
       - name: 🏗️ 构建和推送镜像
