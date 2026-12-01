@@ -1,0 +1,72 @@
+---
+name: Post-merge report artifact replay
+'on':
+  push:
+    branches:
+    - codex/np-main-ci-report-probe-6879
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fuzzing:
+    name: Verify original fuzz job receipt
+    runs-on: ubuntu-latest
+    steps:
+    - env:
+        GH_TOKEN: "${{ github.token }}"
+      run: |-
+        set -euo pipefail
+        gh api repos/VanTam-CN/law-oa-go/actions/jobs/142412335852 | jq -e '.run_id==46579296091 and .conclusion=="success"'
+  report:
+    runs-on: ubuntu-latest
+    needs: fuzzing
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/download-artifact@v4
+      with:
+        pattern: fuzzing-results
+        run-id: 46579296091
+        github-token: "${{ github.token }}"
+    - name: 生成综合测试报告
+      env:
+        FUZZ_RESULT: "${{ needs.fuzzing.result }}"
+      run: |
+        echo "# CI/CD Pipeline Report" > report.md
+        echo "## 执行时间: $(date)" >> report.md
+        echo "" >> report.md
+
+        echo "## 测试覆盖率" >> report.md
+        if [ -f "coverage-report-unit/coverage.out" ]; then
+          go tool cover -func=coverage-report-unit/coverage.out | tail -1 >> report.md
+        fi
+
+        echo "" >> report.md
+        echo "## 基准测试" >> report.md
+        if [ -f "benchmark-results/benchmark.txt" ]; then
+          echo "\`\`\`" >> report.md
+          tail -20 benchmark-results/benchmark.txt >> report.md
+          echo "\`\`\`" >> report.md
+        fi
+
+        echo "" >> report.md
+        echo "## Fuzzing测试" >> report.md
+        if [[ "$FUZZ_RESULT" == success ]]; then
+          report=fuzzing-results/fuzzing-results/fuzzing-report.md
+          if [[ ! -s "$report" ]]; then
+            echo "::error::Missing or empty fuzz report: $report"
+            exit 1
+          fi
+          cat "$report" >> report.md
+        else
+          echo "上游 fuzz 作业状态为 $FUZZ_RESULT" >> report.md
+        fi
+    - name: Verify embedded artifact bytes
+      run: |-
+        set -euo pipefail
+        source=fuzzing-results/fuzzing-results/fuzzing-report.md
+        test -s "$source"
+        tail -c "$(wc -c < "$source")" report.md | cmp - "$source"
+        sha256sum "$source"
+        echo REPORT_ARTIFACT_MATCH
