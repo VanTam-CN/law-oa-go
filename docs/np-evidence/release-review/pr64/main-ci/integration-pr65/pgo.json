@@ -1,0 +1,24 @@
+{
+  "id": 142481461694,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868697/job/142481461694",
+  "steps": {
+    "Set up job": "success",
+    "Initialize containers": "success",
+    "Run actions/checkout@v4": "success",
+    "Run actions/setup-go@v5": "success",
+    "Prepare synthetic benchmark database": "success",
+    "Profile existing Go test and benchmark packages": "success",
+    "Build and exercise both application binaries": "success",
+    "Prepare verified PGO artifacts": "skipped",
+    "Upload verified binaries": "skipped",
+    "Upload merged profiles": "skipped",
+    "Upload performance report": "skipped",
+    "Upload build report": "skipped",
+    "Post Run actions/setup-go@v5": "success",
+    "Post Run actions/checkout@v4": "success",
+    "Stop containers": "success",
+    "Complete job": "success"
+  },
+  "checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+  "log_sha256": "53635ae2686fe335ee75adf390a1fec9ab666952e2d62cb004010721fa30d924"
+}

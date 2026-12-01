@@ -1,0 +1,857 @@
+{
+  "reviewer": "6.2 Astra",
+  "pr": "https://github.com/VanTam-CN/law-oa-go/pull/65",
+  "verdict": "限定范围技术复核通过，保留 Code Quality 红灯及 Draft。",
+  "refs": {
+    "base": "6879a8b4964e54a8f7d621387acea48005008737",
+    "source": "817c2ddb0ce4a9ef7cf68474ba37d30d8d6269c3",
+    "head": "3cc7549ba853d12e61d7dd97da0329fcf5c37d7d",
+    "tested_merge": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+    "tree": "272924b9cffcc794fef4b6fca4ebcbc295bebc53",
+    "draft_at_review": true
+  },
+  "routing": {
+    "files": 6,
+    "changed_conditions": 46,
+    "by_workflow": {
+      "ci-cd.yml": 12,
+      "ci.yml": 5,
+      "fuzzing.yml": 2,
+      "pgo.yml": 6,
+      "security.yml": 7,
+      "tests.yml": 14
+    },
+    "method": "从 gh 核对测试合并父节点、树和各改动 blob；去除新增分支谓词后六文件与来源逐字节一致。重算既有路由真值表，同仓新分支等同原 pilot，同名 fork、普通 PR 和旧试点仍按各自原规则。"
+  },
+  "workflow_results": {
+    "failure": 1,
+    "success": 5
+  },
+  "job_results": {
+    "failure": 1,
+    "skipped": 18,
+    "success": 34
+  },
+  "cancelled": 0,
+  "artifacts": 0,
+  "pr_merge_ref_cache_entries": 0,
+  "native_runs": [
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "path": ".github/workflows/ci.yml",
+      "run": 46600868719,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868719",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "failure",
+      "counts": {
+        "failure": 1,
+        "skipped": 5
+      },
+      "artifacts": 0,
+      "skipped_jobs": [
+        {
+          "job": 142483156189,
+          "name": "🏗️ Multi-Arch Build",
+          "yaml_job": "build",
+          "if": "github.event_name != 'pull_request'",
+          "needs": "quality"
+        },
+        {
+          "job": 142483156401,
+          "name": "🎨 Frontend Build",
+          "yaml_job": "build-frontend",
+          "if": "github.event_name != 'pull_request'",
+          "needs": "quality"
+        },
+        {
+          "job": 142483157645,
+          "name": "📢 Notification & Report",
+          "yaml_job": "notify",
+          "if": "always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817') || github.event.pull_request.head.repo.full_name != github.repository))",
+          "needs": [
+            "quality",
+            "build",
+            "build-frontend",
+            "deploy-staging",
+            "deploy-production"
+          ]
+        },
+        {
+          "job": 142483158105,
+          "name": "🚀 Deploy to Staging",
+          "yaml_job": "deploy-staging",
+          "if": "github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'",
+          "needs": [
+            "quality",
+            "build",
+            "build-frontend"
+          ]
+        },
+        {
+          "job": 142483158113,
+          "name": "🚀 Deploy to Production",
+          "yaml_job": "deploy-production",
+          "if": "startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')",
+          "needs": [
+            "quality",
+            "build",
+            "build-frontend"
+          ]
+        }
+      ],
+      "executed_jobs": [
+        {
+          "id": 142481462534,
+          "name": "🔍 Code Quality",
+          "result": "failure",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868719/job/142481462534"
+        }
+      ]
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "path": ".github/workflows/ci-cd.yml",
+      "run": 46600868700,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "success",
+      "counts": {
+        "success": 5,
+        "skipped": 5
+      },
+      "artifacts": 0,
+      "skipped_jobs": [
+        {
+          "job": 142486016492,
+          "name": "构建Docker镜像",
+          "yaml_job": "docker-build",
+          "if": "github.event_name == 'push' || github.event_name == 'release'",
+          "needs": [
+            "test"
+          ]
+        },
+        {
+          "job": 142486017691,
+          "name": "PGO优化构建",
+          "yaml_job": "pgo-build",
+          "if": "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+          "needs": "test",
+          "basis": "只在 main push 启动"
+        },
+        {
+          "job": 142486017992,
+          "name": "部署到测试环境",
+          "yaml_job": "deploy-staging",
+          "if": "github.ref == 'refs/heads/develop'",
+          "needs": [
+            "test",
+            "docker-build"
+          ]
+        },
+        {
+          "job": 142488869203,
+          "name": "部署到生产环境",
+          "yaml_job": "deploy-production",
+          "if": "github.event_name == 'release'",
+          "needs": [
+            "test",
+            "docker-build",
+            "fuzzing"
+          ]
+        },
+        {
+          "job": 142489340265,
+          "name": "生成测试报告",
+          "yaml_job": "generate-report",
+          "if": "always() && (github.event_name == 'push' || github.event_name == 'schedule')",
+          "needs": [
+            "test",
+            "benchmark",
+            "fuzzing"
+          ]
+        }
+      ],
+      "executed_jobs": [
+        {
+          "id": 142481462031,
+          "name": "集成静态分析",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142481462031"
+        },
+        {
+          "id": 142484127321,
+          "name": "Fuzzing测试",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142484127321"
+        },
+        {
+          "id": 142484127343,
+          "name": "基准测试",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142484127343"
+        },
+        {
+          "id": 142484127376,
+          "name": "运行测试 (integration)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142484127376"
+        },
+        {
+          "id": 142484127426,
+          "name": "运行测试 (unit)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142484127426"
+        }
+      ]
+    },
+    {
+      "workflow": "Fuzzing测试工作流",
+      "path": ".github/workflows/fuzzing.yml",
+      "run": 46600868663,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "success",
+      "counts": {
+        "success": 19
+      },
+      "artifacts": 0,
+      "skipped_jobs": [],
+      "executed_jobs": [
+        {
+          "id": 142481461922,
+          "name": "参数校验",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481461922"
+        },
+        {
+          "id": 142481524495,
+          "name": "检查Fuzzing支持",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481524495"
+        },
+        {
+          "id": 142481607134,
+          "name": "安全组件Fuzzing (jwt-validation)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607134"
+        },
+        {
+          "id": 142481607140,
+          "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607140"
+        },
+        {
+          "id": 142481607229,
+          "name": "完整Fuzzing测试",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607229"
+        },
+        {
+          "id": 142481607236,
+          "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607236"
+        },
+        {
+          "id": 142481607258,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607258"
+        },
+        {
+          "id": 142481607286,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607286"
+        },
+        {
+          "id": 142481607312,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607312"
+        },
+        {
+          "id": 142481607314,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607314"
+        },
+        {
+          "id": 142481607329,
+          "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607329"
+        },
+        {
+          "id": 142481607332,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607332"
+        },
+        {
+          "id": 142481607335,
+          "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607335"
+        },
+        {
+          "id": 142481607336,
+          "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607336"
+        },
+        {
+          "id": 142481607368,
+          "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607368"
+        },
+        {
+          "id": 142481607413,
+          "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607413"
+        },
+        {
+          "id": 142481607440,
+          "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607440"
+        },
+        {
+          "id": 142481607466,
+          "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607466"
+        },
+        {
+          "id": 142490183092,
+          "name": "Fuzzing测试汇总报告",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142490183092"
+        }
+      ]
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "path": ".github/workflows/pgo.yml",
+      "run": 46600868697,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868697",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "success",
+      "counts": {
+        "success": 2,
+        "skipped": 5
+      },
+      "artifacts": 0,
+      "skipped_jobs": [
+        {
+          "job": 142481625612,
+          "name": "生成工作负载数据",
+          "yaml_job": "generate-workload",
+          "if": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && ((github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817') || github.event.pull_request.head.repo.full_name != github.repository)))",
+          "needs": "check-pgo",
+          "basis": "pilot PR 排除旧 PGO 链"
+        },
+        {
+          "job": 142481625964,
+          "name": "收集性能数据",
+          "yaml_job": "collect-profile",
+          "if": "(github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817') || github.event.pull_request.head.repo.full_name != github.repository))",
+          "needs": "generate-workload",
+          "basis": "依赖跳过的旧 PGO 工作负载"
+        },
+        {
+          "job": 142481626938,
+          "name": "PGO优化构建",
+          "yaml_job": "pgo-optimized-build",
+          "if": null,
+          "needs": "collect-profile",
+          "basis": "依赖跳过的旧 PGO 采样"
+        },
+        {
+          "job": 142481627527,
+          "name": "性能基准测试",
+          "yaml_job": "performance-benchmark",
+          "if": null,
+          "needs": "pgo-optimized-build",
+          "basis": "依赖跳过的旧 PGO 构建"
+        },
+        {
+          "job": 142481627878,
+          "name": "生成PGO构建报告",
+          "yaml_job": "pgo-report",
+          "if": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && (always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817') || github.event.pull_request.head.repo.full_name != github.repository)))",
+          "needs": [
+            "pgo-optimized-build",
+            "performance-benchmark"
+          ],
+          "basis": "pilot PR 排除旧 PGO 汇总"
+        }
+      ],
+      "executed_jobs": [
+        {
+          "id": 142481461694,
+          "name": "PGO local profiles and builds",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868697/job/142481461694"
+        },
+        {
+          "id": 142481462041,
+          "name": "检查PGO支持",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868697/job/142481462041"
+        }
+      ]
+    },
+    {
+      "workflow": "安全测试工作流",
+      "path": ".github/workflows/security.yml",
+      "run": 46600868554,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868554",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "success",
+      "counts": {
+        "success": 3,
+        "skipped": 1
+      },
+      "artifacts": 0,
+      "skipped_jobs": [
+        {
+          "job": 142481463784,
+          "name": "扩展安全测试",
+          "yaml_job": "extended-security-tests",
+          "if": "github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_heavy_tests == 'true')",
+          "needs": null
+        }
+      ],
+      "executed_jobs": [
+        {
+          "id": 142481461593,
+          "name": "依赖安全扫描",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868554/job/142481461593"
+        },
+        {
+          "id": 142481462022,
+          "name": "安全组件冒烟测试",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868554/job/142481462022"
+        },
+        {
+          "id": 142482568519,
+          "name": "生成安全测试报告",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868554/job/142482568519"
+        }
+      ]
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "path": ".github/workflows/tests.yml",
+      "run": 46600868578,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578",
+      "event": "pull_request",
+      "attempt": 1,
+      "result": "success",
+      "counts": {
+        "success": 5,
+        "skipped": 2
+      },
+      "artifacts": 0,
+      "skipped_jobs": [
+        {
+          "job": 142481463700,
+          "name": "np-m2-early",
+          "yaml_job": "np-m2-early",
+          "if": "github.ref == 'refs/heads/codex/np-main-m2' || (github.head_ref == 'codex/np-main-m2' || github.head_ref == 'codex/np-main-m3')",
+          "needs": null
+        },
+        {
+          "job": 142484976280,
+          "name": "📊 Coverage Check",
+          "yaml_job": "coverage-check",
+          "if": "github.ref != 'refs/heads/codex/np-main-i11' && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817') || github.event.pull_request.head.repo.full_name != github.repository))",
+          "needs": [
+            "go-tests",
+            "frontend-tests"
+          ]
+        }
+      ],
+      "executed_jobs": [
+        {
+          "id": 142481462032,
+          "name": "🐹 Go Tests",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142481462032"
+        },
+        {
+          "id": 142481462391,
+          "name": "np-i11 (full)",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142481462391"
+        },
+        {
+          "id": 142481462404,
+          "name": "🎨 Frontend Tests",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142481462404"
+        },
+        {
+          "id": 142484974074,
+          "name": "🎭 E2E Tests",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142484974074"
+        },
+        {
+          "id": 142488815124,
+          "name": "📋 Test Summary",
+          "result": "success",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142488815124"
+        }
+      ]
+    }
+  ],
+  "native_gates": {
+    "e2e": {
+      "job": 142484974074,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142484974074",
+      "run": 46600868578,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "32d8c69c666c555d34ee1e1598cd4a931e5f1ca5588d64ca843d159d2e78a8ff",
+      "outcome": "success",
+      "chromium_cases": 115,
+      "backend_ready": true,
+      "frontend_http": 200
+    },
+    "i11": {
+      "job": 142481462391,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142481462391",
+      "run": 46600868578,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "179bede72281ea7b4dfac3f3693ddf36abd209224b1bbf91b847fb1997a98314",
+      "outcome": "success",
+      "stages": [
+        "fuzz-normal",
+        "build",
+        "redis",
+        "go",
+        "tagged",
+        "typecheck",
+        "jest",
+        "frontend-build",
+        "route-b",
+        "selection",
+        "storage",
+        "navigation",
+        "editing",
+        "tabs",
+        "legacy",
+        "prod",
+        "native"
+      ],
+      "browser_cases": {
+        "route-b": 4,
+        "selection": 2,
+        "storage": 5,
+        "navigation": 5,
+        "editing": 3,
+        "tabs": 1,
+        "legacy": 2,
+        "prod": 2,
+        "native": 10
+      },
+      "named_tests": {
+        "go": "32",
+        "tagged": "11",
+        "jest": "124"
+      },
+      "pg_protected_digest": "c9de60c86da10c02b705c2fcdd0a32d95de3f347d9577e5ea3cba752ae304b66",
+      "pg_sources": 3,
+      "pg_receipts": 4,
+      "pg_linked": 3,
+      "pg_manual": 1
+    },
+    "quick": {
+      "job": 142484127321,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868700/job/142484127321",
+      "run": 46600868700,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "bfbdd6be150728108b9865b5cdf34fd6413e8d6240631b53259859ec2417c47d",
+      "outcome": "success",
+      "seconds": 30,
+      "parallel": 2,
+      "official_go_passes": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "preflight_pass_lines_excluded": 2
+    },
+    "full": {
+      "job": 142481607229,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868663/job/142481607229",
+      "run": 46600868663,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "6a6d85de7ad5ba877958ec80ab280dfe752f11e30724e1f47268818384c22f1e",
+      "outcome": "success",
+      "seconds": 60,
+      "parallel": 4,
+      "ordered_starts": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "ordered_verified_passes": [
+        "Fuzz_JWTKeyManager_ValidateToken",
+        "Fuzz_CaseValidator_Validate",
+        "Fuzz_ClientValidator_Validate",
+        "Fuzz_LawyerValidator_Validate",
+        "Fuzz_QueryBuilder_Where",
+        "Fuzz_QueryBuilder_Like",
+        "Fuzz_QueryBuilder_Order",
+        "Fuzz_CacheService_SetAndGet",
+        "Fuzz_CacheService_SetWithExpiration",
+        "Fuzz_CacheService_ConcurrentAccess",
+        "Fuzz_LayeredCache_Get",
+        "Fuzz_WorkerPool_SubmitTask",
+        "Fuzz_CircuitBreaker_Execute",
+        "Fuzz_RateLimiter_Allow",
+        "Fuzz_ConcurrentService_SubmitTask"
+      ],
+      "synthetic_regression_receipts": 1
+    },
+    "pgo": {
+      "job": 142481461694,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868697/job/142481461694",
+      "run": 46600868697,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "53635ae2686fe335ee75adf390a1fec9ab666952e2d62cb004010721fa30d924",
+      "outcome": "success",
+      "passed": [
+        "Prepare synthetic benchmark database",
+        "Profile existing Go test and benchmark packages",
+        "Build and exercise both application binaries"
+      ],
+      "skipped": [
+        "Prepare verified PGO artifacts",
+        "Upload verified binaries",
+        "Upload merged profiles",
+        "Upload performance report",
+        "Upload build report"
+      ],
+      "health_live_requests_per_binary": 50,
+      "service_scope": "synthetic PG16.14 and Redis 7 on runner"
+    },
+    "go": {
+      "job": 142481462032,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868578/job/142481462032",
+      "run": 46600868578,
+      "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+      "log_sha256": "72c11aa4308714e998a1592604a5c499b909429b83aef6517a949d9637d163c9",
+      "outcome": "success",
+      "successful_steps": [
+        "Set up job",
+        "Initialize containers",
+        "📥 检出代码",
+        "🐹 设置Go环境",
+        "📥 安装依赖",
+        "🔍 代码检查",
+        "🧪 运行单元测试",
+        "🧪 运行集成测试",
+        "📊 合并覆盖率报告",
+        "Record pilot Go coverage",
+        "📋 生成测试报告",
+        "Post 🐹 设置Go环境",
+        "Post 📥 检出代码",
+        "Stop containers",
+        "Complete job"
+      ]
+    }
+  },
+  "static": {
+    "job": 142481462534,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46600868719/job/142481462534",
+    "run": 46600868719,
+    "actual_checkout": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+    "log_sha256": "9d66c4d5903ba9bf3cff73a7926a1abae3e921b587924a06bf34fa575ac0d14f",
+    "outcome": "failure",
+    "count": 4117,
+    "frozen_paths": 125,
+    "gci_frozen_exact": 125,
+    "main": {
+      "prior": 4118,
+      "exact_matched": 4086,
+      "only_current": 31,
+      "only_prior": 32,
+      "added_by_rule": {
+        "goconst": 9,
+        "revive": 22
+      },
+      "missing_by_rule": {
+        "goconst": 9,
+        "revive": 23
+      },
+      "file_line_rule_matched": 4117,
+      "file_line_rule_only_current": [],
+      "file_line_rule_only_prior": [
+        [
+          "internal/services/enhanced_case_service.go",
+          330,
+          "revive"
+        ]
+      ]
+    },
+    "pr64": {
+      "prior": 4117,
+      "exact_matched": 4110,
+      "only_current": 7,
+      "only_prior": 7,
+      "added_by_rule": {
+        "goconst": 6,
+        "revive": 1
+      },
+      "missing_by_rule": {
+        "goconst": 6,
+        "revive": 1
+      },
+      "file_line_rule_matched": 4117,
+      "file_line_rule_only_current": [],
+      "file_line_rule_only_prior": []
+    },
+    "failed_steps": [
+      "📋 静态分析"
+    ],
+    "historically_registered": [
+      {
+        "file": "internal/handlers/intake_native_transaction.go",
+        "line": 279,
+        "rule": "gocognit"
+      },
+      {
+        "file": "internal/handlers/narrow_pilot_write.go",
+        "line": 243,
+        "rule": "gocognit"
+      },
+      {
+        "file": "internal/handlers/intake_code_collision_test.go",
+        "line": 1,
+        "rule": "goheader"
+      }
+    ],
+    "comparison_key": "文件、行、列、规则、文案的多重集；另给出仅文件、行、规则的比较。",
+    "risk_scope": "本次未变更 Go 文件及 lint 配置。仅按原裁决跟踪两项复杂度和一条测试文件头诊断；其余静态诊断保留红灯。比较结果不授予新豁免。",
+    "baseline_links": {
+      "main": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142409514868",
+      "pr64": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887098/job/142378108946",
+      "registration": "https://github.com/VanTam-CN/law-oa-go/pull/55#issuecomment-7299845711"
+    }
+  },
+  "main_only": {
+    "pgo": "main push 的直接入口及 test 成功后的 CI/CD 相对路径调用沿用来源设计。PR 运行 pilot 双版验证，产物准备及四项上传按条件跳过。直接入口的四种归档及调用入口的 pgo-build 在来源隔离探针已核验。兼容范围限名称、成员与已验二进制；不代表生产性能。",
+    "prior_pgo_direct": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142434995921",
+    "prior_pgo_caller": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435050025",
+    "report": "综合报告限 push／schedule。上游 success 必须有精确双层路径且文件非空，否则退出 1；上游 failure、cancelled、skipped 按实记录状态。既有原件重放与本 PR 的报告步骤等价。",
+    "prior_report": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586299063/job/142432956210",
+    "ghcr": "相对基线，仅 docker-build 增加作业级 contents: read、packages: write；沿用 main、develop、release/* 分支和 v* 标签推送及 published release 的原有作业与前置测试条件，PR 跳过。组织建包策略、既有包访问、真实镜像推送均未在本 PR 验证。"
+  },
+  "activity_scope": "独立通过 gh 读取远端提交、运行、作业、门禁原生日志、产物及缓存元数据。本地只读比较与回执重算。未触发工作流、合并、发布、部署或真实试用。放行裁决限于固定测试树，GitHub mergeable 或缺少强制检查均不构成发布授权。",
+  "gate_evidence_notes": {
+    "e2e": "从原生日志提取 Chromium 的用例序号、spec、标题，按多重集与 47b2c1e 固定的 115 项清单核对。",
+    "i11": "逐阶段核对成对的开始和 rc=0 结束、最终 PASS、必测项计数与浏览器分组；PG 指纹仅覆盖断言中的受保护字段和合成对象。",
+    "fuzz": "快速档只取正式脚本窗口的 Go PASS。完整档原生输出先记录 15 START，再由独立步骤读取逐目标 Go 日志并发出 15 PASS，两段顺序各自符合基线。REGRESSION_PASS 属合成控制，另计。",
+    "pgo": "PR 实跑两个根二进制及各 50 次健康请求。主干发布制品的五个归档来自前轮独立隔离实测，不列为 #65 上传。"
+  },
+  "local_report_replay": [
+    {
+      "commit": "6879a8b",
+      "upstream": "success",
+      "fixture": "canonical",
+      "actual_rc": 1,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "success",
+      "fixture": "canonical",
+      "actual_rc": 0,
+      "fuzz_body_embedded": true
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "success",
+      "fixture": "empty",
+      "actual_rc": 1,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "success",
+      "fixture": "missing",
+      "actual_rc": 1,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "success",
+      "fixture": "wrong_path",
+      "actual_rc": 1,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "failure",
+      "fixture": "canonical",
+      "actual_rc": 0,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "cancelled",
+      "fixture": "canonical",
+      "actual_rc": 0,
+      "fuzz_body_embedded": false
+    },
+    {
+      "commit": "3cc7549",
+      "upstream": "skipped",
+      "fixture": "canonical",
+      "actual_rc": 0,
+      "fuzz_body_embedded": false
+    }
+  ],
+  "protection_at_review": {
+    "github_main_protected": false,
+    "applicable_rules": []
+  }
+}

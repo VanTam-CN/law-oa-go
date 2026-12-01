@@ -1,0 +1,36 @@
+{
+  "worker": "glm-flash",
+  "workflow_receipts": [
+    {
+      "run": 46600868578,
+      "name": "🧪 Test Pipeline",
+      "result": "success"
+    },
+    {
+      "run": 46600868700,
+      "name": "Law OA Go CI/CD Pipeline",
+      "result": "success"
+    },
+    {
+      "run": 46600868554,
+      "name": "安全测试工作流",
+      "result": "success"
+    },
+    {
+      "run": 46600868663,
+      "name": "Fuzzing测试工作流",
+      "result": "success"
+    },
+    {
+      "run": 46600868697,
+      "name": "PGO优化工作流",
+      "result": "success"
+    },
+    {
+      "run": 46600868719,
+      "name": "🚀 CI/CD Pipeline",
+      "result": "failure"
+    }
+  ],
+  "coordinator_correction": "执行者将 Code Quality 的错误行误归为 errcheck。完整原生日志含多种规则，共 4117 条，errcheck 502 条。逐条对照见 static.json。"
+}

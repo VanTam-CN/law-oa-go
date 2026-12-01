@@ -1,0 +1,40 @@
+{
+  "source": "817c2ddb0ce4a9ef7cf68474ba37d30d8d6269c3",
+  "head": "3cc7549ba853d12e61d7dd97da0329fcf5c37d7d",
+  "base": "6879a8b4964e54a8f7d621387acea48005008737",
+  "expected_tree": "272924b9cffcc794fef4b6fca4ebcbc295bebc53",
+  "pr_merge": "6e7d9396dc1fdfe3b2b8db3df22172a682a1f5e8",
+  "only_changes": {
+    ".github/workflows/ci-cd.yml": {
+      "occurrences": 12,
+      "before_sha256": "687e412bbf3d56215e8b2e5a3bf2581bc1224992365372317b2a49a682f8619e",
+      "after_sha256": "f9c6b235d8652543668b1799c6665fb201dc4b6df18a89867247b026c0c8020a"
+    },
+    ".github/workflows/ci.yml": {
+      "occurrences": 5,
+      "before_sha256": "8fe60eb742f95dc4f298ff2750c35701db586ab906b92973947404d736f50962",
+      "after_sha256": "90e8a386e6e1a684c3d6deaba06bb30de9907ff4cf74ad5d11eb40b343552dac"
+    },
+    ".github/workflows/fuzzing.yml": {
+      "occurrences": 2,
+      "before_sha256": "1eac1984815789ee01e68fcbf778bf4704a2e2d3fe1e5d39262c5b7e76db647a",
+      "after_sha256": "5e4fe37596a2da17e4ff0f8b0d557536f0ab5915a918c2d0408c6488ac3737c7"
+    },
+    ".github/workflows/pgo.yml": {
+      "occurrences": 6,
+      "before_sha256": "cb88356391252674915e079831f74854c70433d0c31eba594aed21e549de1147",
+      "after_sha256": "6cc09ea87c50e3e3554b9d00c0047522a3468ca9d6915b7c655506081ed3784b"
+    },
+    ".github/workflows/security.yml": {
+      "occurrences": 7,
+      "before_sha256": "b8d0c48bc302be561c02b46f4fba119d5c39ff6f767b2fd1283f72bdce7e195c",
+      "after_sha256": "18c2162654c9b05c1f830499f5fce3a4ef0d7171fe75f6d32adcb05a1bb8effe"
+    },
+    ".github/workflows/tests.yml": {
+      "occurrences": 14,
+      "before_sha256": "1e88339c765b7427428c7bf449a82801411a8302c6004c821802c7ee2d682768",
+      "after_sha256": "b9f4351113c6c0e9687ff69496fc500f75089d97f006278cfbb1b7f3a2f1f255"
+    }
+  },
+  "comparison": "Exact bytes after extending each template branch equality with OR, and each inequality with AND. Parsed scalar conditions evaluated across existing pilot branches, ordinary and same-name forks, success/failure/cancellation and push/schedule/manual events."
+}
