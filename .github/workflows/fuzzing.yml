@@ -195,7 +195,7 @@ jobs:
       FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
       FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
     strategy:
-      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' || github.event.pull_request.head.repo.full_name != github.repository }}
+      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' || github.event.pull_request.head.repo.full_name != github.repository }}
       matrix:
         test: ['Fuzz_QueryBuilder_Where', 'Fuzz_QueryBuilder_Like', 'Fuzz_QueryBuilder_Order']
     steps:
@@ -253,7 +253,7 @@ jobs:
       FUZZ_SECONDS: ${{ needs.preflight.outputs.fuzz_seconds }}
       FUZZERS: ${{ needs.preflight.outputs.fuzzers }}
     strategy:
-      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' || github.event.pull_request.head.repo.full_name != github.repository }}
+      fail-fast: ${{ github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' || github.event.pull_request.head.repo.full_name != github.repository }}
       matrix:
         test: ['Fuzz_CacheService_SetAndGet', 'Fuzz_CacheService_SetWithExpiration', 'Fuzz_CacheService_ConcurrentAccess', 'Fuzz_LayeredCache_Get']
     steps:
