@@ -23,3 +23,5 @@
 **决策**：可对 #66 进行合并决策，仍为 Draft。执行前复核 main、候选及测试合并树，如有变化按差异补验。合入后跟踪真实主干 push 的 PGO、报告及镜像作业。镜像发布另行授权，按 digest 回读；部署和真实试用沿用既有环境、备份恢复、单实例回滚及白名单门禁。Hermes 任务 t_c6d268ee。[部署前条件](../deployment.md)
 
 [glm-flash 两轮运行核对与协调者校正](glm-crosscheck.json)
+
+后续已在固定候选上补跑实际前端镜像及后端逐架构检查，并单列发布前依赖风险。[专项证据](architecture-verification/README.md)

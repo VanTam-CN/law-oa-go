@@ -1,0 +1,103 @@
+{
+  "run": 46631897064,
+  "branch": "codex/np66-image-verification",
+  "event": "push",
+  "wrapper": "084bbe01e800e08bcb87872593d27c08ab1edf15",
+  "attempt": 1,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064",
+  "status": "success",
+  "artifacts": 0,
+  "jobs": [
+    {
+      "name": "Frontend amd64 build and HTTP",
+      "id": 142588323654,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064/job/142588323654",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "📥 检出代码": "success",
+        "🏷️ 设置可部署前端镜像标识": "success",
+        "Login must be skipped": "skipped",
+        "🔧 设置Docker Buildx": "success",
+        "Verify registry publication disabled": "success",
+        "🏗️ 构建和推送前端镜像": "success",
+        "Boot isolated Nginx and verify packaged assets": "success",
+        "Post 🏗️ 构建和推送前端镜像": "success",
+        "Post 🔧 设置Docker Buildx": "success",
+        "Post 📥 检出代码": "success",
+        "Complete job": "success"
+      },
+      "log_sha256": "191e13ede4ad2331004a09eb714c5fe1d4752832e2db966feefece535d8e3354",
+      "source_checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "receipts": [
+        "FRONTEND_ARCH arch=amd64 config=sha256:9ed19401994451d7a4a78bb396860396dfcbe983d8e8bc43572b295d71152127 health=200 home_sha256=c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0 asset_sha256=4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd spa=match"
+      ],
+      "platforms": "linux/amd64",
+      "push": false
+    },
+    {
+      "name": "Frontend arm64 build and HTTP",
+      "id": 142588324208,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064/job/142588324208",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "📥 检出代码": "success",
+        "🏷️ 设置可部署前端镜像标识": "success",
+        "Login must be skipped": "skipped",
+        "🔧 设置Docker Buildx": "success",
+        "Verify registry publication disabled": "success",
+        "🏗️ 构建和推送前端镜像": "success",
+        "Boot isolated Nginx and verify packaged assets": "success",
+        "Post 🏗️ 构建和推送前端镜像": "success",
+        "Post 🔧 设置Docker Buildx": "success",
+        "Post 📥 检出代码": "success",
+        "Complete job": "success"
+      },
+      "log_sha256": "1a415b49cc995e55ed14f620bae67c79fb560e1238e51372a2fa45d284005381",
+      "source_checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "receipts": [
+        "FRONTEND_ARCH arch=arm64 config=sha256:5542c0815a8dbd582baaa829e9a99a0421f33da4bc67cfbc93330a2e649b8e20 health=200 home_sha256=c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0 asset_sha256=4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd spa=match"
+      ],
+      "platforms": "linux/arm64",
+      "push": false
+    },
+    {
+      "name": "Backend dual-architecture scan",
+      "id": 142588324223,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064/job/142588324223",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "📥 检出代码": "success",
+        "🏷️ 设置可部署镜像标识": "success",
+        "Login must be skipped": "skipped",
+        "🔧 设置QEMU": "success",
+        "🔧 设置Docker Buildx": "success",
+        "Verify publication disabled": "success",
+        "🏗️ 构建和推送镜像": "success",
+        "Select and attest architecture-specific local image descriptors": "success",
+        "Scan local amd64 application image": "success",
+        "Scan local arm64 application image": "success",
+        "Validate architecture and binary targets in both reports": "success",
+        "Post Scan local arm64 application image": "success",
+        "Post Scan local amd64 application image": "success",
+        "Post 🏗️ 构建和推送镜像": "success",
+        "Post 🔧 设置Docker Buildx": "success",
+        "Post 🔧 设置QEMU": "success",
+        "Post 📥 检出代码": "success",
+        "Complete job": "success"
+      },
+      "log_sha256": "f92599d88242443cf0efed87dd70b19fbcc9bbbfd47671680119a90725c80b06",
+      "source_checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "receipts": [
+        "OCI_ARCH {\"arch\": \"amd64\", \"config\": \"sha256:fc16876a69013bb04d7492172ba4cb7dd302838eabbd41b312799507aa45541a\", \"elf\": {\"app/law-oa-go\": \"d47b314d8d985979bb775448164749211bd2636685981c6205101136850ea4a2\", \"app/law-oa-migrate\": \"cd79a9aa0cec627d557c84fa1916e9b4ddf181fb61cdb2ef4693613fc25b3dfd\"}, \"manifest\": \"sha256:0dfdcab6bc3de2fa0e76cc90e23bc5443f224e3cb7214ada12e34e8749d14ffd\"}",
+        "OCI_ARCH {\"arch\": \"arm64\", \"config\": \"sha256:a04843eb891267bd1776bb6584e2a28a153d857dcc239bd8840661d096d404c8\", \"elf\": {\"app/law-oa-go\": \"9188f0cb56f9cb7f17bfa8d42a73e334bb066ba774688649d666dec768170ecd\", \"app/law-oa-migrate\": \"18b56346754abf09469184d9b3da66e318e2fc6463ddd7865895b8831075e68f\"}, \"manifest\": \"sha256:b3be2fbe380f98847e5f9c5bcb10d491cce55f3ed060fd4b652d62e4485bb340\"}",
+        "TRIVY_ARCH {\"arch\": \"amd64\", \"config\": \"sha256:fc16876a69013bb04d7492172ba4cb7dd302838eabbd41b312799507aa45541a\", \"findings\": 117, \"manifest\": \"sha256:0dfdcab6bc3de2fa0e76cc90e23bc5443f224e3cb7214ada12e34e8749d14ffd\", \"report_sha256\": \"e8dfdac56f3ac4865dfdb7029c1a08c3084e0168d247ba7081ad4dd68b729932\", \"targets\": [\"app/law-oa-go\", \"app/law-oa-migrate\"]}",
+        "TRIVY_ARCH {\"arch\": \"arm64\", \"config\": \"sha256:a04843eb891267bd1776bb6584e2a28a153d857dcc239bd8840661d096d404c8\", \"findings\": 117, \"manifest\": \"sha256:b3be2fbe380f98847e5f9c5bcb10d491cce55f3ed060fd4b652d62e4485bb340\", \"report_sha256\": \"42b3b1aec78d90f7d43637523510fd0367d7ba1702f5f8667fd830bda7c86788\", \"targets\": [\"app/law-oa-go\", \"app/law-oa-migrate\"]}"
+      ],
+      "platforms": "linux/amd64,linux/arm64",
+      "push": false
+    }
+  ]
+}

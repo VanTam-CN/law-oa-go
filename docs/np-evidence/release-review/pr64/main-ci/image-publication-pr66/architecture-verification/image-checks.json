@@ -1,0 +1,65 @@
+{
+  "amd64": {
+    "arch": "amd64",
+    "config": "sha256:9ed19401994451d7a4a78bb396860396dfcbe983d8e8bc43572b295d71152127",
+    "health": "200",
+    "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+    "asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+    "spa": "match"
+  },
+  "arm64": {
+    "arch": "arm64",
+    "config": "sha256:5542c0815a8dbd582baaa829e9a99a0421f33da4bc67cfbc93330a2e649b8e20",
+    "health": "200",
+    "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+    "asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+    "spa": "match"
+  },
+  "backend": {
+    "images": [
+      {
+        "arch": "amd64",
+        "config": "sha256:fc16876a69013bb04d7492172ba4cb7dd302838eabbd41b312799507aa45541a",
+        "elf": {
+          "app/law-oa-go": "d47b314d8d985979bb775448164749211bd2636685981c6205101136850ea4a2",
+          "app/law-oa-migrate": "cd79a9aa0cec627d557c84fa1916e9b4ddf181fb61cdb2ef4693613fc25b3dfd"
+        },
+        "manifest": "sha256:0dfdcab6bc3de2fa0e76cc90e23bc5443f224e3cb7214ada12e34e8749d14ffd"
+      },
+      {
+        "arch": "arm64",
+        "config": "sha256:a04843eb891267bd1776bb6584e2a28a153d857dcc239bd8840661d096d404c8",
+        "elf": {
+          "app/law-oa-go": "9188f0cb56f9cb7f17bfa8d42a73e334bb066ba774688649d666dec768170ecd",
+          "app/law-oa-migrate": "18b56346754abf09469184d9b3da66e318e2fc6463ddd7865895b8831075e68f"
+        },
+        "manifest": "sha256:b3be2fbe380f98847e5f9c5bcb10d491cce55f3ed060fd4b652d62e4485bb340"
+      }
+    ],
+    "scans": [
+      {
+        "arch": "amd64",
+        "config": "sha256:fc16876a69013bb04d7492172ba4cb7dd302838eabbd41b312799507aa45541a",
+        "findings": 117,
+        "manifest": "sha256:0dfdcab6bc3de2fa0e76cc90e23bc5443f224e3cb7214ada12e34e8749d14ffd",
+        "report_sha256": "e8dfdac56f3ac4865dfdb7029c1a08c3084e0168d247ba7081ad4dd68b729932",
+        "targets": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      {
+        "arch": "arm64",
+        "config": "sha256:a04843eb891267bd1776bb6584e2a28a153d857dcc239bd8840661d096d404c8",
+        "findings": 117,
+        "manifest": "sha256:b3be2fbe380f98847e5f9c5bcb10d491cce55f3ed060fd4b652d62e4485bb340",
+        "report_sha256": "42b3b1aec78d90f7d43637523510fd0367d7ba1702f5f8667fd830bda7c86788",
+        "targets": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      }
+    ]
+  },
+  "same_entry_bytes": true
+}

@@ -1,0 +1,16 @@
+{
+  "worker": "glm-flash",
+  "run": 46631897064,
+  "wrapper": "084bbe01e800e08bcb87872593d27c08ab1edf15",
+  "source": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+  "platforms": [
+    "amd64",
+    "arm64"
+  ],
+  "agreed": [
+    "image configuration digest",
+    "HTTP homepage SHA-256",
+    "bundled JavaScript SHA-256"
+  ],
+  "coordinator_correction": "远端运行记录和 checkout 日志分别绑定验证工作流提交和制品源码；执行者提到的本机跟踪分支指向不作为源码依据。"
+}

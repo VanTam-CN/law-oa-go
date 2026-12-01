@@ -1,0 +1,91 @@
+{
+  "amd64": {
+    "image": "sha256:fc875ecaac31ba086f531e1df099a949e57bd6d65effea6ae6ee0b3e114345c4",
+    "config": "sha256:54932994f11e09e57fe47160dc6eeaf387234a9c3b5457c133ab1b98d28829d4",
+    "report_sha256": "ede70b416a3c070b4a107301d4f2d8aaf48021ab5ea2aa8543874a29388890a3",
+    "rows": 117,
+    "unique_ids": 54,
+    "severity_by_unique_id": {
+      "MEDIUM": 24,
+      "LOW": 3,
+      "HIGH": 23,
+      "UNKNOWN": 2,
+      "CRITICAL": 2
+    },
+    "all_occurrences_list_fixed_version": 59,
+    "no_occurrence_lists_fixed_version": 0,
+    "by_package": {
+      "filippo.io/edwards25519": 1,
+      "github.com/golang-jwt/jwt/v5": 1,
+      "github.com/jackc/pgx/v5": 3,
+      "golang.org/x/crypto": 19,
+      "golang.org/x/net": 17,
+      "golang.org/x/sys": 1,
+      "golang.org/x/text": 2,
+      "stdlib": 15
+    },
+    "distinct_advisory_package_installed_version": 59,
+    "package_name_count": 8,
+    "severity_by_advisory_package_installed_version": {
+      "LOW": 3,
+      "HIGH": 24,
+      "CRITICAL": 2,
+      "MEDIUM": 28,
+      "UNKNOWN": 2
+    }
+  },
+  "arm64": {
+    "image": "sha256:e4faae7c2937a9feac5cafdd1b536d8d2035447eea8e17e0912d3f7f102a5ae1",
+    "config": "sha256:4dd3b5c26b039cabdb3a8b090e0b58fa5056f8e2fc96ba3ef469abf214efb5aa",
+    "report_sha256": "eef83ffc8ce02e1af4d9ddd7112d85c430474c4ed802b25e8914096346ba8e50",
+    "rows": 117,
+    "unique_ids": 54,
+    "severity_by_unique_id": {
+      "MEDIUM": 24,
+      "LOW": 3,
+      "HIGH": 23,
+      "UNKNOWN": 2,
+      "CRITICAL": 2
+    },
+    "all_occurrences_list_fixed_version": 59,
+    "no_occurrence_lists_fixed_version": 0,
+    "by_package": {
+      "filippo.io/edwards25519": 1,
+      "github.com/golang-jwt/jwt/v5": 1,
+      "github.com/jackc/pgx/v5": 3,
+      "golang.org/x/crypto": 19,
+      "golang.org/x/net": 17,
+      "golang.org/x/sys": 1,
+      "golang.org/x/text": 2,
+      "stdlib": 15
+    },
+    "distinct_advisory_package_installed_version": 59,
+    "package_name_count": 8,
+    "severity_by_advisory_package_installed_version": {
+      "LOW": 3,
+      "HIGH": 24,
+      "CRITICAL": 2,
+      "MEDIUM": 28,
+      "UNKNOWN": 2
+    }
+  },
+  "identical_advisory_rows_across_architectures": true,
+  "unique_ids_union": 54,
+  "source_sha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46633041789/job/142592275432",
+  "raw_log_sha256": "6c8bb12ce7ca663b7809463fed52e676ba6f88475904fba36623f38a09f98049",
+  "critical_fix_metadata": [
+    {
+      "id": "CVE-2026-33815",
+      "package": "github.com/jackc/pgx/v5",
+      "installed": "v5.6.0",
+      "fixed_in_scanner_metadata": "5.9.0"
+    },
+    {
+      "id": "CVE-2026-33816",
+      "package": "github.com/jackc/pgx/v5",
+      "installed": "v5.6.0",
+      "fixed_in_scanner_metadata": "5.9.0"
+    }
+  ]
+}
