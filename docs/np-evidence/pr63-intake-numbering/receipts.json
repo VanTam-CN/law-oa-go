@@ -1,0 +1,156 @@
+{
+  "base": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "source": "538ae6d95edd2d096b06dc6d5763cdca9c45cee5",
+  "historical_overlay": "a9a51164e9884e3532b2d310c446be4f92cbff86",
+  "first_red": {
+    "commit": "61e2fecddeb45d00458820c7a91d94855dbb00af",
+    "path": "docs/np-evidence/release-review/pr63/intake-code/verification.json",
+    "sha256": "4a4cdb4d3b2a90aa3d4e096059d093a0dd1dea0ed81b3428ea2c649c748199db",
+    "guard": {
+      "exit": 1,
+      "start": "2026-12-01T10:15:27.059672+08:00",
+      "end": "2026-12-01T10:15:29.594623+08:00",
+      "tests": {
+        "TestGenerateIntakeCodeKeepsLegacyPrefixShape": "pass",
+        "TestGenerateIntakeCodeSameSecondDistinct": "fail",
+        "TestCreateCaseIntakeRegeneratesCodeOnIntakeCodeConflict": "pass",
+        "TestCreateCaseIntakeDoesNotRetryForeignDuplicateKey": "pass",
+        "TestCreateCaseIntakeStopsRetryingAfterBoundedAttempts": "pass"
+      },
+      "first_repeated_generation": 24121
+    }
+  },
+  "commands": {
+    "pg": "go test -race -json -count=1 -tags 'np_m1_pg np_intake_number_pg' -run '^TestNativeIntakeNumberPG$' ./tests/integration/m1",
+    "unit": "go test -race -json -count=1 -run '^(TestGenerateIntakeCode.*|TestCreateCaseIntake(RegeneratesCodeOnIntakeCodeConflict|DoesNotRetryForeignDuplicateKey|StopsRetryingAfterBoundedAttempts)|TestIsIntakeCodeDuplicateKeyError.*)$' ./internal/handlers"
+  },
+  "base_pg": {
+    "exit": 1,
+    "tests": {
+      "TestNativeIntakeNumberPG/PGCollisionRetry": "fail",
+      "TestNativeIntakeNumberPG/PGCollisionLimit": "fail",
+      "TestNativeIntakeNumberPG/DistinctKeysSameSecond": "fail",
+      "TestNativeIntakeNumberPG/ConcurrentSameKey": "pass",
+      "TestNativeIntakeNumberPG/DisconnectBeforeCommit": "fail",
+      "TestNativeIntakeNumberPG/DisconnectAfterCommit": "fail",
+      "TestNativeIntakeNumberPG": "fail"
+    },
+    "start": "2026-12-01T10:38:00.481516+08:00",
+    "finish": "2026-12-01T10:38:06.337473+08:00",
+    "pg_errors_in_run_window": {
+      "23505 idx_case_intakes_intake_code": 16,
+      "57014": 1
+    }
+  },
+  "candidate_pg": {
+    "exit": 0,
+    "tests": {
+      "TestNativeIntakeNumberPG/PGCollisionRetry": "pass",
+      "TestNativeIntakeNumberPG/PGCollisionLimit": "pass",
+      "TestNativeIntakeNumberPG/DistinctKeysSameSecond": "pass",
+      "TestNativeIntakeNumberPG/ConcurrentSameKey": "pass",
+      "TestNativeIntakeNumberPG/DisconnectBeforeCommit": "pass",
+      "TestNativeIntakeNumberPG/DisconnectAfterCommit": "pass",
+      "TestNativeIntakeNumberPG": "pass"
+    },
+    "start": "2026-12-01T10:43:38.488637+08:00",
+    "finish": "2026-12-01T10:43:45.428437+08:00",
+    "pg_errors_in_run_window": {
+      "23505 idx_case_intakes_intake_code": 5,
+      "23505 idx_case_intakes_idempotency_key": 11,
+      "57014": 1
+    }
+  },
+  "unit": {
+    "exit": 0,
+    "tests": {
+      "TestGenerateIntakeCodeKeepsLegacyPrefixShape": "pass",
+      "TestGenerateIntakeCodeLength38": "pass",
+      "TestGenerateIntakeCodeSameSecondDistinct": "pass",
+      "TestCreateCaseIntakeRegeneratesCodeOnIntakeCodeConflict": "pass",
+      "TestCreateCaseIntakeDoesNotRetryForeignDuplicateKey": "pass",
+      "TestCreateCaseIntakeStopsRetryingAfterBoundedAttempts": "pass",
+      "TestIsIntakeCodeDuplicateKeyErrorPgPrecision": "pass",
+      "TestIsIntakeCodeDuplicateKeyErrorOtherDrivers": "pass"
+    },
+    "start": "2026-12-01T10:43:50.247149+08:00",
+    "finish": "2026-12-01T10:43:53.980738+08:00"
+  },
+  "go": "1.25.0",
+  "pg_version": "160014",
+  "final_read_only_pg": {
+    "columns": [
+      "distinct_ids",
+      "distinct_codes",
+      "distinct_keys",
+      "materials"
+    ],
+    "by_title_group": {
+      "different": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "disconnect-committed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "disconnect-pending": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "retry-once": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "same-key": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "seed": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "attempts": [
+      "2",
+      "4"
+    ]
+  },
+  "legacy_row_confirmation": {
+    "source": "9f72e4ee9004593e4ff1b9ab4e014e18aab6b2ea",
+    "exit": 0,
+    "start": "2026-12-01T10:46:37.226003+08:00",
+    "finish": "2026-12-01T10:46:44.378944+08:00",
+    "tests": {
+      "TestNativeIntakeNumberPG/PGCollisionRetry": "pass",
+      "TestNativeIntakeNumberPG/PGCollisionLimit": "pass",
+      "TestNativeIntakeNumberPG/DistinctKeysSameSecond": "pass",
+      "TestNativeIntakeNumberPG/ConcurrentSameKey": "pass",
+      "TestNativeIntakeNumberPG/DisconnectBeforeCommit": "pass",
+      "TestNativeIntakeNumberPG/DisconnectAfterCommit": "pass",
+      "TestNativeIntakeNumberPG": "pass"
+    },
+    "pg": {
+      "old_code_length": 18,
+      "old_materials": 1,
+      "intakes": 17,
+      "distinct_keys": 17,
+      "distinct_codes": 17,
+      "materials": 17,
+      "attempts_one_collision": 2,
+      "attempts_exhausted": 4
+    }
+  }
+}

@@ -278,7 +278,7 @@ linters-settings:
   # import检查配置
   gci:
     # 本地模块前缀
-    local-prefixes: github.com/your-org/law-oa-go
+    local-prefixes: law-oa-go
 
   # 拼写检查配置
   misspell:

@@ -1,12 +1,19 @@
 package handlers
 
 import (
+	"bytes"
+	"crypto/rand"
+	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-sql-driver/mysql"
+	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
@@ -113,6 +120,18 @@ func stringListValue(value interface{}) []string {
 		}
 	}
 	return result
+}
+
+// Native forms display multiple aliases separated by a Chinese enumeration comma.
+func intakeAliasList(raw interface{}) []string {
+	if text, ok := raw.(string); ok {
+		var list []string
+		if strings.HasPrefix(strings.TrimSpace(text), "[") && json.Unmarshal([]byte(text), &list) == nil {
+			return stringListValue(list)
+		}
+		raw = strings.NewReplacer("、", ",", "，", ",").Replace(text)
+	}
+	return stringListValue(raw)
 }
 
 func stringMapValue(value interface{}) map[string]string {
@@ -425,6 +444,74 @@ func (h *DemoAggregateHandler) hasColumn(table, column string) bool {
 	return h.db != nil && h.db.Migrator().HasColumn(table, column)
 }
 
+const (
+	// intakeCodeSecondLayout 既有编号的秒级可读前缀 INT-YYYYMMDDHHMMSS，保持不变。
+	intakeCodeSecondLayout = "20060102150405"
+	// intakeCodeRandomHexBytes 附加随机后缀的字节数（编码为 16 位 hex 字符）。
+	intakeCodeRandomHexBytes = 8
+	// intakeCodeMaxSuffixRetries 撞 intake_code 唯一约束后的换号重试上限（不含首次写入）。
+	intakeCodeMaxSuffixRetries = 3
+)
+
+// Keep the readable timestamp prefix and leave uniqueness enforcement to the database.
+func generateIntakeCode(now time.Time) string {
+	random := make([]byte, intakeCodeRandomHexBytes)
+	// Go 1.25's rand.Read always fills the buffer.
+	if _, err := rand.Read(random); err != nil {
+		panic(err)
+	}
+	return fmt.Sprintf("INT-%s%03d-%s",
+		now.Format(intakeCodeSecondLayout),
+		now.Nanosecond()/int(time.Millisecond),
+		hex.EncodeToString(random))
+}
+
+// newIntakeCode 走真实生成器；intakeCodeFn 仅供测试注入确定性序列。
+func (h *DemoAggregateHandler) newIntakeCode(now time.Time) string {
+	if h.intakeCodeFn != nil {
+		return h.intakeCodeFn(now)
+	}
+	return generateIntakeCode(now)
+}
+
+// Retry the whole transaction so the intake and its children commit together.
+func runIntakeCreateWithRetry(db *gorm.DB, txnFn func(tx *gorm.DB) error, rotateFn func()) error {
+	for attempt := 0; ; attempt++ {
+		err := db.Transaction(txnFn)
+		if err == nil {
+			return nil
+		}
+		if attempt >= intakeCodeMaxSuffixRetries || !isIntakeCodeDuplicateKeyError(err) {
+			return fmt.Errorf("create intake transaction: %w", err)
+		}
+		rotateFn()
+	}
+}
+
+func isIntakeCodeIndex(name string) bool {
+	return name == "idx_case_intakes_intake_code" || name == "case_intakes_intake_code_key"
+}
+
+// Only a collision on the parent intake number is resolved by generating a new one.
+func isIntakeCodeDuplicateKeyError(err error) bool {
+	var pgErr *pgconn.PgError
+	if errors.As(err, &pgErr) {
+		return pgErr.Code == "23505" && (pgErr.TableName == "" || pgErr.TableName == "case_intakes") && isIntakeCodeIndex(pgErr.ConstraintName)
+	}
+	var myErr *mysql.MySQLError
+	if errors.As(err, &myErr) {
+		const marker = " for key "
+		pos := strings.LastIndex(myErr.Message, marker)
+		if myErr.Number != 1062 || pos < 0 {
+			return false
+		}
+		name := strings.Trim(myErr.Message[pos+len(marker):], "'")
+		name = strings.TrimPrefix(name, "case_intakes.")
+		return name == "intake_code" || isIntakeCodeIndex(name)
+	}
+	return err != nil && err.Error() == "UNIQUE constraint failed: case_intakes.intake_code"
+}
+
 // sanitizeAggregateRow is the last response boundary for legacy workbench
 // aggregates. These handlers intentionally use map-backed queries for
 // compatibility with several schema generations, so returning the map as-is
@@ -450,7 +537,7 @@ func sanitizeAggregateRow(table string, row map[string]interface{}) map[string]i
 		result = sanitizeClientAggregateRow(result)
 	case "case_intake_parties", "case_materials", "case_intakes":
 		if value, ok := result["metadata"]; ok {
-			result["metadata"] = redactAggregateSensitiveValue(value)
+			result["metadata"] = redactAggregateMetadataValue(value)
 		}
 		identityPresent := false
 		for _, key := range []string{
@@ -545,12 +632,53 @@ func redactAggregateSensitiveValue(value interface{}) interface{} {
 	}
 }
 
+// redactAggregateMetadataValue closes the string form of a metadata column.
+// GORM map scans return jsonb columns as raw JSON text on PostgreSQL and as
+// TEXT on SQLite, and drivers may also hand over []byte. The previous default
+// branch echoed those values verbatim, so key-level secret filtering never
+// ran and a nested identity_number sentinel survived every read path. A value
+// that decodes into a JSON object or array is redacted structurally with leaf
+// precision preserved; a scalar, an unknown shape, or JSON that fails to
+// decode is replaced by a fixed placeholder so nothing unread is echoed.
+func redactAggregateMetadataValue(value interface{}) interface{} {
+	switch typed := value.(type) {
+	case nil:
+		return nil
+	case string:
+		var decoded interface{}
+		if err := decodeIntakeMetadataJSON([]byte(typed), &decoded); err != nil {
+			return "已脱敏"
+		}
+		return redactAggregateSensitiveValue(decoded)
+	case []byte:
+		var decoded interface{}
+		if err := decodeIntakeMetadataJSON(typed, &decoded); err != nil {
+			return "已脱敏"
+		}
+		return redactAggregateSensitiveValue(decoded)
+	default:
+		return redactAggregateSensitiveValue(value)
+	}
+}
+
 func maskAggregatePhone(value string) string {
 	value = strings.TrimSpace(value)
 	if len(value) <= 7 {
 		return "***"
 	}
 	return value[:3] + "****" + value[len(value)-4:]
+}
+
+func decodeIntakeMetadataJSON(data []byte, target *interface{}) error {
+	if !json.Valid(data) {
+		return fmt.Errorf("invalid metadata JSON")
+	}
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.UseNumber()
+	if err := decoder.Decode(target); err != nil {
+		return fmt.Errorf("invalid metadata JSON: %w", err)
+	}
+	return nil
 }
 
 func (h *DemoAggregateHandler) isAllowedSumColumn(table, column string) bool {
