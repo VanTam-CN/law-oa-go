@@ -478,8 +478,11 @@ func (h *DemoAggregateHandler) newIntakeCode(now time.Time) string {
 func runIntakeCreateWithRetry(db *gorm.DB, txnFn func(tx *gorm.DB) error, rotateFn func()) error {
 	for attempt := 0; ; attempt++ {
 		err := db.Transaction(txnFn)
-		if err == nil || attempt >= intakeCodeMaxSuffixRetries || !isIntakeCodeDuplicateKeyError(err) {
-			return err
+		if err == nil {
+			return nil
+		}
+		if attempt >= intakeCodeMaxSuffixRetries || !isIntakeCodeDuplicateKeyError(err) {
+			return fmt.Errorf("create intake transaction: %w", err)
 		}
 		rotateFn()
 	}
