@@ -2,7 +2,7 @@ package handlers
 
 // 同秒并发建案的 intake_code 唯一约束回归。
 //
-// 历史首红保留（独立 PG 探针 61e2fec，head=61bcc9f overlay=a9a5116）：
+// 历史首红保留（生成器单测记录 61e2fec，head=61bcc9f overlay=a9a5116）：
 // guards.tests.TestGenerateIntakeCodeSameSecondDistinct = "fail"，
 // guards.first_repeated_generation = 24121 —— 32 位熵（4 字节 / 8 hex）后缀在
 // 100000 次同秒生成的生日碰撞区间内首次撞号。本版本把随机后缀加倍到 8 字节
@@ -17,7 +17,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/jackc/pgx/v5/pgconn"
 	"net/http"
 	"net/http/httptest"
 	"regexp"
@@ -26,6 +25,8 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-sql-driver/mysql"
+	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
@@ -245,6 +246,7 @@ func TestIsIntakeCodeDuplicateKeyErrorPgPrecision(t *testing.T) {
 	}
 	negatives := []*pgconn.PgError{
 		{Code: "23505", ConstraintName: "case_intakes_pkey"},
+		{Code: "23505", ConstraintName: "case_intakes_intake_code_key", TableName: "case_materials"},
 		{Code: "23505", ConstraintName: "idx_case_intake_parties_intake_id"},
 		{Code: "23503", ConstraintName: "idx_case_intakes_intake_code"},
 		{Code: "42P01", ConstraintName: "idx_case_intakes_intake_code"},
@@ -260,27 +262,22 @@ func TestIsIntakeCodeDuplicateKeyErrorPgPrecision(t *testing.T) {
 	}
 }
 
-// SQLite/MySQL 文本路径：intake_code 列或精确约束名命中才重试；其他列不得重试。
-func TestIsIntakeCodeDuplicateKeyErrorTextPath(t *testing.T) {
-	positives := []string{
-		"UNIQUE constraint failed: case_intakes.intake_code",
-		"duplicate key value violates unique constraint idx_case_intakes_intake_code",
-		"Error 1062: Duplicate entry for key case_intakes_intake_code_key",
-	}
-	for _, m := range positives {
-		if !isIntakeCodeDuplicateKeyError(errors.New(m)) {
-			t.Fatalf("文本 %q 必须判定为可换号重试", m)
-		}
-	}
-	negatives := []string{
-		"UNIQUE constraint failed: case_intake_parties.intake_id",
-		"duplicate key value violates unique constraint users_email_key",
-		"UNIQUE constraint failed: case_materials.intake_id",
-		"Error 1062: Duplicate entry INT-20261125153045-abcd for key users.email",
-	}
-	for _, m := range negatives {
-		if isIntakeCodeDuplicateKeyError(errors.New(m)) {
-			t.Fatalf("文本 %q 不得判定为可换号重试", m)
+func TestIsIntakeCodeDuplicateKeyErrorOtherDrivers(t *testing.T) {
+	for _, tc := range []struct {
+		err   error
+		retry bool
+	}{
+		{errors.New("UNIQUE constraint failed: case_intakes.intake_code"), true},
+		{errors.New("UNIQUE constraint failed: case_intakes.intake_code_archive"), false},
+		{errors.New("UNIQUE constraint failed: case_materials.intake_id"), false},
+		{&mysql.MySQLError{Number: 1062, Message: "Duplicate entry 'x' for key 'case_intakes.idx_case_intakes_intake_code'"}, true},
+		{&mysql.MySQLError{Number: 1062, Message: "Duplicate entry 'x' for key 'intake_code'"}, true},
+		{&mysql.MySQLError{Number: 1062, Message: "Duplicate entry 'intake_code' for key 'users.email'"}, false},
+		{&mysql.MySQLError{Number: 1062, Message: "Duplicate entry 'x' for key 'case_intakes.intake_code_archive'"}, false},
+		{&mysql.MySQLError{Number: 1452, Message: "foreign key error for key 'intake_code'"}, false},
+	} {
+		if got := isIntakeCodeDuplicateKeyError(tc.err); got != tc.retry {
+			t.Errorf("%v: retry=%v, want %v", tc.err, got, tc.retry)
 		}
 	}
 }

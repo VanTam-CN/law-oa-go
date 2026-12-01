@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/go-sql-driver/mysql"
 	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
@@ -452,12 +453,7 @@ const (
 	intakeCodeMaxSuffixRetries = 3
 )
 
-// generateIntakeCode 生成同秒并发安全的接案编号：INT-<14位秒级><3位毫秒>-<16位hex>。
-// 总长 38（INT- 4 + 秒 14 + 毫秒 3 + 分隔符 1 + 后缀 16），低于 intake_code
-// VARCHAR(50)。随机后缀用 8 字节 crypto/rand（64 位熵）替代历史 a9a5116 的
-// 4 字节（32 位）：独立探针 61e2fec 的守卫组在 32 位熵下 100000 次纯生成器同秒
-// 采样于第 24121 次首次撞号，故加倍熵位数。跨实例场景由数据库唯一约束兜底，
-// 插入侧对 23505 换号有限次重试。
+// Keep the readable timestamp prefix and leave uniqueness enforcement to the database.
 func generateIntakeCode(now time.Time) string {
 	random := make([]byte, intakeCodeRandomHexBytes)
 	// Go 1.25 crypto/rand.Read 按文档保证填满且永不返回错误，直接取随机值。
@@ -476,46 +472,28 @@ func (h *DemoAggregateHandler) newIntakeCode(now time.Time) string {
 	return generateIntakeCode(now)
 }
 
-// isIntakeCodeDuplicateKeyError 判定错误是否为 intake_code 唯一约束冲突。
-// PG：errors.As 到 pgconn.PgError 后按 SQLSTATE 23505 且 ConstraintName 精确等于
-// idx_case_intakes_intake_code（bootstrap uniqueIndex）或
-// case_intakes_intake_code_key（demo 迁移 inline UNIQUE）裁决；不用子串匹配，
-// 其他约束或错误消息含 intake_code 字样不触发换号。SQLite/MySQL 保留文本判定，
-// 但要求唯一约束语义且精确命中 intake_code 列或上述约束名。
+func isIntakeCodeIndex(name string) bool {
+	return name == "idx_case_intakes_intake_code" || name == "case_intakes_intake_code_key"
+}
+
+// Only a collision on the parent intake number is resolved by generating a new one.
 func isIntakeCodeDuplicateKeyError(err error) bool {
-	if err == nil {
-		return false
-	}
 	var pgErr *pgconn.PgError
 	if errors.As(err, &pgErr) {
-		return pgErr.Code == "23505" &&
-			(pgErr.ConstraintName == "idx_case_intakes_intake_code" ||
-				pgErr.ConstraintName == "case_intakes_intake_code_key")
+		return pgErr.Code == "23505" && (pgErr.TableName == "" || pgErr.TableName == "case_intakes") && isIntakeCodeIndex(pgErr.ConstraintName)
 	}
-	msg := strings.ToLower(err.Error())
-	duplicate := strings.Contains(msg, "duplicate key") ||
-		strings.Contains(msg, "unique constraint") ||
-		strings.Contains(msg, "unique index") ||
-		strings.Contains(msg, "duplicate entry") ||
-		strings.Contains(msg, "sqlstate 23505")
-	if !duplicate {
-		return false
-	}
-	// MySQL 文本如 Duplicate entry X for key users.email：错误值可能含
-	// intake_code 字样但键属于其他列，需按键/索引名精确裁决，不看错误值。
-	if forKey := strings.LastIndex(msg, "for key"); forKey >= 0 {
-		after := msg[forKey:]
-		isIntakeCodeKey := strings.Contains(after, "intake_code") ||
-			strings.Contains(after, "idx_case_intakes_intake_code") ||
-			strings.Contains(after, "case_intakes_intake_code_key")
-		if !isIntakeCodeKey {
+	var myErr *mysql.MySQLError
+	if errors.As(err, &myErr) {
+		const marker = " for key "
+		pos := strings.LastIndex(myErr.Message, marker)
+		if myErr.Number != 1062 || pos < 0 {
 			return false
 		}
-		return true
+		name := strings.Trim(myErr.Message[pos+len(marker):], "'")
+		name = strings.TrimPrefix(name, "case_intakes.")
+		return name == "intake_code" || isIntakeCodeIndex(name)
 	}
-	return strings.Contains(msg, "intake_code") ||
-		strings.Contains(msg, "idx_case_intakes_intake_code") ||
-		strings.Contains(msg, "case_intakes_intake_code_key")
+	return err != nil && err.Error() == "UNIQUE constraint failed: case_intakes.intake_code"
 }
 
 // sanitizeAggregateRow is the last response boundary for legacy workbench
