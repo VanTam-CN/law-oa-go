@@ -1,0 +1,10 @@
+{
+  "job": 142378108993,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887129/job/142378108993",
+  "run": 46569887129,
+  "attempt": 1,
+  "checkout": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+  "log_sha256": "3c8a71e020adaa2d901eb665e1334aeac10d8cbc91fe23e3efe545846bd66fdf",
+  "observed_passes": 2,
+  "case": "TestUserLevelRevocationDoesNotRevokeLaterSession"
+}

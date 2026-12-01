@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-01T04:04:12.350809+00:00",
+  "pr": 64,
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "head": "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b",
+  "merge": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+  "protected": false,
+  "applicable_branch_rules": [],
+  "required_checks_response": "no required checks reported on the 'codex/np-pr63-integrate' branch",
+  "draft": false,
+  "merged": false,
+  "mergeable": true,
+  "mergeable_state": "unstable",
+  "auto_merge": null,
+  "pr63_head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "pr63_draft": true
+}

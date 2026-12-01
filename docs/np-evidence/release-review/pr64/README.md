@@ -21,3 +21,20 @@
 两项复杂度沿用 #63 的原裁决与复验触发条件。维护者另行批准仅登记编号测试的 goheader，按 #55 跟踪要求 MIT 文件头、仓库 LICENSE 为 Apache-2.0 的冲突。原生 Code Quality 红灯保留。[两项复杂度裁决](../pr63/release/static-decision.md) · [#55 单条登记](https://github.com/VanTam-CN/law-oa-go/pull/55#issuecomment-7299845711)
 
 I12 合成切换、整库恢复与 4173 生产构建登录读取的专项证据绑定 #63 的版本。真实目标环境制品、数据恢复、单实例切换、获准律师和资料访问范围需在部署与试用阶段分别验收。本次授权仅到可合并评审。[此前运行版本和边界](../pr63/release/README.md)
+
+## 新测试合并树的原生门禁
+
+| 托管作业 | 实际执行 | 日志核对 |
+| --- | --- | --- |
+| [普通 E2E](https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887129/job/142380689435) | Chromium 115/115，0 跳过、0 重试 | 逐条对照文件与用例名，后端就绪、前端预览返回 200。[115 条回执](e2e.json) |
+| [完整 I11](https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887129/job/142378109622) | 17 个阶段、34 个浏览器用例，其中路线 B 四项全过 | PG 来源 0→3、回执 0→4，目标与对照对象的保护指纹前后一致。[逐阶段和 PG 证据](i11.json) |
+| [快速 fuzz](https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887125/job/142381084432) | 每个目标 30 秒、并行 2，15/15 | 核对冻结目标顺序与每个目标的实际 PASS 行。[逐项目录](quick.json) |
+| [完整 fuzz](https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887277/job/142378211848) | 每个目标 60 秒、并行 4，15/15 | 与工作流清单对照，15 个启动和 15 个完成标记一一相符，合成失败取证也通过。[逐项目录](fuzz.json) |
+
+最终静态作业的 4,117 条诊断中，4,116 条与 #63 的同路径、映射行和规则匹配。新增 1 条为已批准登记的文件头告警。未改动文件 enhanced_case_service.go 第 330 行的一条旧 revive 告警本轮未列出。接案新建函数的认知复杂度为 62，#63 为 73。源码分析按规则逐条核对；净数相同不能证明无新增。[原生检查](https://github.com/VanTam-CN/law-oa-go/actions/runs/46569887098/job/142378108946) · [对照](static-comparison.json) · [规则计数](final-lint-summary.json)
+
+## 放行结论
+
+**协调者复核与 6.2 Astra 独审均判定该树达到合并条件。** 六个原生工作流全部结束。53 个作业中 34 成功、18 个按工作流条件跳过、1 个静态检查失败、0 取消。PGO 的 profile 与两种可执行文件构建通过；PR 专属缓存 0 条，六次运行上传产物 0 个。最终普通 Go 作业第一次运行通过，已修正的会话用例实际执行两次。[作业逐项清单](jobs.json) · [跳过条件](skipped-jobs.json) · [Go 首次运行](go.json)
+
+GLM-Flash 执行并回收四门禁回执，协调者逐项比对日志、测试清单和本地 PG，6.2 Astra 独立核对原始托管日志和临时数据库。GitHub 报告该树可合并，main 没有强制检查；保留的静态红灯仍使状态显示 unstable。结论绑定上述 base、head 和 tree。Hermes 主卡 t_6a7b0505，会话测试修复卡 t_6d81295b。[GLM 回执](glm.json) · [独立签审](astra.md) · [最终 PR 与主干状态](eligibility.json)

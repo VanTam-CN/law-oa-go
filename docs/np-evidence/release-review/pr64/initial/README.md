@@ -21,3 +21,5 @@ GitHub 测试合并 8947a14 的双亲为 main 的 d9c92fb 和候选 c1ccc43。�
 测试合并树首次普通 Go 作业退出 1，TestUserLevelRevocationDoesNotRevokeLaterSession 的第 212 行要求撤销记录晚于新登录 JWT 的秒级时间戳。撤销与登录恰好跨秒时，这个前提不成立。main、#63 和候选使用同一份冻结测试与查询实现。临时编译覆盖仅改变调用时机并记录比较结果，同秒全部通过，跨秒仅该断言失败，旧会话失效和新会话有效两项均实际执行。没有从 CI 删除用例或修改其通过标准。此项在 Hermes t_6d81295b 跟踪。[原始作业](https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668614/job/142367244821) · [定向时序对照](clock.json)
 
 此前两个已被替代的 PR head 停止了尚未完成的重复运行，首红留档，当前候选单独核对。[被替代运行](superseded.json)
+
+在原测试合并树同树重跑 Go 及下游后，E2E 第二次真实执行 115 项通过；I11 的后续尝试复用首次运行。最终时序修正与重新验收见上级目录。原始冻结清单含生产会话存储文件，测试文件位于另一组 cleared_outside_20。两者已逐路径区分。[原树最终托管记录](final-workflows.json) · [最终候选](../README.md)

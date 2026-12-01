@@ -1,0 +1,89 @@
+{
+  "pr": 64,
+  "head": "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b",
+  "merge_tree_bound": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+  "tree_sha": "a4d35f443a51cbb81d9cde89a4d4ea69faf7a5bf",
+  "candidate": "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b",
+  "runs": {
+    "test_pipeline": {
+      "run": 46569887129,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "law_oa_ci_cd": {
+      "run": 46569887125,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "fuzzing_workflow": {
+      "run": 46569887277,
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "ci_cd_pipeline_static": {
+      "run": 46569887098,
+      "attempt": 1,
+      "conclusion": "failure",
+      "static_native_report": 4117,
+      "mapped_to_pr63": 4116,
+      "new_goheader_registered_issue_55": true,
+      "old_revive_not_reported_this_run": {
+        "path": "internal/services/enhanced_case_service.go",
+        "line": 330,
+        "rule": "revive"
+      },
+      "static_still_red": true,
+      "basis": "static-comparison.json"
+    }
+  },
+  "four_gates": {
+    "e2e": {
+      "job": 142380689435,
+      "run": 46569887129,
+      "attempt": 1,
+      "conclusion": "success",
+      "checkout_sha": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+      "passed": 115,
+      "failed": 0,
+      "log_sha256": "a1e86d1b7c05077fed4bc5fa9ea5dfbd50b0a9c5b02e0806960b2a806355d5f8"
+    },
+    "i11": {
+      "job": 142378109622,
+      "run": 46569887129,
+      "attempt": 1,
+      "conclusion": "success",
+      "checkout_sha": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+      "full_pass": true,
+      "log_sha256": "66ad1312ffa50b92b0cfcbf6d24ba80a91bf34ad1ead1121726b773c8172f698"
+    },
+    "quick_fuzz": {
+      "job": 142381084432,
+      "run": 46569887125,
+      "attempt": 1,
+      "conclusion": "success",
+      "checkout_sha": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+      "command": "./scripts/fuzzing_test.sh -a -t 30s -f 2 -o fuzzing-results-pr",
+      "targets": 15,
+      "passes_30s": 15,
+      "preflight_excluded": 2,
+      "log_sha256": "f725ab427b08a052eae6d26b03a530170978256b034e7ca147e4de0dd9c3f958"
+    },
+    "full_fuzz": {
+      "job": 142378211848,
+      "run": 46569887277,
+      "attempt": 1,
+      "conclusion": "success",
+      "checkout_sha": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+      "expected": 15,
+      "starts": 15,
+      "passes": 15,
+      "start_eq_pass": true,
+      "config": "FUZZ_SECONDS=60 FUZZERS=4",
+      "log_sha256": "cd10bdc7ee66e1d02068061c2d5027a6b1576d73b687860399dfbaf4e9f11de1"
+    }
+  },
+  "checkout_binding": {
+    "expected_merge": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+    "all_four_match": true
+  }
+}

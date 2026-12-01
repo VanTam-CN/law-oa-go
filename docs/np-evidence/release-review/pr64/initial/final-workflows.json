@@ -1,0 +1,60 @@
+{
+  "latest_attempt_counts": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "artifacts": 0,
+  "pr_caches": 0,
+  "runs": [
+    {
+      "run": 46566668605,
+      "attempt": 1,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668605",
+      "conclusion": "success"
+    },
+    {
+      "run": 46566668591,
+      "attempt": 1,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668591",
+      "conclusion": "failure"
+    },
+    {
+      "run": 46566668709,
+      "attempt": 1,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668709",
+      "conclusion": "success"
+    },
+    {
+      "run": 46566668677,
+      "attempt": 1,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668677",
+      "conclusion": "success"
+    },
+    {
+      "run": 46566668685,
+      "attempt": 1,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668685",
+      "conclusion": "success"
+    },
+    {
+      "run": 46566668614,
+      "attempt": 2,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668614",
+      "conclusion": "success"
+    }
+  ],
+  "downstream_e2e": {
+    "job": 142376094866,
+    "run": 46566668614,
+    "attempt": 2,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668614/job/142376094866",
+    "log_sha256": "3db19c5cc6a2f2a9070bd1b9bc31e94275f87d226c661d47c98b09016458cef9",
+    "passed": 115,
+    "skipped": 0,
+    "failed": 0,
+    "retries": 0
+  },
+  "reused_i11_job": 142373420548,
+  "original_i11_job": 142367245229
+}
