@@ -248,56 +248,13 @@ jobs:
   # PGO优化构建
   pgo-build:
     name: PGO优化构建
-    runs-on: ubuntu-latest
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    steps:
-    - name: 检出代码
-      uses: actions/checkout@v4
-
-    - name: 设置Go环境
-      uses: actions/setup-go@v4
-      with:
-        go-version: ${{ env.GO_VERSION }}
-        cache: true
-
-    - name: 下载依赖
-      run: |
-        go mod download
-        go mod verify
-
-    - name: 设置数据库
-      run: |
-        sudo systemctl start mysql
-        mysql -u root -e "CREATE DATABASE IF NOT EXISTS law_oa_test;"
-
-    - name: 设置Redis
-      run: |
-        sudo systemctl start redis-server
-
-    - name: 运行工作负载生成器
-      run: |
-        chmod +x scripts/comprehensive_pgo_workload.go
-        go run scripts/comprehensive_pgo_workload.go
-
-    - name: 收集CPU性能数据
-      run: |
-        go test -cpuprofile=profiles/cpu.prof -bench=. ./...
-
-    - name: 构建PGO优化版本
-      run: |
-        make pgo-build
-
-    - name: 验证PGO构建
-      run: |
-        ls -la bin/
-        ./bin/law-oa-go --version
-
-    - name: 上传PGO构建产物
-      uses: actions/upload-artifact@v4
-      with:
-        name: pgo-build
-        path: bin/
+    permissions:
+      contents: read
+    uses: ./.github/workflows/pgo.yml
+    with:
+      ci-build: true
 
   # Fuzzing测试
   fuzzing:
