@@ -1,0 +1,68 @@
+[
+  {
+    "name": "完整Fuzzing测试",
+    "job": 142409625203,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625203",
+    "result": "success",
+    "log_sha256": "80cde9518505bfa46e21c72235ba1f8b673c131905e7712aadecd06e2dd5f43e",
+    "targets": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "seconds": 60,
+    "parallel": 4
+  },
+  {
+    "name": "🎭 E2E Tests",
+    "job": 142412474824,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142412474824",
+    "result": "success",
+    "log_sha256": "6755794d903bc032e13a64fcd64df0606004a63bcd4db98f007c2f90f6b4d8e2",
+    "chromium_passed": 115
+  },
+  {
+    "name": "Fuzzing测试",
+    "job": 142412335852,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142412335852",
+    "result": "success",
+    "log_sha256": "2b28dc4ac234d79241de043ec80e5d12bdb418e9be1507d13f0e31f89333e0bf",
+    "targets": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "seconds": 120,
+    "parallel": 4
+  },
+  {
+    "name": "构建Docker镜像",
+    "job": 142413868221,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142413868221",
+    "result": "failure"
+  }
+]

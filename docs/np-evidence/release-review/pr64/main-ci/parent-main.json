@@ -1,0 +1,274 @@
+[
+  {
+    "run": 35572838031,
+    "name": "🚀 CI/CD Pipeline",
+    "result": "failure",
+    "jobs": [
+      {
+        "id": 106247975732,
+        "name": "🔍 Code Quality",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106247975732",
+        "result": "failure",
+        "stopped": [
+          "🔍 代码格式检查"
+        ]
+      },
+      {
+        "id": 106248143539,
+        "name": "📢 Notification & Report",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106248143539",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106248143995,
+        "name": "🎨 Frontend Build",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106248143995",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248144173,
+        "name": "🏗️ Multi-Arch Build",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106248144173",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248144563,
+        "name": "🚀 Deploy to Staging",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106248144563",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248144584,
+        "name": "🚀 Deploy to Production",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838031/job/106248144584",
+        "result": "skipped",
+        "stopped": []
+      }
+    ]
+  },
+  {
+    "run": 35572837226,
+    "name": ".github/workflows/fuzzing.yml",
+    "result": "failure",
+    "jobs": []
+  },
+  {
+    "run": 35572837976,
+    "name": "PGO优化工作流",
+    "result": "failure",
+    "jobs": [
+      {
+        "id": 106247975577,
+        "name": "检查PGO支持",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106247975577",
+        "result": "failure",
+        "stopped": [
+          "检查Go版本和PGO支持"
+        ]
+      },
+      {
+        "id": 106248055658,
+        "name": "生成工作负载数据",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106248055658",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248055830,
+        "name": "收集性能数据",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106248055830",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248056350,
+        "name": "生成PGO构建报告",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106248056350",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106248056508,
+        "name": "PGO优化构建",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106248056508",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248057242,
+        "name": "性能基准测试",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837976/job/106248057242",
+        "result": "skipped",
+        "stopped": []
+      }
+    ]
+  },
+  {
+    "run": 35572838016,
+    "name": "安全测试工作流",
+    "result": "success",
+    "jobs": [
+      {
+        "id": 106247976064,
+        "name": "安全组件冒烟测试",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838016/job/106247976064",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106247976349,
+        "name": "依赖安全扫描",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838016/job/106247976349",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106247977070,
+        "name": "扩展安全测试",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838016/job/106247977070",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106248447863,
+        "name": "生成安全测试报告",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572838016/job/106248447863",
+        "result": "success",
+        "stopped": []
+      }
+    ]
+  },
+  {
+    "run": 35572837988,
+    "name": "Law OA Go CI/CD Pipeline",
+    "result": "failure",
+    "jobs": [
+      {
+        "id": 106247975654,
+        "name": "集成静态分析",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106247975654",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106249391014,
+        "name": "运行测试 (integration)",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249391014",
+        "result": "failure",
+        "stopped": [
+          "设置数据库"
+        ]
+      },
+      {
+        "id": 106249391058,
+        "name": "基准测试",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249391058",
+        "result": "failure",
+        "stopped": [
+          "运行基准测试"
+        ]
+      },
+      {
+        "id": 106249391155,
+        "name": "Fuzzing测试",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249391155",
+        "result": "failure",
+        "stopped": [
+          "检查Fuzzing支持"
+        ]
+      },
+      {
+        "id": 106249391287,
+        "name": "运行测试 (unit)",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249391287",
+        "result": "cancelled",
+        "stopped": [
+          "设置数据库"
+        ]
+      },
+      {
+        "id": 106249550723,
+        "name": "构建Docker镜像",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249550723",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106249551247,
+        "name": "PGO优化构建",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249551247",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106249551579,
+        "name": "部署到测试环境",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249551579",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106249568125,
+        "name": "部署到生产环境",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106249568125",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106251386241,
+        "name": "生成测试报告",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837988/job/106251386241",
+        "result": "success",
+        "stopped": []
+      }
+    ]
+  },
+  {
+    "run": 35572837965,
+    "name": "🧪 Test Pipeline",
+    "result": "failure",
+    "jobs": [
+      {
+        "id": 106247976334,
+        "name": "🎨 Frontend Tests",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837965/job/106247976334",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106247976676,
+        "name": "🐹 Go Tests",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837965/job/106247976676",
+        "result": "failure",
+        "stopped": [
+          "📊 合并覆盖率报告"
+        ]
+      },
+      {
+        "id": 106249546376,
+        "name": "🎭 E2E Tests",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837965/job/106249546376",
+        "result": "success",
+        "stopped": []
+      },
+      {
+        "id": 106249547499,
+        "name": "📊 Coverage Check",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837965/job/106249547499",
+        "result": "skipped",
+        "stopped": []
+      },
+      {
+        "id": 106251462579,
+        "name": "📋 Test Summary",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/35572837965/job/106251462579",
+        "result": "success",
+        "stopped": []
+      }
+    ]
+  }
+]

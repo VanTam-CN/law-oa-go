@@ -1,0 +1,24 @@
+[
+  {
+    "job": 142409676331,
+    "workflow": "PGO优化工作流",
+    "name": "生成工作负载数据",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142409676331",
+    "step": "设置数据库",
+    "exit": 1,
+    "signature": "MySQL 1045 (28000), root@localhost, using password: NO",
+    "same_step_as_parent_main": true,
+    "log_sha256": "14c2c7478ece311505b81a05bbff009afe356ebe647e9c23116b15496af31f05"
+  },
+  {
+    "job": 142413868274,
+    "workflow": "Law OA Go CI/CD Pipeline",
+    "name": "PGO优化构建",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142413868274",
+    "step": "设置数据库",
+    "exit": 1,
+    "signature": "MySQL 1045 (28000), root@localhost, using password: NO",
+    "same_step_as_parent_main": true,
+    "log_sha256": "8b5f7119663dd1f5a005480f7149290f3b00d609c4c9129195ceb1fcd26e08a0"
+  }
+]

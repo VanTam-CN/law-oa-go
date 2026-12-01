@@ -1,0 +1,7 @@
+{
+  "job": 142413868221,
+  "run": 46579296091,
+  "effective_package_permission": "read",
+  "observed": "Exported layers; push of ghcr.io/vantam-cn/law-oa-go:main denied: installation not allowed to Create organization package",
+  "log_sha256": "839897c0d4fe1d75bacb687cab6ed1e9570d6e1ea235e6eb5ce78b931f5c3001"
+}

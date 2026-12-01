@@ -1,0 +1,2208 @@
+{
+  "head": "6879a8b4964e54a8f7d621387acea48005008737",
+  "event": "push",
+  "branch": "main",
+  "terminal": true,
+  "counts": {
+    "success": 35,
+    "failure": 5,
+    "skipped": 13
+  },
+  "runs": [
+    {
+      "id": 46579296144,
+      "name": "Fuzzing测试工作流",
+      "file": ".github/workflows/fuzzing.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144",
+      "jobs": [
+        {
+          "id": 142409515689,
+          "name": "参数校验",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409515689",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "校验并输出参数",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409548290,
+          "name": "检查Fuzzing支持",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409548290",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "检查Go版本和Fuzzing支持",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625203,
+          "name": "完整Fuzzing测试",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625203",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "验证完整 fuzz 合成失败诊断",
+              "success"
+            ],
+            [
+              "运行完整Fuzzing测试",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625280,
+          "name": "安全组件Fuzzing (jwt-validation)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625280",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行JWT验证Fuzzing",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625290,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625290",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625293,
+          "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625293",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625317,
+          "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625317",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "核实Redis服务",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625319,
+          "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625319",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625325,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625325",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "核实Redis服务",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625328,
+          "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625328",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625339,
+          "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625339",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "核实Redis服务",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625347,
+          "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625347",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625367,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625367",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625369,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625369",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625399,
+          "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625399",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625414,
+          "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625414",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625435,
+          "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625435",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409625469,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142409625469",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "核实Redis服务",
+              "success"
+            ],
+            [
+              "运行选定目标",
+              "success"
+            ],
+            [
+              "核实目标执行证据",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142416575007,
+          "name": "Fuzzing测试汇总报告",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296144/job/142416575007",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "按选中类型核对job 完成状态",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46579295793,
+      "name": "🚀 CI/CD Pipeline",
+      "file": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793",
+      "jobs": [
+        {
+          "id": 142409514868,
+          "name": "🔍 Code Quality",
+          "result": "failure",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142409514868",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "📥 检出代码",
+              "success"
+            ],
+            [
+              "🐹 设置Go环境",
+              "success"
+            ],
+            [
+              "📦 缓存Go模块",
+              "success"
+            ],
+            [
+              "🔍 代码格式检查",
+              "success"
+            ],
+            [
+              "📋 静态分析",
+              "failure"
+            ],
+            [
+              "🔒 安全扫描",
+              "skipped"
+            ],
+            [
+              "📊 测试覆盖率",
+              "skipped"
+            ],
+            [
+              "🧪 运行测试",
+              "skipped"
+            ],
+            [
+              "📈 上传覆盖率报告",
+              "skipped"
+            ],
+            [
+              "Post 📦 缓存Go模块",
+              "skipped"
+            ],
+            [
+              "Post 🐹 设置Go环境",
+              "skipped"
+            ],
+            [
+              "Post 📥 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ],
+          "log_sha256": "e4f8393e330e28117b6cba5c5ccbea408ad9897f04a026bfb10c750082f29b76"
+        },
+        {
+          "id": 142410993353,
+          "name": "📢 Notification & Report",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142410993353",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "🔔 生成部署报告",
+              "success"
+            ],
+            [
+              "📧 上传部署报告",
+              "success"
+            ],
+            [
+              "💬 Slack通知",
+              "skipped"
+            ],
+            [
+              "📧 发送邮件通知",
+              "skipped"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142410993442,
+          "name": "🏗️ Multi-Arch Build",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142410993442",
+          "steps": []
+        },
+        {
+          "id": 142410993798,
+          "name": "🎨 Frontend Build",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142410993798",
+          "steps": []
+        },
+        {
+          "id": 142410994183,
+          "name": "🚀 Deploy to Production",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142410994183",
+          "steps": []
+        },
+        {
+          "id": 142410994550,
+          "name": "🚀 Deploy to Staging",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579295793/job/142410994550",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 46579296097,
+      "name": "安全测试工作流",
+      "file": ".github/workflows/security.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296097",
+      "jobs": [
+        {
+          "id": 142409515678,
+          "name": "安全组件冒烟测试",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296097/job/142409515678",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载并校验依赖",
+              "success"
+            ],
+            [
+              "运行稳定安全测试",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409516091,
+          "name": "依赖安全扫描",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296097/job/142409516091",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载并校验依赖",
+              "success"
+            ],
+            [
+              "运行govulncheck并生成报告",
+              "success"
+            ],
+            [
+              "上传安全扫描报告",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409517764,
+          "name": "扩展安全测试",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296097/job/142409517764",
+          "steps": []
+        },
+        {
+          "id": 142410386070,
+          "name": "生成安全测试报告",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296097/job/142410386070",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "下载安全测试产物",
+              "success"
+            ],
+            [
+              "生成综合安全报告",
+              "success"
+            ],
+            [
+              "上传综合安全报告",
+              "success"
+            ],
+            [
+              "默认安全门禁",
+              "skipped"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46579296034,
+      "name": "PGO优化工作流",
+      "file": ".github/workflows/pgo.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034",
+      "jobs": [
+        {
+          "id": 142409514895,
+          "name": "检查PGO支持",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142409514895",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "检查Go版本和PGO支持",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409517476,
+          "name": "PGO local profiles and builds",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142409517476",
+          "steps": []
+        },
+        {
+          "id": 142409676331,
+          "name": "生成工作负载数据",
+          "result": "failure",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142409676331",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置数据库",
+              "failure"
+            ],
+            [
+              "设置Redis",
+              "skipped"
+            ],
+            [
+              "构建应用",
+              "skipped"
+            ],
+            [
+              "运行HTTP工作负载",
+              "skipped"
+            ],
+            [
+              "运行综合工作负载",
+              "skipped"
+            ],
+            [
+              "Post 设置Go环境",
+              "skipped"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ],
+          "log_sha256": "14c2c7478ece311505b81a05bbff009afe356ebe647e9c23116b15496af31f05"
+        },
+        {
+          "id": 142410493162,
+          "name": "生成PGO构建报告",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142410493162",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "下载所有产物",
+              "success"
+            ],
+            [
+              "生成PGO构建报告",
+              "success"
+            ],
+            [
+              "上传PGO构建报告",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142410494639,
+          "name": "收集性能数据",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142410494639",
+          "steps": []
+        },
+        {
+          "id": 142410494644,
+          "name": "性能基准测试",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142410494644",
+          "steps": []
+        },
+        {
+          "id": 142410495015,
+          "name": "PGO优化构建",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296034/job/142410495015",
+          "steps": []
+        }
+      ]
+    },
+    {
+      "id": 46579296150,
+      "name": "🧪 Test Pipeline",
+      "file": ".github/workflows/tests.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150",
+      "jobs": [
+        {
+          "id": 142409515498,
+          "name": "🎨 Frontend Tests",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142409515498",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "📥 检出代码",
+              "success"
+            ],
+            [
+              "📦 设置Node.js环境",
+              "success"
+            ],
+            [
+              "📥 安装依赖",
+              "success"
+            ],
+            [
+              "🔍 类型检查",
+              "success"
+            ],
+            [
+              "🔍 代码检查",
+              "success"
+            ],
+            [
+              "🧪 运行单元测试",
+              "success"
+            ],
+            [
+              "Record pilot frontend coverage",
+              "skipped"
+            ],
+            [
+              "📈 上传覆盖率到Codecov",
+              "success"
+            ],
+            [
+              "📊 上传测试报告",
+              "success"
+            ],
+            [
+              "Post 📦 设置Node.js环境",
+              "success"
+            ],
+            [
+              "Post 📥 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409515885,
+          "name": "🐹 Go Tests",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142409515885",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "📥 检出代码",
+              "success"
+            ],
+            [
+              "🐹 设置Go环境",
+              "success"
+            ],
+            [
+              "📦 缓存Go模块",
+              "success"
+            ],
+            [
+              "📥 安装依赖",
+              "success"
+            ],
+            [
+              "🔍 代码检查",
+              "success"
+            ],
+            [
+              "🧪 运行单元测试",
+              "success"
+            ],
+            [
+              "🧪 运行集成测试",
+              "success"
+            ],
+            [
+              "📊 合并覆盖率报告",
+              "success"
+            ],
+            [
+              "Record pilot Go coverage",
+              "skipped"
+            ],
+            [
+              "📈 上传覆盖率到Codecov",
+              "success"
+            ],
+            [
+              "📋 生成测试报告",
+              "success"
+            ],
+            [
+              "📊 上传测试报告",
+              "success"
+            ],
+            [
+              "Post 📦 缓存Go模块",
+              "success"
+            ],
+            [
+              "Post 🐹 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 📥 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142409517380,
+          "name": "np-m2-early",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142409517380",
+          "steps": []
+        },
+        {
+          "id": 142409517607,
+          "name": "np-i11",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142409517607",
+          "steps": []
+        },
+        {
+          "id": 142412474824,
+          "name": "🎭 E2E Tests",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142412474824",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "📥 检出代码",
+              "success"
+            ],
+            [
+              "📦 设置Node.js环境",
+              "success"
+            ],
+            [
+              "🐹 设置Go环境",
+              "success"
+            ],
+            [
+              "📥 安装前端依赖",
+              "success"
+            ],
+            [
+              "🎭 安装Playwright浏览器",
+              "success"
+            ],
+            [
+              "🏗️ 构建前端",
+              "success"
+            ],
+            [
+              "🚀 启动后端服务",
+              "success"
+            ],
+            [
+              "🚀 启动前端服务",
+              "success"
+            ],
+            [
+              "🧪 运行E2E测试",
+              "success"
+            ],
+            [
+              "📊 上传Playwright报告",
+              "success"
+            ],
+            [
+              "📸 上传测试截图",
+              "skipped"
+            ],
+            [
+              "Post 🐹 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 📦 设置Node.js环境",
+              "success"
+            ],
+            [
+              "Post 📥 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142412474874,
+          "name": "📊 Coverage Check",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142412474874",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "📥 检出代码",
+              "success"
+            ],
+            [
+              "📥 下载Go覆盖率",
+              "success"
+            ],
+            [
+              "📥 下载前端覆盖率",
+              "success"
+            ],
+            [
+              "📊 检查覆盖率阈值",
+              "success"
+            ],
+            [
+              "Post 📥 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142416443136,
+          "name": "📋 Test Summary",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296150/job/142416443136",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "📋 生成测试汇总",
+              "success"
+            ],
+            [
+              "💬 PR评论",
+              "skipped"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": 46579296091,
+      "name": "Law OA Go CI/CD Pipeline",
+      "file": ".github/workflows/ci-cd.yml",
+      "attempt": 1,
+      "status": "completed",
+      "result": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091",
+      "jobs": [
+        {
+          "id": 142409514660,
+          "name": "集成静态分析",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142409514660",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "设置Node.js环境",
+              "success"
+            ],
+            [
+              "检查Go版本",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "安装静态分析工具",
+              "success"
+            ],
+            [
+              "安装前端依赖",
+              "success"
+            ],
+            [
+              "运行集成静态分析",
+              "success"
+            ],
+            [
+              "上传分析报告",
+              "success"
+            ],
+            [
+              "生成分析摘要",
+              "success"
+            ],
+            [
+              "Post 设置Node.js环境",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142412335823,
+          "name": "基准测试",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142412335823",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "Prepare synthetic benchmark database",
+              "success"
+            ],
+            [
+              "运行基准测试",
+              "success"
+            ],
+            [
+              "上传基准测试结果",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142412335852,
+          "name": "Fuzzing测试",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142412335852",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "检查Fuzzing支持",
+              "success"
+            ],
+            [
+              "设置脚本权限",
+              "success"
+            ],
+            [
+              "运行快速Fuzzing测试",
+              "skipped"
+            ],
+            [
+              "运行完整Fuzzing测试",
+              "success"
+            ],
+            [
+              "检查Crashers",
+              "success"
+            ],
+            [
+              "上传Fuzzing结果",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142412335855,
+          "name": "运行测试 (unit)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142412335855",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "Verify isolated MySQL and Redis",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "运行unit测试",
+              "success"
+            ],
+            [
+              "生成测试覆盖率报告",
+              "success"
+            ],
+            [
+              "上传覆盖率报告",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142412335858,
+          "name": "运行测试 (integration)",
+          "result": "success",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142412335858",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "Initialize containers",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "Verify isolated MySQL and Redis",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "运行integration测试",
+              "success"
+            ],
+            [
+              "生成测试覆盖率报告",
+              "success"
+            ],
+            [
+              "上传覆盖率报告",
+              "success"
+            ],
+            [
+              "Post 设置Go环境",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Stop containers",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ]
+        },
+        {
+          "id": 142413868221,
+          "name": "构建Docker镜像",
+          "result": "failure",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142413868221",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Docker Buildx",
+              "success"
+            ],
+            [
+              "登录到Container Registry",
+              "success"
+            ],
+            [
+              "提取元数据",
+              "success"
+            ],
+            [
+              "构建并推送Docker镜像",
+              "failure"
+            ],
+            [
+              "Post 构建并推送Docker镜像",
+              "success"
+            ],
+            [
+              "Post 登录到Container Registry",
+              "success"
+            ],
+            [
+              "Post 设置Docker Buildx",
+              "success"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ],
+          "log_sha256": "839897c0d4fe1d75bacb687cab6ed1e9570d6e1ea235e6eb5ce78b931f5c3001"
+        },
+        {
+          "id": 142413868274,
+          "name": "PGO优化构建",
+          "result": "failure",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142413868274",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "设置Go环境",
+              "success"
+            ],
+            [
+              "下载依赖",
+              "success"
+            ],
+            [
+              "设置数据库",
+              "failure"
+            ],
+            [
+              "设置Redis",
+              "skipped"
+            ],
+            [
+              "运行工作负载生成器",
+              "skipped"
+            ],
+            [
+              "收集CPU性能数据",
+              "skipped"
+            ],
+            [
+              "构建PGO优化版本",
+              "skipped"
+            ],
+            [
+              "验证PGO构建",
+              "skipped"
+            ],
+            [
+              "上传PGO构建产物",
+              "skipped"
+            ],
+            [
+              "Post 设置Go环境",
+              "skipped"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ],
+          "log_sha256": "8b5f7119663dd1f5a005480f7149290f3b00d609c4c9129195ceb1fcd26e08a0"
+        },
+        {
+          "id": 142416378014,
+          "name": "部署到测试环境",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142416378014",
+          "steps": []
+        },
+        {
+          "id": 142425422761,
+          "name": "生成测试报告",
+          "result": "failure",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142425422761",
+          "steps": [
+            [
+              "Set up job",
+              "success"
+            ],
+            [
+              "检出代码",
+              "success"
+            ],
+            [
+              "下载所有产物",
+              "success"
+            ],
+            [
+              "生成综合测试报告",
+              "failure"
+            ],
+            [
+              "上传测试报告",
+              "skipped"
+            ],
+            [
+              "评论PR",
+              "skipped"
+            ],
+            [
+              "Post 检出代码",
+              "success"
+            ],
+            [
+              "Complete job",
+              "success"
+            ]
+          ],
+          "log_sha256": "f3372d602967566413464be35c7ad10ecffee89c8893fae0c83c881fe6679247"
+        },
+        {
+          "id": 142425425224,
+          "name": "部署到生产环境",
+          "result": "skipped",
+          "status": "completed",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46579296091/job/142425425224",
+          "steps": []
+        }
+      ]
+    }
+  ]
+}

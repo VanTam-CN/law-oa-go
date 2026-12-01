@@ -1,0 +1,76 @@
+{
+  "main_at_capture": "6879a8b4964e54a8f7d621387acea48005008737",
+  "observed_at": "2026-12-01T05:36:44.395559+00:00",
+  "deployment_records_for_this_sha": 0,
+  "pr63": {
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f"
+  },
+  "workflows": {
+    "success": 3,
+    "failure": 3
+  },
+  "jobs": {
+    "success": 35,
+    "failure": 5,
+    "skipped": 13
+  },
+  "skip_reason_counts": {
+    "上游 quality 静态失败，主干构建未执行": 2,
+    "部署事件或分支条件不匹配 main push；另列上游作业状态": 4,
+    "仅定时或显式开启的手动运行": 1,
+    "试点专用分支、PR 或指定入口；不匹配 main push": 3,
+    "常规 PGO 工作负载步骤失败，性能收集、构建与基准依次被阻断": 3
+  },
+  "artifacts": [
+    {
+      "run": 46579296144,
+      "count": 0,
+      "names": []
+    },
+    {
+      "run": 46579295793,
+      "count": 1,
+      "names": [
+        "deployment-report"
+      ]
+    },
+    {
+      "run": 46579296097,
+      "count": 2,
+      "names": [
+        "comprehensive-security-report",
+        "security-scan-report"
+      ]
+    },
+    {
+      "run": 46579296034,
+      "count": 1,
+      "names": [
+        "pgo-build-report"
+      ]
+    },
+    {
+      "run": 46579296150,
+      "count": 3,
+      "names": [
+        "playwright-report",
+        "go-test-report",
+        "frontend-test-report"
+      ]
+    },
+    {
+      "run": 46579296091,
+      "count": 5,
+      "names": [
+        "fuzzing-results",
+        "static-analysis-reports-505",
+        "coverage-report-unit",
+        "benchmark-results",
+        "coverage-report-integration"
+      ]
+    }
+  ]
+}

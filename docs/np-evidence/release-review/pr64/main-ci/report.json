@@ -1,0 +1,20 @@
+{
+  "job": 142425422761,
+  "run": 46579296091,
+  "artifact": 15455644281,
+  "archive_sha256": "cdc754bdc5662595e4236f8ab5701a66ff7503d0d04a5f66f08d55fc26aa78b2",
+  "archive_entries": [
+    "fuzzing-results/fuzzing-report.md"
+  ],
+  "unpack_directory": "fuzzing-results",
+  "actual": "fuzzing-results/fuzzing-results/fuzzing-report.md",
+  "consumer": "fuzzing-results/fuzzing-report.md",
+  "needs": [
+    "test",
+    "benchmark",
+    "fuzzing"
+  ],
+  "all_needs_success": true,
+  "exit": 1,
+  "log_sha256": "f3372d602967566413464be35c7ad10ecffee89c8893fae0c83c881fe6679247"
+}
