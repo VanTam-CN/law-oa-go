@@ -500,6 +500,8 @@ jobs:
       uses: actions/download-artifact@v4
 
     - name: 生成综合测试报告
+      env:
+        FUZZ_RESULT: ${{ needs.fuzzing.result }}
       run: |
         echo "# CI/CD Pipeline Report" > report.md
         echo "## 执行时间: $(date)" >> report.md
@@ -520,10 +522,15 @@ jobs:
 
         echo "" >> report.md
         echo "## Fuzzing测试" >> report.md
-        if find . -name "fuzzing-report.md" | grep -q .; then
-          cat fuzzing-results/fuzzing-report.md >> report.md
+        if [[ "$FUZZ_RESULT" == success ]]; then
+          report=fuzzing-results/fuzzing-results/fuzzing-report.md
+          if [[ ! -s "$report" ]]; then
+            echo "::error::Missing or empty fuzz report: $report"
+            exit 1
+          fi
+          cat "$report" >> report.md
         else
-          echo "✅ Fuzzing测试通过，未发现crashers" >> report.md
+          echo "上游 fuzz 作业状态为 $FUZZ_RESULT" >> report.md
         fi
 
     - name: 上传测试报告
