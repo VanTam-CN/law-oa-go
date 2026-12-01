@@ -1,0 +1,345 @@
+[
+  {
+    "id": 46586930419,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419",
+    "name": "PGO优化工作流",
+    "status": "completed",
+    "result": "success",
+    "attempt": 1,
+    "sha": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+    "jobs": [
+      {
+        "id": 142434995583,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142434995583",
+        "name": "检查PGO支持",
+        "status": "completed",
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "检出代码",
+            "success"
+          ],
+          [
+            "设置Go环境",
+            "success"
+          ],
+          [
+            "检查Go版本和PGO支持",
+            "success"
+          ],
+          [
+            "Post 设置Go环境",
+            "success"
+          ],
+          [
+            "Post 检出代码",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 142434995921,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142434995921",
+        "name": "PGO local profiles and builds",
+        "status": "completed",
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Initialize containers",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-go@v5",
+            "success"
+          ],
+          [
+            "Prepare synthetic benchmark database",
+            "success"
+          ],
+          [
+            "Profile existing Go test and benchmark packages",
+            "success"
+          ],
+          [
+            "Build and exercise both application binaries",
+            "success"
+          ],
+          [
+            "Prepare verified PGO artifacts",
+            "success"
+          ],
+          [
+            "Upload verified binaries",
+            "success"
+          ],
+          [
+            "Upload merged profiles",
+            "success"
+          ],
+          [
+            "Upload performance report",
+            "success"
+          ],
+          [
+            "Upload build report",
+            "success"
+          ],
+          [
+            "Post Run actions/setup-go@v5",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Stop containers",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 142435126508,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142435126508",
+        "name": "生成工作负载数据",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435127139,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142435127139",
+        "name": "PGO优化构建",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435127292,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142435127292",
+        "name": "收集性能数据",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435128254,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142435128254",
+        "name": "性能基准测试",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435128423,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142435128423",
+        "name": "生成PGO构建报告",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      }
+    ]
+  },
+  {
+    "id": 46586930475,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475",
+    "name": "Verify CI/CD PGO caller",
+    "status": "completed",
+    "result": "success",
+    "attempt": 1,
+    "sha": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+    "jobs": [
+      {
+        "id": 142435004005,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435004005",
+        "name": "test",
+        "status": "completed",
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Verify source main unit and integration receipts",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 142435049987,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435049987",
+        "name": "PGO优化构建 / 检查PGO支持",
+        "status": "completed",
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "检出代码",
+            "success"
+          ],
+          [
+            "设置Go环境",
+            "success"
+          ],
+          [
+            "检查Go版本和PGO支持",
+            "success"
+          ],
+          [
+            "Post 设置Go环境",
+            "success"
+          ],
+          [
+            "Post 检出代码",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 142435050025,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435050025",
+        "name": "PGO优化构建 / PGO local profiles and builds",
+        "status": "completed",
+        "result": "success",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Initialize containers",
+            "success"
+          ],
+          [
+            "Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Run actions/setup-go@v5",
+            "success"
+          ],
+          [
+            "Prepare synthetic benchmark database",
+            "success"
+          ],
+          [
+            "Profile existing Go test and benchmark packages",
+            "success"
+          ],
+          [
+            "Build and exercise both application binaries",
+            "success"
+          ],
+          [
+            "Prepare verified PGO artifacts",
+            "success"
+          ],
+          [
+            "Upload verified binaries",
+            "success"
+          ],
+          [
+            "Upload merged profiles",
+            "skipped"
+          ],
+          [
+            "Upload performance report",
+            "skipped"
+          ],
+          [
+            "Upload build report",
+            "skipped"
+          ],
+          [
+            "Post Run actions/setup-go@v5",
+            "success"
+          ],
+          [
+            "Post Run actions/checkout@v4",
+            "success"
+          ],
+          [
+            "Stop containers",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      },
+      {
+        "id": 142435176481,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435176481",
+        "name": "PGO优化构建 / 生成工作负载数据",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435177331,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435177331",
+        "name": "PGO优化构建 / PGO优化构建",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435177559,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435177559",
+        "name": "PGO优化构建 / 收集性能数据",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435177677,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435177677",
+        "name": "PGO优化构建 / 性能基准测试",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      },
+      {
+        "id": 142435178294,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435178294",
+        "name": "PGO优化构建 / 生成PGO构建报告",
+        "status": "completed",
+        "result": "skipped",
+        "steps": []
+      }
+    ]
+  }
+]

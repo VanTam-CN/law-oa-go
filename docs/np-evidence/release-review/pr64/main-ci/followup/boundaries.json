@@ -1,0 +1,17 @@
+{
+  "refs": {
+    "main": "6879a8b4964e54a8f7d621387acea48005008737",
+    "codex/np-main-ci-followup-6879": "817c2ddb0ce4a9ef7cf68474ba37d30d8d6269c3",
+    "codex/np-main-ci-report-probe-6879": "a17d67787b6e11036130d6ff77fb016e156e0063",
+    "codex/np-main-ci-pgo-probe-6879": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925"
+  },
+  "pr63": {
+    "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+    "draft": true,
+    "merged": false,
+    "state": "open"
+  },
+  "repo_token_default": "read",
+  "docker_job_executed_on_probe": false,
+  "ghcr_writes_executed": false
+}

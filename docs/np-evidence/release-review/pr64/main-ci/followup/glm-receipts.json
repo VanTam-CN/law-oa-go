@@ -1,0 +1,26 @@
+{
+  "worker": "glm-flash",
+  "probe_runs": {
+    "direct": {
+      "run_id": 46586930419,
+      "attempt": 1,
+      "head_sha": "0c86c9ab",
+      "event": "push",
+      "conclusion": "success",
+      "pilot_job_id": 142434995921
+    },
+    "caller": {
+      "run_id": 46586930475,
+      "attempt": 1,
+      "head_sha": "0c86c9ab",
+      "event": "push",
+      "conclusion": "success",
+      "caller_job_id": 142435050025,
+      "caller_test_job_id": 142435004005
+    }
+  },
+  "matched_direct_binary_sha256": {
+    "law_oa_go_pgo": "f396b492d0de8f88dbe3d9a98fcc5af45a9de2677e024a87b073e8c1114432ab",
+    "law_oa_go_standard": "c24caa5630887556ccb5ce924f8bd1738d8527ea5e0867c4673385f095d4c8dd"
+  }
+}

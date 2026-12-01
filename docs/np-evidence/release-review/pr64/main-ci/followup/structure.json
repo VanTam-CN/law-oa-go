@@ -1,0 +1,19 @@
+{
+  "base": "6879a8b4964e54a8f7d621387acea48005008737",
+  "report_fix": "428e2ed0a40a65d12a2723dcdc68d6b95097ce6d",
+  "package_permission": "45f91af0227f695826fbe31666cd4b8fc3ce5982",
+  "candidate": "817c2ddb0ce4a9ef7cf68474ba37d30d8d6269c3",
+  "tree": "d2159392623ccfa53c83b3b1a36c845a1b0efa26",
+  "pgo_probe": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+  "report_probe": "a17d67787b6e11036130d6ff77fb016e156e0063",
+  "changed_files": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/pgo.yml"
+  ],
+  "docker_scope": "Only docker-build now requests contents: read and packages: write. Its steps and event conditions are unchanged.",
+  "pgo_unchanged_pilot_steps": 5,
+  "direct_probe_difference": "push branch trigger and main-ref comparisons rebound to the isolated branch",
+  "caller_probe_difference": "identical reusable call with the branch ref substituted; test prerequisite checks two successful original main job receipts",
+  "pilot_pr_semantics": "Existing non-main conditions preserved. Artifact steps run only on main push.",
+  "report_step_equal_to_hosted": true
+}

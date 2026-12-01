@@ -1,0 +1,11 @@
+{
+  "run": 46586299063,
+  "job": 142432956210,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586299063/job/142432956210",
+  "probe": "a17d67787b6e11036130d6ff77fb016e156e0063",
+  "attempt": 1,
+  "source_artifact": 15455644281,
+  "content_sha256": "667aa39229350cd884fc25855a7ba2912d50fa096855ad713e1b5c930c5cac8f",
+  "log_sha256": "a9e098d894d7995fb4c75aea94500a2c0393a04ffaff835a40fa0c66a862e60e",
+  "result": "success"
+}

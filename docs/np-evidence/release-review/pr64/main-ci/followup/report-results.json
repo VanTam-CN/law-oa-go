@@ -1,0 +1,64 @@
+{
+  "base": "6879a8b4964e54a8f7d621387acea48005008737",
+  "artifact": 15455644281,
+  "sha256": "cdc754bdc5662595e4236f8ab5701a66ff7503d0d04a5f66f08d55fc26aa78b2",
+  "method": "Execute actual YAML step in isolated directories using Bash -e -o pipefail; compare embedded report bytes to original artifact.",
+  "checks": [
+    {
+      "version": "old",
+      "fixture": "original",
+      "upstream": "success",
+      "exit": 1,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "original",
+      "upstream": "success",
+      "exit": 0,
+      "embedded_verified_report": true
+    },
+    {
+      "version": "candidate",
+      "fixture": "missing",
+      "upstream": "success",
+      "exit": 1,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "empty",
+      "upstream": "success",
+      "exit": 1,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "decoy",
+      "upstream": "success",
+      "exit": 1,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "original",
+      "upstream": "failure",
+      "exit": 0,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "original",
+      "upstream": "cancelled",
+      "exit": 0,
+      "embedded_verified_report": false
+    },
+    {
+      "version": "candidate",
+      "fixture": "original",
+      "upstream": "skipped",
+      "exit": 0,
+      "embedded_verified_report": false
+    }
+  ]
+}

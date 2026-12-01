@@ -1,0 +1,116 @@
+[
+  {
+    "run": 46586930419,
+    "attempt": 1,
+    "job": 142434995921,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930419/job/142434995921",
+    "checkout": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+    "log_sha256": "f656b72dbe16c0aaf3c2ea6907391c5e2543de6986d02f39d33e38a582df1b71",
+    "verified_steps": [
+      "Prepare synthetic benchmark database",
+      "Profile existing Go test and benchmark packages",
+      "Build and exercise both application binaries",
+      "Prepare verified PGO artifacts",
+      "Upload verified binaries"
+    ],
+    "artifacts": {
+      "pgo-optimized-binaries": {
+        "id": 15459270699,
+        "archive_sha256": "bff07e785c9c69c6a36346f0ae3746d8112a96f54e704ae11f39bc412432d47f",
+        "entries": {
+          "law-oa-go-pgo": {
+            "size": 48034216,
+            "sha256": "f396b492d0de8f88dbe3d9a98fcc5af45a9de2677e024a87b073e8c1114432ab"
+          },
+          "law-oa-go-standard": {
+            "size": 47527976,
+            "sha256": "c24caa5630887556ccb5ce924f8bd1738d8527ea5e0867c4673385f095d4c8dd"
+          }
+        }
+      },
+      "profile-data": {
+        "id": 15459002084,
+        "archive_sha256": "65f5db454ef8e270601124373b6ebdc2975394bd4e4ec6832281796bb8130233",
+        "entries": {
+          "cpu.prof": {
+            "size": 581872,
+            "sha256": "156030c7ff701d2b549adbad27915bdb9da0a4021404662594b37b4f550a3f47"
+          },
+          "mem.prof": {
+            "size": 114963,
+            "sha256": "787acf66b5890c5825d68e5328d193105b19a54a65bf168d0dd77bce32568c7d"
+          }
+        }
+      },
+      "pgo-performance-report": {
+        "id": 15458424238,
+        "archive_sha256": "8372a0c7dd0b2147b17b92a13a0ab590f826ef909aa24514c4e200b141c0a8b5",
+        "entries": {
+          "pgo-performance-report.md": {
+            "size": 113,
+            "sha256": "d524494985117b4b2474e27d73202500c41b312f5c2c7df0d5d30891b465cada"
+          }
+        }
+      },
+      "pgo-build-report": {
+        "id": 15458289669,
+        "archive_sha256": "d673c6102484b5abbcbda1dc16c1731e1d697fc7f6a39a82deb144cbe7f6bece",
+        "entries": {
+          "pgo-build-report.md": {
+            "size": 246,
+            "sha256": "1fdf1468329da89bac511310ebff227745c96131c47cd2354dc077d6f3cffbd3"
+          }
+        }
+      }
+    },
+    "binary_metadata": {
+      "law-oa-go-pgo": {
+        "os": "linux",
+        "arch": "amd64",
+        "revision": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+        "pgo_recorded": true
+      },
+      "law-oa-go-standard": {
+        "os": "linux",
+        "arch": "amd64",
+        "revision": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+        "pgo_recorded": false
+      }
+    }
+  },
+  {
+    "run": 46586930475,
+    "attempt": 1,
+    "job": 142435050025,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46586930475/job/142435050025",
+    "checkout": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+    "log_sha256": "18ba88db68700b2683139c88b1c1c276dd9f6581cf407933649e7967e888e3c2",
+    "verified_steps": [
+      "Prepare synthetic benchmark database",
+      "Profile existing Go test and benchmark packages",
+      "Build and exercise both application binaries",
+      "Prepare verified PGO artifacts",
+      "Upload verified binaries"
+    ],
+    "artifacts": {
+      "pgo-build": {
+        "id": 15459196344,
+        "archive_sha256": "bb354e58c19632d5e1c3b257edc47232205ef88becf2d95a2e9da6daeb30b756",
+        "entries": {
+          "law-oa-go": {
+            "size": 47894984,
+            "sha256": "c51afab5d5606333f4324fb990721e44a3236cff5342acb2676faf1710895eeb"
+          }
+        }
+      }
+    },
+    "binary_metadata": {
+      "law-oa-go": {
+        "os": "linux",
+        "arch": "amd64",
+        "revision": "0c86c9ab15b2a3266bf552d661d1226fe9d9f925",
+        "pgo_recorded": true
+      }
+    }
+  }
+]
