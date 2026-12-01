@@ -1,0 +1,43 @@
+{
+  "job": 142361938475,
+  "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+  "count": 4121,
+  "sha256": "c71c07545d17ed1b6cfb62e2f3147fffefb9dbca86f71fc3e40523140c354b41",
+  "relevant": [
+    [
+      "internal/handlers/demo_aggregate_helpers.go",
+      "460",
+      "11",
+      "Error return value of `rand.Read` is not checked",
+      "errcheck"
+    ],
+    [
+      "internal/handlers/demo_aggregate_handler.go",
+      "1893",
+      "1",
+      "cognitive complexity 88 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 20)",
+      "gocognit"
+    ],
+    [
+      "internal/handlers/intake_code_collision_test.go",
+      "1",
+      "1",
+      "Missed header for check",
+      "goheader"
+    ],
+    [
+      "internal/handlers/intake_code_collision_test.go",
+      "27",
+      "2",
+      "import \"github.com/gin-gonic/gin\" imported without alias but must be with alias \"gin\" according to config",
+      "importas"
+    ],
+    [
+      "internal/handlers/intake_code_collision_test.go",
+      "31",
+      "2",
+      "import \"gorm.io/gorm\" imported without alias but must be with alias \"gorm\" according to config",
+      "importas"
+    ]
+  ]
+}

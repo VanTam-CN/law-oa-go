@@ -1,0 +1,50 @@
+[
+  {
+    "probe": "missing-pg",
+    "marker": "M2_PG_UNAVAILABLE",
+    "exit": 1,
+    "sha256": "fcda62ef67e08a8c6a28c9815967778a6bec056369cffe9bd58535dcf516684f"
+  },
+  {
+    "probe": "missing-dsn",
+    "marker": "M2_DSN_MISSING",
+    "exit": 1,
+    "sha256": "7fb8daacd0f7a450b6dd905adfdf27d2cb155159e8543981bcdfb4558c7c9a6f"
+  },
+  {
+    "probe": "skip",
+    "marker": "M2_REQUIRED_TEST_SKIPPED",
+    "exit": 1,
+    "sha256": "1775cc63a23edc0e38cb5dcf666974403e5bcd91c1c828a1e23ecfecd89ec607"
+  },
+  {
+    "probe": "partial",
+    "marker": "M2_REQUIRED_TEST_MISSING",
+    "exit": 1,
+    "sha256": "1c0007825185695d4f7f21df0db6ea2c9b41c5952e942597d63c9e136da4c27b"
+  },
+  {
+    "probe": "none",
+    "marker": "M2_NO_TESTS",
+    "exit": 1,
+    "sha256": "d09ea22169917c43757b363eb3c27d7146b607efdc6204a4b25b680566fc3e2f"
+  },
+  {
+    "probe": "fuzz-unknown",
+    "marker": "I11_FUZZ_PREFLIGHT_REJECTED",
+    "exit": 1,
+    "sha256": "2ce0e9c15e1a15db4f3a624a862dc1212070d313cbd1ef042b9a5a4f7011c648"
+  },
+  {
+    "probe": "fuzz-selected-failed",
+    "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed",
+    "exit": 1,
+    "sha256": "19b3e176b4d4d72c9c502cf83f416856dd98e7c26ecd3bfa61d0e028efe4f489"
+  },
+  {
+    "probe": "fuzz-missing-proof",
+    "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-missing-proof",
+    "exit": 1,
+    "sha256": "5e77f1238f9f5a09f01af991ef6588b7df30f70dbea305f27aa7160ae3c49d43"
+  }
+]

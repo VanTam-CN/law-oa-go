@@ -1,0 +1,40 @@
+{
+  "head": "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b",
+  "merge": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+  "candidate_source": "82bea5c",
+  "frozen_files": 125,
+  "frozen_manifest_blob": "37e43765a7dc11e19809497b1bd69125d0b0b002",
+  "unchanged_accepted_risk_files": [
+    "internal/handlers/intake_native_transaction.go",
+    "internal/handlers/narrow_pilot_write.go"
+  ],
+  "workflow_files": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/fuzzing.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml"
+  ],
+  "added_branch_conditions": 46,
+  "truth_tables": [
+    "same repository and fork PR",
+    "previous pilot branches and ordinary PR",
+    "success, failure and cancellation",
+    "push and workflow_dispatch"
+  ],
+  "paths_since_numbering": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/fuzzing.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml",
+    "internal/auth/token_session_store_test.go",
+    "internal/handlers/demo_aggregate_handler.go",
+    "internal/handlers/demo_aggregate_helpers.go",
+    "internal/handlers/intake_code_collision_test.go"
+  ],
+  "frozen_files_unchanged": 125,
+  "authorized_test_only_change_outside_manifest": "internal/auth/token_session_store_test.go"
+}

@@ -1,0 +1,37 @@
+{
+  "head": "c1ccc43cd29a435e902f6562d7e58bc7cc7c0b7e",
+  "merge": "8947a14a42b9d4e6c754a5be3aaca53b1e1bca32",
+  "candidate_source": "82bea5c",
+  "frozen_files": 125,
+  "frozen_manifest_blob": "37e43765a7dc11e19809497b1bd69125d0b0b002",
+  "unchanged_accepted_risk_files": [
+    "internal/handlers/intake_native_transaction.go",
+    "internal/handlers/narrow_pilot_write.go"
+  ],
+  "workflow_files": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/fuzzing.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml"
+  ],
+  "added_branch_conditions": 46,
+  "truth_tables": [
+    "same repository and fork PR",
+    "previous pilot branches and ordinary PR",
+    "success, failure and cancellation",
+    "push and workflow_dispatch"
+  ],
+  "paths_since_numbering": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/fuzzing.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml",
+    "internal/handlers/demo_aggregate_handler.go",
+    "internal/handlers/demo_aggregate_helpers.go",
+    "internal/handlers/intake_code_collision_test.go"
+  ]
+}

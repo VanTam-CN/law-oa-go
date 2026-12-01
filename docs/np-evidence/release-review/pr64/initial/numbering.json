@@ -1,0 +1,55 @@
+{
+  "checkout": "8947a14a42b9d4e6c754a5be3aaca53b1e1bca32",
+  "tree": "0d92e25597311283cad0194d3bec6d939e529aa0",
+  "go": "1.25.0",
+  "race": true,
+  "pg": {
+    "exit": 0,
+    "tests": {
+      "TestNativeIntakeNumberPG/PGCollisionRetry": "pass",
+      "TestNativeIntakeNumberPG/PGCollisionLimit": "pass",
+      "TestNativeIntakeNumberPG/DistinctKeysSameSecond": "pass",
+      "TestNativeIntakeNumberPG/ConcurrentSameKey": "pass",
+      "TestNativeIntakeNumberPG/DisconnectBeforeCommit": "pass",
+      "TestNativeIntakeNumberPG/DisconnectAfterCommit": "pass",
+      "TestNativeIntakeNumberPG": "pass"
+    },
+    "start": "2026-12-01T11:12:21.550596+08:00",
+    "finish": "2026-12-01T11:12:28.351437+08:00",
+    "log_sha256": "c9c8084f7e66134795b78b99fa11320348846b6ffacf5b6d5faab20319c8b0ce"
+  },
+  "unit": {
+    "exit": 0,
+    "tests": {
+      "TestGenerateIntakeCodeKeepsLegacyPrefixShape": "pass",
+      "TestGenerateIntakeCodeLength38": "pass",
+      "TestGenerateIntakeCodeSameSecondDistinct": "pass",
+      "TestCreateCaseIntakeRegeneratesCodeOnIntakeCodeConflict": "pass",
+      "TestCreateCaseIntakeDoesNotRetryForeignDuplicateKey": "pass",
+      "TestCreateCaseIntakeStopsRetryingAfterBoundedAttempts": "pass",
+      "TestIsIntakeCodeDuplicateKeyErrorPgPrecision": "pass",
+      "TestIsIntakeCodeDuplicateKeyErrorOtherDrivers": "pass"
+    },
+    "start": "2026-12-01T11:12:35.048513+08:00",
+    "finish": "2026-12-01T11:12:38.816515+08:00",
+    "log_sha256": "71dd9c1793a76d8c716da53f924707d12039c28dc79d8a02112cf1970643d76b"
+  },
+  "sql_columns": [
+    "intakes",
+    "distinct_codes",
+    "distinct_keys",
+    "materials",
+    "retry_attempts",
+    "exhausted_attempts",
+    "seed_code_length"
+  ],
+  "sql_result": [
+    17,
+    17,
+    17,
+    17,
+    2,
+    4,
+    18
+  ]
+}

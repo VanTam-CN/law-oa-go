@@ -1,0 +1,8 @@
+--- a/internal/auth/token_session_store_test.go
++++ b/internal/auth/token_session_store_test.go
+@@ -191,0 +192 @@
++	time.Sleep(time.Until(time.Now().Truncate(time.Second).Add(time.Second + 120*time.Millisecond)))
+@@ -198,0 +200 @@
++	time.Sleep(time.Until(time.Now().Truncate(time.Second).Add(time.Second + 120*time.Millisecond)))
+@@ -206,0 +209 @@
++	t.Logf("CLOCK same=%t", logs[0].RevokedAt.Unix() == issuedAt.Unix())

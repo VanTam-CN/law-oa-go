@@ -1,0 +1,25 @@
+{
+  "same": {
+    "exit": 0,
+    "observation": "same_second=true marker_before_new_iat=false",
+    "failed_assertions": 0,
+    "target_result": "pass",
+    "sha256": "f492860577bc442275edcd39d8b18b5c7bee86169c015e13f1b615e6b39821ea"
+  },
+  "next": {
+    "exit": 1,
+    "observation": "same_second=false marker_before_new_iat=true",
+    "failed_assertions": 1,
+    "target_result": "fail",
+    "sha256": "6c4d182bce711c04d335355ba1a44cfabeca576592b602b4f646936809aad8b5"
+  },
+  "first_job": 142367244821,
+  "first_run": 46566668614,
+  "first_attempt": 1,
+  "test": "TestUserLevelRevocationDoesNotRevokeLaterSession",
+  "original_assertion_line": 212,
+  "head": "c1ccc43",
+  "first_log_sha256": "8c4b1973aa323ab5416ecaa6dab57da12d4957070a0e4450bdf6c1dd2bd273e8",
+  "fixture": "Compiler overlay delays only the timing of the original revoke and subsequent login calls and records the relative timestamps. All original assertions ran.",
+  "hermes": "t_6d81295b"
+}

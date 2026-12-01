@@ -1,0 +1,49 @@
+{
+  "previous_head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "previous_job": 141679496622,
+  "head": "c1ccc43cd29a435e902f6562d7e58bc7cc7c0b7e",
+  "checkout": "8947a14a42b9d4e6c754a5be3aaca53b1e1bca32",
+  "old_count": 4117,
+  "new_count": 4118,
+  "matched_mapped_file_line_rule": 4117,
+  "unmatched_new": [
+    {
+      "path": "internal/handlers/intake_code_collision_test.go",
+      "line": 1,
+      "rule": "goheader",
+      "text": "Missed header for check"
+    }
+  ],
+  "unmatched_old": [],
+  "changed_messages_in_touched_go_files": [
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 811,
+      "rule": "dupl",
+      "old": "808-830 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:1276-1298`",
+      "new": "811-833 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:1279-1301`"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 1279,
+      "rule": "dupl",
+      "old": "1276-1298 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:1362-1384`",
+      "new": "1279-1301 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:1365-1387`"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 1365,
+      "rule": "dupl",
+      "old": "1362-1384 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:808-830`",
+      "new": "1365-1387 lines are duplicate of `internal/handlers/demo_aggregate_handler.go:811-833`"
+    },
+    {
+      "path": "internal/handlers/demo_aggregate_handler.go",
+      "line": 1893,
+      "rule": "gocognit",
+      "old": "cognitive complexity 73 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 20)",
+      "new": "cognitive complexity 62 of func `(*DemoAggregateHandler).CreateCaseIntake` is high (> 20)"
+    }
+  ],
+  "method": "Match by source path, rule and line mapped through equal source lines after whitespace trimming; unmatched alone does not establish a newly introduced defect."
+}

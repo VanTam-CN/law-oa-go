@@ -1,0 +1,12 @@
+{
+  "same": {
+    "exit": 0,
+    "observation": "CLOCK same=true",
+    "log_sha256": "b8f4013555a95df6d4307c792aa0a8069f3426bf1d4034543d1fa95861fc786b"
+  },
+  "next": {
+    "exit": 0,
+    "observation": "CLOCK same=false",
+    "log_sha256": "179d4f13fa876e113aa2c79850dddc02e76e4280a6b81caf256aa1d24922e243"
+  }
+}

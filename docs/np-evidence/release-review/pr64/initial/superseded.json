@@ -1,0 +1,98 @@
+[
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565097889,
+    "workflow": "PGO优化工作流",
+    "prior_status": "in_progress",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565098015,
+    "workflow": "安全测试工作流",
+    "prior_status": "completed",
+    "prior_result": "success",
+    "action": "already terminal"
+  },
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565097852,
+    "workflow": "Fuzzing测试工作流",
+    "prior_status": "in_progress",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565097920,
+    "workflow": "🚀 CI/CD Pipeline",
+    "prior_status": "completed",
+    "prior_result": "failure",
+    "action": "already terminal"
+  },
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565098002,
+    "workflow": "Law OA Go CI/CD Pipeline",
+    "prior_status": "in_progress",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "c46c19b0f8343f434963e0c5353526f5a20d78f9",
+    "run": 46565097845,
+    "workflow": "🧪 Test Pipeline",
+    "prior_status": "completed",
+    "prior_result": "success",
+    "action": "already terminal"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432303,
+    "workflow": "PGO优化工作流",
+    "prior_status": "in_progress",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432415,
+    "workflow": "🚀 CI/CD Pipeline",
+    "prior_status": "completed",
+    "prior_result": "cancelled",
+    "action": "already terminal"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432460,
+    "workflow": "安全测试工作流",
+    "prior_status": "completed",
+    "prior_result": "success",
+    "action": "already terminal"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432274,
+    "workflow": "Fuzzing测试工作流",
+    "prior_status": "in_progress",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432426,
+    "workflow": "🧪 Test Pipeline",
+    "prior_status": "queued",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  },
+  {
+    "head": "f68cca318d4b668fdad755dac185002168fd3a5b",
+    "run": 46566432360,
+    "workflow": "Law OA Go CI/CD Pipeline",
+    "prior_status": "queued",
+    "prior_result": null,
+    "action": "cancelled superseded work"
+  }
+]

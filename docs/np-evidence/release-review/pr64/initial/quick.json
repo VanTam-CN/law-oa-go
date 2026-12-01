@@ -1,0 +1,77 @@
+{
+  "pr": 64,
+  "checkout": "8947a14a42b9d4e6c754a5be3aaca53b1e1bca32",
+  "event": "pull_request",
+  "workflow_path": ".github/workflows/ci-cd.yml",
+  "run": 46566668677,
+  "job": 142370615710,
+  "attempt": 1,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46566668677/job/142370615710",
+  "outcome": "success",
+  "command": "./scripts/fuzzing_test.sh -a -t 30s -f 2 -o fuzzing-results-pr",
+  "go": "go1.27.4 linux/amd64",
+  "go_passes": [
+    [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "31.01s"
+    ],
+    [
+      "Fuzz_CaseValidator_Validate",
+      "30.05s"
+    ],
+    [
+      "Fuzz_ClientValidator_Validate",
+      "30.09s"
+    ],
+    [
+      "Fuzz_LawyerValidator_Validate",
+      "30.08s"
+    ],
+    [
+      "Fuzz_QueryBuilder_Where",
+      "30.03s"
+    ],
+    [
+      "Fuzz_QueryBuilder_Like",
+      "30.09s"
+    ],
+    [
+      "Fuzz_QueryBuilder_Order",
+      "30.09s"
+    ],
+    [
+      "Fuzz_CacheService_SetAndGet",
+      "30.09s"
+    ],
+    [
+      "Fuzz_CacheService_SetWithExpiration",
+      "30.08s"
+    ],
+    [
+      "Fuzz_CacheService_ConcurrentAccess",
+      "30.10s"
+    ],
+    [
+      "Fuzz_LayeredCache_Get",
+      "30.11s"
+    ],
+    [
+      "Fuzz_WorkerPool_SubmitTask",
+      "30.10s"
+    ],
+    [
+      "Fuzz_CircuitBreaker_Execute",
+      "30.09s"
+    ],
+    [
+      "Fuzz_RateLimiter_Allow",
+      "30.10s"
+    ],
+    [
+      "Fuzz_ConcurrentService_SubmitTask",
+      "30.04s"
+    ]
+  ],
+  "preflight_pass_lines_excluded": 2,
+  "log_sha256": "de9e5b28cd09ac759f346bee3e4f801cf602202c698f6824317a2d74776f858f"
+}
