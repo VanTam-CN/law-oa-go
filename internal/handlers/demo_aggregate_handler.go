@@ -1976,13 +1976,6 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 		common.NewAPIError(c, http.StatusServiceUnavailable, "INTAKE_SCHEMA_REQUIRED", "接案表不可用")
 		return
 	}
-	// intakeCreateTxn writes the intake row plus parties/materials inside one
-	// transaction; intakeCodeRotate regenerates intake_code between attempts.
-	// runIntakeCreateWithRetry owns the bounded retry loop so the handler keeps
-	// its original cognitive-complexity budget: on an intake_code unique-key
-	// collision it re-runs the whole transaction (parties/materials replay with
-	// it) up to intakeCodeMaxSuffixRetries times; any other error is returned
-	// as-is without retry.
 	err = runIntakeCreateWithRetry(
 		h.db.WithContext(c.Request.Context()),
 		func(tx *gorm.DB) error {

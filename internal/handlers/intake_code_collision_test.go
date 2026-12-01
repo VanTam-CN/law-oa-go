@@ -24,11 +24,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/gin-gonic/gin"
+	gin "github.com/gin-gonic/gin"
 	"github.com/go-sql-driver/mysql"
 	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/driver/sqlite"
-	"gorm.io/gorm"
+	gorm "gorm.io/gorm"
 )
 
 func newIntakeCodeCollisionDB(t *testing.T) (*DemoAggregateHandler, *gorm.DB) {

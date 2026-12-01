@@ -456,11 +456,9 @@ const (
 // Keep the readable timestamp prefix and leave uniqueness enforcement to the database.
 func generateIntakeCode(now time.Time) string {
 	random := make([]byte, intakeCodeRandomHexBytes)
-	// Go 1.25 crypto/rand.Read is documented to fill the slice and never
-	// return an error; surface any violation loudly instead of emitting an
-	// empty-suffix number that would collide with the second-level prefix.
+	// Go 1.25's rand.Read always fills the buffer.
 	if _, err := rand.Read(random); err != nil {
-		panic("crypto/rand.Read failed: " + err.Error())
+		panic(err)
 	}
 	return fmt.Sprintf("INT-%s%03d-%s",
 		now.Format(intakeCodeSecondLayout),
@@ -476,12 +474,7 @@ func (h *DemoAggregateHandler) newIntakeCode(now time.Time) string {
 	return generateIntakeCode(now)
 }
 
-// runIntakeCreateWithRetry executes txnFn inside a transaction and, only when
-// the failure is an intake_code unique-key collision, regenerates the number
-// via rotateFn and re-runs the whole transaction (parties/materials replay
-// with it), bounded by intakeCodeMaxSuffixRetries. The retry loop lives here
-// so the HTTP handler keeps its original cognitive-complexity budget. db must
-// already carry the request context (WithContext at the call site).
+// Retry the whole transaction so the intake and its children commit together.
 func runIntakeCreateWithRetry(db *gorm.DB, txnFn func(tx *gorm.DB) error, rotateFn func()) error {
 	for attempt := 0; ; attempt++ {
 		err := db.Transaction(txnFn)
