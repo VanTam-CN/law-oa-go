@@ -142,6 +142,10 @@ func TestNativeIntakeNumberPG(t *testing.T) {
 	}
 	old := post(t, "seed")
 	require.Equal(t, 201, old.Status)
+	// Model a pre-upgrade row with its original number and an attached material.
+	old.Data.Code = "INT-20261125153045"
+	_, err = raw.Exec("UPDATE case_intakes SET intake_code=$1 WHERE id=$2", old.Data.Code, old.Data.ID)
+	require.NoError(t, err)
 	checkRow(t, "seed", old)
 	snapshot := func(t *testing.T) string {
 		t.Helper()
