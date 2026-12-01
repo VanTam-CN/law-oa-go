@@ -2,7 +2,7 @@ name: PGO优化工作流
 
 on:
   push:
-    branches: [ main ]
+    branches: [ codex/np-main-ci-pgo-probe-6879 ]
   pull_request:
     branches: [ main ]
   schedule:
@@ -41,7 +41,7 @@ jobs:
 
   # 生成工作负载数据
   generate-workload:
-    if: (github.event_name != 'push' || github.ref != 'refs/heads/main') && ((github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate') || github.event.pull_request.head.repo.full_name != github.repository)))
+    if: (github.event_name != 'push' || github.ref != 'refs/heads/codex/np-main-ci-pgo-probe-6879') && ((github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate') || github.event.pull_request.head.repo.full_name != github.repository)))
     name: 生成工作负载数据
     runs-on: ubuntu-latest
     needs: check-pgo
@@ -334,7 +334,7 @@ jobs:
     name: 生成PGO构建报告
     runs-on: ubuntu-latest
     needs: [pgo-optimized-build, performance-benchmark]
-    if: (github.event_name != 'push' || github.ref != 'refs/heads/main') && (always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate') || github.event.pull_request.head.repo.full_name != github.repository)))
+    if: (github.event_name != 'push' || github.ref != 'refs/heads/codex/np-main-ci-pgo-probe-6879') && (always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate') || github.event.pull_request.head.repo.full_name != github.repository)))
     steps:
     - name: 检出代码
       uses: actions/checkout@v4
@@ -389,7 +389,7 @@ jobs:
 
   pilot-pgo:
     name: PGO local profiles and builds
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || ((github.head_ref == 'codex/np-main-m2' || github.head_ref == 'codex/np-main-m3' || ((github.head_ref == 'codex/np-main-i11' || github.head_ref == 'codex/np-integration-ee1db31' || github.head_ref == 'codex/np-pr59-remediation' || github.head_ref == 'codex/np-pr60-imports' || github.head_ref == 'codex/np-pr61-integrate' || github.head_ref == 'codex/np-pr62-integrate' || github.head_ref == 'codex/np-pr63-integrate') && github.event.pull_request.head.repo.full_name == github.repository)))
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879') || ((github.head_ref == 'codex/np-main-m2' || github.head_ref == 'codex/np-main-m3' || ((github.head_ref == 'codex/np-main-i11' || github.head_ref == 'codex/np-integration-ee1db31' || github.head_ref == 'codex/np-pr59-remediation' || github.head_ref == 'codex/np-pr60-imports' || github.head_ref == 'codex/np-pr61-integrate' || github.head_ref == 'codex/np-pr62-integrate' || github.head_ref == 'codex/np-pr63-integrate') && github.event.pull_request.head.repo.full_name == github.repository)))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -491,7 +491,7 @@ jobs:
         done
 
     - name: Prepare verified PGO artifacts
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879'
       env:
         CI_BUILD: ${{ inputs.ci-build }}
       run: |
@@ -513,7 +513,7 @@ jobs:
         fi
 
     - name: Upload verified binaries
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879'
       uses: actions/upload-artifact@v4
       with:
         name: ${{ inputs.ci-build && 'pgo-build' || 'pgo-optimized-binaries' }}
@@ -521,7 +521,7 @@ jobs:
         if-no-files-found: error
 
     - name: Upload merged profiles
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.ci-build
+      if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879' && !inputs.ci-build
       uses: actions/upload-artifact@v4
       with:
         name: profile-data
@@ -531,7 +531,7 @@ jobs:
         if-no-files-found: error
 
     - name: Upload performance report
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.ci-build
+      if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879' && !inputs.ci-build
       uses: actions/upload-artifact@v4
       with:
         name: pgo-performance-report
@@ -539,7 +539,7 @@ jobs:
         if-no-files-found: error
 
     - name: Upload build report
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !inputs.ci-build
+      if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879' && !inputs.ci-build
       uses: actions/upload-artifact@v4
       with:
         name: pgo-build-report

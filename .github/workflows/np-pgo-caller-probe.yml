@@ -1,0 +1,28 @@
+name: Verify CI/CD PGO caller
+on:
+  push:
+    branches: [ codex/np-main-ci-pgo-probe-6879 ]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify source main unit and integration receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for id in 142412335855 142412335858; do
+            gh api "repos/VanTam-CN/law-oa-go/actions/jobs/$id" | jq -e '.run_id==46579296091 and .conclusion=="success"'
+          done
+  pgo-build:
+    name: PGO优化构建
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/np-main-ci-pgo-probe-6879'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/pgo.yml
+    with:
+      ci-build: true
