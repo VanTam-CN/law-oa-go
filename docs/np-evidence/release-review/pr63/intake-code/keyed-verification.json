@@ -1,0 +1,112 @@
+{
+  "test": "TestNativeCreateKeyedProtocol",
+  "runner": "coordinator",
+  "fixture": "protocol_test.go.txt",
+  "sha256": "29e4ce474c2a7537aec6ca50127c43a23d7977f771839b3613f965ac0c7b2ab9",
+  "results": [
+    {
+      "side": "base",
+      "migration_042": false,
+      "start": "2026-12-01T10:26:06.120452+08:00",
+      "end": "2026-12-01T10:26:16.233943+08:00",
+      "probe_exit": 0,
+      "initial_201": 1,
+      "initial_500": 11,
+      "rows_before_after_each_replay": [
+        1,
+        2,
+        3
+      ],
+      "replay_http": [
+        201,
+        201
+      ],
+      "same_original_id_and_code": false,
+      "pg_final": {
+        "rows": 3,
+        "distinct_ids": 3,
+        "distinct_codes": 3,
+        "distinct_titles": 1,
+        "valid_unique_key_index": false
+      }
+    },
+    {
+      "side": "base",
+      "migration_042": true,
+      "start": "2026-12-01T10:26:19.837374+08:00",
+      "end": "2026-12-01T10:26:29.229349+08:00",
+      "probe_exit": 0,
+      "initial_201": 1,
+      "initial_500": 11,
+      "rows_before_after_each_replay": [
+        1,
+        1,
+        1
+      ],
+      "replay_http": [
+        200,
+        200
+      ],
+      "same_original_id_and_code": true,
+      "pg_final": {
+        "rows": 1,
+        "distinct_ids": 1,
+        "distinct_codes": 1,
+        "distinct_titles": 1,
+        "valid_unique_key_index": true
+      }
+    },
+    {
+      "side": "fixed",
+      "migration_042": false,
+      "start": "2026-12-01T10:26:06.13412+08:00",
+      "end": "2026-12-01T10:26:17.238694+08:00",
+      "probe_exit": 0,
+      "initial_201": 12,
+      "initial_500": 0,
+      "rows_before_after_each_replay": [
+        12,
+        13,
+        14
+      ],
+      "replay_http": [
+        201,
+        201
+      ],
+      "same_original_id_and_code": false,
+      "pg_final": {
+        "rows": 14,
+        "distinct_ids": 14,
+        "distinct_codes": 14,
+        "distinct_titles": 12,
+        "valid_unique_key_index": false
+      }
+    },
+    {
+      "side": "fixed",
+      "migration_042": true,
+      "start": "2026-12-01T10:26:20.546793+08:00",
+      "end": "2026-12-01T10:26:30.246492+08:00",
+      "probe_exit": 0,
+      "initial_201": 12,
+      "initial_500": 0,
+      "rows_before_after_each_replay": [
+        12,
+        12,
+        12
+      ],
+      "replay_http": [
+        200,
+        200
+      ],
+      "same_original_id_and_code": true,
+      "pg_final": {
+        "rows": 12,
+        "distinct_ids": 12,
+        "distinct_codes": 12,
+        "distinct_titles": 12,
+        "valid_unique_key_index": true
+      }
+    }
+  ]
+}

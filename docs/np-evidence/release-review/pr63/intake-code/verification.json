@@ -1,0 +1,95 @@
+{
+  "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+  "overlay_source": "a9a51164e9884e3532b2d310c446be4f92cbff86",
+  "test_source": "a7ded858f83714c32a24e6c903c9bc6bae424a67",
+  "fixture": "tests/integration/intake_code_collision/intake_code_collision_test.go",
+  "fixture_sha256": "3eec84303de1eb5f8b77bfa6b1fbb1e909e391ce13186b4646d6bc094eb7a03e",
+  "patch_sha256": "9b16a68ffc4f4681afd45a6b28609ce0cdb1d80a006179fe3b80d3af8e41528a",
+  "temporary_overlay_paths": [
+    "internal/handlers/demo_aggregate_handler.go",
+    "internal/handlers/demo_aggregate_helpers.go",
+    "internal/handlers/intake_code_collision_test.go"
+  ],
+  "postgres": "16.14",
+  "go": "1.25.0",
+  "race": true,
+  "first_attempt": {
+    "base": {
+      "exit": 1,
+      "start": "2026-12-01T10:14:47.856979+08:00",
+      "end": "2026-12-01T10:14:55.276097+08:00",
+      "tests": {
+        "TestSameSecondConcurrentIntakeCodesAreUnique": "fail"
+      },
+      "per_wave_columns": [
+        "wave",
+        "rows",
+        "distinct_ids",
+        "distinct_codes",
+        "distinct_second_prefixes"
+      ],
+      "per_wave": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "pg_23505_intake_code": 11
+    },
+    "fixed": {
+      "exit": 0,
+      "start": "2026-12-01T10:15:11.074134+08:00",
+      "end": "2026-12-01T10:15:20.264036+08:00",
+      "tests": {
+        "TestSameSecondConcurrentIntakeCodesAreUnique": "pass"
+      },
+      "per_wave_columns": [
+        "wave",
+        "rows",
+        "distinct_ids",
+        "distinct_codes",
+        "distinct_second_prefixes"
+      ],
+      "per_wave": [
+        [
+          1,
+          12,
+          12,
+          12,
+          1
+        ],
+        [
+          2,
+          12,
+          12,
+          12,
+          1
+        ],
+        [
+          3,
+          12,
+          12,
+          12,
+          1
+        ]
+      ],
+      "pg_23505_intake_code": 0
+    },
+    "guards": {
+      "exit": 1,
+      "start": "2026-12-01T10:15:27.059672+08:00",
+      "end": "2026-12-01T10:15:29.594623+08:00",
+      "tests": {
+        "TestGenerateIntakeCodeKeepsLegacyPrefixShape": "pass",
+        "TestGenerateIntakeCodeSameSecondDistinct": "fail",
+        "TestCreateCaseIntakeRegeneratesCodeOnIntakeCodeConflict": "pass",
+        "TestCreateCaseIntakeDoesNotRetryForeignDuplicateKey": "pass",
+        "TestCreateCaseIntakeStopsRetryingAfterBoundedAttempts": "pass"
+      },
+      "first_repeated_generation": 24121
+    }
+  }
+}

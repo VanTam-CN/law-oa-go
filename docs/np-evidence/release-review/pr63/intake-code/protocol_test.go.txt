@@ -1,0 +1,139 @@
+//go:build integration
+
+package intake_code_collision
+
+import (
+	"bytes"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"os"
+	"path/filepath"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/stretchr/testify/require"
+)
+
+type protocolReceipt struct {
+	Status int
+	Data   struct {
+		ID     string
+		Code   string `json:"intake_code"`
+		Replay bool   `json:"idempotent_replay"`
+	}
+}
+
+func TestNativeCreateKeyedProtocol(t *testing.T) {
+	dsn := regressionPGDSN(t)
+	db := openRegressionDB(t, dsn, &logCapture{})
+	prepareRegressionSchema(t, db)
+	withKeyColumn := os.Getenv("WITH_042") == "yes"
+	if withKeyColumn {
+		migration, err := os.ReadFile(filepath.Join(repoRoot(t), "migrations", "000042_case_intake_idempotency.up.sql"))
+		require.NoError(t, err)
+		raw, err := sql.Open("postgres", dsn)
+		require.NoError(t, err)
+		defer raw.Close()
+		_, err = raw.Exec(string(migration))
+		require.NoError(t, err)
+	}
+	require.Equal(t, withKeyColumn, db.Migrator().HasColumn("case_intakes", "idempotency_key"))
+	user := seedRegressionLawyer(t, db)
+	require.Equal(t, "lawyer", user.Role)
+	url := bootRegressionServer(t, db)
+	token := loginRegressionLawyer(t, url)
+	client := regressionHTTPClient()
+	submit := func(slot int) (protocolReceipt, error) {
+		body := fmt.Sprintf(`{"title":"coordinator-intake-%02d","case_type":"contract","description":"synthetic"}`, slot)
+		var r protocolReceipt
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, url+"/api/v1/case-intakes", bytes.NewBufferString(body))
+		if err != nil {
+			return r, err
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", fmt.Sprintf("coordinator-intake-key-%02d", slot))
+		resp, err := client.Do(req)
+		if err != nil {
+			return r, err
+		}
+		defer resp.Body.Close()
+		r.Status = resp.StatusCode
+		err = json.NewDecoder(resp.Body).Decode(&r)
+		return r, err
+	}
+	count := func() int64 {
+		var n int64
+		require.NoError(t, db.Table("case_intakes").Where("title LIKE ?", "coordinator-intake-%").Count(&n).Error)
+		return n
+	}
+	require.Zero(t, count())
+	var results [12]protocolReceipt
+	var errors [12]error
+	var wg sync.WaitGroup
+	fire := time.Now().Truncate(time.Second).Add(time.Second + 150*time.Millisecond)
+	for i := range results {
+		wg.Add(1)
+		go func(slot int) {
+			defer wg.Done()
+			time.Sleep(time.Until(fire))
+			results[slot], errors[slot] = submit(slot)
+		}(i)
+	}
+	wg.Wait()
+	var created, failed int
+	slot := -1
+	for i, r := range results {
+		require.NoError(t, errors[i])
+		switch r.Status {
+		case 201:
+			require.NotEmpty(t, r.Data.ID)
+			require.GreaterOrEqual(t, len(r.Data.Code), 18)
+			if slot < 0 {
+				slot = i
+			}
+			require.Equal(t, results[slot].Data.Code[:18], r.Data.Code[:18])
+			created++
+		case 500:
+			failed++
+		default:
+			t.Fatalf("unexpected HTTP %d", r.Status)
+		}
+	}
+	require.GreaterOrEqual(t, slot, 0)
+	before := count()
+	require.EqualValues(t, created, before)
+	history := []int64{before}
+	var statuses []int
+	seenIDs := map[string]bool{results[slot].Data.ID: true}
+	seenCodes := map[string]bool{results[slot].Data.Code: true}
+	for i := 1; i <= 2; i++ {
+		time.Sleep(time.Until(time.Now().Truncate(time.Second).Add(time.Second + 200*time.Millisecond)))
+		r, err := submit(slot)
+		require.NoError(t, err)
+		n := count()
+		if withKeyColumn {
+			require.Equal(t, 200, r.Status)
+			require.True(t, r.Data.Replay)
+			require.Equal(t, results[slot].Data.ID, r.Data.ID)
+			require.Equal(t, results[slot].Data.Code, r.Data.Code)
+			require.Equal(t, before, n)
+		} else {
+			require.Equal(t, 201, r.Status)
+			require.False(t, r.Data.Replay)
+			require.NotEmpty(t, r.Data.ID)
+			require.NotEmpty(t, r.Data.Code)
+			require.False(t, seenIDs[r.Data.ID])
+			require.False(t, seenCodes[r.Data.Code])
+			seenIDs[r.Data.ID] = true
+			seenCodes[r.Data.Code] = true
+			require.Equal(t, before+int64(i), n)
+		}
+		history = append(history, n)
+		statuses = append(statuses, r.Status)
+	}
+	t.Logf("PROTOCOL 042=%v created=%d failed500=%d rows=%v replay_status=%v", withKeyColumn, created, failed, history, statuses)
+}
