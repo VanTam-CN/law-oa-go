@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-01T04:56:15.203043+00:00",
+  "pr": 64,
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2026-12-01T04:56:02Z",
+  "method": "squash",
+  "merged_commit": "6879a8b4964e54a8f7d621387acea48005008737",
+  "remote_main": "6879a8b4964e54a8f7d621387acea48005008737",
+  "main_parents": [
+    "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7"
+  ],
+  "main_tree": "a4d35f443a51cbb81d9cde89a4d4ea69faf7a5bf",
+  "accepted_tree": "a4d35f443a51cbb81d9cde89a4d4ea69faf7a5bf",
+  "tree_equal": true,
+  "pr63": {
+    "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "recursive_listing_truncated": false,
+  "compared_leaf_entries": 1543,
+  "different_paths": 0,
+  "comparison_fields": [
+    "path",
+    "mode",
+    "type",
+    "object SHA"
+  ]
+}

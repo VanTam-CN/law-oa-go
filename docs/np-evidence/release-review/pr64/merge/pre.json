@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-01T04:55:58.660003+00:00",
+  "base": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+  "head": "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b",
+  "test_merge": "1049bd02d0f573a9d0e09d81a9d0bbbdb3f81e80",
+  "test_merge_parents": [
+    "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+    "6e9ee7d5a71b8a50cb92d59eb965c0f03053359b"
+  ],
+  "candidate_tree": "a4d35f443a51cbb81d9cde89a4d4ea69faf7a5bf",
+  "test_merge_tree": "a4d35f443a51cbb81d9cde89a4d4ea69faf7a5bf",
+  "pr63": {
+    "head": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  }
+}
