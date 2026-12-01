@@ -1,0 +1,79 @@
+{
+  "round1": [
+    {
+      "run": 46619165032,
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "result": "success",
+      "jobs": 10
+    },
+    {
+      "run": 46619165061,
+      "workflow": "安全测试工作流",
+      "result": "success",
+      "jobs": 4
+    },
+    {
+      "run": 46619165417,
+      "workflow": "🚀 CI/CD Pipeline",
+      "result": "failure",
+      "jobs": 6
+    },
+    {
+      "run": 46619165064,
+      "workflow": "🧪 Test Pipeline",
+      "result": "success",
+      "jobs": 7
+    },
+    {
+      "run": 46619165058,
+      "workflow": "Fuzzing测试工作流",
+      "result": "success",
+      "jobs": 19
+    },
+    {
+      "run": 46619165148,
+      "workflow": "PGO优化工作流",
+      "result": "success",
+      "jobs": 7
+    }
+  ],
+  "round2_final": [
+    {
+      "run": 46623679357,
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "result": "success",
+      "jobs": 10
+    },
+    {
+      "run": 46623679345,
+      "workflow": "安全测试工作流",
+      "result": "success",
+      "jobs": 4
+    },
+    {
+      "run": 46623679565,
+      "workflow": "🚀 CI/CD Pipeline",
+      "result": "failure",
+      "jobs": 6
+    },
+    {
+      "run": 46623679560,
+      "workflow": "🧪 Test Pipeline",
+      "result": "success",
+      "jobs": 7
+    },
+    {
+      "run": 46623679432,
+      "workflow": "Fuzzing测试工作流",
+      "result": "success",
+      "jobs": 19
+    },
+    {
+      "run": 46623679550,
+      "workflow": "PGO优化工作流",
+      "result": "success",
+      "jobs": 7
+    }
+  ],
+  "coordinator_review": "复核两轮 12 个运行 ID、结论及各工作流作业总数。静态失败包含多条规则，不能只归因于 wrapcheck。镜像结论基于作业条件、实测 Buildx 参数、跳过的登录和本地输出；未对真实仓库做镜像清点。"
+}

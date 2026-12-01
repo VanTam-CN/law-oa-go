@@ -1,0 +1,63 @@
+[
+  {
+    "run": 46622224636,
+    "source": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+    "wrapper": "bf0e3794834a439c2538a3f8264f547fb5145db9",
+    "job": 142554661115,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622224636/job/142554661115",
+    "result": "failure",
+    "log_sha256": "9472d76bbfe9872f7f7dbfa3897543fcce592060e3458dd8a9480ecfa5a8af3f",
+    "steps": {
+      "Set up job": "success",
+      "📥 检出代码": "success",
+      "🏷️ 设置可部署镜像标识": "success",
+      "Login must be skipped": "skipped",
+      "🔧 设置QEMU": "success",
+      "🔧 设置Docker Buildx": "failure",
+      "Verify publication disabled": "skipped",
+      "🏗️ 构建和推送镜像": "skipped",
+      "Verify local OCI manifest": "skipped",
+      "🔍 安全扫描镜像": "skipped",
+      "Validate backend scan": "skipped",
+      "Post 🔧 设置Docker Buildx": "success",
+      "Post 🔧 设置QEMU": "success",
+      "Post 📥 检出代码": "success",
+      "Complete job": "success"
+    },
+    "artifacts": 0,
+    "reason": "invalid driver option image-optimize for docker-container driver"
+  },
+  {
+    "run": 46622553261,
+    "source": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+    "wrapper": "6fe38dd946fa993c720a3eec84ff264cf7fae87c",
+    "job": 142555784452,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622553261/job/142555784452",
+    "result": "success",
+    "log_sha256": "6ecc2029e317e8e2091656ef7f8e0baab447498d45fa628ceb32d568aaa6c0a1",
+    "steps": {
+      "Set up job": "success",
+      "📥 检出代码": "success",
+      "🏷️ 设置可部署镜像标识": "success",
+      "Login must be skipped": "skipped",
+      "🔧 设置QEMU": "success",
+      "🔧 设置Docker Buildx": "success",
+      "Verify publication disabled": "success",
+      "🏗️ 构建和推送镜像": "success",
+      "Verify local OCI manifest": "success",
+      "🔍 安全扫描镜像": "success",
+      "Validate backend scan": "success",
+      "Post 🔍 安全扫描镜像": "success",
+      "Post 🏗️ 构建和推送镜像": "success",
+      "Post 🔧 设置Docker Buildx": "success",
+      "Post 🔧 设置QEMU": "success",
+      "Post 📥 检出代码": "success",
+      "Complete job": "success"
+    },
+    "artifacts": 0,
+    "oci_index_sha256": "c08c2f1f8c7084366924b413bf79eab7e7da49f0a78f66ee6593e0ef0ddd7a2d",
+    "sarif_sha256": "414c8bf2eb00bfeb3c95bbcf2a703328c9b74f69a47ea7dcdb444a852d1b5b50",
+    "two_linux_platforms": true,
+    "registry_push": false
+  }
+]

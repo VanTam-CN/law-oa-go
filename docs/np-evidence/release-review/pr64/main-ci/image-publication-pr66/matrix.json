@@ -1,0 +1,389 @@
+{
+  "note": "Evaluated job guards and login/push inputs, assuming upstream jobs succeeded. Workflow event filters remain unchanged. Tuple = job, login, push.",
+  "rows": [
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "push",
+      "ref": "refs/heads/develop",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "push",
+      "ref": "refs/heads/release/1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "push",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "pull_request",
+      "ref": "refs/pull/1/merge",
+      "before": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "release",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/main",
+      "before": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci-cd",
+      "job": "docker-build",
+      "event": "schedule",
+      "ref": "refs/heads/main",
+      "before": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "push",
+      "ref": "refs/heads/develop",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "push",
+      "ref": "refs/heads/release/1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "push",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "pull_request",
+      "ref": "refs/pull/1/merge",
+      "before": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "release",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build",
+      "event": "schedule",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "push",
+      "ref": "refs/heads/develop",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "push",
+      "ref": "refs/heads/release/1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "push",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "pull_request",
+      "ref": "refs/pull/1/merge",
+      "before": [
+        false,
+        false,
+        false
+      ],
+      "after": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "release",
+      "ref": "refs/tags/v1",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "workflow": "ci",
+      "job": "build-frontend",
+      "event": "schedule",
+      "ref": "refs/heads/main",
+      "before": [
+        true,
+        true,
+        true
+      ],
+      "after": [
+        true,
+        true,
+        true
+      ]
+    }
+  ]
+}

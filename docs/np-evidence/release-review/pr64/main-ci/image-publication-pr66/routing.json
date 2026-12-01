@@ -1,0 +1,13 @@
+{
+  "source": "4d84e427ed30548723e6e6043bc678d931ca926f",
+  "template": "codex/np-ci-integration-817",
+  "branch": "codex/np-main-image-gate",
+  "occurrences": {
+    "security.yml": 7,
+    "pgo.yml": 6,
+    "ci-cd.yml": 12,
+    "fuzzing.yml": 2,
+    "tests.yml": 14,
+    "ci.yml": 5
+  }
+}

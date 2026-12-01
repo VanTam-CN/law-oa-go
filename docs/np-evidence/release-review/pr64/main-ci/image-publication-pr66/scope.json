@@ -1,0 +1,23 @@
+{
+  "source": "4d84e42",
+  "baseline": "3cc7549",
+  "changed_yaml_paths": {
+    ".github/workflows/ci-cd.yml": [
+      "/jobs/docker-build/env",
+      "/jobs/docker-build/steps/2/if",
+      "/jobs/docker-build/steps/4/with/push"
+    ],
+    ".github/workflows/ci.yml": [
+      "/jobs/build-frontend/env",
+      "/jobs/build-frontend/steps/6/if",
+      "/jobs/build-frontend/steps/9/with/push",
+      "/jobs/build/env",
+      "/jobs/build/steps/2/if",
+      "/jobs/build/steps/5/with/outputs",
+      "/jobs/build/steps/5/with/push",
+      "/jobs/build/steps/6/with/image-ref",
+      "/jobs/build/steps/6/with/input"
+    ]
+  },
+  "job_permissions_deploy_conditions_triggers_preserved": true
+}

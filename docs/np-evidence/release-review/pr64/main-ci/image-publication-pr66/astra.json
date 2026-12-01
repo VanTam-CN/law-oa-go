@@ -1,0 +1,1266 @@
+{
+  "candidate": {
+    "baseRefOid": "6879a8b4964e54a8f7d621387acea48005008737",
+    "headRefName": "codex/np-main-image-gate",
+    "headRefOid": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+    "potentialMergeCommit": {
+      "oid": "7d4d435fd6d2a037ba17eb4cfd155c0351f24e2b"
+    },
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:18Z",
+        "conclusion": "FAILURE",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142559703177",
+        "name": "🔍 Code Quality",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:14Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559703645",
+        "name": "参数校验",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:15:26Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142559702374",
+        "name": "集成静态分析",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559703590",
+        "name": "检查PGO支持",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:10:47Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679345/job/142559702515",
+        "name": "安全组件冒烟测试",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "安全测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:17:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142559702746",
+        "name": "np-i11 (full)",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:18Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142561531924",
+        "name": "🏗️ Multi-Arch Build",
+        "startedAt": "2026-12-01T10:12:19Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:09Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142559705301",
+        "name": "np-m2-early",
+        "startedAt": "2026-12-01T10:09:09Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559755632",
+        "name": "检查Fuzzing支持",
+        "startedAt": "2026-12-01T10:09:17Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:19:25Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142563349959",
+        "name": "运行测试 (unit)",
+        "startedAt": "2026-12-01T10:15:28Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:33:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559702982",
+        "name": "PGO local profiles and builds",
+        "startedAt": "2026-12-01T10:09:13Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:10:53Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679345/job/142559703024",
+        "name": "依赖安全扫描",
+        "startedAt": "2026-12-01T10:09:13Z",
+        "status": "COMPLETED",
+        "workflowName": "安全测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:18:28Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142563349939",
+        "name": "运行测试 (integration)",
+        "startedAt": "2026-12-01T10:15:28Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559912232",
+        "name": "生成工作负载数据",
+        "startedAt": "2026-12-01T10:09:31Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:09Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679345/job/142559704824",
+        "name": "扩展安全测试",
+        "startedAt": "2026-12-01T10:09:09Z",
+        "status": "COMPLETED",
+        "workflowName": "安全测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:18Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142561531354",
+        "name": "🎨 Frontend Build",
+        "startedAt": "2026-12-01T10:12:19Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:13:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559841859",
+        "name": "安全组件Fuzzing (jwt-validation)",
+        "startedAt": "2026-12-01T10:10:50Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:25:21Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142563349813",
+        "name": "基准测试",
+        "startedAt": "2026-12-01T10:15:29Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:14:54Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142559703379",
+        "name": "🐹 Go Tests",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559912596",
+        "name": "收集性能数据",
+        "startedAt": "2026-12-01T10:09:31Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:18Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142561531427",
+        "name": "🚀 Deploy to Staging",
+        "startedAt": "2026-12-01T10:12:19Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:36Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842101",
+        "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:25:45Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142563349808",
+        "name": "Fuzzing测试",
+        "startedAt": "2026-12-01T10:15:29Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679345/job/142560710586",
+        "name": "生成安全测试报告",
+        "startedAt": "2026-12-01T10:11:20Z",
+        "status": "COMPLETED",
+        "workflowName": "安全测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142559703270",
+        "name": "🎨 Frontend Tests",
+        "startedAt": "2026-12-01T10:09:12Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:45Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842191",
+        "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:13:02Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842258",
+        "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+        "startedAt": "2026-12-01T10:10:56Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:19:25Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142565672177",
+        "name": "PGO优化构建",
+        "startedAt": "2026-12-01T10:19:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559914169",
+        "name": "PGO优化构建",
+        "startedAt": "2026-12-01T10:09:31Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:18Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142561531230",
+        "name": "🚀 Deploy to Production",
+        "startedAt": "2026-12-01T10:12:19Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:13:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842224",
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+        "startedAt": "2026-12-01T10:11:15Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:24:31Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142563036851",
+        "name": "🎭 E2E Tests",
+        "startedAt": "2026-12-01T10:14:57Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842216",
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:56Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842236",
+        "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559914121",
+        "name": "性能基准测试",
+        "startedAt": "2026-12-01T10:09:31Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:12:19Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565/job/142561532052",
+        "name": "📢 Notification & Report",
+        "startedAt": "2026-12-01T10:12:19Z",
+        "status": "COMPLETED",
+        "workflowName": "🚀 CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:14:54Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142563040182",
+        "name": "📊 Coverage Check",
+        "startedAt": "2026-12-01T10:14:55Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:38Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842656",
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+        "startedAt": "2026-12-01T10:09:33Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:13:23Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842297",
+        "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+        "startedAt": "2026-12-01T10:11:18Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:29Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842184",
+        "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+        "startedAt": "2026-12-01T10:09:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:33Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842277",
+        "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+        "startedAt": "2026-12-01T10:09:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:09:31Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550/job/142559915830",
+        "name": "生成PGO构建报告",
+        "startedAt": "2026-12-01T10:09:31Z",
+        "status": "COMPLETED",
+        "workflowName": "PGO优化工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:18Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842118",
+        "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+        "startedAt": "2026-12-01T10:09:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:24:39Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560/job/142568657387",
+        "name": "📋 Test Summary",
+        "startedAt": "2026-12-01T10:24:34Z",
+        "status": "COMPLETED",
+        "workflowName": "🧪 Test Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:15Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559841985",
+        "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:12Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842257",
+        "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:11:17Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842132",
+        "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:26:41Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142559842223",
+        "name": "完整Fuzzing测试",
+        "startedAt": "2026-12-01T10:09:27Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:26:48Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432/job/142569938317",
+        "name": "Fuzzing测试汇总报告",
+        "startedAt": "2026-12-01T10:26:44Z",
+        "status": "COMPLETED",
+        "workflowName": "Fuzzing测试工作流"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:19:25Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142565672832",
+        "name": "构建Docker镜像",
+        "startedAt": "2026-12-01T10:19:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:25:45Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142569389757",
+        "name": "生成测试报告",
+        "startedAt": "2026-12-01T10:25:45Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:19:25Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142565672632",
+        "name": "部署到测试环境",
+        "startedAt": "2026-12-01T10:19:26Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-12-01T10:25:45Z",
+        "conclusion": "SKIPPED",
+        "detailsUrl": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357/job/142569391030",
+        "name": "部署到生产环境",
+        "startedAt": "2026-12-01T10:25:45Z",
+        "status": "COMPLETED",
+        "workflowName": "Law OA Go CI/CD Pipeline"
+      }
+    ],
+    "url": "https://github.com/VanTam-CN/law-oa-go/pull/66"
+  },
+  "baseline": "3cc7549ba853d12e61d7dd97da0329fcf5c37d7d",
+  "merge_commit": "7d4d435fd6d2a037ba17eb4cfd155c0351f24e2b",
+  "merge_parents": [
+    "6879a8b4964e54a8f7d621387acea48005008737",
+    "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728"
+  ],
+  "merge_tree": "c274caaafa0bf5adce117725dc0f3a2463e52d2f",
+  "candidate_tree": "c274caaafa0bf5adce117725dc0f3a2463e52d2f",
+  "merge_tree_matches_candidate": true,
+  "verified_utc": "2026-12-01T10:34:19.827177+00:00",
+  "candidate_delta": "diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml\nindex 8645677..34bfdd8 100644\n--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n@@ -182,7 +182,6 @@ jobs:\n         with:\n           buildkitd-flags: --allow-insecure-entitlement security.insecure\n           driver-opts: |\n-            image-optimize=true\n             network=host\n \n       - name: 🏗️ 构建和推送镜像",
+  "original_native_runs": [
+    {
+      "conclusion": "success",
+      "databaseId": 46619165148,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165148",
+      "workflowName": "PGO优化工作流"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46619165064,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165064",
+      "workflowName": "🧪 Test Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46619165061,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165061",
+      "workflowName": "安全测试工作流"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 46619165417,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165417",
+      "workflowName": "🚀 CI/CD Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46619165032,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165032",
+      "workflowName": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46619165058,
+      "headSha": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165058",
+      "workflowName": "Fuzzing测试工作流"
+    }
+  ],
+  "final_native_runs": [
+    {
+      "conclusion": "failure",
+      "databaseId": 46623679565,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679565",
+      "workflowName": "🚀 CI/CD Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46623679560,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679560",
+      "workflowName": "🧪 Test Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46623679550,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679550",
+      "workflowName": "PGO优化工作流"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46623679345,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679345",
+      "workflowName": "安全测试工作流"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46623679357,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679357",
+      "workflowName": "Law OA Go CI/CD Pipeline"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 46623679432,
+      "headSha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "status": "completed",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46623679432",
+      "workflowName": "Fuzzing测试工作流"
+    }
+  ],
+  "proof_synthetic": {
+    "conclusion": "success",
+    "databaseId": 46619287472,
+    "event": "push",
+    "headBranch": "codex/np-main-image-gate-proof",
+    "headSha": "828ac45c6a674a3cb862a3508ea46ec8b4c421e4",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T09:44:54Z",
+        "conclusion": "success",
+        "databaseId": 142544469378,
+        "name": "build-frontend",
+        "startedAt": "2026-12-01T09:44:34Z",
+        "status": "completed",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Create synthetic build context",
+            "success"
+          ],
+          [
+            "Login must be skipped",
+            "skipped"
+          ],
+          [
+            "Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Check evaluated push input",
+            "success"
+          ],
+          [
+            "Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "Post Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "Post Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469378"
+      },
+      {
+        "completedAt": "2026-12-01T09:45:03Z",
+        "conclusion": "success",
+        "databaseId": 142544469755,
+        "name": "build",
+        "startedAt": "2026-12-01T09:44:36Z",
+        "status": "completed",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Create synthetic build context",
+            "success"
+          ],
+          [
+            "Login must be skipped",
+            "skipped"
+          ],
+          [
+            "Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Check evaluated push input",
+            "success"
+          ],
+          [
+            "Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "🔍 安全扫描镜像",
+            "success"
+          ],
+          [
+            "Check local scan report",
+            "success"
+          ],
+          [
+            "Post 🔍 安全扫描镜像",
+            "success"
+          ],
+          [
+            "Post Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "Post Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469755"
+      },
+      {
+        "completedAt": "2026-12-01T09:45:02Z",
+        "conclusion": "success",
+        "databaseId": 142544469907,
+        "name": "docker-build",
+        "startedAt": "2026-12-01T09:44:41Z",
+        "status": "completed",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Create synthetic build context",
+            "success"
+          ],
+          [
+            "Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Login must be skipped",
+            "skipped"
+          ],
+          [
+            "Check evaluated push input",
+            "success"
+          ],
+          [
+            "Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "Post Build candidate exporter with synthetic layers",
+            "success"
+          ],
+          [
+            "Post Run docker/setup-buildx-action@v3",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469907"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472",
+    "log_sha256": "4e6ce0393d00f705fa571afce58cfe5d01550e0a159430a4748026613439570b",
+    "log_evidence": [
+      "build-frontend\tRun docker/setup-buildx-action@v3\t2026-12-01T09:44:43.1917277Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "build-frontend\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:47.8867392Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "build-frontend\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:48.0224040Z [command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-LiRHRr/build-iidfile-4a21bf4b01.txt --platform linux/amd64,linux/arm64 --attest type=provenance,builder-id=https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/attempts/1 --attest type=sbom,disabled=false --tag registry.invalid/law-oa/proof:isolated --metadata-file /home/runner/work/_temp/docker-actions-toolkit-LiRHRr/build-metadata-9b76671b2c.json ./fixture",
+      "build\tRun docker/setup-buildx-action@v3\t2026-12-01T09:44:43.6507523Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "build\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:48.4936941Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "build\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:48.7064240Z [command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-YYJJZd/build-iidfile-a22b9ec4b9.txt --output type=oci,dest=/home/runner/work/_temp/backend-oci,tar=false --platform linux/amd64,linux/arm64 --attest type=provenance,builder-id=https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/attempts/1 --attest type=sbom,disabled=false --tag registry.invalid/law-oa/proof:isolated --metadata-file /home/runner/work/_temp/docker-actions-toolkit-YYJJZd/build-metadata-f475e18589.json ./fixture",
+      "build\t🔍 安全扫描镜像\t2026-12-01T09:44:51.1588757Z   input: /home/runner/work/_temp/backend-oci",
+      "build\t🔍 安全扫描镜像\t2026-12-01T09:44:58.4469436Z 2026-12-01T09:44:58Z\tINFO\tNumber of language-specific files\tnum=0",
+      "build\tCheck local scan report\t2026-12-01T09:44:58.5034393Z 25ff3e4178d26e5fa9f1010536fc7f3de2f13d51c9ebb3ad356471f2e5cc9843  trivy-results.sarif",
+      "docker-build\tRun docker/setup-buildx-action@v3\t2026-12-01T09:44:53.3964697Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "docker-build\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:58.0102792Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "docker-build\tBuild candidate exporter with synthetic layers\t2026-12-01T09:44:58.1983434Z [command]/usr/bin/docker buildx build --iidfile /home/runner/work/_temp/docker-actions-toolkit-VYZWpt/build-iidfile-ac2f1a73fc.txt --platform linux/amd64,linux/arm64 --attest type=provenance,mode=max,builder-id=https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472 --tag registry.invalid/law-oa/proof:isolated --metadata-file /home/runner/work/_temp/docker-actions-toolkit-VYZWpt/build-metadata-02e15f165c.json ./fixture"
+    ]
+  },
+  "proof_root_dockerfile": {
+    "conclusion": "success",
+    "databaseId": 46619800326,
+    "event": "push",
+    "headBranch": "codex/np-main-image-build-proof",
+    "headSha": "0246ba2b7cab38520b1f47ef0d5df157fd2239cc",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T09:52:27Z",
+        "conclusion": "success",
+        "databaseId": 142546225263,
+        "name": "构建Docker镜像",
+        "startedAt": "2026-12-01T09:46:08Z",
+        "status": "completed",
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "检出代码",
+            "success"
+          ],
+          [
+            "设置Docker Buildx",
+            "success"
+          ],
+          [
+            "Login must be skipped",
+            "skipped"
+          ],
+          [
+            "提取元数据",
+            "success"
+          ],
+          [
+            "Verify publication disabled",
+            "success"
+          ],
+          [
+            "构建并推送Docker镜像",
+            "success"
+          ],
+          [
+            "Post 构建并推送Docker镜像",
+            "success"
+          ],
+          [
+            "Post 设置Docker Buildx",
+            "success"
+          ],
+          [
+            "Post 检出代码",
+            "success"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619800326/job/142546225263"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619800326",
+    "log_sha256": "e820fb278453486e1b7841c02f5fa85b27c215ea53182cb98bcfe42d906c7d18",
+    "log_evidence": [
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:10.4904905Z   ref: e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:11.0484825Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:12.1086932Z  * branch            e5909fabdf58f02e0c9a41ad0352454c71a55592 -> FETCH_HEAD",
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:12.1242999Z [command]/usr/bin/git checkout --progress --force e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:12.3198830Z Note: switching to 'e5909fabdf58f02e0c9a41ad0352454c71a55592'.",
+      "构建Docker镜像\t检出代码\t2026-12-01T09:46:12.3329063Z e5909fabdf58f02e0c9a41ad0352454c71a55592",
+      "构建Docker镜像\t设置Docker Buildx\t2026-12-01T09:46:15.0553640Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "构建Docker镜像\t构建并推送Docker镜像\t2026-12-01T09:46:20.2261013Z github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25",
+      "构建Docker镜像\t构建并推送Docker镜像\t2026-12-01T09:46:20.5628441Z [command]/usr/bin/docker buildx build --build-arg GO_VERSION=1.25 --build-arg BUILD_COMMIT=0246ba2b7cab38520b1f47ef0d5df157fd2239cc --build-arg BUILD_DATE= --cache-from type=gha --iidfile /home/runner/work/_temp/docker-actions-toolkit-IeM3sL/build-iidfile-048c20bba6.txt --label org.opencontainers.image.created=2026-12-01T09:46:19.615Z --label org.opencontainers.image.description= --label org.opencontainers.image.licenses=Apache-2.0 --label org.opencontainers.image.revision=0246ba2b7cab38520b1f47ef0d5df157fd2239cc --label org.opencontainers.image.source=https://github.com/VanTam-CN/law-oa-go --label org.opencontainers.image.title=law-oa-go --label org.opencontainers.image.url=https://github.com/VanTam-CN/law-oa-go --label org.opencontainers.image.version=codex-np-main-image-build-proof --platform linux/amd64,linux/arm64 --attest type=provenance,mode=max,builder-id=https://github.com/VanTam-CN/law-oa-go/actions/runs/46619800326 --tag registry.invalid/law-oa/dry-build:codex-np-main-image-build-proof --metadata-file /home/runner/work/_temp/docker-actions-toolkit-IeM3sL/build-metadata-73a08d6ac1.json .",
+      "构建Docker镜像\t构建并推送Docker镜像\t2026-12-01T09:52:20.0138729Z               \"vcs:revision\": \"e5909fabdf58f02e0c9a41ad0352454c71a55592\",",
+      "构建Docker镜像\t构建并推送Docker镜像\t2026-12-01T09:52:20.0275034Z               \"vcs:revision\": \"e5909fabdf58f02e0c9a41ad0352454c71a55592\","
+    ]
+  },
+  "backend_first_red": {
+    "conclusion": "failure",
+    "databaseId": 46622224636,
+    "event": "push",
+    "headBranch": "codex/np-image-setup-first-red",
+    "headSha": "bf0e3794834a439c2538a3f8264f547fb5145db9",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T10:00:56Z",
+        "conclusion": "failure",
+        "databaseId": 142554661115,
+        "name": "🏗️ Multi-Arch Build",
+        "startedAt": "2026-12-01T10:00:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-01T10:00:37Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-01T10:00:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:47Z",
+            "conclusion": "success",
+            "name": "📥 检出代码",
+            "number": 2,
+            "startedAt": "2026-12-01T10:00:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:47Z",
+            "conclusion": "success",
+            "name": "🏷️ 设置可部署镜像标识",
+            "number": 3,
+            "startedAt": "2026-12-01T10:00:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:47Z",
+            "conclusion": "skipped",
+            "name": "Login must be skipped",
+            "number": 4,
+            "startedAt": "2026-12-01T10:00:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "success",
+            "name": "🔧 设置QEMU",
+            "number": 5,
+            "startedAt": "2026-12-01T10:00:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "failure",
+            "name": "🔧 设置Docker Buildx",
+            "number": 6,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "skipped",
+            "name": "Verify publication disabled",
+            "number": 7,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "skipped",
+            "name": "🏗️ 构建和推送镜像",
+            "number": 8,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "skipped",
+            "name": "Verify local OCI manifest",
+            "number": 9,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "skipped",
+            "name": "🔍 安全扫描镜像",
+            "number": 10,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:52Z",
+            "conclusion": "skipped",
+            "name": "Validate backend scan",
+            "number": 11,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:53Z",
+            "conclusion": "success",
+            "name": "Post 🔧 设置Docker Buildx",
+            "number": 20,
+            "startedAt": "2026-12-01T10:00:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:55Z",
+            "conclusion": "success",
+            "name": "Post 🔧 设置QEMU",
+            "number": 21,
+            "startedAt": "2026-12-01T10:00:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:55Z",
+            "conclusion": "success",
+            "name": "Post 📥 检出代码",
+            "number": 22,
+            "startedAt": "2026-12-01T10:00:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:00:55Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-12-01T10:00:55Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622224636/job/142554661115"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622224636",
+    "log_sha256": "b47d80e3bff9ac5b88dc7ce7b69a51774d6c9ce0e0687ff82561427ff57f1a48",
+    "log_evidence": [
+      "🏗️ Multi-Arch Build\t🔧 设置Docker Buildx\t2026-12-01T10:00:52.7618977Z [command]/usr/bin/docker buildx create --name builder-cb7ca308-2ea9-4ef6-b728-80eda9c88bd8 --driver docker-container --driver-opt image-optimize=true --driver-opt network=host --buildkitd-flags --allow-insecure-entitlement security.insecure --use",
+      "🏗️ Multi-Arch Build\t🔧 设置Docker Buildx\t2026-12-01T10:00:52.8260602Z ERROR: failed to initialize builder builder-cb7ca308-2ea9-4ef6-b728-80eda9c88bd8 (builder-cb7ca308-2ea9-4ef6-b728-80eda9c88bd80): invalid driver option image-optimize for docker-container driver",
+      "🏗️ Multi-Arch Build\t🔧 设置Docker Buildx\t2026-12-01T10:00:52.8325691Z ##[error]ERROR: failed to initialize builder builder-cb7ca308-2ea9-4ef6-b728-80eda9c88bd8 (builder-cb7ca308-2ea9-4ef6-b728-80eda9c88bd80): invalid driver option image-optimize for docker-container driver"
+    ]
+  },
+  "backend_after_fix": {
+    "conclusion": "success",
+    "databaseId": 46622553261,
+    "event": "push",
+    "headBranch": "codex/np-image-backend-oci-proof",
+    "headSha": "6fe38dd946fa993c720a3eec84ff264cf7fae87c",
+    "jobs": [
+      {
+        "completedAt": "2026-12-01T10:08:47Z",
+        "conclusion": "success",
+        "databaseId": 142555784452,
+        "name": "🏗️ Multi-Arch Build",
+        "startedAt": "2026-12-01T10:02:28Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-01T10:02:31Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-01T10:02:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:42Z",
+            "conclusion": "success",
+            "name": "📥 检出代码",
+            "number": 2,
+            "startedAt": "2026-12-01T10:02:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:42Z",
+            "conclusion": "success",
+            "name": "🏷️ 设置可部署镜像标识",
+            "number": 3,
+            "startedAt": "2026-12-01T10:02:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:42Z",
+            "conclusion": "skipped",
+            "name": "Login must be skipped",
+            "number": 4,
+            "startedAt": "2026-12-01T10:02:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:46Z",
+            "conclusion": "success",
+            "name": "🔧 设置QEMU",
+            "number": 5,
+            "startedAt": "2026-12-01T10:02:42Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:49Z",
+            "conclusion": "success",
+            "name": "🔧 设置Docker Buildx",
+            "number": 6,
+            "startedAt": "2026-12-01T10:02:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:02:49Z",
+            "conclusion": "success",
+            "name": "Verify publication disabled",
+            "number": 7,
+            "startedAt": "2026-12-01T10:02:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:27Z",
+            "conclusion": "success",
+            "name": "🏗️ 构建和推送镜像",
+            "number": 8,
+            "startedAt": "2026-12-01T10:02:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:27Z",
+            "conclusion": "success",
+            "name": "Verify local OCI manifest",
+            "number": 9,
+            "startedAt": "2026-12-01T10:08:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:35Z",
+            "conclusion": "success",
+            "name": "🔍 安全扫描镜像",
+            "number": 10,
+            "startedAt": "2026-12-01T10:08:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:35Z",
+            "conclusion": "success",
+            "name": "Validate backend scan",
+            "number": 11,
+            "startedAt": "2026-12-01T10:08:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:35Z",
+            "conclusion": "success",
+            "name": "Post 🔍 安全扫描镜像",
+            "number": 18,
+            "startedAt": "2026-12-01T10:08:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:36Z",
+            "conclusion": "success",
+            "name": "Post 🏗️ 构建和推送镜像",
+            "number": 19,
+            "startedAt": "2026-12-01T10:08:35Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:44Z",
+            "conclusion": "success",
+            "name": "Post 🔧 设置Docker Buildx",
+            "number": 20,
+            "startedAt": "2026-12-01T10:08:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:45Z",
+            "conclusion": "success",
+            "name": "Post 🔧 设置QEMU",
+            "number": 21,
+            "startedAt": "2026-12-01T10:08:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:45Z",
+            "conclusion": "success",
+            "name": "Post 📥 检出代码",
+            "number": 22,
+            "startedAt": "2026-12-01T10:08:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T10:08:45Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 23,
+            "startedAt": "2026-12-01T10:08:45Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622553261/job/142555784452"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46622553261",
+    "log_sha256": "6468662f8cc74ddd9f2409d097ac91a1e2bcd9d905916e6671ad02ad5755a015",
+    "log_evidence": [
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:31.9859944Z   ref: 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:41.6567446Z [command]/usr/bin/git rev-parse --verify --quiet 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728^{object}",
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:41.6568440Z 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:41.6656088Z [command]/usr/bin/git checkout --progress --force 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:41.8898555Z Note: switching to '2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728'.",
+      "🏗️ Multi-Arch Build\t📥 检出代码\t2026-12-01T10:02:41.9007716Z 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "🏗️ Multi-Arch Build\t🔧 设置Docker Buildx\t2026-12-01T10:02:46.7336245Z [command]/usr/bin/docker buildx create --name builder-df24e295-9199-47e2-a3ce-6e5fe5d3f7bc --driver docker-container --driver-opt network=host --buildkitd-flags --allow-insecure-entitlement security.insecure --use",
+      "🏗️ Multi-Arch Build\t🏗️ 构建和推送镜像\t2026-12-01T10:02:50.5693053Z [command]/usr/bin/docker buildx build --build-arg BUILD_COMMIT=6fe38dd946fa993c720a3eec84ff264cf7fae87c --build-arg BUILD_DATE=2026-12-01T18:01:57+08:00 --build-arg BUILD_TARGET=standard --build-arg VERSION=codex/np-image-backend-oci-proof --cache-from type=gha --iidfile /home/runner/work/_temp/docker-actions-toolkit-1kyBBm/build-iidfile-18c4c0ff90.txt --label org.opencontainers.image.source=https://github.com/VanTam-CN/law-oa-go --label org.opencontainers.image.revision=6fe38dd946fa993c720a3eec84ff264cf7fae87c --output type=oci,dest=/home/runner/work/_temp/backend-oci,tar=false --platform linux/amd64,linux/arm64 --attest type=provenance,builder-id=https://github.com/VanTam-CN/law-oa-go/actions/runs/46622553261/attempts/1 --attest type=sbom,disabled=false --tag registry.invalid/law-oa/check:sha-6fe38dd946fa993c720a3eec84ff264cf7fae87c --metadata-file /home/runner/work/_temp/docker-actions-toolkit-1kyBBm/build-metadata-93a61f171a.json .",
+      "🏗️ Multi-Arch Build\t🏗️ 构建和推送镜像\t2026-12-01T10:08:27.7879383Z               \"vcs:revision\": \"2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728\",",
+      "🏗️ Multi-Arch Build\t🏗️ 构建和推送镜像\t2026-12-01T10:08:27.7994671Z               \"vcs:revision\": \"2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728\",",
+      "🏗️ Multi-Arch Build\tVerify local OCI manifest\t2026-12-01T10:08:27.8329805Z c08c2f1f8c7084366924b413bf79eab7e7da49f0a78f66ee6593e0ef0ddd7a2d  index.json",
+      "🏗️ Multi-Arch Build\t🔍 安全扫描镜像\t2026-12-01T10:08:27.8540540Z   input: /home/runner/work/_temp/backend-oci",
+      "🏗️ Multi-Arch Build\t🔍 安全扫描镜像\t2026-12-01T10:08:35.5960036Z 2026-12-01T10:08:35Z\tINFO\tNumber of language-specific files\tnum=2",
+      "🏗️ Multi-Arch Build\tValidate backend scan\t2026-12-01T10:08:35.6639178Z 414c8bf2eb00bfeb3c95bbcf2a703328c9b74f69a47ea7dcdb444a852d1b5b50  trivy-results.sarif"
+    ]
+  },
+  "gate": "PASS by workflow comparison for push to refs/heads/main: ghcr.io docker-build and law-registry.com build/build-frontend share the same false login/push predicate.",
+  "routing": "46 changed PR routing lines become byte-identical to #65 when the new branch term is removed. The candidate branch requires same-repo for the new lane. PR image job guards exclude pull_request.",
+  "other_events": "Diff and event predicate preserve eligible develop/release/* pushes, v* tags, published release or manual dispatch in the workflows subscribing to each. Existing job prerequisites and deploy predicates retained. Static evidence only.",
+  "limits": [
+    "Early synthetic three jobs and real ci-cd.yml/docker-build ran against original revision or fixture; only change since is deleting unsupported option in separate ci.yml/build job.",
+    "Final backend replay uses real Dockerfile, read-only token, sentinel, invalid target, substituted ref/event metadata, no cache export or upload-sarif. Descriptor verification establishes both image architectures; one default Trivy invocation does not establish separate coverage for both platforms or a clean security result.",
+    "Frontend buildx exporter replay is synthetic; full frontend Dockerfile image and runtime not exercised by these proofs. Native PR job skips are expected. Actual main push, registry inventory, publishing, deployment, production acceptance out of scope."
+  ],
+  "failed_checks": [
+    "🔍 Code Quality"
+  ],
+  "verdict": "BOUNDED_PASS",
+  "check_counts": {
+    "FAILURE": 1,
+    "SUCCESS": 34,
+    "SKIPPED": 18
+  },
+  "checkout_evidence": {
+    "job": 142559755632,
+    "checked_out_merge": "7d4d435fd6d2a037ba17eb4cfd155c0351f24e2b"
+  },
+  "quality_comparison": {
+    "baseline_run": 46600868719,
+    "final_run": 46623679565,
+    "identical_error_lines_with_multiplicity": 4031,
+    "baseline_error_lines": 4038,
+    "final_error_lines": 4039,
+    "example": "test/testutils.go:99:9 wrapcheck",
+    "disposition": "Existing failing lint gate; individual emitted diagnostics vary. No Go source change."
+  }
+}

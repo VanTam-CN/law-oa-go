@@ -1,0 +1,86 @@
+{
+  "ref": "828ac45c6a674a3cb862a3508ea46ec8b4c421e4",
+  "event": "push",
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472",
+  "result": "success",
+  "run": 46619287472,
+  "attempt": 1,
+  "artifacts": 0,
+  "jobs": [
+    {
+      "job": 142544469378,
+      "name": "build-frontend",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469378",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "Create synthetic build context": "success",
+        "Login must be skipped": "skipped",
+        "Run docker/setup-buildx-action@v3": "success",
+        "Check evaluated push input": "success",
+        "Build candidate exporter with synthetic layers": "success",
+        "Post Build candidate exporter with synthetic layers": "success",
+        "Post Run docker/setup-buildx-action@v3": "success",
+        "Complete job": "success"
+      },
+      "sha256": "927d6aedfbca3d92ae0679ef1f9852a8599a5394740376c3549dbcb4ce348f92",
+      "build_platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "push_flag": false
+    },
+    {
+      "job": 142544469755,
+      "name": "build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469755",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "Create synthetic build context": "success",
+        "Login must be skipped": "skipped",
+        "Run docker/setup-buildx-action@v3": "success",
+        "Check evaluated push input": "success",
+        "Build candidate exporter with synthetic layers": "success",
+        "🔍 安全扫描镜像": "success",
+        "Check local scan report": "success",
+        "Post 🔍 安全扫描镜像": "success",
+        "Post Build candidate exporter with synthetic layers": "success",
+        "Post Run docker/setup-buildx-action@v3": "success",
+        "Complete job": "success"
+      },
+      "sha256": "f02a5cd4a8d44a5d85c80cbe38ef9c36aa5d79bfdb155e860a6b28e6b7a3f73d",
+      "build_platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "push_flag": false,
+      "sarif_sha256": "25ff3e4178d26e5fa9f1010536fc7f3de2f13d51c9ebb3ad356471f2e5cc9843",
+      "local_oci_scan_input_matches_export": true
+    },
+    {
+      "job": 142544469907,
+      "name": "docker-build",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619287472/job/142544469907",
+      "result": "success",
+      "steps": {
+        "Set up job": "success",
+        "Create synthetic build context": "success",
+        "Run docker/setup-buildx-action@v3": "success",
+        "Login must be skipped": "skipped",
+        "Check evaluated push input": "success",
+        "Build candidate exporter with synthetic layers": "success",
+        "Post Build candidate exporter with synthetic layers": "success",
+        "Post Run docker/setup-buildx-action@v3": "success",
+        "Complete job": "success"
+      },
+      "sha256": "ff471ae613739c18f87a69f2c95053c2ce6a426011c8f3f2724d6da7936d35a5",
+      "build_platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "push_flag": false
+    }
+  ],
+  "scope": "Three hosted synthetic multi-platform fixtures. Exact candidate image/login/scan predicates with an isolated ref, reserved registry, no registry credentials, no deployment, synthetic Dockerfile and default Buildx setup. The actual GHCR Dockerfile replay is separately recorded."
+}

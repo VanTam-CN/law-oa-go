@@ -1,0 +1,29 @@
+{
+  "run": "46619800326",
+  "job": 142546225263,
+  "source": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+  "wrapper": "0246ba2b7cab38520b1f47ef0d5df157fd2239cc",
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619800326/job/142546225263",
+  "attempt": 1,
+  "result": "success",
+  "log_sha256": "9e07c929cbf712ffb40d90706731a7342172751782419189d5553e5aadf66229",
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "steps": {
+    "Set up job": "success",
+    "检出代码": "success",
+    "设置Docker Buildx": "success",
+    "Login must be skipped": "skipped",
+    "提取元数据": "success",
+    "Verify publication disabled": "success",
+    "构建并推送Docker镜像": "success",
+    "Post 构建并推送Docker镜像": "success",
+    "Post 设置Docker Buildx": "success",
+    "Post 检出代码": "success",
+    "Complete job": "success"
+  },
+  "artifacts": 0,
+  "push_flag": false
+}

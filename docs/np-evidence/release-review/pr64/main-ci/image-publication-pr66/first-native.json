@@ -1,0 +1,73 @@
+{
+  "refs": {
+    "pr": 66,
+    "base": "6879a8b4964e54a8f7d621387acea48005008737",
+    "head": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+    "merge": "b25ca90af396c131c8cf9e4516ea1c8d135ff65d",
+    "tree": "860d8fd2941c70582eb56efc86714526488d5f9d",
+    "candidate": "e5909fabdf58f02e0c9a41ad0352454c71a55592",
+    "previous": "3cc7549ba853d12e61d7dd97da0329fcf5c37d7d"
+  },
+  "runs": [
+    {
+      "run": 46619165061,
+      "workflow": "安全测试工作流",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165061"
+    },
+    {
+      "run": 46619165417,
+      "workflow": "🚀 CI/CD Pipeline",
+      "result": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165417"
+    },
+    {
+      "run": 46619165032,
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165032"
+    },
+    {
+      "run": 46619165058,
+      "workflow": "Fuzzing测试工作流",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165058"
+    },
+    {
+      "run": 46619165064,
+      "workflow": "🧪 Test Pipeline",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165064"
+    },
+    {
+      "run": 46619165148,
+      "workflow": "PGO优化工作流",
+      "result": "success",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165148"
+    }
+  ],
+  "jobs": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "blocking_review": [
+    {
+      "priority": "must_fix_for_native_build_acceptance",
+      "file": ".github/workflows/ci.yml",
+      "line": 185,
+      "inherited": true,
+      "issue": "docker/setup-buildx-action@v3 defaults to docker-container. image-optimize=true is unsupported by runner Buildx v0.39.1 and stops builder creation before backend OCI export/Trivy.",
+      "source": "https://github.com/docker/buildx/blob/334b63fe2bb0f0e89a8fd067704a0d113f57ec25/driver/docker-container/factory.go",
+      "fix": "Remove image-optimize=true and replay the exact candidate setup, real backend build and local scan with publication disabled."
+    }
+  ],
+  "pre_fix_job_receipts": {
+    "e2e": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165064/job/142547318429",
+    "i11": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165064/job/142544038584",
+    "quick": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165032/job/142547990595",
+    "fuzz": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165058/job/142544172387",
+    "pgo": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46619165148/job/142544038171"
+  },
+  "static_diagnostics": 4118
+}
