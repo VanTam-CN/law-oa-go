@@ -1,0 +1,103 @@
+---
+name: Backend local OCI build and scan with native setup
+'on':
+  push:
+    branches:
+    - codex/np-image-backend-oci-proof
+permissions:
+  contents: read
+jobs:
+  backend:
+    name: "\U0001F3D7️ Multi-Arch Build"
+    env:
+      PUBLISH_IMAGE: "${{ github.event_name != 'pull_request' && (github.event_name
+        != 'push' || github.ref != 'refs/heads/codex/np-image-backend-oci-proof')
+        }}"
+      DOCKER_BUILD_RECORD_UPLOAD: 'false'
+      DOCKER_BUILD_SUMMARY: 'false'
+      REGISTRY: registry.invalid
+      IMAGE_NAME: law-oa/check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    steps:
+    - name: "\U0001F4E5 检出代码"
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+        ref: 2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728
+        persist-credentials: false
+    - name: "\U0001F3F7️ 设置可部署镜像标识"
+      id: image-meta
+      shell: bash
+      run: |
+        set -euo pipefail
+        tag="sha-${GITHUB_SHA}"
+        ref="${REGISTRY}/${IMAGE_NAME}:${tag}"
+        echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+        echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+    - name: Login must be skipped
+      if: env.PUBLISH_IMAGE == 'true'
+      run: exit 91
+    - name: "\U0001F527 设置QEMU"
+      uses: docker/setup-qemu-action@v3
+      with:
+        platforms: all
+    - name: "\U0001F527 设置Docker Buildx"
+      uses: docker/setup-buildx-action@v3
+      with:
+        buildkitd-flags: "--allow-insecure-entitlement security.insecure"
+        driver-opts: 'network=host
+
+'
+    - name: Verify publication disabled
+      env:
+        PUSH_INPUT: "${{ env.PUBLISH_IMAGE == 'true' }}"
+      run: test "$PUSH_INPUT" = false
+    - name: "\U0001F3D7️ 构建和推送镜像"
+      id: build
+      uses: docker/build-push-action@v6
+      with:
+        context: "."
+        platforms: linux/amd64,linux/arm64
+        push: "${{ env.PUBLISH_IMAGE == 'true' }}"
+        tags: "${{ steps.image-meta.outputs.ref }}"
+        labels: |
+          org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          org.opencontainers.image.revision=${{ github.sha }}
+        cache-from: type=gha
+        build-args: |
+          BUILD_COMMIT=${{ github.sha }}
+          BUILD_DATE=${{ github.event.head_commit.timestamp }}
+          BUILD_TARGET=standard
+          VERSION=${{ github.ref_name }}
+        sbom: true
+        provenance: true
+        outputs: "${{ env.PUBLISH_IMAGE == 'true' && 'type=image,name=metadata,format=gha-metadata'
+          || format('type=oci,dest={0}/backend-oci,tar=false', runner.temp) }}"
+    - name: Verify local OCI manifest
+      run: |-
+        set -euo pipefail
+        cd "$RUNNER_TEMP/backend-oci"
+        jq -er '.manifests[].digest' index.json | while read -r digest; do cat "blobs/sha256/${digest#sha256:}"; done > "$RUNNER_TEMP/oci-manifest"
+        jq -se '([.[].manifests[]?.platform | select(.os=="linux") | .architecture] | unique) == ["amd64","arm64"]' "$RUNNER_TEMP/oci-manifest"
+        sha256sum index.json
+    - name: "\U0001F50D 安全扫描镜像"
+      uses: aquasecurity/trivy-action@master
+      if: github.event_name != 'pull_request'
+      with:
+        image-ref: "${{ env.PUBLISH_IMAGE == 'true' && steps.image-meta.outputs.ref
+          || '' }}"
+        input: "${{ env.PUBLISH_IMAGE != 'true' && format('{0}/backend-oci', runner.temp)
+          || '' }}"
+        format: sarif
+        output: trivy-results.sarif
+        cache: 'false'
+    - name: Validate backend scan
+      run: |-
+        set -eu
+        test -s trivy-results.sarif
+        jq -e '.version=="2.1.0" and (.runs | length > 0) and (.runs[0].tool.driver.name|ascii_downcase|contains("trivy"))' trivy-results.sarif
+        sha256sum trivy-results.sarif
