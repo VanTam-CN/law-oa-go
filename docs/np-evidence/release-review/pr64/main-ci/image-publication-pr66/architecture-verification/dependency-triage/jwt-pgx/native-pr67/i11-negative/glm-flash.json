@@ -1,0 +1,114 @@
+{
+  "task": "np-pr67-i11-neg8 hosted probe verification",
+  "branch": "codex/np-pr67-i11-neg8",
+  "wrapper_commit": "2acabecbc12aa22a91315caacf1f48f32e84b8f2",
+  "parent_commit": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+  "parent_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "new_tree": "ce4b6ed54bce3473b7a15c8f3eb3d0de4ddf251d",
+  "workflow_file": ".github/workflows/np-cache-i11-neg8-hosted.yml",
+  "workflow_file_blob_sha": "5a8410634c10508885c2e1e8614ceaa9a05a3128",
+  "workflow_file_sha256": "4c1d41e81ddc0ea22d45a68e2c7a6257c8523fbefaec5c27d8ccee9397cf02a2",
+  "source_template_commit": "947fa6ddad9993e565a90c3e71ae94795d6e2b7f",
+  "source_template_file_sha256": "1e9764065aa3209dd5c77b31df527c340d53f216800cfc83bc07e1182264174c",
+  "run_id": 46869767640,
+  "runs_on_branch": [
+    {
+      "id": 46869767640,
+      "workflow": "np-cache-i11-neg8-hosted",
+      "event": "push",
+      "sha": "2acabecbc12aa22a91315caacf1f48f32e84b8f2"
+    }
+  ],
+  "pr67_head_sha": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+  "pr67_untouched": true,
+  "run_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640",
+  "run_status": "completed",
+  "run_conclusion": "failure",
+  "run_conclusion_expected": true,
+  "probe_expectation": "eight negative gates must stay red; run failure is the designed outcome",
+  "jobs": [
+    {
+      "id": 143420533069,
+      "probe": "fuzz-unknown",
+      "conclusion": "failure",
+      "rejection_marker": "I11_FUZZ_PREFLIGHT_REJECTED",
+      "script": "scripts/np-ci/i11-fuzz-probe.sh"
+    },
+    {
+      "id": 143420533658,
+      "probe": "fuzz-missing-proof",
+      "conclusion": "failure",
+      "rejection_marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-missing-proof",
+      "script": "scripts/np-ci/i11-fuzz-probe.sh"
+    },
+    {
+      "id": 143420533711,
+      "probe": "fuzz-selected-failed",
+      "conclusion": "failure",
+      "rejection_marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed",
+      "script": "scripts/np-ci/i11-fuzz-probe.sh"
+    },
+    {
+      "id": 143420533668,
+      "probe": "missing-dsn",
+      "conclusion": "failure",
+      "rejection_marker": "M2_DSN_MISSING",
+      "script": "scripts/np-ci/early-pg.sh"
+    },
+    {
+      "id": 143420533700,
+      "probe": "missing-pg",
+      "conclusion": "failure",
+      "rejection_marker": "M2_PG_UNAVAILABLE",
+      "script": "scripts/np-ci/early-pg.sh"
+    },
+    {
+      "id": 143420533710,
+      "probe": "skip",
+      "conclusion": "failure",
+      "rejection_marker": "M2_REQUIRED_TEST_SKIPPED",
+      "script": "scripts/np-ci/early-pg.sh"
+    },
+    {
+      "id": 143420533634,
+      "probe": "partial",
+      "conclusion": "failure",
+      "rejection_marker": "M2_REQUIRED_TEST_MISSING",
+      "script": "scripts/np-ci/early-pg.sh"
+    },
+    {
+      "id": 143420533995,
+      "probe": "none",
+      "conclusion": "failure",
+      "rejection_marker": "M2_NO_TESTS",
+      "script": "scripts/np-ci/early-pg.sh"
+    }
+  ],
+  "push_trigger_scope": "only np-cache-i11-neg8-hosted run on branch; no other runs repo-wide at push time",
+  "deploy_release_steps": "none in workflow (permissions contents: read)",
+  "status_anomaly": {
+    "job_id": 143420533711,
+    "probe": "fuzz-selected-failed",
+    "observed": "GET /actions/jobs/143420533711 returns status=in_progress while conclusion=failure",
+    "evidence": {
+      "conclusion": "failure",
+      "completed_at": "2026-12-02T11:17:52Z",
+      "started_at": "2026-12-02T11:17:46Z",
+      "steps_all_completed": true,
+      "step_conclusions": {
+        "Set up job": "success",
+        "Run actions/checkout@v4": "success",
+        "Verify direct-child wrapper commit and detach to pinned candidate": "success",
+        "Run actions/setup-go@v5": "skipped",
+        "Verify runner tools": "success",
+        "Run frozen probe natively": "failure",
+        "Post Run actions/checkout@v4": "success",
+        "Complete job": "success"
+      },
+      "real_exit_line": "2026-12-02T11:17:50.4502041Z ##[error]Process completed with exit code 1.",
+      "rejection_marker_line": "I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed"
+    },
+    "assessment": "API status field stale; completion is proven by conclusion, completed_at, step states, and the real error exit line. No rerun needed."
+  },
+  "coordinator_verification": "all 8 probes independently verified by coordinator"
+}

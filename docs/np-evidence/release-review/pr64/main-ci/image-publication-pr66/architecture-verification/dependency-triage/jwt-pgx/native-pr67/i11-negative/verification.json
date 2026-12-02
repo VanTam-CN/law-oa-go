@@ -1,0 +1,267 @@
+{
+  "candidate": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+  "candidate_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "wrapper": "2acabecbc12aa22a91315caacf1f48f32e84b8f2",
+  "wrapper_file": ".github/workflows/np-cache-i11-neg8-hosted.yml",
+  "wrapper_parent": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+  "reference_wrapper": "947fa6ddad9993e565a90c3e71ae94795d6e2b7f",
+  "branch": "codex/np-pr67-i11-neg8",
+  "run": 46869767640,
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640",
+  "attempt": 1,
+  "event": "push",
+  "workflow_conclusion": "failure",
+  "artifact_count": 0,
+  "results": [
+    {
+      "probe": "missing-pg",
+      "job": 143420533700,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533700",
+      "command": "bash scripts/np-ci/early-pg.sh \"missing-pg\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "M2_PG_UNAVAILABLE",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:18:00Z",
+      "log_sha256": "0d19ff3c4f568922b3f599885747baf940273d5c0196b0d1c8f1e4df52e42f39",
+      "log_excerpt": [
+        "2026-12-02T11:17:50.1854847Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:17:58.2270788Z ##[group]Run bash scripts/np-ci/early-pg.sh \"missing-pg\"",
+        "2026-12-02T11:17:58.2820041Z M2_PG_UNAVAILABLE",
+        "2026-12-02T11:17:58.2852820Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "missing-dsn",
+      "job": 143420533668,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533668",
+      "command": "bash scripts/np-ci/early-pg.sh \"missing-dsn\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "M2_DSN_MISSING",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:18:07Z",
+      "log_sha256": "32c6a386da9156164641201c1ef39b55361a7cc11d59c0b3c2fe8eb761e88860",
+      "log_excerpt": [
+        "2026-12-02T11:17:57.0863999Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:18:05.1226587Z ##[group]Run bash scripts/np-ci/early-pg.sh \"missing-dsn\"",
+        "2026-12-02T11:18:05.2073337Z M2_DSN_MISSING",
+        "2026-12-02T11:18:05.2098428Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "skip",
+      "job": 143420533710,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533710",
+      "command": "bash scripts/np-ci/early-pg.sh \"skip\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "M2_REQUIRED_TEST_SKIPPED",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:20:42Z",
+      "log_sha256": "dfcd7a6199735c522714a5a53aff09286913c2cf572231a4dc787cd6f7a0b011",
+      "log_excerpt": [
+        "2026-12-02T11:17:57.8161099Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:18:04.3723602Z ##[group]Run bash scripts/np-ci/early-pg.sh \"skip\"",
+        "2026-12-02T11:20:39.4884215Z M2_REQUIRED_TEST_SKIPPED",
+        "2026-12-02T11:20:39.6809045Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "partial",
+      "job": 143420533634,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533634",
+      "command": "bash scripts/np-ci/early-pg.sh \"partial\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "M2_REQUIRED_TEST_MISSING",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:20:43Z",
+      "log_sha256": "1406310889ba724bf1ada6484971b852835799e97726fdd8ff1c0963dd6dc318",
+      "log_excerpt": [
+        "2026-12-02T11:17:55.5900180Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:18:04.1406306Z ##[group]Run bash scripts/np-ci/early-pg.sh \"partial\"",
+        "2026-12-02T11:20:40.3340901Z M2_REQUIRED_TEST_MISSING",
+        "2026-12-02T11:20:40.5102874Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "none",
+      "job": 143420533995,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533995",
+      "command": "bash scripts/np-ci/early-pg.sh \"none\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "M2_NO_TESTS",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:20:45Z",
+      "log_sha256": "fe914f2dab63ab36bd3fee80376c80498b298d2c21ffde4aefca292c79525b84",
+      "log_excerpt": [
+        "2026-12-02T11:17:50.0415549Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:17:56.8326881Z ##[group]Run bash scripts/np-ci/early-pg.sh \"none\"",
+        "2026-12-02T11:20:41.6835214Z M2_NO_TESTS",
+        "2026-12-02T11:20:42.4255974Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "fuzz-unknown",
+      "job": 143420533069,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533069",
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-unknown\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_PREFLIGHT_REJECTED",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:17:57Z",
+      "log_sha256": "6afe8a0a62989dc4c152fedb975f59b640dee0ffdcee6338ec37f24ffb449f54",
+      "log_excerpt": [
+        "2026-12-02T11:17:54.7174031Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:17:54.9367713Z ##[group]Run bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-unknown\"",
+        "2026-12-02T11:17:55.9581619Z I11_FUZZ_PREFLIGHT_REJECTED",
+        "2026-12-02T11:17:55.9604971Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "fuzz-selected-failed",
+      "job": 143420533711,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533711",
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-selected-failed\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "in_progress",
+      "api_completed_at": "2026-12-02T11:17:52Z",
+      "log_sha256": "9155b9edb6eaac7934c51c1d3e436c56d24c6f254ff78ed1f8675a2c5af6ce67",
+      "log_excerpt": [
+        "2026-12-02T11:17:50.0265109Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:17:50.0928505Z ##[group]Run bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-selected-failed\"",
+        "2026-12-02T11:17:50.4473974Z I11_FUZZ_SUMMARY_REJECTED fuzz-selected-failed",
+        "2026-12-02T11:17:50.4502058Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "probe": "fuzz-missing-proof",
+      "job": 143420533658,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46869767640/job/143420533658",
+      "command": "bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-missing-proof\"",
+      "checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+      "only_failed_step": "Run frozen probe natively",
+      "marker": "I11_FUZZ_SUMMARY_REJECTED fuzz-missing-proof",
+      "exit": 1,
+      "job_conclusion": "failure",
+      "api_job_status": "completed",
+      "api_completed_at": "2026-12-02T11:18:00Z",
+      "log_sha256": "c1b82b7e5b8deedc94d457139019cc880a00e2dd5f186c1c24d305c14d63dd70",
+      "log_excerpt": [
+        "2026-12-02T11:17:55.3741076Z RUN_SHA=e6484a2132337f37f7416920ae8ec8b164bb84f5",
+        "2026-12-02T11:17:55.6373890Z ##[group]Run bash scripts/np-ci/i11-fuzz-probe.sh \"fuzz-missing-proof\"",
+        "2026-12-02T11:17:56.6386547Z I11_FUZZ_SUMMARY_REJECTED fuzz-missing-proof",
+        "2026-12-02T11:17:56.6408926Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "hermes": "t_16a8f163",
+  "scope": "Five PG / test-selection conditions and three simulated fuzz inputs evaluated by candidate workflow shell. No deployment or merge.",
+  "api_observation": {
+    "id": 143420533711,
+    "status": "in_progress",
+    "conclusion": "failure",
+    "completed_at": "2026-12-02T11:17:52Z",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-02T11:17:46Z",
+        "completed_at": "2026-12-02T11:17:47Z"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-02T11:17:47Z",
+        "completed_at": "2026-12-02T11:17:49Z"
+      },
+      {
+        "name": "Verify direct-child wrapper commit and detach to pinned candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-02T11:17:49Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 4,
+        "started_at": "2026-12-02T11:17:50Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      },
+      {
+        "name": "Verify runner tools",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-02T11:17:50Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      },
+      {
+        "name": "Run frozen probe natively",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6,
+        "started_at": "2026-12-02T11:17:50Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-02T11:17:50Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13,
+        "started_at": "2026-12-02T11:17:50Z",
+        "completed_at": "2026-12-02T11:17:50Z"
+      }
+    ]
+  },
+  "pr67": {
+    "head": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+    "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+    "test_merge": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+    "state": "open",
+    "draft": true,
+    "code_quality": {
+      "id": 143395423857,
+      "conclusion": "failure",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46862574297/job/143395423857"
+    }
+  },
+  "verification_branch_runs": [
+    46869767640
+  ],
+  "verification_branch_cache_count": 0
+}
