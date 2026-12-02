@@ -25,3 +25,12 @@
 [glm-flash 两轮运行核对与协调者校正](glm-crosscheck.json)
 
 后续已在固定候选上补跑实际前端镜像及后端逐架构检查，并单列发布前依赖风险。[专项证据](architecture-verification/README.md)
+
+## #66 合并与原生主干验收
+
+2026-12-02 经用户授权合并。合并提交 `91411652` 的两名父提交为原主干 `6879a8b` 与已验候选 `2bd7ca3`。合并前的 GitHub 测试合并提交为 `7d4d435`，实际合并和测试合并的完整文件树均为 `c274caaafa0bf5adce117725dc0f3a2463e52d2f`。Hermes 卡 `t_127e5ae9`。[提交](https://github.com/VanTam-CN/law-oa-go/commit/91411652c9344f79d2744f35c9b2b3263144944c) · [原生回执、日志散列和逐作业结论](main-push.json)
+
+- 6 条 push 工作流全部结束，5 成功、1 失败。59 个作业中 39 成功、19 跳过、1 失败，零取消。普通 E2E 115/115，独立完整 fuzz 15/15；两次 PGO 合成基准构建、测试汇总和主流水线报告通过。完整 I11 在主干 push 按分流跳过，合并前的结果见上文。
+- 唯一失败为 Code Quality 静态分析。主干新回执有 4,117 条可解析诊断，与 #66 PR 的 4,118 条中有 4,110 条完全一致，本次多见 7 条 goconst，少见 7 条 goconst 和 1 条 revive。与旧 main 的对应比较另存于回执。该流水线的前端及后端镜像作业随之跳过。
+- 另一条 CI 的 Docker 作业 143167612801 实际构建 linux/amd64 与 linux/arm64，登录跳过，构建参数 push=false，Buildx 命令未指定推送或 registry 输出。两套工作流的四个部署作业全部跳过，该提交对应的 GitHub 部署记录为 0。
+- glm-flash 核对了 PGO、测试与静态检查。协调者逐个复核原生回执，使用实际完整 fuzz 作业 143162956651 计数。6.2 Astra 独立复核合并树、Docker 日志及四个部署作业。镜像发布、部署及真实试用继续 HOLD；依赖风险处理与拟发布制品重扫见 [发布前台账](architecture-verification/dependency-triage/README.md)。
