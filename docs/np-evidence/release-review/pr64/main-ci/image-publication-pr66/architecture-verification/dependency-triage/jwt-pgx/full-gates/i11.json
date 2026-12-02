@@ -1,0 +1,209 @@
+{
+  "source": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "environment": "local isolated macOS; PostgreSQL 16.14 + Redis 7; Node 22.17.0; Go 1.25.14; Chrome channel",
+  "outer_script": "early-pg.sh full, private evidence directory retained after run; database lifecycle and full-i11.sh unmodified",
+  "stages": [
+    {
+      "stage": "fuzz-normal",
+      "started_at": "2026-12-02T09:12:41Z",
+      "completed_at": "2026-12-02T09:12:42Z",
+      "exit": 0,
+      "log_sha256": "7d653d42192268d41f246ccbe25f362cab2349c54d8a1745dbe844f79370904f"
+    },
+    {
+      "stage": "build",
+      "started_at": "2026-12-02T09:12:42Z",
+      "completed_at": "2026-12-02T09:12:55Z",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "redis",
+      "started_at": "2026-12-02T09:12:55Z",
+      "completed_at": "2026-12-02T09:13:12Z",
+      "exit": 0,
+      "log_sha256": "1f048fb0d280080a199b76ef28ee615797755ef5589f4a17823ec1fe236b57eb"
+    },
+    {
+      "stage": "go",
+      "started_at": "2026-12-02T09:13:12Z",
+      "completed_at": "2026-12-02T09:13:48Z",
+      "exit": 0,
+      "log_sha256": "07a96ed2450d5e26112bb04ece294cbf7673e0a527b30c4015707a2693c92d7f"
+    },
+    {
+      "stage": "tagged",
+      "started_at": "2026-12-02T09:13:48Z",
+      "completed_at": "2026-12-02T09:13:57Z",
+      "exit": 0,
+      "log_sha256": "eef4152d631ce7b639bed85c8c11e0f1ff476fa00bc5245b22a321aea27bec86"
+    },
+    {
+      "stage": "typecheck",
+      "started_at": "2026-12-02T09:13:57Z",
+      "completed_at": "2026-12-02T09:14:02Z",
+      "exit": 0,
+      "log_sha256": "3d0a7528399a250a68017a4179ef123c402206346106b4b766bd2f386b5b559f"
+    },
+    {
+      "stage": "jest",
+      "started_at": "2026-12-02T09:14:02Z",
+      "completed_at": "2026-12-02T09:14:11Z",
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "frontend-build",
+      "started_at": "2026-12-02T09:14:11Z",
+      "completed_at": "2026-12-02T09:14:20Z",
+      "exit": 0,
+      "log_sha256": "51b4939285f1b2ed90867e7169ff13887166feba3adf8fcb3cd91fe039226a93"
+    },
+    {
+      "stage": "route-b",
+      "started_at": "2026-12-02T09:14:20Z",
+      "completed_at": "2026-12-02T09:15:26Z",
+      "exit": 0,
+      "log_sha256": "b9c6959eb5bb0c6bd2d7af8c922aceb35eadfafab44f0020ed9ebc32685a1cbc"
+    },
+    {
+      "stage": "selection",
+      "started_at": "2026-12-02T09:15:26Z",
+      "completed_at": "2026-12-02T09:15:43Z",
+      "exit": 0,
+      "log_sha256": "31cc6f4635f079e8d6348feee97ec0ff219eafb48a6e479ea23b1c496278b96f"
+    },
+    {
+      "stage": "storage",
+      "started_at": "2026-12-02T09:15:43Z",
+      "completed_at": "2026-12-02T09:16:07Z",
+      "exit": 0,
+      "log_sha256": "99d72a8753e67ea0fb286c1654354dbc2a25888092ec809f746b5564e8952c00"
+    },
+    {
+      "stage": "navigation",
+      "started_at": "2026-12-02T09:16:07Z",
+      "completed_at": "2026-12-02T09:16:29Z",
+      "exit": 0,
+      "log_sha256": "70511c1d6b956d470ef61808a21001820715e4dade944597daf54e5e82a73108"
+    },
+    {
+      "stage": "editing",
+      "started_at": "2026-12-02T09:16:29Z",
+      "completed_at": "2026-12-02T09:16:53Z",
+      "exit": 0,
+      "log_sha256": "d2679eea5f80ceefed81b0b48ac89fc306fcf1344a246a69fb708507aafa224d"
+    },
+    {
+      "stage": "tabs",
+      "started_at": "2026-12-02T09:16:53Z",
+      "completed_at": "2026-12-02T09:17:08Z",
+      "exit": 0,
+      "log_sha256": "eeef3e21d5f2780690442e7a044eae124147af28a61434162f09be5975902ee0"
+    },
+    {
+      "stage": "legacy",
+      "started_at": "2026-12-02T09:17:08Z",
+      "completed_at": "2026-12-02T09:17:26Z",
+      "exit": 0,
+      "log_sha256": "78c09b54f4c024afa272971967eb42282a7ef54baa7aa279960add03b5241df5"
+    },
+    {
+      "stage": "prod",
+      "started_at": "2026-12-02T09:17:26Z",
+      "completed_at": "2026-12-02T09:17:39Z",
+      "exit": 0,
+      "log_sha256": "95036b0aa9df88cd94a420c32b2c96370b5b901dd1b6f7cbbd8833a6ae5ba7fb"
+    },
+    {
+      "stage": "native",
+      "started_at": "2026-12-02T09:17:39Z",
+      "completed_at": "2026-12-02T09:17:55Z",
+      "exit": 0,
+      "log_sha256": "234d0c07330f2d84e555621920e2cd151d304263ab647b6a82f1974cb6e96dbb"
+    }
+  ],
+  "browser": {
+    "route-b": {
+      "passed": 4,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "13f5764c40d5a668211dc740986173638a9beda349ccd14f881c2194d61ced1f",
+      "case_titles": [
+        "真实服务：多轮核对，仅应用摘要，原生保存后新会话从原菜单重开来源",
+        "真实服务：A来源保存后，B旧版纯手工摘要不得覆盖并保留输入",
+        "真实上游断线：提交后断开TCP，重登按原键回查且重开来源",
+        "生成期间保留未发送输入；人工摘要不被候选静默覆盖"
+      ]
+    },
+    "storage": {
+      "passed": 5,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "a6699959d527d3e6ef9ef850cbcdd30c60d53aef9adc127b1e68b44fa02b778d"
+    },
+    "navigation": {
+      "passed": 5,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "c55684cf8777007b226081a5fda2da0336d59dff76d31aed803a2ae69b0cf065"
+    },
+    "editing": {
+      "passed": 3,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "3b0b2f02c59bd61b58d165f2341e62cddabb134c634df5b90bb95c14164c55c8"
+    },
+    "tabs": {
+      "passed": 1,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "b15617770703cf71757eb3b8c26b04be369d41df8a0ddba15a354069da9a5c4d"
+    },
+    "legacy": {
+      "passed": 2,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "3eaa0e14a28e46747d9226a088ddf03c28c07bef08d408fded5cf7e0ca1e4a54"
+    },
+    "prod": {
+      "passed": 2,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "3c05db1e3b9548d177870d6a88c18b525729e1bba2166f432b987669e29bc2a6"
+    },
+    "selection": {
+      "passed": 2,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "0129be3856fde6015c9283bbf6e78fbbb16d187cf3b12b12e78d9c5658d0f3fc"
+    },
+    "native": {
+      "passed": 10,
+      "retries": 0,
+      "skips": 0,
+      "report_sha256": "33be937e0cac7eed01e30b1ff2655be51e917912bfa3a17a1fdec5bed0861873"
+    }
+  },
+  "pg": {
+    "protected_sha256": "25d75c51da25511966f440684b5f63085a32ccbf1baea7b185364e48f457ccfd",
+    "sources": 3,
+    "receipts": 4,
+    "linked": 3,
+    "manual": 1
+  },
+  "named_gate_recheck": {
+    "go": "I11_TEST_PASS group=go required=32",
+    "tagged": "I11_TEST_PASS group=tagged required=11",
+    "jest": "I11_TEST_PASS group=jest required=124"
+  },
+  "go_top_level": {
+    "go": 32,
+    "tagged": 6
+  },
+  "jest": {
+    "tests": 124,
+    "suites": 12
+  },
+  "outer_sha256": "0751939c16c512475eb7687d000335fc39b93872c7bec8f8896ceab906ed50ac"
+}

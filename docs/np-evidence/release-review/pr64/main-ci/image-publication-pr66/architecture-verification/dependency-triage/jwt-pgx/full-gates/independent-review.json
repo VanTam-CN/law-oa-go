@@ -1,0 +1,163 @@
+{
+  "reviewer": "Astra",
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "verdict": "PASS_LOCAL",
+  "evidence_level": "macOS 本地执行，独立只读复算现有证据",
+  "native_github_actions": "NOT_RUN",
+  "ordinary_round_1": {
+    "verdict": "PASS_LOCAL",
+    "project": "chromium",
+    "passed": 115,
+    "files": 17,
+    "per_file": {
+      "approval-layout.spec.ts": 4,
+      "approval-permission-consistency.spec.ts": 2,
+      "approval.spec.ts": 8,
+      "auth.spec.ts": 18,
+      "case-create-full-workflow.spec.ts": 2,
+      "cases.spec.ts": 24,
+      "client-profile-actions.spec.ts": 3,
+      "clients.spec.ts": 3,
+      "conflict-actions.spec.ts": 19,
+      "dashboard-actions.spec.ts": 4,
+      "dashboard.spec.ts": 2,
+      "finance.spec.ts": 3,
+      "layout.spec.ts": 4,
+      "m1-r3-restore.spec.ts": 6,
+      "m1-repair.spec.ts": 9,
+      "m1-save-order.spec.ts": 3,
+      "profile.spec.ts": 1
+    },
+    "retries": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "case_identity_match_list_log_and_115_records": true,
+    "browser_port": 3003,
+    "preview_port": 4173,
+    "preview_evidence": "首页、入口 JS 摘要及代理健康响应；115 项属于 3003",
+    "deviations": [
+      "macOS，CI 未置位，允许复用服务，retries=0；CI 禁止复用且 retries=1",
+      "Go 1.25.6（用户提供），workflow 指定 1.25.0",
+      "后端使用 8081，workflow 使用 8080",
+      "回执 clean=true，同时记录 1 项未跟踪或修改；初核见未跟踪 server，已跟踪文件无差异"
+    ],
+    "scope": "默认套件排除 np-first-slice.live.spec.ts；具名浏览器用例通过不能推定每项均调用真实后端"
+  },
+  "i11_round_1": {
+    "verdict": "PASS_LOCAL_POSITIVE",
+    "stages_rc0": [
+      "fuzz-normal",
+      "build",
+      "redis",
+      "go",
+      "tagged",
+      "typecheck",
+      "jest",
+      "frontend-build",
+      "route-b",
+      "selection",
+      "storage",
+      "navigation",
+      "editing",
+      "tabs",
+      "legacy",
+      "prod",
+      "native"
+    ],
+    "go_required": 32,
+    "tagged_required": 11,
+    "tagged_top_level": 6,
+    "jest_cases": 124,
+    "jest_files": 12,
+    "browser_by_group": {
+      "route-b": 4,
+      "storage": 5,
+      "navigation": 5,
+      "editing": 3,
+      "tabs": 1,
+      "legacy": 2,
+      "prod": 2,
+      "selection": 2,
+      "native": 10
+    },
+    "browser_total": 34,
+    "browser_retries": 0,
+    "redis_named_pass": true,
+    "fuzz_scope": "合成输入验证工作流脚本",
+    "route_b": {
+      "sources": 3,
+      "receipts": 4,
+      "linked": 3,
+      "manual": 1,
+      "protected_digest_and_go_markers_checked": true
+    },
+    "unchanged_snapshot_markers": [
+      "storage",
+      "navigation",
+      "prod"
+    ],
+    "db_evidence_limit": "核对比较器源码、成功标记及摘要；未从数据库重建行快照",
+    "environment_per_receipt": "local isolated macOS; PostgreSQL 16.14 + Redis 7; Node 22.17.0; Go 1.25.14; Chrome channel",
+    "deviations": [
+      "macOS 宿主；本地外层脚本仅替换临时目录和清理方式以留证",
+      "本地固定 Go 1.25.14，原生 job 使用 go-version-file: go.mod（1.25.0）",
+      "回执仅 route-b 内含名称，其余八组从原始 JSON 对候选清单核对"
+    ],
+    "negative_probes": "OUT_OF_SCOPE"
+  },
+  "ordinary_round_2": {
+    "verdict": "PASS_LOCAL_AFTER_FIRST_RED",
+    "tools": {
+      "go": "go1.25.0",
+      "node_binary": "v20.20.2",
+      "server_target": "darwin/arm64",
+      "server_vcs_revision": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+      "server_vcs_modified": false,
+      "server_package": "law-oa-go/cmd/server",
+      "server_pgx_v5": "v5.9.2"
+    },
+    "observed_runner_config": {
+      "retries": 1,
+      "forbidOnly": true,
+      "workers": 2,
+      "reuseExistingServer": false,
+      "test_port": 3003
+    },
+    "first_red": {
+      "rc": 1,
+      "unique_failed_cases": 115,
+      "failed_attempts": 230,
+      "failure_stage": "browser launch",
+      "cause": "隔离缓存缺少 chromium_headless_shell-1223，230 次尝试均记录此启动错误"
+    },
+    "rerun": {
+      "rc": 0,
+      "passed": 115,
+      "files": 17,
+      "attempts": 115,
+      "retried": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "unexpected": 0
+    },
+    "identity_comparison": "两次原始报告的 Chromium 文件、行列、套件和标题逐项匹配首轮枚举清单",
+    "browser_port": 3003,
+    "preview_port_scope": "4173 预览检查；无 115 项针对 4173 的运行证据"
+  },
+  "evidence_sha256": {
+    "i11-receipt.json": "423d5dbc15ab57864c5b8c432f1e2975d049d20a57a1a7c87ca3b1183b887a14",
+    "attempt-1/outer.log": "0751939c16c512475eb7687d000335fc39b93872c7bec8f8896ceab906ed50ac",
+    "e2e-receipt.json": "60ac9cabb64868f4769cf5c300b39bccfb7c93f68115274e2e3ca7e7c16bc8b2",
+    "ordinary-verified.json": "b6be848c335d84d5e82f3310965f3a60383a377fd0ff21ed386fb25d0114cf55",
+    "e2e-run.log": "f3a838baa1bacaf8e476ba16af75f427c1e22c06f21f1d5440f67fd50aea15aa",
+    "playwright-list.log": "48acbadf2b147a70682ecd66be969f46c1f46fcc1c94622104dbfed870a942dc",
+    "astra.json": "5cb6b4b41a729896d6f6a434eddb70eab7b9bfb6f5227e674cc0bf1076e9df45",
+    "ci-verified.json": "df9455ccdad68c86f4509ce5404ae026578e4d3cc2670369ecabf15c642e1166",
+    "ordinary-ci/run.first-red.log": "b38818fba4f69ec40ad4e9f4dadbfdfb10f5909768eecc9ae09b7ed6b863bc56",
+    "ordinary-ci/run.log": "2929cba1f18b597f4fd6f6e61b268ff41c78ee758f19f8220d7c46a6f9823f48",
+    "ordinary-ci/test.first-red.rc": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "ordinary-ci/test.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "ordinary-ci/server": "5f584ee8b92474b3a203b29471ad3d93cff9b6d71f8040c27822ebc0fe8c0fe7"
+  },
+  "scope": "仅普通 E2E 与正向 I11。第二轮仅补普通 E2E。原生 Ubuntu/GitHub Actions 两个 job 均尚未执行。"
+}

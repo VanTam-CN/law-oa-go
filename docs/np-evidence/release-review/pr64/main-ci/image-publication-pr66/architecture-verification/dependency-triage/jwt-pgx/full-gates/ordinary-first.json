@@ -1,0 +1,30 @@
+{
+  "passed": 115,
+  "files": 17,
+  "retries": 0,
+  "skipped": 0,
+  "unexpected": 0,
+  "source": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "list_sha256": "48acbadf2b147a70682ecd66be969f46c1f46fcc1c94622104dbfed870a942dc",
+  "run_sha256": "f3a838baa1bacaf8e476ba16af75f427c1e22c06f21f1d5440f67fd50aea15aa",
+  "title_set_sha256": "c652c00d063b19b97f15e723f8a9fcfc9fc0694bcd38031528cd9c16f4c14230",
+  "per_file": {
+    "approval-layout.spec.ts": 4,
+    "approval-permission-consistency.spec.ts": 2,
+    "approval.spec.ts": 8,
+    "auth.spec.ts": 18,
+    "case-create-full-workflow.spec.ts": 2,
+    "cases.spec.ts": 24,
+    "client-profile-actions.spec.ts": 3,
+    "clients.spec.ts": 3,
+    "conflict-actions.spec.ts": 19,
+    "dashboard-actions.spec.ts": 4,
+    "dashboard.spec.ts": 2,
+    "finance.spec.ts": 3,
+    "layout.spec.ts": 4,
+    "m1-r3-restore.spec.ts": 6,
+    "m1-repair.spec.ts": 9,
+    "m1-save-order.spec.ts": 3,
+    "profile.spec.ts": 1
+  }
+}

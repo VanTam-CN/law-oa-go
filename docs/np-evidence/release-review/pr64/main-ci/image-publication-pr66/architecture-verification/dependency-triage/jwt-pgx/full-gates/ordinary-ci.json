@@ -1,0 +1,36 @@
+{
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "local_go": "go1.25.0",
+  "local_node": "v20.20.2",
+  "host": "macOS",
+  "project": "chromium",
+  "runner_config": {
+    "retries": 1,
+    "forbidOnly": true,
+    "workers": 2,
+    "reuseExistingServer": false,
+    "test_port": 3003
+  },
+  "distinct_files": 17,
+  "expected": 115,
+  "actual": 115,
+  "skipped": 0,
+  "retried": 0,
+  "unexpected": 0,
+  "identities_match_first_local_pass_and_first_ci_launch_failure": true,
+  "server_sha256": "5f584ee8b92474b3a203b29471ad3d93cff9b6d71f8040c27822ebc0fe8c0fe7",
+  "ci_log_sha256": "2929cba1f18b597f4fd6f6e61b268ff41c78ee758f19f8220d7c46a6f9823f48",
+  "first_red": {
+    "source": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+    "cases": 115,
+    "attempts": 230,
+    "stats": {
+      "expected": 0,
+      "skipped": 0,
+      "flaky": 0,
+      "unexpected": 115
+    },
+    "cause": "Playwright chromium headless shell revision 1223 missing from isolated browser cache. All attempts stopped at browser launch.",
+    "raw_sha256": "b38818fba4f69ec40ad4e9f4dadbfdfb10f5909768eecc9ae09b7ed6b863bc56"
+  }
+}
