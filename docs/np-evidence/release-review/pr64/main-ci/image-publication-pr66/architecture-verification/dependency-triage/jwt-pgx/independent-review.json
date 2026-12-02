@@ -1,0 +1,81 @@
+{
+  "verdict": "PASS_WITHIN_ISOLATED_SCOPE",
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "tree": "546b016d87b67e25b4463409187e11ea54fae282",
+  "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+  "jwt_commit": "be64acaafeccbda02ef98a365bacfa0e7e0c2bfd",
+  "receipt_sha256": "e3f9ad8224379aea7d276a309567d70d0ad7d3ffb9f521cc9ecc51d6e8e0d112",
+  "delta": "JWT commit: go.mod +1/-1, go.sum +2; pgx commit: go.mod +4/-4, go.sum +9. Combined go.sum +11/-0. Discarded bad459a differs only by x/sync v0.17.0 zip checksum.",
+  "selected": {
+    "jwt/v5": "v5.2.2",
+    "pgx/v5": "v5.9.2",
+    "x/sync": "v0.17.0",
+    "x/text": "v0.29.0",
+    "x/tools": "v0.36.0"
+  },
+  "minimum_edges": [
+    "pgx@5.9.2 -> sync@0.17.0, text@0.29.0",
+    "text@0.29.0 -> tools@0.36.0, sync@0.17.0"
+  ],
+  "go_directive": "1.25.0",
+  "advisories": {
+    "GO-2025-3553": [
+      "CVE-2025-30204",
+      "jwt/v5 5.2.2"
+    ],
+    "GO-2026-4771": [
+      "CVE-2026-33815",
+      "pgx 5.9.0"
+    ],
+    "GO-2026-4772": [
+      "CVE-2026-33816",
+      "pgx 5.9.0"
+    ],
+    "GO-2026-5004": [
+      "CVE-2026-41889",
+      "pgx 5.9.2 LOW"
+    ]
+  },
+  "scans": {
+    "amd64-migrate": {
+      "total": 49,
+      "targeted": []
+    },
+    "amd64-server": {
+      "total": 49,
+      "targeted": []
+    },
+    "arm64-migrate": {
+      "total": 49,
+      "targeted": []
+    },
+    "arm64-server": {
+      "total": 49,
+      "targeted": []
+    },
+    "old-amd64-migrate": {
+      "total": 52,
+      "targeted": [
+        "GO-2026-4771",
+        "GO-2026-4772",
+        "GO-2026-5004"
+      ]
+    },
+    "old-amd64-server": {
+      "total": 53,
+      "targeted": [
+        "GO-2025-3553",
+        "GO-2026-4771",
+        "GO-2026-4772",
+        "GO-2026-5004"
+      ]
+    }
+  },
+  "scan_scope": "binary module mode, old amd64 only; four new binaries have the identical residual set of 49 GO IDs. No old arm64 binary comparison.",
+  "auth": "Three revisions: identical 22 pass events including 12 top-level tests. Empty overlay first attempt excluded. Base and candidate PG router fixture actually ran and passed.",
+  "pg": "PostgreSQL 16.14 tmpfs, loopback, Redis disabled. Bootstrap twice + controlled 86. Synthetic checkpoint 1 to 78. At end of directory down refused by preflight, 78 clean and session fixture preserved. With 79 pending, down returns to 1 clean, table removed, sentinel 41. Each dump restored into fresh database: version 78 clean, sentinel 41, session fixture.",
+  "limits": [
+    "Independent artifact review, not a rerun of PG or scans. Targeted go list -m verified; offline full go list -m all lacked cached metadata.",
+    "No complete historical migration, cross-host recovery, production DB, OCI release, full E2E or I11 acceptance."
+  ]
+}

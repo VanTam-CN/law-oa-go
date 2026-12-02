@@ -1,0 +1,245 @@
+{
+  "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+  "jwt_commit": "be64acaafeccbda02ef98a365bacfa0e7e0c2bfd",
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "candidate_tree": "546b016d87b67e25b4463409187e11ea54fae282",
+  "code_paths": [
+    "go.mod",
+    "go.sum"
+  ],
+  "toolchain": "go1.25.14",
+  "go_directive": "1.25.0",
+  "readonly_dependency_package_count": 1304,
+  "go_mod_verify": "all modules verified",
+  "transitive_graph": {
+    "golang.org/x/sync": [
+      "v0.16.0",
+      "v0.17.0"
+    ],
+    "golang.org/x/text": [
+      "v0.28.0",
+      "v0.29.0"
+    ],
+    "golang.org/x/tools": [
+      "v0.35.0",
+      "v0.36.0"
+    ]
+  },
+  "first_failure": {
+    "discarded_local_commit": "bad459adeda0f05909a64b71574e5c17740d61a9",
+    "missing": "golang.org/x/sync v0.17.0 module zip hash",
+    "log_sha256": "3fa53eb1c297d232f60bb1f34762298ae2267f426ade839fa4cb142b7cae1296"
+  },
+  "auth": {
+    "base": {
+      "passed": 22,
+      "top_level": 12,
+      "log_sha256": "604a6686110924508ed87eb636fed029ef9553b6026ea6e87fb8c6f763867fa0"
+    },
+    "jwt-only": {
+      "passed": 22,
+      "top_level": 12,
+      "log_sha256": "34473cef76dc5dc16a99c533f2ba020ee6148546e429a39a1e806257f2f2fd60"
+    },
+    "candidate": {
+      "passed": 22,
+      "top_level": 12,
+      "log_sha256": "f43c9873d6f02b2b76efd8cd45076a72dab819de107c09a5a236d0e477a70e48"
+    },
+    "names": [
+      "law-oa-go/internal/auth#TestDurableSessionCheckerRejectsRevokedSessionWithoutRedis",
+      "law-oa-go/internal/auth#TestSessionBackedTokenCarriesTopLevelAuthClaims",
+      "law-oa-go/internal/auth#TestSingleLogoutDoesNotRevokeNewConcurrentSession",
+      "law-oa-go/internal/auth#TestTokenManagerRefreshRejectsConcurrentReplay",
+      "law-oa-go/internal/auth#TestTokenManagerRefreshRotatesDurableSession",
+      "law-oa-go/internal/auth#TestTokenManager_VerifyToken",
+      "law-oa-go/internal/auth#TestTokenManager_VerifyToken/验证无效令牌",
+      "law-oa-go/internal/auth#TestTokenManager_VerifyToken/验证有效令牌",
+      "law-oa-go/internal/auth#TestTokenSessionStoreLifecycle",
+      "law-oa-go/internal/auth#TestUserLevelRevocationDoesNotRevokeLaterSession",
+      "law-oa-go/internal/handlers#TestAdminCanRevokeAnotherUsersTokens",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Account_Prefers_Email_Before_Username_Fallback",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Account_Preserves_Case",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Email_Account_Normalizes_Case_Without_Username_Fallback",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Inactive_User",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Invalid_Credentials",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Invalid_Request",
+      "law-oa-go/internal/handlers#TestAuthHandler_Login/Login_Success",
+      "law-oa-go/internal/handlers#TestAuthHandler_Logout",
+      "law-oa-go/internal/handlers#TestAuthHandler_Logout/Logout_Success",
+      "law-oa-go/internal/handlers#TestNonAdminCannotRevokeAnotherUsersTokens"
+    ],
+    "scope": "SQLite-backed handler and token-manager tests; TestAuthMiddleware has an ignore build tag, independent HTTP middleware coverage is provided by the PostgreSQL router fixture."
+  },
+  "pg": {
+    "base": {
+      "server": "PostgreSQL 16.14",
+      "runtime": "Darwin Go test / real router via httptest / Redis disabled",
+      "router_marker": "PG_AUTH_OK invalid_login=401 login=200 protected=200 logout=200 old=401 fresh=200 revoked_rows=1 commit=1 rollback=0",
+      "router_log_sha256": "e8737e7dc5b0d9ea6ea827239c79c7e7e738243cfcd47b34ed67f19098670ca9",
+      "cli_log_sha256": "f4366ce9919bed681252c0d14873c0f6caca0458742fe9f2dd2e20be3bbfcfce",
+      "bootstrap_twice_and_controlled_86": "pass",
+      "historical_migration": "synthetic clean checkpoint 1 -> repository 78 -> checkpoint 1, repository 79 pending",
+      "sentinel_before_after": 41,
+      "restore_into_empty_db": {
+        "schema_migrations": "78 clean",
+        "sentinel": 41,
+        "session_id": "fixture"
+      },
+      "end_of_history_down": "refused preflight; version 78 and row preserved",
+      "no_pending_log_sha256": "d2a41627e7880661863a7b02e14662d95d787c42e0ab8444c6e3be1b52b98e34"
+    },
+    "candidate": {
+      "server": "PostgreSQL 16.14",
+      "runtime": "Darwin Go test / real router via httptest / Redis disabled",
+      "router_marker": "PG_AUTH_OK invalid_login=401 login=200 protected=200 logout=200 old=401 fresh=200 revoked_rows=1 commit=1 rollback=0",
+      "router_log_sha256": "51a27e4bee9f945e0bd3cf2672a05e9275d108401462213b068d85b94527bda2",
+      "cli_log_sha256": "abb206712ae83a6ab8a06857fb5690ed80c256d6488519b2c3a20c521481b8bf",
+      "bootstrap_twice_and_controlled_86": "pass",
+      "historical_migration": "synthetic clean checkpoint 1 -> repository 78 -> checkpoint 1, repository 79 pending",
+      "sentinel_before_after": 41,
+      "restore_into_empty_db": {
+        "schema_migrations": "78 clean",
+        "sentinel": 41,
+        "session_id": "fixture"
+      },
+      "end_of_history_down": "refused preflight; version 78 and row preserved",
+      "no_pending_log_sha256": "4a8daaf55e1994b5ad60c8d894c03175aa8fded7dcc01e3a55275991a2dd4288"
+    }
+  },
+  "binary_scans": {
+    "amd64-migrate": {
+      "binary_sha256": "947839f30f4bba306e2949f39575d04b52190c280a396790219e84f2fd6af421",
+      "scan_sha256": "3f198ec5f168072217b80f994d6ce97da4e5a4e434b133f1ab2ee326e1f10965",
+      "build_info_sha256": "302877bf3839e70d225caf293a2d98981d5ec51f2b16521073c2098065cd55fa",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 49,
+      "targeted_go_ids": []
+    },
+    "amd64-server": {
+      "binary_sha256": "4a6be6ddfed5b68744f781ac9767a95f369021023297b92be7e67f8b4f05f605",
+      "scan_sha256": "ff1176aaf6dd4b1a8c3192b5321dbfb314e29729cb71de0402c7924774c035ce",
+      "build_info_sha256": "93f73a5cc8a344b7fb2e9a8f6c10112a1f43a3bccce93645b48bcf58fddeb8f4",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 49,
+      "targeted_go_ids": []
+    },
+    "arm64-migrate": {
+      "binary_sha256": "7d4743db741bfb7a5407032b7df68b1d3941c2218cea0f60d5396a8b5a966507",
+      "scan_sha256": "3f198ec5f168072217b80f994d6ce97da4e5a4e434b133f1ab2ee326e1f10965",
+      "build_info_sha256": "d5353683f87e5c422d29caad7b99cb6af33bf0ea02e75e3cf9d50a59042e5901",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 49,
+      "targeted_go_ids": []
+    },
+    "arm64-server": {
+      "binary_sha256": "6ee48cf82a823c235c66aaa038f5b261d1e802789176566948888616a4424e60",
+      "scan_sha256": "ff1176aaf6dd4b1a8c3192b5321dbfb314e29729cb71de0402c7924774c035ce",
+      "build_info_sha256": "9a4461b0f1786493fca0a2efe7cc8c7e0c18bd6666f1ec2cc27bab4092fdb749",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 49,
+      "targeted_go_ids": []
+    },
+    "old-amd64-migrate": {
+      "binary_sha256": "ebd9078f411eb41c50f1a72a370cb6e3eeaf5cba1537007f48135433b180fc65",
+      "scan_sha256": "084c51c580a872daf3f0b611ea99c944b51631aefc44cd3eb68902d961a6804d",
+      "build_info_sha256": "823867331acf57716361c63cb023b3e4fc938fc83ae2536c7d48e772d048d607",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 52,
+      "targeted_go_ids": [
+        "GO-2026-4771",
+        "GO-2026-4772",
+        "GO-2026-5004"
+      ]
+    },
+    "old-amd64-server": {
+      "binary_sha256": "8d51b74bfec4a2c8d7fa036f81c9a32b357804be36b5d8431d91a7305f87c828",
+      "scan_sha256": "eb832c20a1640e12951f498f0e0bd5f6a3044b895dd73c1e3a13ff8dd8505ae2",
+      "build_info_sha256": "960d7192b34c99d60493b306b4ff6de1669156a2214eaec72b5c9e79018bc990",
+      "database": "https://vuln.go.dev",
+      "database_last_modified": "2026-11-24T15:56:00Z",
+      "tool": "govulncheck v1.3.0",
+      "scan_level": "module",
+      "go_ids_total": 53,
+      "targeted_go_ids": [
+        "GO-2025-3553",
+        "GO-2026-4771",
+        "GO-2026-4772",
+        "GO-2026-5004"
+      ]
+    }
+  },
+  "remaining_go_ids": [
+    "GO-2025-3540",
+    "GO-2025-4116",
+    "GO-2025-4134",
+    "GO-2025-4135",
+    "GO-2026-4440",
+    "GO-2026-4441",
+    "GO-2026-4503",
+    "GO-2026-4918",
+    "GO-2026-5005",
+    "GO-2026-5006",
+    "GO-2026-5013",
+    "GO-2026-5014",
+    "GO-2026-5015",
+    "GO-2026-5016",
+    "GO-2026-5017",
+    "GO-2026-5018",
+    "GO-2026-5019",
+    "GO-2026-5020",
+    "GO-2026-5021",
+    "GO-2026-5025",
+    "GO-2026-5026",
+    "GO-2026-5027",
+    "GO-2026-5028",
+    "GO-2026-5029",
+    "GO-2026-5030",
+    "GO-2026-5033",
+    "GO-2026-5932",
+    "GO-2026-5942",
+    "GO-2026-5970",
+    "GO-2026-6303",
+    "GO-2026-6354",
+    "GO-2026-6355",
+    "GO-2026-6599",
+    "GO-2026-6600",
+    "GO-2026-6603",
+    "GO-2026-6605",
+    "GO-2026-6607",
+    "GO-2026-6608",
+    "GO-2026-6609",
+    "GO-2026-6610",
+    "GO-2026-6611",
+    "GO-2026-6612",
+    "GO-2026-6613",
+    "GO-2026-6617",
+    "GO-2026-6629",
+    "GO-2026-6809",
+    "GO-2026-6859",
+    "GO-2026-6860",
+    "GO-2026-6866"
+  ],
+  "limits": [
+    "module-level binary scan only",
+    "release OCI and production not tested",
+    "ordinary E2E / full I11 not run on this candidate",
+    "historical rollback at last migration is refused on both versions"
+  ]
+}
