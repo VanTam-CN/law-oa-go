@@ -1,0 +1,423 @@
+{
+  "main_job": 143162759412,
+  "pr_job": 143395423857,
+  "checkout_observed": true,
+  "status": "failure",
+  "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46862574297/job/143395423857",
+  "reference": 4117,
+  "current": 4118,
+  "identical": 4089,
+  "pr_only_rules": {
+    "goconst": 7,
+    "revive": 22
+  },
+  "main_only_rules": {
+    "goconst": 7,
+    "revive": 21
+  },
+  "pr_only": [
+    [
+      "internal/services/authorization_service.go",
+      "43",
+      "16",
+      "string `super_admin` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/services/approval_conflict_integration_service.go",
+      "684",
+      "22",
+      "string `false_positive` has 10 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_handler_simple.go",
+      "364",
+      "38",
+      "string `LEGAL_PERSON` has 4 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/auth_handler.go",
+      "359",
+      "41",
+      "string `super_admin` has 5 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/approval_handler.go",
+      "327",
+      "74",
+      "string `conflict_approval` has 5 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_review_handler.go",
+      "213",
+      "17",
+      "string `ADMIN` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/dashboard_handler.go",
+      "257",
+      "15",
+      "string `cases` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/models/approval_delegation.go",
+      "33",
+      "1",
+      "exported: exported method ApprovalDelegation.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "83",
+      "1",
+      "exported: exported method ApprovalRequest.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "124",
+      "1",
+      "exported: exported method ApprovalWorkflow.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "178",
+      "1",
+      "exported: exported method ApprovalRecord.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "227",
+      "1",
+      "exported: exported method ApprovalTemplateV2.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "274",
+      "1",
+      "exported: exported method ApprovalNotification.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "320",
+      "1",
+      "exported: exported method TestSuite.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "325",
+      "1",
+      "exported: exported method TestExecution.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "330",
+      "1",
+      "exported: exported method TestResult.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "335",
+      "1",
+      "exported: exported method UserEvent.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "340",
+      "1",
+      "exported: exported method UserSession.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "345",
+      "1",
+      "exported: exported method AnalyticsReport.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "350",
+      "1",
+      "exported: exported method SystemMetric.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "355",
+      "1",
+      "exported: exported method Alert.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "360",
+      "1",
+      "exported: exported method AlertNotification.BeforeCreate should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/repositories/inbox_repository.go",
+      "203",
+      "1",
+      "exported: exported method InboxRepositoryImpl.DeleteByUserID should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/repositories/integration_repository.go",
+      "247",
+      "1",
+      "exported: exported method IntegrationRepository.MarkCaseCreationFailed should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/services/enhanced_case_service.go",
+      "330",
+      "3",
+      "unexported-return: exported func NewEnhancedCaseService returns unexported type *services.enhancedCaseService, which can be annoying to use",
+      "revive"
+    ],
+    [
+      "test/testutils.go",
+      "113",
+      "1",
+      "exported: exported method AnyMatcher.Match should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "393",
+      "1",
+      "exported: exported method CacheHealthCheck.Check should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "462",
+      "1",
+      "exported: exported method ConcurrencyHealthCheck.Check should have comment or be unexported",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "628",
+      "1",
+      "exported: exported method StorageHealthCheck.Check should have comment or be unexported",
+      "revive"
+    ]
+  ],
+  "main_only": [
+    [
+      "internal/services/authorization_service.go",
+      "43",
+      "7",
+      "string `admin` has 7 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/services/approval_conflict_integration_service.go",
+      "684",
+      "7",
+      "string `no_conflict` has 10 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/approval_handler.go",
+      "327",
+      "17",
+      "string `case_creation` has 6 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_handler_simple.go",
+      "364",
+      "27",
+      "string `COMPANY` has 6 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_review_handler.go",
+      "213",
+      "40",
+      "string `MANAGER` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/dashboard_handler.go",
+      "257",
+      "35",
+      "string `clients` has 4 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/auth_handler.go",
+      "359",
+      "22",
+      "string `admin` has 8 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/models/approval_delegation.go",
+      "33",
+      "43",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "83",
+      "40",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "124",
+      "41",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "178",
+      "39",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "320",
+      "34",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "227",
+      "43",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "325",
+      "38",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "330",
+      "35",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/approval_models.go",
+      "274",
+      "45",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "335",
+      "34",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "340",
+      "36",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "345",
+      "40",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "350",
+      "37",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "355",
+      "30",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/models/testing_models.go",
+      "360",
+      "42",
+      "unused-parameter: parameter 'tx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/repositories/integration_repository.go",
+      "247",
+      "89",
+      "unused-parameter: parameter 'message' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/repositories/inbox_repository.go",
+      "203",
+      "46",
+      "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "test/testutils.go",
+      "113",
+      "27",
+      "unused-parameter: parameter 'v' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "393",
+      "35",
+      "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "462",
+      "41",
+      "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ],
+    [
+      "internal/health/health.go",
+      "628",
+      "37",
+      "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ]
+  ],
+  "log_sha256": "be8d148359be08fc7440dc851d46e813633d12fe8d254d4311dcfc9f7e591f3a",
+  "main_log_sha256": "025a02ca940e8bd3d2f2fb293bcfc1086131642400bd5204f1943f90b6b63b0f"
+}

@@ -1,0 +1,118 @@
+{
+  "quick_job": 143400050774,
+  "full_job": 143395609328,
+  "quick_seconds_each": 30,
+  "quick_parallelism": 2,
+  "quick_passed": [
+    "Fuzz_JWTKeyManager_ValidateToken",
+    "Fuzz_CaseValidator_Validate",
+    "Fuzz_ClientValidator_Validate",
+    "Fuzz_LawyerValidator_Validate",
+    "Fuzz_QueryBuilder_Where",
+    "Fuzz_QueryBuilder_Like",
+    "Fuzz_QueryBuilder_Order",
+    "Fuzz_CacheService_SetAndGet",
+    "Fuzz_CacheService_SetWithExpiration",
+    "Fuzz_CacheService_ConcurrentAccess",
+    "Fuzz_LayeredCache_Get",
+    "Fuzz_WorkerPool_SubmitTask",
+    "Fuzz_CircuitBreaker_Execute",
+    "Fuzz_RateLimiter_Allow",
+    "Fuzz_ConcurrentService_SubmitTask"
+  ],
+  "full_passed": [
+    "Fuzz_JWTKeyManager_ValidateToken",
+    "Fuzz_CaseValidator_Validate",
+    "Fuzz_ClientValidator_Validate",
+    "Fuzz_LawyerValidator_Validate",
+    "Fuzz_QueryBuilder_Where",
+    "Fuzz_QueryBuilder_Like",
+    "Fuzz_QueryBuilder_Order",
+    "Fuzz_CacheService_SetAndGet",
+    "Fuzz_CacheService_SetWithExpiration",
+    "Fuzz_CacheService_ConcurrentAccess",
+    "Fuzz_LayeredCache_Get",
+    "Fuzz_WorkerPool_SubmitTask",
+    "Fuzz_CircuitBreaker_Execute",
+    "Fuzz_RateLimiter_Allow",
+    "Fuzz_ConcurrentService_SubmitTask"
+  ],
+  "log_sha256": {
+    "143400050774.log": "6aa40f4d0cf49237ea00846c9d96a74ce2c771c168a4f75e202308d8934885b4",
+    "143395609328.log": "19fa297f53457bac08997af802660f7b823a739354ea67fc4e6e3a4945e09e5e",
+    "pgo.log": "0f266a2a25e56240912e68ccb8e9cb916ce93138a26a26131c8f0ac94a0458e6"
+  },
+  "pgo": {
+    "id": 143395423147,
+    "name": "PGO local profiles and builds",
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46862574386/job/143395423147",
+    "status": "completed",
+    "result": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "result": "success"
+      },
+      {
+        "name": "Initialize containers",
+        "result": "success"
+      },
+      {
+        "name": "Run actions/checkout@v4",
+        "result": "success"
+      },
+      {
+        "name": "Run actions/setup-go@v5",
+        "result": "success"
+      },
+      {
+        "name": "Prepare synthetic benchmark database",
+        "result": "success"
+      },
+      {
+        "name": "Profile existing Go test and benchmark packages",
+        "result": "success"
+      },
+      {
+        "name": "Build and exercise both application binaries",
+        "result": "success"
+      },
+      {
+        "name": "Prepare verified PGO artifacts",
+        "result": "skipped"
+      },
+      {
+        "name": "Upload verified binaries",
+        "result": "skipped"
+      },
+      {
+        "name": "Upload merged profiles",
+        "result": "skipped"
+      },
+      {
+        "name": "Upload performance report",
+        "result": "skipped"
+      },
+      {
+        "name": "Upload build report",
+        "result": "skipped"
+      },
+      {
+        "name": "Post Run actions/setup-go@v5",
+        "result": "success"
+      },
+      {
+        "name": "Post Run actions/checkout@v4",
+        "result": "success"
+      },
+      {
+        "name": "Stop containers",
+        "result": "success"
+      },
+      {
+        "name": "Complete job",
+        "result": "success"
+      }
+    ]
+  }
+}

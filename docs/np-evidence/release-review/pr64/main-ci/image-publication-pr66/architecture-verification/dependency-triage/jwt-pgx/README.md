@@ -20,3 +20,5 @@
 6.2 Astra 独立复核两次提交、模块依赖、六份扫描与 PG 回执，结论为隔离范围通过。独审复算已有输出，未另起 PG 或重扫。协调者回读了远端候选 SHA，本次分支推送触发的 GitHub Actions 作业数为 0。[独立审核记录](independent-review.json)
 
 后续已在同一候选上完成普通 E2E 和完整正向 I11 的本地隔离回归。[阶段、逐例及 PG 回执](full-gates/README.md)
+
+GitHub 已对 Draft PR #67 的测试合并提交执行普通 E2E 和完整正向 I11。逐项回执、静态检查差异和独审结论见 [PR #67 原生验收](native-pr67/README.md)。

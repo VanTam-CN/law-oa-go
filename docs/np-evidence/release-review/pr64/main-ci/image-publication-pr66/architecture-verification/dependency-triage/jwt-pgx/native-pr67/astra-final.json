@@ -1,0 +1,134 @@
+{
+  "pr": 67,
+  "head": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+  "merge_checkout": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+  "observed_at_utc": "2026-12-02T10:59:41.523493+00:00",
+  "draft": true,
+  "pr_state": "open",
+  "workflows": {
+    "failure": 1,
+    "success": 5
+  },
+  "job_total": 53,
+  "job_counts": {
+    "success": 34,
+    "failure": 1,
+    "skipped": 18,
+    "cancelled": 0
+  },
+  "runs": [
+    {
+      "name": "🚀 CI/CD Pipeline",
+      "run": 46862574297,
+      "attempt": 1,
+      "result": "failure",
+      "jobs": {
+        "failure": 1,
+        "skipped": 5
+      },
+      "skipped": [
+        "🏗️ Multi-Arch Build",
+        "🚀 Deploy to Staging",
+        "🎨 Frontend Build",
+        "🚀 Deploy to Production",
+        "📢 Notification & Report"
+      ],
+      "non_green": [
+        {
+          "job": "🔍 Code Quality",
+          "result": "failure",
+          "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46862574297/job/143395423857",
+          "steps": [
+            "📋 静态分析"
+          ]
+        }
+      ],
+      "artifacts": 0
+    },
+    {
+      "name": "安全测试工作流",
+      "run": 46862574244,
+      "attempt": 1,
+      "result": "success",
+      "jobs": {
+        "success": 3,
+        "skipped": 1
+      },
+      "skipped": [
+        "扩展安全测试"
+      ],
+      "non_green": [],
+      "artifacts": 0
+    },
+    {
+      "name": "🧪 Test Pipeline",
+      "run": 46862574274,
+      "attempt": 1,
+      "result": "success",
+      "jobs": {
+        "success": 5,
+        "skipped": 2
+      },
+      "skipped": [
+        "np-m2-early",
+        "📊 Coverage Check"
+      ],
+      "non_green": [],
+      "artifacts": 0
+    },
+    {
+      "name": "Fuzzing测试工作流",
+      "run": 46862574234,
+      "attempt": 1,
+      "result": "success",
+      "jobs": {
+        "success": 19
+      },
+      "skipped": [],
+      "non_green": [],
+      "artifacts": 0
+    },
+    {
+      "name": "Law OA Go CI/CD Pipeline",
+      "run": 46862574436,
+      "attempt": 1,
+      "result": "success",
+      "jobs": {
+        "success": 5,
+        "skipped": 5
+      },
+      "skipped": [
+        "PGO优化构建",
+        "构建Docker镜像",
+        "部署到测试环境",
+        "部署到生产环境",
+        "生成测试报告"
+      ],
+      "non_green": [],
+      "artifacts": 0
+    },
+    {
+      "name": "PGO优化工作流",
+      "run": 46862574386,
+      "attempt": 1,
+      "result": "success",
+      "jobs": {
+        "success": 2,
+        "skipped": 5
+      },
+      "skipped": [
+        "生成工作负载数据",
+        "收集性能数据",
+        "PGO优化构建",
+        "性能基准测试",
+        "生成PGO构建报告"
+      ],
+      "non_green": [],
+      "artifacts": 0
+    }
+  ],
+  "pr_artifacts": 0,
+  "cache_ref": "refs/pull/67/merge",
+  "pr_caches": 0,
+  "new_failed_or_cancelled_jobs": []
+}

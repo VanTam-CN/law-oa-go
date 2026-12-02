@@ -1,0 +1,44 @@
+{
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+  "head": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+  "tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "branch": "codex/np-deps-jwt-pgx-integration",
+  "template": "codex/np-main-image-gate",
+  "source_changes_vs_main": [
+    "go.mod",
+    "go.sum"
+  ],
+  "ci_only": {
+    ".github/workflows/ci-cd.yml": {
+      "expanded_conditions": 12,
+      "old_blob": "ff5a7e0bd8dc40d420507311dba189c1ba00020e",
+      "new_blob": "254218455f0b5123c00085335ea240201cb357ce"
+    },
+    ".github/workflows/ci.yml": {
+      "expanded_conditions": 5,
+      "old_blob": "34bfdd8ebacb1f8cd888236672042bcb75aea272",
+      "new_blob": "6a6f6b74147361af9ceb283a646676f986cfca2a"
+    },
+    ".github/workflows/fuzzing.yml": {
+      "expanded_conditions": 2,
+      "old_blob": "534f7fd6dc5b2ac0a1f171a20b0834eb8038f379",
+      "new_blob": "8624974d560140daf1fad45b77b6bb6477e1b49e"
+    },
+    ".github/workflows/pgo.yml": {
+      "expanded_conditions": 6,
+      "old_blob": "2257c4260d08112b8b27c85b35bafd87d5ba1636",
+      "new_blob": "5923555d703ef4d7095f8d043da635be27c44174"
+    },
+    ".github/workflows/security.yml": {
+      "expanded_conditions": 7,
+      "old_blob": "afab237b5c302af1e8a34b135e7770b73f08fd66",
+      "new_blob": "aa44d54a64457c338af6c32046d438dfa17a45f7"
+    },
+    ".github/workflows/tests.yml": {
+      "expanded_conditions": 14,
+      "old_blob": "dbfe662f675e0d47ddb3533fcb43232498254f3c",
+      "new_blob": "2bdbd6809b030c6b3742bbf1aafb22ffd2460a2c"
+    }
+  }
+}

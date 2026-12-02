@@ -1,0 +1,11 @@
+{
+  "branch": "codex/np-deps-jwt-pgx-integration",
+  "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+  "head": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+  "candidate": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+  "tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "pr": 67,
+  "merge": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+  "pr_url": "https://github.com/VanTam-CN/law-oa-go/pull/67",
+  "draft": true
+}
