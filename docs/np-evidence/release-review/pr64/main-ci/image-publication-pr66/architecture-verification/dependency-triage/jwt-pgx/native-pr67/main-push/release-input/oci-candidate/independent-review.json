@@ -1,0 +1,75 @@
+{
+  "判定": "双架构 production OCI 身份与所给 Trivy 复扫结果一致；仍有 22 个 HIGH 公告。",
+  "提交": "1b43004ea531baaed622943d58f07645b82bd310",
+  "Git树": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "tar_SHA256": "sha256:3c715ba7ff1e648c63bed72a8d37c20dbef8eb1db41b0abc0de5a4c7d0db601c",
+  "index_json_SHA256": "sha256:a0f07aa900b379c54e53fa110d22068ac0fbbb167dbb2ccc48ab8e2ee1c654d6",
+  "多架构索引": "sha256:28e4617921cfcf83a7ff2d541c7cca65cc7e01ef99f623ac9c27cb54cac6a65a",
+  "身份依据": "两个架构均有按 manifest 关联的 BuildKit production target 记录；config 的 revision、production 环境、UID 1001、服务入口一致。ELF 架构及 Go 1.25.14 已静态读取，两个程序均含 pgx v5.9.2，服务程序另含 JWT v5.2.2。",
+  "架构": {
+    "amd64": {
+      "manifest": "sha256:b72accf7f0ae7919ebf971c8e71cd14e9d6bdfa7340f32a065a1eaf5ac32213f",
+      "config": "sha256:1ece400a3942cbe643c7a68d721656c3d0255d9d1f1d17b70666f15fdff6a9ec",
+      "ELF": {
+        "app/law-oa-go": "sha256:54790e543eef98e7649944a78029d13ff9d23dea6e5e95de55488d5699b9355e",
+        "app/law-oa-migrate": "sha256:98f81d2e426ff09cb4e1adb7815c36ec3d9b2c4a5c8e124883925e2027b746b0"
+      },
+      "报告_SHA256": "sha256:c593c671eff35f39a06c6ff80526210fec44ba2e14f8a3c9bcfc8ce0485b693c",
+      "程序命中": {
+        "app/law-oa-go": 55,
+        "app/law-oa-migrate": 55
+      }
+    },
+    "arm64": {
+      "manifest": "sha256:e73b0a79d2a953c6046bb489353afc94fffed40a8b2a59d2d207970e29f4cc53",
+      "config": "sha256:5c6de5553a4386b3cdb1a5b39a877fe551bc44b7d04fc95d85fa71aa43a8b00a",
+      "ELF": {
+        "app/law-oa-go": "sha256:a565f8ad7530159239ce36100935d390e0f944fc3cf1b56c74bd7dfbbbd164f7",
+        "app/law-oa-migrate": "sha256:641f922eb07932c5896d9f1dac7b15f615869ccbb1199f4ced14ad4629267691"
+      },
+      "报告_SHA256": "sha256:1b403481c2c3adbe7951cdfb626f3b47258f7e0e30ac16cd4db7da8c3ae204bc",
+      "程序命中": {
+        "app/law-oa-go": 55,
+        "app/law-oa-migrate": 55
+      }
+    }
+  },
+  "历史登记_SHA256": "sha256:48dfd434c332580b6a1fe9201ae86b503825fab0f07d0139ccf6f580a33c3580",
+  "每架构": {
+    "去重公告_历史至本轮": [
+      54,
+      50
+    ],
+    "公告模块安装版本组合_历史至本轮": [
+      59,
+      55
+    ],
+    "程序命中_历史至本轮": [
+      117,
+      110
+    ],
+    "严重性_按去重公告": {
+      "LOW": 2,
+      "HIGH": 22,
+      "MEDIUM": 24,
+      "UNKNOWN": 2
+    },
+    "不再命中": [
+      "CVE-2025-30204",
+      "CVE-2026-33815",
+      "CVE-2026-33816",
+      "CVE-2026-41889"
+    ],
+    "x_text_仍命中": [
+      "CVE-2026-56851",
+      "CVE-2026-56852"
+    ],
+    "x_text_安装版本": [
+      "v0.28.0",
+      "v0.29.0"
+    ],
+    "原样保留组合": 53,
+    "新增公告ID": 0
+  },
+  "边界": "合成工程制品的离线身份和已有扫描报告复核。production 表示构建阶段。未执行 ELF、启动镜像、重跑 Trivy、推送或部署；发布、真实用户试用和生产验收均无本轮证据。"
+}

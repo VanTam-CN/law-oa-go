@@ -1,0 +1,1393 @@
+{
+  "platforms": {
+    "amd64": {
+      "manifest": "sha256:b72accf7f0ae7919ebf971c8e71cd14e9d6bdfa7340f32a065a1eaf5ac32213f",
+      "config": "sha256:1ece400a3942cbe643c7a68d721656c3d0255d9d1f1d17b70666f15fdff6a9ec",
+      "report_sha256": "c593c671eff35f39a06c6ff80526210fec44ba2e14f8a3c9bcfc8ce0485b693c",
+      "occurrences": 110,
+      "per_target": {
+        "app/law-oa-go": 55,
+        "app/law-oa-migrate": 55
+      },
+      "unique_ids": 50,
+      "combinations": 55,
+      "severity_by_unique_id": {
+        "LOW": 2,
+        "HIGH": 22,
+        "MEDIUM": 24,
+        "UNKNOWN": 2
+      }
+    },
+    "arm64": {
+      "manifest": "sha256:e73b0a79d2a953c6046bb489353afc94fffed40a8b2a59d2d207970e29f4cc53",
+      "config": "sha256:5c6de5553a4386b3cdb1a5b39a877fe551bc44b7d04fc95d85fa71aa43a8b00a",
+      "report_sha256": "1b403481c2c3adbe7951cdfb626f3b47258f7e0e30ac16cd4db7da8c3ae204bc",
+      "occurrences": 110,
+      "per_target": {
+        "app/law-oa-go": 55,
+        "app/law-oa-migrate": 55
+      },
+      "unique_ids": 50,
+      "combinations": 55,
+      "severity_by_unique_id": {
+        "LOW": 2,
+        "HIGH": 22,
+        "MEDIUM": 24,
+        "UNKNOWN": 2
+      }
+    }
+  },
+  "baseline": {
+    "source": "PR #66 architecture-verification, hosted run 46633041789",
+    "unique_ids": 54,
+    "combinations": 59,
+    "occurrences_per_arch": 117
+  },
+  "groups_by_architecture": {
+    "amd64": {
+      "retained": [
+        {
+          "id": "CVE-2025-47911",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-47913",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.43.0"
+        },
+        {
+          "id": "CVE-2025-47914",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-58181",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-58190",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2026-111943",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.10, 1.27.3"
+        },
+        {
+          "id": "CVE-2026-25680",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-25681",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-26958",
+          "module": "filippo.io/edwards25519",
+          "installed": "v1.1.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "LOW",
+          "fixed": "1.1.1"
+        },
+        {
+          "id": "CVE-2026-27136",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-33814",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.53.0"
+        },
+        {
+          "id": "CVE-2026-39821",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.57.0"
+        },
+        {
+          "id": "CVE-2026-39824",
+          "module": "golang.org/x/sys",
+          "installed": "v0.35.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "UNKNOWN",
+          "fixed": "0.44.0"
+        },
+        {
+          "id": "CVE-2026-39827",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39828",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39829",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39830",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39831",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39832",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39833",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39834",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39835",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-42502",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-42506",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-42508",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46597",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46598",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46600",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-56854",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-56855",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-56857",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "LOW",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-56866",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78659",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78659",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78660",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78660",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78661",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.62.0"
+        },
+        {
+          "id": "CVE-2026-78662",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-78663",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78663",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78667",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78669",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78669",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94439",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94440",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94448",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97030",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97031",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97032",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-97032",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97045",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.62.0"
+        },
+        {
+          "id": "CVE-2026-97054",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.11, 1.27.4"
+        },
+        {
+          "id": "GO-2026-5932",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "UNKNOWN",
+          "fixed": "0.58.1-0.20261009181718-2f1f834330b2"
+        }
+      ],
+      "baseline_only": [
+        {
+          "id": "CVE-2025-30204",
+          "module": "github.com/golang-jwt/jwt/v5",
+          "installed": "v5.0.0",
+          "targets": [
+            "app/law-oa-go"
+          ]
+        },
+        {
+          "id": "CVE-2026-33815",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-33816",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-41889",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-56851",
+          "module": "golang.org/x/text",
+          "installed": "v0.28.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-56852",
+          "module": "golang.org/x/text",
+          "installed": "v0.28.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        }
+      ],
+      "candidate_only": [
+        {
+          "id": "CVE-2026-56851",
+          "module": "golang.org/x/text",
+          "installed": "v0.29.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.41.0"
+        },
+        {
+          "id": "CVE-2026-56852",
+          "module": "golang.org/x/text",
+          "installed": "v0.29.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.39.0"
+        }
+      ],
+      "target_set_changes": []
+    },
+    "arm64": {
+      "retained": [
+        {
+          "id": "CVE-2025-47911",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-47913",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.43.0"
+        },
+        {
+          "id": "CVE-2025-47914",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-58181",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2025-58190",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.45.0"
+        },
+        {
+          "id": "CVE-2026-111943",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.10, 1.27.3"
+        },
+        {
+          "id": "CVE-2026-25680",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-25681",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-26958",
+          "module": "filippo.io/edwards25519",
+          "installed": "v1.1.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "LOW",
+          "fixed": "1.1.1"
+        },
+        {
+          "id": "CVE-2026-27136",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-33814",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.53.0"
+        },
+        {
+          "id": "CVE-2026-39821",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.57.0"
+        },
+        {
+          "id": "CVE-2026-39824",
+          "module": "golang.org/x/sys",
+          "installed": "v0.35.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "UNKNOWN",
+          "fixed": "0.44.0"
+        },
+        {
+          "id": "CVE-2026-39827",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39828",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39829",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39830",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39831",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39832",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39833",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39834",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-39835",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-42502",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-42506",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-42508",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46597",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46598",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.52.0"
+        },
+        {
+          "id": "CVE-2026-46600",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-56854",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.55.0"
+        },
+        {
+          "id": "CVE-2026-56855",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-56857",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "LOW",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-56866",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78659",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78659",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78660",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78660",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78661",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.62.0"
+        },
+        {
+          "id": "CVE-2026-78662",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.56.0"
+        },
+        {
+          "id": "CVE-2026-78663",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78663",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78667",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-78669",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-78669",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94439",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94440",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-94448",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97030",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97031",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97032",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.60.0"
+        },
+        {
+          "id": "CVE-2026-97032",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.9, 1.27.2"
+        },
+        {
+          "id": "CVE-2026-97045",
+          "module": "golang.org/x/net",
+          "installed": "v0.43.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "0.62.0"
+        },
+        {
+          "id": "CVE-2026-97054",
+          "module": "stdlib",
+          "installed": "v1.25.14",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "MEDIUM",
+          "fixed": "1.26.11, 1.27.4"
+        },
+        {
+          "id": "GO-2026-5932",
+          "module": "golang.org/x/crypto",
+          "installed": "v0.41.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "UNKNOWN",
+          "fixed": "0.58.1-0.20261009181718-2f1f834330b2"
+        }
+      ],
+      "baseline_only": [
+        {
+          "id": "CVE-2025-30204",
+          "module": "github.com/golang-jwt/jwt/v5",
+          "installed": "v5.0.0",
+          "targets": [
+            "app/law-oa-go"
+          ]
+        },
+        {
+          "id": "CVE-2026-33815",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-33816",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-41889",
+          "module": "github.com/jackc/pgx/v5",
+          "installed": "v5.6.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-56851",
+          "module": "golang.org/x/text",
+          "installed": "v0.28.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        },
+        {
+          "id": "CVE-2026-56852",
+          "module": "golang.org/x/text",
+          "installed": "v0.28.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ]
+        }
+      ],
+      "candidate_only": [
+        {
+          "id": "CVE-2026-56851",
+          "module": "golang.org/x/text",
+          "installed": "v0.29.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.41.0"
+        },
+        {
+          "id": "CVE-2026-56852",
+          "module": "golang.org/x/text",
+          "installed": "v0.29.0",
+          "targets": [
+            "app/law-oa-go",
+            "app/law-oa-migrate"
+          ],
+          "severity": "HIGH",
+          "fixed": "0.39.0"
+        }
+      ],
+      "target_set_changes": []
+    }
+  },
+  "identical_across_architectures": true,
+  "old_four_target_ids": [
+    "CVE-2025-30204",
+    "CVE-2026-33815",
+    "CVE-2026-33816",
+    "CVE-2026-41889"
+  ],
+  "four_target_ids_found": {
+    "amd64": [],
+    "arm64": []
+  }
+}
