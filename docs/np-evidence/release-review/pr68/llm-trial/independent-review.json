@@ -1,0 +1,25 @@
+{
+  "reviewer": "6.2 Astra",
+  "backend_commit": "5462645292a29d8c9e264bf0383541afc3c71170",
+  "verdict": "四项原意见静态关闭。本轮限定两处未见剩余阻塞。",
+  "checks": [
+    "后端两处在途判断均先验证归属和有效性，再返回 409 TURN_IN_PROGRESS，无额外供应商调用。UI 首轮发送前保存 context，该错误保留输入及重试键，同一输入与配置重试复用原 context、版本及 request_id。",
+    "共享发送按钮和发送函数均仅拦截包含当前非空 Key 原值的输入。普通 40 位十六进制摘要不会因长度或字符形态被拒。"
+  ],
+  "prior": "沿用模式切换清理、服务端模式/origin 绑定、URL 路径密钥防护的先前静态核查。",
+  "scope": "已查源代码及对应测试断言，未运行合成测试或使用密钥。范围限合成案情与用户自填临时 Key。",
+  "ui_sha256": {
+    "frontend/src/components/intake/NarrowPilotAssistant.tsx": "43d101a324891843d57644c0893a58194061a01b03fa8492a8c4bc2d40456493",
+    "frontend/src/components/intake/__tests__/NarrowPilotAssistantModel.test.tsx": "f5e48665ce1e50beaf8288ab32bdfe0b0eb078562cab97726d6187ce87b31292"
+  },
+  "final_commit": "052cb7e665768910382632bcccfc8582a3a02861",
+  "ui_blob_sha256_match": true,
+  "backend_diff_empty": true,
+  "release_comparison": {
+    "reviewed_commit": "052cb7e665768910382632bcccfc8582a3a02861",
+    "release_commit": "ba4b551efe37e6301b17d84a08b2d3461b64e604",
+    "only_changed_file": "frontend/src/components/intake/NarrowPilotAssistant.less",
+    "change": "removed one redundant closing brace",
+    "reviewed_sha256_match": true
+  }
+}
