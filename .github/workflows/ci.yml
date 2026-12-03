@@ -31,7 +31,7 @@ env:
   REGISTRY: law-registry.com
   IMAGE_NAME: law-oa-go
   FRONTEND_IMAGE_NAME: law-oa-frontend
-  GO_VERSION: '1.25.0'
+  GO_VERSION: '1.26.11'
   NODE_VERSION: '20'
   DOCKER_BUILDKIT: 1
   DOCKER_DRIVER: overlay2

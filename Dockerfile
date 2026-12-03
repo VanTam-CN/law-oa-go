@@ -10,7 +10,8 @@
 ARG BUILDPLATFORM
 ARG TARGETOS
 ARG TARGETARCH
-FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS base
+ARG GO_VERSION=1.26.11
+FROM --platform=$BUILDPLATFORM golang:${GO_VERSION}-alpine AS base
 
 # 安装基础依赖
 RUN apk add --no-cache git ca-certificates tzdata build-base && \
