@@ -13,10 +13,10 @@
     "https-check.json": "8a9ca6d5ba94e211ef4871a594f71aadf04997c58ea4e5a4de70266d7f3ce8f3",
     "isolation.txt": "7cbbbcc41ee74053e5198dcebaed6b6b1e60f41abf2d08454c05be333ac94a75",
     "proof.sql": "4ab209863f4f62047d84da78e93df2a1c279388003ea55eb12e1797aee98bd88",
-    "browser/result.json": "06adb42f8deba950fa494d6456cf2a6082dd5df7dc2f71e27b935cdc1661ef64",
+    "browser/result.json": "09ecfbff34407fe45b60933fdd46832b84af73664c2f98de9b6ecb7305a1185c",
     "identity.json": "1ec20d582c1d4a2ca8055d3074c55e37c21149d1fb4f8524511dc30eefe48f11"
   },
-  "additional_browser_receipt": "保留首轮：Luna 在登录阶段报 UNEXPECTED_AUTOMATION_ERROR，未记录登录 HTTP 状态。终轮六个阶段通过。",
+  "additional_browser_receipt": "保留首轮：Luna 在登录阶段报 UNEXPECTED_AUTOMATION_ERROR，未记录登录 HTTP 状态。终轮六个阶段通过。本条 SHA-256 取自 Luna 再次成功复跑的归档文件 isolated-trial/browser-ssh.json 原始字节；六个阶段均通过，登录、草稿列表、详情均返回 HTTP 200。",
   "first_red_receipt_sha256": "ca4b20edc3b554367922efa37bcb44f076fbfe008006e8fb27a8f6147c709550",
   "identity_and_snapshot_digests": {
     "server_arm64_running_sha256": "31bf095764b4bd26e74d8ebc4c2fab44373e4ade84cfc7a0b5f5b38f20ae4dd3",
