@@ -27,6 +27,7 @@ import {
   AuditOutlined,
   BankOutlined,
   BellOutlined,
+  CommentOutlined,
   CalendarOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
@@ -1699,6 +1700,17 @@ export function DashboardCommandCenter() {
   const canCheckConflict = canAccess(currentUserInfo, 'conflict:check')
   const canViewApproval = canAccess(currentUserInfo, 'approval:view')
   const canViewFinance = canAccess(currentUserInfo, 'finance:view')
+  const [assistantEnabled, setAssistantEnabled] = React.useState(false)
+  React.useEffect(() => {
+    const controller = new AbortController()
+    setAssistantEnabled(false)
+    if (canCreateCase) {
+      apiRequest<{ enabled: boolean }>('/case-intake-assist/capabilities', { signal: controller.signal })
+        .then(data => { if (!controller.signal.aborted) setAssistantEnabled(data.enabled === true) })
+        .catch(() => {})
+    }
+    return () => controller.abort()
+  }, [canCreateCase, currentUserInfo?.id])
   const [commandCenter, setCommandCenter] = React.useState<CommandCenterPayload | null>(null)
   const [financeOverview, setFinanceOverview] = React.useState<FinanceOverviewPayload | null>(null)
   const [apiLoading, setApiLoading] = React.useState(false)
@@ -1955,6 +1967,15 @@ export function DashboardCommandCenter() {
           </span>
         </div>
       </header>
+
+      {assistantEnabled && (
+        <section className='intake-assistant-entry' aria-label='接案助手'>
+          <div><h2>接案助手</h2><p>打开草稿，和模型一起整理案情、核对出处。</p></div>
+          <Button type='primary' icon={<CommentOutlined />} onClick={() => navigate('/case/create?mode=assistant')}>
+            开始接案整理
+          </Button>
+        </section>
+      )}
 
       <section className='ng-hero-search' style={{ display: 'flex', gap: 10, marginBottom: 18 }}>
         <Input.Search
@@ -4246,6 +4267,7 @@ function IntakeEditor() {
   const contextCaseID = searchParams.get('case_id') || ''
   const requestedClientID = numberValue(searchParams.get('client_id'), 0)
   const isSupplementMode = searchParams.get('mode') === 'supplement' && Boolean(contextCaseID)
+  const assistantMode = !isAssistant && searchParams.get('mode') === 'assistant'
   const currentUserID = textValue(getUserInfo()?.id, 'anonymous')
   const newIntakeIdempotencyKey = React.useRef(
     `case-intake-${currentUserID}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
@@ -4484,7 +4506,10 @@ function IntakeEditor() {
           : Array.isArray(payload)
             ? payload
             : []
-        const drafts = rows.map((row: any) => ({
+        const visibleRows = assistantMode
+          ? rows.filter((row: any) => String(row.created_by) === currentUserID && row.status === 'draft')
+          : rows
+        const drafts = visibleRows.map((row: any) => ({
           ...defaultIntakeForm,
           intakeId: textValue(row.id, ''),
           intakeCode: textValue(row.intake_code, ''),
@@ -4500,8 +4525,11 @@ function IntakeEditor() {
       })
       .catch(() => message.error('服务端草稿列表读取失败，请重试'))
       .finally(() => setServerDraftsLoading(false))
-  }, [isAssistant, isSupplementMode])
+  }, [assistantMode, currentUserID, isAssistant, isSupplementMode])
 
+  React.useEffect(() => {
+    if (assistantMode) loadServerDrafts(1, false)
+  }, [assistantMode, loadServerDrafts])
 
   const aliasesTextFromServer = (raw: unknown): string => {
     if (Array.isArray(raw)) {
@@ -5350,13 +5378,41 @@ function IntakeEditor() {
     })
   }
 
+  const assistantPanel = !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
+    <NarrowPilotAssistant
+      key={intakeMemoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
+      intakeId={form.intakeId} revision={form.revision} description={form.description}
+      apiRequest={apiRequest} onInvalidate={narrowPilot.invalidate}
+      onUnsentInputChange={handleAssistantUnsentInput}
+      onApply={(text, selection) => { updateForm('description', text); narrowPilot.apply(text, selection) }}
+    />
+  )
+
+  if (assistantMode && !form.intakeId) {
+    return (
+      <div className='batch-page intake-page'>
+        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择一份本人草稿，配置模型后开始对话。' />
+        <SectionCard title='我的接案草稿'>
+          <Space wrap>
+            {serverDrafts.map(draft => <Button key={draft.intakeId} onClick={() => restoreServerDraft(draft)}>{draft.title || draft.intakeCode}</Button>)}
+            {serverDraftsLoading && <span role='status'>正在读取草稿…</span>}
+            {!serverDraftsLoading && !serverDrafts.length && <span>本页没有可整理的草稿。</span>}
+            {serverDraftsPage * 10 < serverDraftsTotal && <Button disabled={serverDraftsLoading} onClick={() => loadServerDrafts(serverDraftsPage + 1, true)}>查看更多草稿</Button>}
+            {!serverDraftsLoading && !serverDrafts.length && <Button onClick={() => loadServerDrafts(1, false)}>刷新</Button>}
+          </Space>
+        </SectionCard>
+        <Button onClick={() => navigate('/case/create')}>前往原生接案表单</Button>
+      </div>
+    )
+  }
+
   return (
     <div className='batch-page intake-page'>
       <PageHeader
         eyebrow='案件管理 / 新建案件 / 立案工作台'
-        title={isSupplementMode ? '补充案件信息并重新检测' : '新建案件立案工作台'}
+        title={assistantMode ? '接案助手' : isSupplementMode ? '补充案件信息并重新检测' : '新建案件立案工作台'}
         subtitle={
-          isSupplementMode
+          assistantMode ? `当前草稿 · ${form.title || form.intakeCode}` : isSupplementMode
             ? `当前案件：${textValue(sourceCase?.case_number, contextCaseID)} ${textValue(sourceCase?.title, '')}`
             : '新建案件默认使用空白表单，未完成草稿需要手动恢复。'
         }
@@ -5380,6 +5436,8 @@ function IntakeEditor() {
           </Button>
         }
       />
+
+      {assistantMode && assistantPanel}
 
       {intakeMemoryOnly && <IntakeLeaveGuard dirty={() =>
         !discardApproved.current && hasPendingInput()
@@ -5595,15 +5653,7 @@ function IntakeEditor() {
                     onChange={(event) => updateForm('description', event.target.value)}
                   />
                 </div>
-              {!isAssistant && !isSupplementMode && form.intakeId && form.revision && (
-                <NarrowPilotAssistant
-                  key={intakeMemoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
-                  intakeId={form.intakeId} revision={form.revision} description={form.description}
-                  apiRequest={apiRequest} onInvalidate={narrowPilot.invalidate}
-                  onUnsentInputChange={handleAssistantUnsentInput}
-                  onApply={(text, selection) => { updateForm('description', text); narrowPilot.apply(text, selection) }}
-                />
-              )}
+              {!assistantMode && assistantPanel}
               {(narrowPilot.notice || narrowPilot.pending) && (
                 <Alert type='warning' showIcon message={narrowPilot.notice || '原保存结果待核实'} description={(
                   <Space wrap>
