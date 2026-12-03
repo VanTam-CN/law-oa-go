@@ -1,0 +1,90 @@
+{
+  "candidate": [
+    {
+      "rel": "icon",
+      "ref": "/vite.svg",
+      "content_type": "text/html; charset=utf-8",
+      "exists": false,
+      "returns_html_entry": true
+    },
+    {
+      "rel": "script",
+      "ref": "/assets/index-D7ajRufQ.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/vendor-DGvbWsQX.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/router-BfPx1TT_.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/antd-DE71Qzwt.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "stylesheet",
+      "ref": "/assets/index-BqE5DKtm.css",
+      "content_type": "text/css; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    }
+  ],
+  "predecessor": [
+    {
+      "rel": "icon",
+      "ref": "/vite.svg",
+      "content_type": "text/html; charset=utf-8",
+      "exists": false,
+      "returns_html_entry": true
+    },
+    {
+      "rel": "script",
+      "ref": "/assets/index-C5BuDDoS.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/vendor-DGvbWsQX.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/router-BfPx1TT_.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "modulepreload",
+      "ref": "/assets/antd-YLMaShCZ.js",
+      "content_type": "text/javascript; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    },
+    {
+      "rel": "stylesheet",
+      "ref": "/assets/index-BTxS-pSN.css",
+      "content_type": "text/css; charset=utf-8",
+      "exists": true,
+      "returns_html_entry": false
+    }
+  ]
+}

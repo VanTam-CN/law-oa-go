@@ -1,0 +1,50 @@
+{
+  "target": "van-CE520F2",
+  "platform": "linux/arm64",
+  "observed_utc": "2026-12-03T07:22:10.221306+00:00",
+  "read_only_observations": {
+    "proxy": {
+      "running": true,
+      "same_container_and_start_time": true,
+      "same_restart_count": true,
+      "immutable_image": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4"
+    },
+    "app": {
+      "running": true,
+      "same_container_and_start_time": true,
+      "same_restart_count": true,
+      "immutable_image": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900"
+    },
+    "db": {
+      "running": true,
+      "same_container_and_start_time": true,
+      "same_restart_count": true,
+      "immutable_image": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09"
+    },
+    "redis": {
+      "running": true,
+      "same_container_and_start_time": true,
+      "same_restart_count": true,
+      "immutable_image": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61"
+    }
+  },
+  "inside_proxy_static_file_count": 7,
+  "matches_mount_delivery_and_backup": true,
+  "active_config_hashes": {
+    "compose.yml": "5971292f8ca68319b2265e2fc0732dc172e39b882b28ede71f82c89b6e4b3b6b",
+    "Caddyfile": "cb4382d3fca8ebf71eb2e67e29348ec192476b79f027bc7f3fc8af6e876a42e4"
+  },
+  "shape": {
+    "frontend": "Caddy, mounted static directory",
+    "api": "Caddy forwards /api/* to app:18778",
+    "application": "trial-server plus migrate in app image"
+  },
+  "data_scope": "application metadata, software archives and static directory; no business records, real database dump, uploads or secrets exported",
+  "predecessor_runtime_env_allowlist": {
+    "ENVIRONMENT": "development",
+    "PORT": "18778",
+    "DB_DRIVER": "postgres",
+    "DB_SSLMODE": "disable",
+    "REDIS_DB": "0"
+  }
+}

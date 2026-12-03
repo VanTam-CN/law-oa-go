@@ -1,0 +1,35 @@
+{
+  "commit": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+  "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+  "source_files_sha256": {
+    "frontend/Dockerfile": "bf97e111e045fc72c2d14a13e7ec2d6cf397b3df05d3caf10f918e624cbc1ee7",
+    "frontend/package-lock.json": "9efa885d6ea029854c5cb6748e579fd95bb5af6e8679c18fff942b5092840435",
+    "frontend/.dockerignore": "638a89c281ba786fc51d6612f3672f9c34bf5631a950493ba0c67877ba9691dc",
+    ".github/workflows/ci.yml": "8afb62cb55fd0ee6163e65c59c9ac5730b37bdd33504c0d906c2c69e25967a06"
+  },
+  "from": "git archive of frontend subtree",
+  "recipe": "frontend/Dockerfile",
+  "target": "production",
+  "build_args": {
+    "BACKEND_UPSTREAM": "law-oa-backend-service:8080",
+    "REACT_APP_API_URL": "/api",
+    "REACT_APP_ENVIRONMENT": "production",
+    "GENERATE_SOURCEMAP": "false"
+  },
+  "platforms": [
+    "linux/amd64",
+    "linux/arm64"
+  ],
+  "provenance": true,
+  "sbom": true,
+  "output": "local OCI tar",
+  "revision_label": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+  "registry_push": false,
+  "first_attempt": {
+    "driver": "docker",
+    "result": "FAIL",
+    "reason": "Attestation is not supported for the docker driver."
+  },
+  "successful_builder_driver": "docker-container",
+  "source_comparison": "isolated build uses the checked-in production Dockerfile/target/args. The dedicated front-end job on main was skipped. This is local artifact evidence, not a rerun of that whole job."
+}

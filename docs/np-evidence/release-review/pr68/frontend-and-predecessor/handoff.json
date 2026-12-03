@@ -1,0 +1,45 @@
+{
+  "candidate_source": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+  "frontend_git_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+  "candidate_oci_index": "sha256:69d70ac454764fc60fe3620f4716d78e5bff22c1c4f5a7903612cae201ceea0a",
+  "target_role": "designated Linux target",
+  "predecessor_architecture": "linux/arm64",
+  "items": [
+    {
+      "path": "candidate/frontend-dist-arm64.tar",
+      "sha256": "747f6190fd2c240f1bc646fc0a47e297b22c53bd43523bec3f4580a2c1dd1015",
+      "size": 1853440
+    },
+    {
+      "path": "candidate/frontend-linux-amd64-arm64.oci.tar",
+      "sha256": "2239badaca1f0aa27e300b8613080b24f99754371dd633c8fbdec274f2538152",
+      "size": 38203392
+    },
+    {
+      "path": "predecessor/Caddyfile",
+      "sha256": "cb4382d3fca8ebf71eb2e67e29348ec192476b79f027bc7f3fc8af6e876a42e4",
+      "size": 196
+    },
+    {
+      "path": "predecessor/frontend-dist.tar",
+      "sha256": "27fc686d7be8956d64af4e8f2cedcc8bd644fd6a6f421da6f9d93c5fefb60f6c",
+      "size": 1955840
+    },
+    {
+      "path": "predecessor/offline-images-arm64.tar.gz",
+      "sha256": "e281fed96ac507c096f95f8845fb033efb3b06020fc97a673004af751c019fa8",
+      "size": 330481681
+    }
+  ],
+  "target_original_archive": {
+    "state": "unusable/truncated",
+    "size": 256913408,
+    "sha256": "bed1578b6cba531b30d7944fad70315b90be8691856395c8a5d9ac6edeb843a4"
+  },
+  "target_valid_resumed_copy": {
+    "state": "read and content-verified",
+    "size": 330481681,
+    "sha256": "e281fed96ac507c096f95f8845fb033efb3b06020fc97a673004af751c019fa8"
+  },
+  "retention": "local handoff folder and known target-side predecessor sources; neither a registry publication nor off-site backup"
+}

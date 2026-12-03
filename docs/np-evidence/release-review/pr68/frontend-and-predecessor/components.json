@@ -1,0 +1,129 @@
+{
+  "target": "van-CE520F2",
+  "arch": "linux/arm64",
+  "containers": {
+    "proxy": {
+      "running": true,
+      "id": "a35a289527ab9eee193bfd9661f36c4b72cd9f8d3e2869d25ab413eab526a5fa",
+      "started": "2026-11-25T02:41:03.2408989Z",
+      "restarts": 0,
+      "immutable_image": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+      "compose_service": "proxy"
+    },
+    "app": {
+      "running": true,
+      "id": "11e80d35ecbcff1826fd941ff39ae9390ce156420588858301915b74df5af7d8",
+      "started": "2026-11-25T02:41:04.08040516Z",
+      "restarts": 2,
+      "immutable_image": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+      "compose_service": "app"
+    },
+    "db": {
+      "running": true,
+      "id": "d68bd2700cd90956778ccc3508d35dcc6c07cd5fd5d1eafc3585f62f3db5d74f",
+      "started": "2026-11-25T02:41:03.23975164Z",
+      "restarts": 0,
+      "immutable_image": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+      "compose_service": "db"
+    },
+    "redis": {
+      "running": true,
+      "id": "93301cd6963fc73be986167d8d6610d07c8850d812774f77dde4544dd076384d",
+      "started": "2026-11-25T02:41:03.24186734Z",
+      "restarts": 0,
+      "immutable_image": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+      "compose_service": "redis"
+    }
+  },
+  "images": {
+    "proxy": {
+      "image": "caddy:2-alpine",
+      "id": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+      "repo_digests": [
+        "caddy@sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4"
+      ],
+      "arch": "arm64",
+      "config_revision": null
+    },
+    "app": {
+      "image": "law-oa-trial-backend:20261008-arm64-v3",
+      "id": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+      "repo_digests": [
+        "law-oa-trial-backend@sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900"
+      ],
+      "arch": "arm64",
+      "config_revision": null
+    },
+    "db": {
+      "image": "postgres:16",
+      "id": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+      "repo_digests": [
+        "postgres@sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09"
+      ],
+      "arch": "arm64",
+      "config_revision": null
+    },
+    "redis": {
+      "image": "redis:7-alpine",
+      "id": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+      "repo_digests": [
+        "redis@sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61"
+      ],
+      "arch": "arm64",
+      "config_revision": null
+    }
+  },
+  "binaries": {
+    "trial-server": {
+      "running_container_sha256": "b222594aaac19bc716eb583aa532b9a86b4b9b070cf64433b865f4458e270352",
+      "delivery_sha256": "b222594aaac19bc716eb583aa532b9a86b4b9b070cf64433b865f4458e270352"
+    },
+    "migrate": {
+      "running_container_sha256": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb",
+      "delivery_sha256": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb"
+    }
+  },
+  "frontend": {
+    "mount": {
+      "assets/antd-YLMaShCZ.js": "f5f5e5f336f617c8fa586c73fab9836a94fd375c4776690e1362deebd555acc1",
+      "assets/index-BTxS-pSN.css": "6d772a7af24ce2912ef35b4abff0300369b1bf904e4c42d858265b1be528adf7",
+      "assets/index-C5BuDDoS.js": "81378fdfc00bfd27a3d14e5ead2ebba46a0a9a8af6e7002ce4a859efb078e9a6",
+      "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+      "assets/utils-BP9St2qo.js": "da325d790f3207b6cd745e157813fa6fced486d72a1b4b8ae519a242875efefa",
+      "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+      "index.html": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+    },
+    "delivery": {
+      "assets/antd-YLMaShCZ.js": "f5f5e5f336f617c8fa586c73fab9836a94fd375c4776690e1362deebd555acc1",
+      "assets/index-BTxS-pSN.css": "6d772a7af24ce2912ef35b4abff0300369b1bf904e4c42d858265b1be528adf7",
+      "assets/index-C5BuDDoS.js": "81378fdfc00bfd27a3d14e5ead2ebba46a0a9a8af6e7002ce4a859efb078e9a6",
+      "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+      "assets/utils-BP9St2qo.js": "da325d790f3207b6cd745e157813fa6fced486d72a1b4b8ae519a242875efefa",
+      "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+      "index.html": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+    }
+  },
+  "archives": {
+    "original": {
+      "relative_path": "archives/lawoa-server-offline-images-20261008.tar.gz",
+      "sha256": "bed1578b6cba531b30d7944fad70315b90be8691856395c8a5d9ac6edeb843a4",
+      "size": 256913408
+    },
+    "resumed": {
+      "relative_path": "archives/resume-20261009.e4TlPG/lawoa-server-offline-images-20261008.tar.gz",
+      "sha256": "e281fed96ac507c096f95f8845fb033efb3b06020fc97a673004af751c019fa8",
+      "size": 330481681
+    },
+    "frontend": {
+      "relative_path": "backups/trial-backup-20261012.AppAQj/frontend.tar",
+      "sha256": "27fc686d7be8956d64af4e8f2cedcc8bd644fd6a6f421da6f9d93c5fefb60f6c",
+      "size": 1955840
+    }
+  },
+  "source_manifest_sha256": "aca2483dffd957ca857c44e3596773a7f1b06c3826a3701029d27209e483f61d",
+  "runtime_frontend_root": "/srv/frontend",
+  "config_digests": {
+    "compose.yml": "5971292f8ca68319b2265e2fc0732dc172e39b882b28ede71f82c89b6e4b3b6b",
+    "Caddyfile": "cb4382d3fca8ebf71eb2e67e29348ec192476b79f027bc7f3fc8af6e876a42e4"
+  }
+}

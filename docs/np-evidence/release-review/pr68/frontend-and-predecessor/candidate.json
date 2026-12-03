@@ -1,0 +1,485 @@
+{
+  "candidate": "local frontend OCI and Caddy-mount dist review",
+  "source": {
+    "repository": "VanTam-CN/law-oa-go",
+    "revision": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+    "revision_verified_in_both_image_configs_and_build_provenance": true
+  },
+  "build": {
+    "first_red": {
+      "status": "FAILED",
+      "log": "build.log",
+      "reason": "OCI attestations unsupported by the Docker driver"
+    },
+    "recovery": "Successful local Buildx container-builder rerun; Dockerfile, source repository, and assertions unchanged",
+    "success_log": "build2.log",
+    "output": "local OCI archive; no push",
+    "buildx_metadata_digest": "sha256:69d70ac454764fc60fe3620f4716d78e5bff22c1c4f5a7903612cae201ceea0a",
+    "ci_reference": {
+      "workflow_commit": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+      "workflow_file": ".github/workflows/ci-cd.yml",
+      "context": "./frontend",
+      "dockerfile": "./frontend/Dockerfile",
+      "target": "production",
+      "platforms": [
+        "linux/amd64",
+        "linux/arm64"
+      ],
+      "build_args": {
+        "BACKEND_UPSTREAM": "law-oa-backend-service:8080",
+        "REACT_APP_API_URL": "/api",
+        "REACT_APP_ENVIRONMENT": "production",
+        "GENERATE_SOURCEMAP": "false"
+      },
+      "labels": {
+        "org.opencontainers.image.source": "https://github.com/VanTam-CN/law-oa-go",
+        "org.opencontainers.image.revision": "309e9f497ba8715d0220f1f8a4c771265fb348cc"
+      },
+      "sbom": true,
+      "provenance": true,
+      "push_in_this_local_run": false,
+      "provenance_resolved_materials": [
+        {
+          "uri": "pkg:docker/docker/buildkit-syft-scanner@stable-1?platform=linux%2Farm64",
+          "digest": {
+            "sha256": "a190379321cf51fba8c284a1834555b55e7bf58d577d574db23370461defc430"
+          }
+        },
+        {
+          "uri": "pkg:docker/nginx@1.24-alpine?platform=linux%2Farm64",
+          "digest": {
+            "sha256": "77e5d4a6ad906c5d3793764085706577fa705b1dc6f244ea0241c4b5e2155385"
+          }
+        },
+        {
+          "uri": "pkg:docker/node@18-alpine?platform=linux%2Farm64",
+          "digest": {
+            "sha256": "8d6421d663b4c28fd3ebc498332f249011d118945588d0a35cb9bc4b8ca09d9e"
+          }
+        }
+      ]
+    },
+    "local_vs_ci": "build inputs and platform/attestation settings match the workflow; local output is OCI tar, not registry push"
+  },
+  "oci": {
+    "file": "frontend.oci.tar",
+    "file_size_bytes": 38203392,
+    "file_sha256": "2239badaca1f0aa27e300b8613080b24f99754371dd633c8fbdec274f2538152",
+    "layout": "OCI image layout v1.0.0",
+    "layout_index_json_sha256": "sha256:bee4e3b2267a5c2df3211006b7bdc3bffeb20d5618878392a0dee8aca4e3d125",
+    "image_index_digest": "sha256:69d70ac454764fc60fe3620f4716d78e5bff22c1c4f5a7903612cae201ceea0a",
+    "blob_count": 36,
+    "all_blob_sha256": "PASS",
+    "attestations": [
+      {
+        "digest": "sha256:a90c4f1c7e605155fb32d3e9656a4be00aabe3d852788cfa11a2228c775384dd",
+        "subject_manifest_digest": "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8",
+        "reference_type": "attestation-manifest",
+        "predicates": [
+          {
+            "predicate_type": "https://spdx.dev/Document",
+            "package_count": 63,
+            "spdx_version": "SPDX-2.3"
+          },
+          {
+            "predicate_type": "https://slsa.dev/provenance/v1",
+            "package_count": 0,
+            "build_type": "https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md",
+            "resolved_dependency_count": 3
+          }
+        ]
+      },
+      {
+        "digest": "sha256:5640006e67a76e45c21aa246aac6497ff1112a5aaae1b5843b397676f6ffb573",
+        "subject_manifest_digest": "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112",
+        "reference_type": "attestation-manifest",
+        "predicates": [
+          {
+            "predicate_type": "https://spdx.dev/Document",
+            "package_count": 63,
+            "spdx_version": "SPDX-2.3"
+          },
+          {
+            "predicate_type": "https://slsa.dev/provenance/v1",
+            "package_count": 0,
+            "build_type": "https://github.com/moby/buildkit/blob/master/docs/attestations/slsa-definitions.md",
+            "resolved_dependency_count": 3
+          }
+        ]
+      }
+    ],
+    "platforms": {
+      "linux/amd64": {
+        "manifest_digest": "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8",
+        "config_digest": "sha256:4ad325bbb07ed9fe27c152b98a2d6c94c2a1ad0533c9b79cc0a5a9cac9c3cba3",
+        "revision_label": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+        "run_user": "nginx",
+        "layer_count": 12,
+        "all_layer_blob_digests_and_sizes": "PASS",
+        "rootfs_diff_ids_matched": "12/12",
+        "layers": [
+          {
+            "blob_digest": "sha256:3c854c8cbf469fda815b8f6183300c07cfa2fbb5703859ca79aff93ae934961b",
+            "rootfs_diff_id": "sha256:f4111324080ce5b633fab04c0f3f21b587f2ac10a289cc9e2760c67e0d26711c",
+            "tar_members_read": 522,
+            "uncompressed_file_bytes": 7057501
+          },
+          {
+            "blob_digest": "sha256:de5d475193dd13b444c2e58fc772d8a3297e370eb90e67e483095bb25f1861a6",
+            "rootfs_diff_id": "sha256:5fa2288e0d6eeeddfeafab7f8c2e5f16228d9abb6cc553032abfdafed96492c9",
+            "tar_members_read": 1306,
+            "uncompressed_file_bytes": 4445499
+          },
+          {
+            "blob_digest": "sha256:b407bcc8063852cf7b980fa6d83d6caa2c17b2fa4c10e87835d72f21ed40c41a",
+            "rootfs_diff_id": "sha256:419b89bbfa3b84bfb5e849544c47a2415734a138f25cba2f84aedcc64d64ec53",
+            "tar_members_read": 1,
+            "uncompressed_file_bytes": 1616
+          },
+          {
+            "blob_digest": "sha256:da33b1ad0ac4b49641e40469216939f6488c1d8116b2513ba2caa561d4898067",
+            "rootfs_diff_id": "sha256:08761a690f8428542e5b1b945f854187a2afe103bd065185eeea6cc4f6824606",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 2123
+          },
+          {
+            "blob_digest": "sha256:a0fbd691d7c1a07fbdeb8b338578f4e199a49e2491eff171105eb0dc7cf61628",
+            "rootfs_diff_id": "sha256:439be94dd989b2004ab6984f2ba2fc87ce898fb39e3be86edf29c294b180d13f",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 1273
+          },
+          {
+            "blob_digest": "sha256:16eaaaf5f1c0db05389b2c1c2d90db8c9154289520fad38d580acdf2390e846e",
+            "rootfs_diff_id": "sha256:66afb7c3e6d12c88afd7b35d5313c3f273adf829fc5709666b0a2909f39578c9",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 4621
+          },
+          {
+            "blob_digest": "sha256:5e845cc16269ce694cab9e13e1bdc03d82091f380f1b2975e6985767db717722",
+            "rootfs_diff_id": "sha256:7388ed75460c13e99e8d350ab0d1cfa6928700abc06fe7384650ec093f14b220",
+            "tar_members_read": 1020,
+            "uncompressed_file_bytes": 29568627
+          },
+          {
+            "blob_digest": "sha256:f97bb2ef1982f34a0dcd8b1ae5892c3aad8da342ffd424ae0e588837bdf30cc3",
+            "rootfs_diff_id": "sha256:ab6537cd99f57ac96b6197a7e751992c05526e0582115223f021254d6e59f0bf",
+            "tar_members_read": 15,
+            "uncompressed_file_bytes": 151489
+          },
+          {
+            "blob_digest": "sha256:9ae1ab968b2e4865445cfb64a466a7082f1edebb1feb342a8f28c436c84832f8",
+            "rootfs_diff_id": "sha256:9102ef2f5c4de301bf4b2f1daf285df5c80905db891cde961037bf3850936476",
+            "tar_members_read": 3,
+            "uncompressed_file_bytes": 3160
+          },
+          {
+            "blob_digest": "sha256:1ea0af4a1f2a5647a3316dc7c4e271c89f0b30285977abd41832c308f214492f",
+            "rootfs_diff_id": "sha256:d2d66d0aa6b3aaf8cdb80ec00dd76eded95975e0558dd82803877fce15a95ad3",
+            "tar_members_read": 3,
+            "uncompressed_file_bytes": 3175
+          },
+          {
+            "blob_digest": "sha256:55e050cbc37a5b9c977a122cce2b01a437f5e0a2988bb7204d173246a63b7f96",
+            "rootfs_diff_id": "sha256:e833cfbb330c02a6b4905f4a3b8245985986740102f68a3209ea0c2d9ecc9e65",
+            "tar_members_read": 12,
+            "uncompressed_file_bytes": 1844109
+          },
+          {
+            "blob_digest": "sha256:796c461695fd6eebb4e165f9d917f70c85afd800df910821942aa7c3812487a0",
+            "rootfs_diff_id": "sha256:8f082e45f5e056456d8ce9717507e394c96f4b6bf6c48dc72fdcf1d1dd4a3588",
+            "tar_members_read": 25,
+            "uncompressed_file_bytes": 1844606
+          }
+        ],
+        "runtime": {
+          "network": "none",
+          "nginx_config_test": "PASS",
+          "nginx_proxy_pass": "proxy_pass http://law-oa-backend-service:8080;",
+          "index_and_static_responses": [
+            {
+              "path": "assets/antd-DE71Qzwt.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 1120249,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/index-BqE5DKtm.css",
+              "status": 200,
+              "mime": "text/css",
+              "size": 83504,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/index-D7ajRufQ.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 465754,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/router-BfPx1TT_.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 33528,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/utils-DuKr6Dq_.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 28,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/vendor-DGvbWsQX.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 140344,
+              "sha256_match": true
+            },
+            {
+              "path": "index.html",
+              "status": 200,
+              "mime": "text/html",
+              "size": 702,
+              "sha256_match": true
+            }
+          ],
+          "missing_vite_svg_response": {
+            "status_mime_size": "200|text/html|702",
+            "body_matches_index": true
+          }
+        }
+      },
+      "linux/arm64": {
+        "manifest_digest": "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112",
+        "config_digest": "sha256:a3287e2a931a5741eb760a81128973a185a2bb23a2bcc6840d7ee29bdd2ddc68",
+        "revision_label": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+        "run_user": "nginx",
+        "layer_count": 12,
+        "all_layer_blob_digests_and_sizes": "PASS",
+        "rootfs_diff_ids_matched": "12/12",
+        "layers": [
+          {
+            "blob_digest": "sha256:5385a9a590c3e2872b3ed27554a56fb7ce544c694b41b9b95d70fa86f30b0566",
+            "rootfs_diff_id": "sha256:458ecd8dac6739be741006504b1fe187dda55ab9eb124e7cd79d5f1c9bb74975",
+            "tar_members_read": 522,
+            "uncompressed_file_bytes": 7388904
+          },
+          {
+            "blob_digest": "sha256:af2cabb588b4b69717ea53c4dd367a1520ebc85ca22dc03bc14e5174f3a0314c",
+            "rootfs_diff_id": "sha256:e49d7f89f9f88204bd7d17276b761f3cd69885db7a6a2e77f108952c0d3b855a",
+            "tar_members_read": 1306,
+            "uncompressed_file_bytes": 4562582
+          },
+          {
+            "blob_digest": "sha256:fb38e42d8990cf14b87a3189a04b629370d251b0d09a9b88cfb383c1ec7236ef",
+            "rootfs_diff_id": "sha256:b6663d435f614d8f69f8550221eeb6bd5a71428a7414795304172b9c8fcf50e9",
+            "tar_members_read": 1,
+            "uncompressed_file_bytes": 1616
+          },
+          {
+            "blob_digest": "sha256:572477dc8cc340b1c1723b964a396d2dbb23a3c751315a5bb3319a8ed46eeb56",
+            "rootfs_diff_id": "sha256:8d29e380f219d107d99970fa08b6b1b86ab0bb32ac88704a5d628a4a3bbf9726",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 2123
+          },
+          {
+            "blob_digest": "sha256:e1af48caa863fda86bba54f943f58775b7a1373624ed2c48f85e1173914d3160",
+            "rootfs_diff_id": "sha256:c1a9cf18a19777a0a930f5fc83fc7fab1c4eb97ba601341cfc026375b203ff67",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 1273
+          },
+          {
+            "blob_digest": "sha256:f8e396540ae07eaf3853db78848913703f40cad35739b74e44e0b196cdaf8fb3",
+            "rootfs_diff_id": "sha256:f703cc7a0e636538ae9767121d6da7501de03437277ef5549459ab886978806d",
+            "tar_members_read": 2,
+            "uncompressed_file_bytes": 4621
+          },
+          {
+            "blob_digest": "sha256:d93dc19f8e1a18d68c71a8da8a6764b7fc8984d081c84ab604d4941d517c9639",
+            "rootfs_diff_id": "sha256:83168882827188741509ca17de760c9bbfe146891a5909fcb06265ada8705b1f",
+            "tar_members_read": 1020,
+            "uncompressed_file_bytes": 28592213
+          },
+          {
+            "blob_digest": "sha256:927d5e91e1b2c5e4c21d6f790af926d8d0fd5941ea41b13bc9b47044fffac009",
+            "rootfs_diff_id": "sha256:1cd0ff3acb8bc55c44792f32a82e4815d32e935135c8682dff0bddad81850ba7",
+            "tar_members_read": 12,
+            "uncompressed_file_bytes": 151611
+          },
+          {
+            "blob_digest": "sha256:79daa9bc1546f75dba1b10a2cc008dc71ce12a7ea2c9c8e84c51c3e76c3f50bd",
+            "rootfs_diff_id": "sha256:b345f629576e3734a2dee5a6ece34f1d13a3fa85a4e40a8010bea6e0a6c3147f",
+            "tar_members_read": 3,
+            "uncompressed_file_bytes": 3160
+          },
+          {
+            "blob_digest": "sha256:325d0257cfb430b44e562acd5a5492bbe791b636177c883796525de1ab0e2766",
+            "rootfs_diff_id": "sha256:64690572d367280610c0318216daeda08b4a42090a2bcf853ac195ece1b28529",
+            "tar_members_read": 3,
+            "uncompressed_file_bytes": 3175
+          },
+          {
+            "blob_digest": "sha256:8b5719002bb09422be056fe059792f7df55383c0f97e4756fc80bae0d6584a71",
+            "rootfs_diff_id": "sha256:da451ad4b4bf7b53b0dc89c5796345e9bd3835c1a2a42b1af6114bdbb11cc620",
+            "tar_members_read": 12,
+            "uncompressed_file_bytes": 1844109
+          },
+          {
+            "blob_digest": "sha256:bdaf7a63ae414783387230fbd3d295ae84bc8d9c8ea9998a4028f69487692bf8",
+            "rootfs_diff_id": "sha256:7c083b13f7aca21543d2fcd0369be320547e682671163d268b5cad7b1289bb31",
+            "tar_members_read": 25,
+            "uncompressed_file_bytes": 1844606
+          }
+        ],
+        "runtime": {
+          "network": "none",
+          "nginx_config_test": "PASS",
+          "nginx_proxy_pass": "proxy_pass http://law-oa-backend-service:8080;",
+          "index_and_static_responses": [
+            {
+              "path": "assets/antd-DE71Qzwt.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 1120249,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/index-BqE5DKtm.css",
+              "status": 200,
+              "mime": "text/css",
+              "size": 83504,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/index-D7ajRufQ.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 465754,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/router-BfPx1TT_.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 33528,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/utils-DuKr6Dq_.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 28,
+              "sha256_match": true
+            },
+            {
+              "path": "assets/vendor-DGvbWsQX.js",
+              "status": 200,
+              "mime": "application/javascript",
+              "size": 140344,
+              "sha256_match": true
+            },
+            {
+              "path": "index.html",
+              "status": 200,
+              "mime": "text/html",
+              "size": 702,
+              "sha256_match": true
+            }
+          ],
+          "missing_vite_svg_response": {
+            "status_mime_size": "200|text/html|702",
+            "body_matches_index": true
+          }
+        }
+      }
+    }
+  },
+  "candidate_dist": {
+    "directory": "candidate-dist",
+    "source_platform": "linux/arm64",
+    "source_layer_digest": "sha256:8b5719002bb09422be056fe059792f7df55383c0f97e4756fc80bae0d6584a71",
+    "copied_from": "COPY /app/dist /usr/share/nginx/html layer only",
+    "byte_identical_with_amd64_dist": true,
+    "file_count": 7,
+    "files": [
+      {
+        "path": "assets/antd-DE71Qzwt.js",
+        "size": 1120249,
+        "sha256": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70"
+      },
+      {
+        "path": "assets/index-BqE5DKtm.css",
+        "size": 83504,
+        "sha256": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924"
+      },
+      {
+        "path": "assets/index-D7ajRufQ.js",
+        "size": 465754,
+        "sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd"
+      },
+      {
+        "path": "assets/router-BfPx1TT_.js",
+        "size": 33528,
+        "sha256": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f"
+      },
+      {
+        "path": "assets/utils-DuKr6Dq_.js",
+        "size": 28,
+        "sha256": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475"
+      },
+      {
+        "path": "assets/vendor-DGvbWsQX.js",
+        "size": 140344,
+        "sha256": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e"
+      },
+      {
+        "path": "index.html",
+        "size": 702,
+        "sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0"
+      }
+    ],
+    "checksum_manifest": "candidate-dist.sha256",
+    "excluded": [
+      "Nginx base-layer 50x.html",
+      "Nginx default/error pages",
+      "non-dist layers",
+      "runtime data and configuration"
+    ],
+    "missing_reference": {
+      "path": "/vite.svg",
+      "referenced_by_index_html": true,
+      "present_in_arm64_dist_layer": false,
+      "present_in_candidate_dist": false,
+      "runtime_note": "Nginx error_page currently returns index.html (200 text/html) for this missing icon; no substitute was fabricated"
+    }
+  },
+  "runtime": {
+    "platforms_tested": [
+      "linux/arm64",
+      "linux/amd64"
+    ],
+    "isolated_network": "none",
+    "loopback": "127.0.0.1 inside each container",
+    "all_dist_file_status_mime_and_response_hash_checks": "PASS",
+    "nginx_upstream_config_only": "law-oa-backend-service:8080; no API request or backend reachability test performed",
+    "temporary_image_tags_and_containers_removed": true
+  },
+  "target_difference": {
+    "target_runtime": "Caddy",
+    "target_architecture": "arm64",
+    "target_upstream_topology": "different from the CI Nginx upstream (as read-only confirmed by user)",
+    "handling": "candidate-dist contains static app files only; the multi-arch Nginx OCI is not represented as the target runtime; no target environment was contacted",
+    "caddy_validation": "pending user readback using target-equivalent Caddy mount; not performed here"
+  },
+  "privacy_and_scope": {
+    "credential_like_values_detected_in_build_logs_or_metadata": false,
+    "repository_modified": false,
+    "existing_image_tags_overwritten": false,
+    "target_accessed": false,
+    "published_or_deployed": false
+  },
+  "verification_note": "The first local runtime-check attempt hit a verifier output-parsing issue; after fixing only the temporary checker, both platform reruns passed."
+}

@@ -1,0 +1,50 @@
+{
+  "index": "sha256:69d70ac454764fc60fe3620f4716d78e5bff22c1c4f5a7903612cae201ceea0a",
+  "archive_sha256": "2239badaca1f0aa27e300b8613080b24f99754371dd633c8fbdec274f2538152",
+  "architectures": {
+    "amd64": {
+      "manifest": "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8",
+      "config": "sha256:4ad325bbb07ed9fe27c152b98a2d6c94c2a1ad0533c9b79cc0a5a9cac9c3cba3",
+      "revision": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+      "dist": {
+        "assets/antd-DE71Qzwt.js": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70",
+        "assets/index-BqE5DKtm.css": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924",
+        "assets/index-D7ajRufQ.js": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+        "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+        "assets/utils-DuKr6Dq_.js": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475",
+        "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+        "index.html": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0"
+      }
+    },
+    "arm64": {
+      "manifest": "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112",
+      "config": "sha256:a3287e2a931a5741eb760a81128973a185a2bb23a2bcc6840d7ee29bdd2ddc68",
+      "revision": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+      "dist": {
+        "assets/antd-DE71Qzwt.js": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70",
+        "assets/index-BqE5DKtm.css": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924",
+        "assets/index-D7ajRufQ.js": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+        "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+        "assets/utils-DuKr6Dq_.js": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475",
+        "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+        "index.html": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0"
+      }
+    }
+  },
+  "attestations": [
+    {
+      "for": "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8",
+      "predicates": [
+        "https://spdx.dev/Document",
+        "https://slsa.dev/provenance/v1"
+      ]
+    },
+    {
+      "for": "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112",
+      "predicates": [
+        "https://spdx.dev/Document",
+        "https://slsa.dev/provenance/v1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "builder": {
+    "driver": "docker",
+    "result": "FAIL",
+    "reason": "Attestation is not supported for the docker driver."
+  },
+  "schema_probe_first_attempt": {
+    "result": "not executed: extracted binary copy lacked executable bit; new disposable copy granted executable permission, sha256 unchanged, rerun recorded in schema-coordinator.json",
+    "receipt": {
+      "scope": "disposable schema bootstrapped by exact predecessor migrate; no real data or production service startup",
+      "network": "private container network namespace with network=none and no ports",
+      "source_equivalence": "db710c54 and 309e9f49 have identical main.go, cmd/, internal/, modules and Dockerfile",
+      "candidate_cli_sha256": "930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+      "predecessor_cli_sha256": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb",
+      "predecessor": {
+        "rc": 0,
+        "log_sha256": "a45bf5f02447600423cd49ad337261ffd9c1e3e8357634641956fa3a120c2808"
+      },
+      "before": {
+        "marker": "postgres-mvp-2026-08-27-v15",
+        "synthetic_check": "1",
+        "claim_column": "t",
+        "inbox_index": "t"
+      },
+      "candidate": {
+        "rc": 255,
+        "log_sha256": "fb52abc707236eb6102c7e2648e427a8bcadea33ee2815746196219b3949b4b3"
+      },
+      "after": {
+        "marker": "postgres-mvp-2026-08-27-v15",
+        "synthetic_check": "1",
+        "claim_column": "t",
+        "inbox_index": "t"
+      }
+    }
+  },
+  "restore_probe_first_attempt": {
+    "result": "synthetic fixture missing SUBJECT_DATA_KEY; retried with an ephemeral 32-byte key generated for this test only",
+    "receipt": {
+      "scope": "independent synthetic fixture in a new internal network, no host ports",
+      "env": "development",
+      "steps": {
+        "bootstrap": {
+          "rc": 0,
+          "log_sha256": "6a47e2bb83359aa6f77198c8b8da907bf06bc7b87e38077b1b1b0f863c280571"
+        },
+        "seed": {
+          "rc": 1,
+          "log_sha256": "ba2f81888b23974b0e43100d9c93c039ceaa64a6758b092e732370f070744775"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "reviewer": "6.2 Astra",
+  "verdict": "可归档：固定候选前端身份、前驱软件身份、本机静态切回和已有用户的隔离合成恢复通过。目标发布、数据库升级/降级及真实恢复 HOLD。",
+  "independently_recomputed": {
+    "source": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+    "tree": "9f751e6d34cde7465c886fb950b0af5542001152",
+    "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+    "source_files": 443,
+    "release_files_sha256": {
+      "candidate/frontend-dist-arm64.tar": "747f6190fd2c240f1bc646fc0a47e297b22c53bd43523bec3f4580a2c1dd1015",
+      "candidate/frontend-linux-amd64-arm64.oci.tar": "2239badaca1f0aa27e300b8613080b24f99754371dd633c8fbdec274f2538152",
+      "predecessor/Caddyfile": "cb4382d3fca8ebf71eb2e67e29348ec192476b79f027bc7f3fc8af6e876a42e4",
+      "predecessor/frontend-dist.tar": "27fc686d7be8956d64af4e8f2cedcc8bd644fd6a6f421da6f9d93c5fefb60f6c",
+      "predecessor/offline-images-arm64.tar.gz": "e281fed96ac507c096f95f8845fb033efb3b06020fc97a673004af751c019fa8"
+    },
+    "frontend_index": "sha256:69d70ac454764fc60fe3620f4716d78e5bff22c1c4f5a7903612cae201ceea0a",
+    "candidate_architectures": {
+      "amd64": {
+        "manifest": "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8",
+        "config": "sha256:4ad325bbb07ed9fe27c152b98a2d6c94c2a1ad0533c9b79cc0a5a9cac9c3cba3"
+      },
+      "arm64": {
+        "manifest": "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112",
+        "config": "sha256:a3287e2a931a5741eb760a81128973a185a2bb23a2bcc6840d7ee29bdd2ddc68"
+      }
+    },
+    "attestations": {
+      "sha256:4b0ec0d8d2468377a1c02374ef4c3499fe89ed25d8b42910a3c8b031fc1b81c8": [
+        "https://slsa.dev/provenance/v1",
+        "https://spdx.dev/Document"
+      ],
+      "sha256:8b8363bb933c108f2601a6fd84aa6e8b27a3bdea97465f6c10e824fefa209112": [
+        "https://slsa.dev/provenance/v1",
+        "https://spdx.dev/Document"
+      ]
+    },
+    "rollback_images": {
+      "proxy": {
+        "reported_container_image": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+        "archive_platform_manifest": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+        "archive_config": "sha256:f6a2207268b0f0914df9d3569e1824d6adcfa7b59fbffe0f3cbc5d2d60423f71"
+      },
+      "app": {
+        "reported_container_image": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+        "archive_platform_manifest": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+        "archive_config": "sha256:b8ff1babcf1989b481f9a66e0160aa2e9507a53802b08583244db3a8ecf91196"
+      },
+      "db": {
+        "reported_container_image": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+        "archive_platform_manifest": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+        "archive_config": "sha256:02ad0fee02aedf51870d43f109a106a7a8f36930ce9b467ee755254470f227d8"
+      },
+      "redis": {
+        "reported_container_image": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+        "archive_platform_manifest": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+        "archive_config": "sha256:fc62053442c7078e25c5c42f15582fc0dbe9d89b3a9c2c263affb4a12471dcea"
+      }
+    },
+    "old_executables": {
+      "trial-server": "b222594aaac19bc716eb583aa532b9a86b4b9b070cf64433b865f4458e270352",
+      "migrate": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb"
+    },
+    "offline_blob_count": 75,
+    "truncated_prefix": {
+      "bytes": 256913408,
+      "sha256": "bed1578b6cba531b30d7944fad70315b90be8691856395c8a5d9ac6edeb843a4"
+    },
+    "resumed_bytes": 330481681,
+    "source_snapshot": "bcd1b8992b3f3450d5ab406afd74336cc282eece",
+    "source_manifest_files": 1112,
+    "source_manifest_sha256": "aca2483dffd957ca857c44e3596773a7f1b06c3826a3701029d27209e483f61d"
+  },
+  "checks": [
+    "逐项复算交接五件的 SHA-256 和长度，与 SHA256SUMS、handoff.json 互核；从 Git blob 核对本机前端构建上下文及 build-contract.json 四项源码指纹。",
+    "双平台分别复算索引、manifest、config、压缩层散列及解压 diff ID；核对 revision，按层还原静态目录。两个平台的七个应用文件与候选 tar 逐字节相同，镜像额外含 Nginx 的 50x.html。每个平台均附 SPDX 和 SLSA provenance，未做签名主体认证。",
+    "完整续传 gzip 校验到流尾，复算 75 个 blob；四个 linux/arm64 镜像逐一沿 manifest 找到 config 和层。从应用层取出两个 arm64 ELF，散列匹配协调者记录的交付件和运行容器。按原包回执长度取完整包前缀，散列相符且未到 gzip 流尾。",
+    "从前驱 Git 树独立复算交付源码清单 1112 项。此链只绑定源码快照，不能证明两个 ELF 的编译提交。",
+    "分别解析两份实际 index.html 和资源包，交叉核对 entry-links.json。用两份静态 tar 的逐文件散列校验 caddy.json 三阶段 HTTP 响应及恢复顺序。"
+  ],
+  "cited": {
+    "target": "target.json、components.json、rollback-identity.json 中目标主机、容器和挂载为协调者只读观测。四个运行容器所报 ID 各等于本包对应的 manifest digest；本机镜像 config digest 另列。",
+    "static_switch": "caddy.json、entry-links.json 记录本机隔离 Caddy，无发布端口；原静态目录→候选→原目录，三次七文件与 SPA 回退均吻合。HTTP 为回执复核，Astra 未发起请求。",
+    "build": "build-contract.json 及两次构建日志记录首次 docker driver 不支持 attestation，后以 docker-container 完成；主干专用前端作业跳过，双平台数据来自本机构建。"
+  },
+  "warnings": [
+    "候选与前驱都缺入口图标 /vite.svg，回退返回 HTML；图标未通过，JS、CSS 与首页散列已核。",
+    "两平台构建日志均提示压缩后存在超过 1000 kB 的 chunk。镜像 Nginx 上游与目标 Caddy 的应用上游不同；直接用镜像替换目标代理未经验证。",
+    "candidate.json 初版 build.ci_reference.workflow_file 错指 .github/workflows/ci-cd.yml；固定 Git 对象证明实际入口是 .github/workflows/ci.yml。该字段不影响镜像字节。candidate.json 内 Caddy 待验描述仅限该执行者，另有 caddy.json 三阶段回执。",
+    "OCI 索引以 vnd.docker.reference.digest 关联每个平台的证明；四份 in-toto 声明内部 subject 均为空。两份 provenance 均含 revision；声明本身没有独立签名身份验证。",
+    "candidate.json 初版单列的 provenance_resolved_materials 与 arm64 的三项材料相符；amd64 的 node 和 nginx 解析为 amd64，不能套用该列表。"
+  ],
+  "runtime": {
+    "first_rollback_attempt": "首轮 SQL fixture 引号错误，marker 写入失败，dump、restore 与恢复断言均未执行（占位 rc 125）。静态首页和抽查 JS 散列吻合；应用健康与代理探针失败。",
+    "candidate": "已核对 candidate.json 的双平台回执，各七条 HTTP 200、MIME、长度及散列匹配记录，Nginx 配置检查通过，未请求后端 API。首次检查器解析失败保留。独立重算 OCI 全部 36 个 blob、七个文件及平台身份；运行结果引用 Luna。",
+    "rollback": "首轮补测在空 users 条件下真实触发 idx_users_username 唯一约束 SQLSTATE 23505，app 退出 1，代理 502。该轮合成 dump 和第二库 marker/v15 断言成功；独立复算 dump 长度 532640、SHA-256 36ed5a0f065a35ffe1e996c17486995e423cdb82e88c048fc1c4790ec851fc19。",
+    "existing_users": "终审采用 restore-coordinator.json 和对应执行脚本。development，独立内部网络，无宿主端口；官方 qa-fixture seed/verify，5 个合成用户。pg_dump -Fc 后恢复到第二库，版本 v15 和用户数一致，恢复库 fixture verify 成功。后端 readiness、Caddy 代理 API、前驱静态首页三项 HTTP 200，首页响应散列与前驱 tar 相符。运行、dump 532766 字节和散列为协调者回执，本次独审未重跑。"
+  },
+  "release_boundary": "可作本机软件交接和静态切回依据。未验证目标 PostgreSQL 备份恢复、真实数据升级/降级、上传文件恢复、目标实际切换或业务试用；未批准发布部署。",
+  "schema": {
+    "target_observed": "协调者只读 target.json、target-schema.txt、target-catalog.tsv：development，PostgreSQL 标记 v15，2 列与 4 个索引名存在。仅有存在性，索引定义和业务行未查。",
+    "git_verified": "前驱交付快照期望 v15；候选 309e9f49 期望 v14，main.go 生产启动按字符串相等校验，production_schema.go 在 bootstrap 合约验证后 upsert 标记。",
+    "release": "HOLD 直接 production 启动及迁移。尚未证明 v15→v14 合约、数据兼容或可逆性。",
+    "synthetic_cli": "实算候选 migrate SHA-256 930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2、前驱 CLI 和两份执行日志散列；核对候选与 db710c54 的入口、cmd、internal、模块和 Dockerfile 无差异。schema-coordinator.json 记录前驱生成的隔离合成库上候选 rc=0，v15→v14，代表性的 1 行、1 列、1 索引仍在。该抽查无法支持真实库升级、降级或全量兼容签核。"
+  },
+  "receipt_sha256": {
+    "candidate.json": "50d47d7b842f0af09d0e47d24229f1c7042e333705b63884acb979950aad2cd8",
+    "restore-coordinator.json": "1a4af4264102d04a3b5490de8dcfd54e8ecbb79d8db6db154559fe62b834855e",
+    "schema-coordinator.json": "bacaba50a892261e5fb0ee56e87a79347640d4e2747c4f6d79bc743ef57a606d",
+    "schema-boundary.json": "145aff8ec98798f85430c7ef904265bde86f6a789f21747224bc88832d700246",
+    "components.json": "415d2319f6d5df9f2ff95651b36ff65ce944b5acb045a52233dea7dee57dd791",
+    "target.json": "631f2975caf777d26a77e34d6ba07720ac549dc2af49bb901d7943e4bf7c0c3a",
+    "caddy.json": "58c107493a5ef957dddcff5e0ab802a4c6d74ab452b178284dd1049058bd05dc",
+    "entry-links.json": "103133a874eb341168b3758276ec37efcf6a807adc44f3e745685aaccfd78fb4",
+    "handoff.json": "7dd7aab1759f4ed5daa2df560a449954b4df2c7820317728da6c5da509e669b2"
+  }
+}

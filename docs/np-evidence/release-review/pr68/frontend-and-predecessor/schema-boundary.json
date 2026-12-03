@@ -1,0 +1,29 @@
+{
+  "target_observation": {
+    "mode": "BEGIN TRANSACTION READ ONLY",
+    "query": "SELECT version FROM public.schema_bootstrap_state WHERE id = 1",
+    "single_value": "postgres-mvp-2026-08-27-v15"
+  },
+  "candidate": {
+    "commit": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+    "expected": "postgres-mvp-2026-08-27-v14",
+    "production_start_equality_guard": "main.go:662",
+    "bootstrap_marker_update": "internal/database/production_schema.go:234-239"
+  },
+  "predecessor": {
+    "source_snapshot": "bcd1b8992b3f3450d5ab406afd74336cc282eece",
+    "expected": "postgres-mvp-2026-08-27-v15"
+  },
+  "observed_target_runtime_selector": "development",
+  "decision": "HOLD direct production-mode startup or migration on the designated target; owner must reconcile final5 and main contracts and data recovery. Marker mismatch alone does not prove data loss.",
+  "hermes": "t_68ab5728",
+  "target_catalog_exists": {
+    "case_intakes.approval_claim_token": true,
+    "inbox_items.deleted_at": true,
+    "idx_case_creation_tracking_intake_unique": true,
+    "idx_inbox_items_deleted_at": true,
+    "uq_inbox_workflow_task_key": true,
+    "uq_approval_snapshots_intake_submission": true
+  },
+  "catalog_scope": "Metadata existence only; no business rows or index definitions read. These are final5 collaboration contract objects; compare their semantics, not only the version text."
+}

@@ -1,0 +1,96 @@
+{
+  "target_platform": "linux/arm64",
+  "source_snapshot": "bcd1b8992b3f3450d5ab406afd74336cc282eece",
+  "snapshot_evidence": "delivery source list matches frozen Git snapshot; no embedded build commit claimed",
+  "source_list": "aca2483dffd957ca857c44e3596773a7f1b06c3826a3701029d27209e483f61d",
+  "source_files": 1112,
+  "images": {
+    "proxy": {
+      "index_or_manifest": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+      "platform_manifest": "sha256:a932f1067ae6b465ecca5ee728dd2b3c39fbe575f6ccf57a941aad925463e3e4",
+      "config": "sha256:f6a2207268b0f0914df9d3569e1824d6adcfa7b59fbffe0f3cbc5d2d60423f71",
+      "layers": [
+        "sha256:18932007cc273c0541920263e57c02d40013c4730d7db35437a4ffcc31422eda",
+        "sha256:2f85427f3cf10f3f5ec83a6f9348e4a5aa39a055ef865c483699137ec245fb09",
+        "sha256:a097a3e207a2e295c9028ca0dc77fa84280c648805c0d3a0c57c9dd7bde0b4e3",
+        "sha256:d46970df0570c240c6c00001288d1e2affc075b284bd1a7e2df89bc26dae144a",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+      ],
+      "platform": "linux/arm64"
+    },
+    "app": {
+      "index_or_manifest": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+      "platform_manifest": "sha256:f32a30a91cb78bf783b0516c492f22ee4f52812e71da6424a883ed7a31639900",
+      "config": "sha256:b8ff1babcf1989b481f9a66e0160aa2e9507a53802b08583244db3a8ecf91196",
+      "layers": [
+        "sha256:88b4fba61c4c714a2fc173ddf7e9324a257304696830bf41ad28ecc58c11c95f",
+        "sha256:a660ed843f5505cd23d04f5cea1e4f3c40f08aad51d9a2d2af628e6452391540",
+        "sha256:b5aac1c0395c2ddc63d63cd2f804802dccbfbbc6ad7e771167ebe59e51f0bad1",
+        "sha256:22e4e5a3502687740cd11d317274d2d7c05c8413b8fdf34da70ccded64c75691",
+        "sha256:9f2f628c19eb1393eca8e4eb54e079a5165aab84350a2c413d6dd47738d4bfad",
+        "sha256:35bf99ddc24005d24381500a30bdfc573712702d833027616569ddf1807b9aad",
+        "sha256:f8558456cbe0c731ddd3d7ebde6b2cd39ed4c309bbdb7187769e068e2234c70c"
+      ],
+      "platform": "linux/arm64"
+    },
+    "db": {
+      "index_or_manifest": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+      "platform_manifest": "sha256:18b578fac61cf8e868817115c675659da64ff620e36b126ec3ca56c25a14ae09",
+      "config": "sha256:02ad0fee02aedf51870d43f109a106a7a8f36930ce9b467ee755254470f227d8",
+      "layers": [
+        "sha256:c01c35a040a25a51cd473910e3212a46d85fb700a6467c687f231d7edd47cbc1",
+        "sha256:a1c152923b6130906480c4a9650575f19b44af0954c451f9bec342fd0def4b4a",
+        "sha256:86486904f48c00b08bec290db6958fb8a9f5d72e9193c6646c517dfb0d00394c",
+        "sha256:160af4424c605e8aba773874bd4be1173edab37ec1decd27457c7015f2f3dd35",
+        "sha256:8e9a58139291a8d810f2715effde621260b1d733dbaf5e48d2b23bb511d0723c",
+        "sha256:34aab289eff2209bb27f9b6a44569e1e15bed3db5719b7456c089a2224cec1db",
+        "sha256:b7cfbf7fc5e6abb3027ed15caffcffd810088315644a89246c63b2161fb25f45",
+        "sha256:4170e3f21044164479ec3068490a0d75bc10fb15e7ae08ca0f82173c2aec878f",
+        "sha256:331b1b39c9308cc2fd176c577289149a390ce485b340c6267eabb7ba5bef2df0",
+        "sha256:5903b46b50e9d4d9f949a29d38dc491d2282cff16eda26b5d5b219026752e46b",
+        "sha256:d701b4c0000c938864172844b4cc9bcbc65526180f2e548e12c0ae5612a23b78",
+        "sha256:88542f2d962a63b59b8d8a1843258e683d067983aa769bf2f1e8f7216e3eda8b",
+        "sha256:315301293c6fc3b6c7b5ce3c797082587bc052830fecb0d9f68c05fbbb1ebbec",
+        "sha256:b03cee2c9eba77e30c01414926139ed2d3ead03c36b83661b5bd24cd8b435c98"
+      ],
+      "platform": "linux/arm64"
+    },
+    "redis": {
+      "index_or_manifest": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+      "platform_manifest": "sha256:feb35caf6aec09b1d5c9c5b6b408e01b8d5ce629612248108d1e2d1dc1050c61",
+      "config": "sha256:fc62053442c7078e25c5c42f15582fc0dbe9d89b3a9c2c263affb4a12471dcea",
+      "layers": [
+        "sha256:982780712fdf5e22c7ed01172785fd7059a9ec11cb375c7133dc5b06c24250ff",
+        "sha256:babddbfd017ce3bd66629f49117e00f3722be5102988516fc97763362d71222b",
+        "sha256:7d80d0d3fc9c66638b9b6e87aad73d2b8045e722fcc3a9dca1edbf61698ac88a",
+        "sha256:28bbb843d5235ba3a0b9ef4546d1b5241eaa72e43633dc0754b154c4f72b36a1",
+        "sha256:4b1ddca94869e31b6e3a3fac21a9a933b0344d722e5a8274f37f6ff27b682534",
+        "sha256:36c61f9ff3cd8f630f71144acdd5b8b3a573bc88bea044f755ff3024ae0d9d58",
+        "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+        "sha256:d55eabca6e2d6949c3fb2e90c7b6e6d25759d72500e234c0883d14f2cccfd426"
+      ],
+      "platform": "linux/arm64"
+    }
+  },
+  "all_offline_blobs_sha256_validated": true,
+  "application_binaries_sha256": {
+    "trial-server": "b222594aaac19bc716eb583aa532b9a86b4b9b070cf64433b865f4458e270352",
+    "migrate": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb"
+  },
+  "frontend_files_sha256": {
+    "assets/index-BTxS-pSN.css": "6d772a7af24ce2912ef35b4abff0300369b1bf904e4c42d858265b1be528adf7",
+    "assets/utils-BP9St2qo.js": "da325d790f3207b6cd745e157813fa6fced486d72a1b4b8ae519a242875efefa",
+    "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+    "assets/antd-YLMaShCZ.js": "f5f5e5f336f617c8fa586c73fab9836a94fd375c4776690e1362deebd555acc1",
+    "assets/index-C5BuDDoS.js": "81378fdfc00bfd27a3d14e5ead2ebba46a0a9a8af6e7002ce4a859efb078e9a6",
+    "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+    "index.html": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+  },
+  "frontend_archive_sha256": "27fc686d7be8956d64af4e8f2cedcc8bd644fd6a6f421da6f9d93c5fefb60f6c",
+  "valid_offline_images_sha256": "e281fed96ac507c096f95f8845fb033efb3b06020fc97a673004af751c019fa8",
+  "incomplete_original": {
+    "length": 256913408,
+    "sha256": "bed1578b6cba531b30d7944fad70315b90be8691856395c8a5d9ac6edeb843a4",
+    "read_error": "ReadError: unexpected end of data"
+  }
+}

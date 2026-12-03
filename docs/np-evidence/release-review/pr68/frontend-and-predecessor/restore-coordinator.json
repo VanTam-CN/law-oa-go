@@ -1,0 +1,44 @@
+{
+  "scope": "independent synthetic fixture in a new internal network, no host ports",
+  "env": "development",
+  "steps": {
+    "bootstrap": {
+      "rc": 0,
+      "log_sha256": "32f89c7ed1f7485e8b897108986840a5f70541f8f932c6da333d113016f4456a"
+    },
+    "seed": {
+      "rc": 0,
+      "log_sha256": "95353f9e34381fa29572d630cb70cde180a354dbb69f8e0eb5a902aa9f229f68"
+    },
+    "baseline_verify": {
+      "rc": 0,
+      "log_sha256": "e2dbf692d526ace5aecd93d33e5fd6912d9b7bd3ad6cbbc2795898e2ab721483"
+    },
+    "restored_verify": {
+      "rc": 0,
+      "log_sha256": "4691e0321255862454e7681b7f44cd3a4832aeebfd87cc8c4e9e346b8db4c8e0"
+    },
+    "restored_backend_ready": {
+      "rc": 0,
+      "http": 200,
+      "body_sha256": "e91806d68ee54bd66438549691285fc8445325dcab9dde225b9014a0334c06f2"
+    },
+    "restored_proxy_api": {
+      "rc": 0,
+      "http": 200,
+      "body_sha256": "d330de56657cfd1ae33a2ad1aecdbcfb5732a35cddfe93c50a85b99a1acf9e5e"
+    },
+    "restored_frontend": {
+      "rc": 0,
+      "http": 200,
+      "body_sha256": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+    }
+  },
+  "synthetic_restore": {
+    "dump_sha256": "cec131f4e19fe7c0abc449aa28762b6503495f0d5a6c4d44c3d26b56409de62d",
+    "bytes": 532766,
+    "version": "postgres-mvp-2026-08-27-v15",
+    "users": 5,
+    "same_values": true
+  }
+}

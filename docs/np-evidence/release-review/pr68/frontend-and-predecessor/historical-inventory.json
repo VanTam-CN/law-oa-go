@@ -1,0 +1,118 @@
+{
+  "validity": "historical discovery before target confirmation and before this verification candidate was retained; see target.json and handoff.json for closing observations",
+  "inventory": {
+    "schema_version": 1,
+    "scope": {
+      "mode": "read_only",
+      "repository": "https://github.com/VanTam-CN/law-oa-go",
+      "current_main_commit": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+      "current_frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+      "baseline_commit": "1b43004ea531baaed622943d58f07645b82bd310",
+      "baseline_root_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+      "baseline_frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+      "historical_frontend_build_checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "historical_frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+      "git_comparison": "Current, baseline, and historical build frontend subtrees are identical; current push source SHA is independently visible in GitHub Actions run metadata."
+    },
+    "github_checks": [
+      {
+        "operation": "List repository releases",
+        "url": "https://github.com/VanTam-CN/law-oa-go/releases",
+        "status": "accessible_no_result",
+        "result": "GitHub CLI release list returned an empty array; no release frontend asset was listed."
+      },
+      {
+        "operation": "List owner container packages",
+        "url": "https://api.github.com/users/VanTam-CN/packages?package_type=container&per_page=100",
+        "status": "not_accessible",
+        "result": "HTTP 403: token lacks read:packages scope. Package existence, tags, manifests, and retrievability cannot be inferred from this denial."
+      },
+      {
+        "operation": "Inspect current main CI run and artifact manifest",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435",
+        "job_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144050991092",
+        "status": "accessible_no_frontend_build",
+        "result": "Run head SHA is 309e9f497ba8715d0220f1f8a4c771265fb348cc. Code Quality failed; Frontend Build, Multi-Arch Build, staging deploy, and production deploy were skipped. Its listed artifact is deployment-report, not a frontend bundle or OCI archive."
+      },
+      {
+        "operation": "Inspect current main CI/CD run and artifact manifest",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574",
+        "job_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054419693",
+        "status": "accessible_no_frontend_oci",
+        "result": "Run head SHA is 309e9f497ba8715d0220f1f8a4c771265fb348cc. Docker job succeeded, but artifacts are PGO binaries, test/analysis reports, and coverage reports; no frontend bundle or frontend OCI. Test and production deployment jobs were skipped. The Docker build job does not establish a published frontend image."
+      },
+      {
+        "operation": "Inspect current main test workflow artifacts",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126357",
+        "status": "accessible_reports_only",
+        "result": "Artifacts include playwright-report and frontend-test-report, plus Go test report. These are test evidence, not distributable frontend build output or OCI."
+      },
+      {
+        "operation": "Inspect historical dual-architecture frontend build run",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064",
+        "status": "historical_build_evidence_only",
+        "source_event_sha": "084bbe01e800e08bcb87872593d27c08ab1edf15",
+        "actual_checkout_sha": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+        "artifact_count": 0,
+        "amd64": {
+          "config_digest": "sha256:9ed19401994451d7a4a78bb396860396dfcbe983d8e8bc43572b295d71152127",
+          "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+          "static_asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+          "http_health": 200,
+          "spa_check": "match"
+        },
+        "arm64": {
+          "config_digest": "sha256:5542c0815a8dbd582baaa829e9a99a0421f33da4bc67cfbc93330a2e649b8e20",
+          "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+          "static_asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+          "http_health": 200,
+          "spa_check": "match"
+        },
+        "result": "Saved historical evidence says each architecture used the production Docker target, ran Vite, and validated a locally loaded image; the workflow explicitly skipped registry login/publishing and retained zero GitHub artifacts. Config digests are not an OCI index/manifest digest and do not prove current retrieval."
+      }
+    ],
+    "existing_local_evidence": {
+      "query": "Read existing supplied OCI evidence directory inventory and identity metadata without pulling, unpacking, or starting images.",
+      "status": "available_backend_only",
+      "files_observed": [
+        "backend.oci.tar",
+        "identity.json",
+        "comparison.json",
+        "independent-review.json",
+        "scan-context.json",
+        "amd64-scan.json",
+        "arm64-scan.json"
+      ],
+      "frontend_oci_or_packaged_bundle": "not_found_in_inspected_inventory",
+      "backend_identity": {
+        "source_commit": "1b43004ea531baaed622943d58f07645b82bd310",
+        "source_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+        "archive_sha256": "3c715ba7ff1e648c63bed72a8d37c20dbef8eb1db41b0abc0de5a4c7d0db601c",
+        "oci_index_digest": "sha256:28e4617921cfcf83a7ff2d541c7cca65cc7e01ef99f623ac9c27cb54cac6a65a",
+        "architectures": [
+          "amd64",
+          "arm64"
+        ]
+      },
+      "caveat": "This present local OCI archive is backend only, bound to the fixed baseline commit; it does not supply or prove a frontend OCI."
+    },
+    "historical_frontend_rollback": {
+      "source_binding": "Historical frontend checkout has the same frontend Git tree as the current candidate and baseline.",
+      "dual_arch_execution": "Evidenced for local build and HTTP/static asset checks on amd64 and arm64.",
+      "shared_home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+      "shared_static_asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+      "oci_manifest_or_index_digest": null,
+      "retrievable_frontend_bytes": "not_evidenced",
+      "rollback_readiness": "not_evidenced",
+      "synthetic_test_dist_note": "Two retained synthetic dist inventories exist for checkout 9fbc75d7153812784bd82dccf443c4a21b2a09a7: E2E inventory sha256 304db52eca1cfa059f2266aa9d84a9e055a9da036e414f26a807c5a201d84301 and I11 inventory sha256 90443b80ce6e180a607f4ec7b4b965a69e8757cc998c2f3447b1b6a428917d88. They differ; these test outputs are not OCI and do not establish a production frontend rollback combination."
+    },
+    "determination": {
+      "current_source_bound_frontend_oci": "not_evidenced",
+      "current_dual_arch_frontend_oci": "not_evidenced",
+      "historical_dual_arch_frontend_build": "evidenced_locally, but no registry publication, retained OCI archive, or currently retrievable bytes established",
+      "historical_frontend_rollback_combination": "not_evidenced",
+      "permissions_vs_no_result": "Package lookup was denied (403); releases were accessible and empty; current Actions manifests were accessible and contained reports but no frontend distributable; inspected local OCI inventory contained backend only.",
+      "target_acceptance": "not_checked; no target or real environment contacted"
+    }
+  }
+}

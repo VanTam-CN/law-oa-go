@@ -1,0 +1,54 @@
+{
+  "scope": "isolated static delivery original to candidate to original, no live application or data",
+  "caddyfile_sha256": "cb4382d3fca8ebf71eb2e67e29348ec192476b79f027bc7f3fc8af6e876a42e4",
+  "stages": [
+    {
+      "stage": "original",
+      "http_assets": {
+        "assets/antd-YLMaShCZ.js": "f5f5e5f336f617c8fa586c73fab9836a94fd375c4776690e1362deebd555acc1",
+        "assets/index-BTxS-pSN.css": "6d772a7af24ce2912ef35b4abff0300369b1bf904e4c42d858265b1be528adf7",
+        "assets/index-C5BuDDoS.js": "81378fdfc00bfd27a3d14e5ead2ebba46a0a9a8af6e7002ce4a859efb078e9a6",
+        "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+        "assets/utils-BP9St2qo.js": "da325d790f3207b6cd745e157813fa6fced486d72a1b4b8ae519a242875efefa",
+        "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+        "index.html": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+      },
+      "spa_fallback_index": true,
+      "published_ports": false,
+      "network": "none",
+      "config_image": "sha256:f6a2207268b0f0914df9d3569e1824d6adcfa7b59fbffe0f3cbc5d2d60423f71"
+    },
+    {
+      "stage": "candidate",
+      "http_assets": {
+        "assets/antd-DE71Qzwt.js": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70",
+        "assets/index-BqE5DKtm.css": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924",
+        "assets/index-D7ajRufQ.js": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+        "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+        "assets/utils-DuKr6Dq_.js": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475",
+        "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+        "index.html": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0"
+      },
+      "spa_fallback_index": true,
+      "published_ports": false,
+      "network": "none",
+      "config_image": "sha256:f6a2207268b0f0914df9d3569e1824d6adcfa7b59fbffe0f3cbc5d2d60423f71"
+    },
+    {
+      "stage": "restored",
+      "http_assets": {
+        "assets/antd-YLMaShCZ.js": "f5f5e5f336f617c8fa586c73fab9836a94fd375c4776690e1362deebd555acc1",
+        "assets/index-BTxS-pSN.css": "6d772a7af24ce2912ef35b4abff0300369b1bf904e4c42d858265b1be528adf7",
+        "assets/index-C5BuDDoS.js": "81378fdfc00bfd27a3d14e5ead2ebba46a0a9a8af6e7002ce4a859efb078e9a6",
+        "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+        "assets/utils-BP9St2qo.js": "da325d790f3207b6cd745e157813fa6fced486d72a1b4b8ae519a242875efefa",
+        "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+        "index.html": "9468009c0aae6c22c5448c5a68b2962030d4e5a368e8df4dc7a18472f29de54f"
+      },
+      "spa_fallback_index": true,
+      "published_ports": false,
+      "network": "none",
+      "config_image": "sha256:f6a2207268b0f0914df9d3569e1824d6adcfa7b59fbffe0f3cbc5d2d60423f71"
+    }
+  ]
+}

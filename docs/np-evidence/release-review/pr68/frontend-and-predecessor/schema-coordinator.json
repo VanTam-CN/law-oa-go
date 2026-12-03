@@ -1,0 +1,27 @@
+{
+  "scope": "disposable schema bootstrapped by exact predecessor migrate; no real data or production service startup",
+  "network": "private container network namespace with network=none and no ports",
+  "source_equivalence": "db710c54 and 309e9f49 have identical main.go, cmd/, internal/, modules and Dockerfile",
+  "candidate_cli_sha256": "930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+  "predecessor_cli_sha256": "3ae4b497beea04f08111f8e9aad04b6989cb6e91496dccbec6505d4a452a6deb",
+  "predecessor": {
+    "rc": 0,
+    "log_sha256": "f3be537f91c23b1432a93355f948784e37b4d7465698048ff834b20c1845b507"
+  },
+  "before": {
+    "marker": "postgres-mvp-2026-08-27-v15",
+    "synthetic_check": "1",
+    "claim_column": "t",
+    "inbox_index": "t"
+  },
+  "candidate": {
+    "rc": 0,
+    "log_sha256": "64a49dbe603af2231312902233c48239b1ae9afc118a31ae56a3907229c97199"
+  },
+  "after": {
+    "marker": "postgres-mvp-2026-08-27-v14",
+    "synthetic_check": "1",
+    "claim_column": "t",
+    "inbox_index": "t"
+  }
+}
