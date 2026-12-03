@@ -1,0 +1,20 @@
+{
+  "commit": "895bf26391e7ce6fb1a91f49a3b5a4b2bae5d8e1",
+  "exit_code": 1,
+  "outcomes": [
+    {
+      "test": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+      "action": "pass"
+    },
+    {
+      "test": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+      "action": "fail"
+    },
+    {
+      "test": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+      "action": "fail"
+    }
+  ],
+  "error": "production_external_evidence_test.go:98: fresh PostgreSQL bootstrap 失败: 创建生产表 *models.LegalStatute 失败: ERROR: relation \"legal_categories\" does not exist (SQLSTATE 42P01)",
+  "raw_log_sha256": "2b8d5103a5c60cacbd8eb0a19fb2ff0ee539e874bd6ff22c1daea687c7acd729"
+}

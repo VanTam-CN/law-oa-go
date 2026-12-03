@@ -1,0 +1,35 @@
+{
+  "merge": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+  "source_blob": "fbaed97cd8ead782aa8e925717f59e8ef7df07e1b4f07d49c7e5e08848a8fa1e",
+  "version": "16.14 (Debian 16.14-1.pgdg13+1)",
+  "checks": {
+    "skip": {
+      "rc": 0,
+      "outcomes": [
+        [
+          "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "skip"
+        ]
+      ],
+      "log_sha256": "1320462b7ffdc43f35a7ce4704db0ddb31e0e5777ccb33f071c71d46b3178ff4"
+    },
+    "pg16.14": {
+      "rc": 0,
+      "outcomes": [
+        [
+          "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+          "pass"
+        ],
+        [
+          "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+          "pass"
+        ],
+        [
+          "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "pass"
+        ]
+      ],
+      "log_sha256": "a0e5afe6c6036170d15d692d914e402b2eacf2212ca770e0a0008d5733caffd6"
+    }
+  }
+}

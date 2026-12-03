@@ -1,0 +1,268 @@
+{
+  "counts": {
+    "success": 34,
+    "skipped": 18,
+    "failure": 1
+  },
+  "workflows": [
+    {
+      "name": "Law OA Go CI/CD Pipeline",
+      "run": 47043056551,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "🚀 CI/CD Pipeline",
+      "run": 47043056399,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399",
+      "attempt": 1,
+      "conclusion": "failure"
+    },
+    {
+      "name": "🧪 Test Pipeline",
+      "run": 47043056666,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "PGO优化工作流",
+      "run": 47043056359,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "安全测试工作流",
+      "run": 47043056406,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056406",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    {
+      "name": "Fuzzing测试工作流",
+      "run": 47043056582,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056582",
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  ],
+  "failed": [
+    {
+      "job": "🔍 Code Quality",
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144035971337",
+      "id": 144035971337,
+      "failed_steps": [
+        "📋 静态分析"
+      ]
+    }
+  ],
+  "cancelled": [],
+  "skipped": [
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "PGO优化构建",
+      "id": 144040305744,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144040305744",
+      "key": "pgo-build",
+      "condition": "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+      "needs": "test"
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "构建Docker镜像",
+      "id": 144040306270,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144040306270",
+      "key": "docker-build",
+      "condition": "github.event_name == 'push' || github.event_name == 'release'",
+      "needs": [
+        "test"
+      ]
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到测试环境",
+      "id": 144040306638,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144040306638",
+      "key": "deploy-staging",
+      "condition": "github.ref == 'refs/heads/develop'",
+      "needs": [
+        "test",
+        "docker-build"
+      ]
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "部署到生产环境",
+      "id": 144042510918,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144042510918",
+      "key": "deploy-production",
+      "condition": "github.event_name == 'release'",
+      "needs": [
+        "test",
+        "docker-build",
+        "fuzzing"
+      ]
+    },
+    {
+      "workflow": "Law OA Go CI/CD Pipeline",
+      "job": "生成测试报告",
+      "id": 144042742878,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144042742878",
+      "key": "generate-report",
+      "condition": "always() && (github.event_name == 'push' || github.event_name == 'schedule')",
+      "needs": [
+        "test",
+        "benchmark",
+        "fuzzing"
+      ]
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Staging",
+      "id": 144037368526,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144037368526",
+      "key": "deploy-staging",
+      "condition": "github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'",
+      "needs": [
+        "quality",
+        "build",
+        "build-frontend"
+      ]
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🚀 Deploy to Production",
+      "id": 144037368945,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144037368945",
+      "key": "deploy-production",
+      "condition": "startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')",
+      "needs": [
+        "quality",
+        "build",
+        "build-frontend"
+      ]
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🏗️ Multi-Arch Build",
+      "id": 144037368981,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144037368981",
+      "key": "build",
+      "condition": "github.event_name != 'pull_request'",
+      "needs": "quality"
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "📢 Notification & Report",
+      "id": 144037369071,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144037369071",
+      "key": "notify",
+      "condition": "always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+      "needs": [
+        "quality",
+        "build",
+        "build-frontend",
+        "deploy-staging",
+        "deploy-production"
+      ]
+    },
+    {
+      "workflow": "🚀 CI/CD Pipeline",
+      "job": "🎨 Frontend Build",
+      "id": 144037369163,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144037369163",
+      "key": "build-frontend",
+      "condition": "github.event_name != 'pull_request'",
+      "needs": "quality"
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "np-m2-early",
+      "id": 144035974699,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144035974699",
+      "key": "np-m2-early",
+      "condition": "github.ref == 'refs/heads/codex/np-main-m2' || (github.head_ref == 'codex/np-main-m2' || github.head_ref == 'codex/np-main-m3')",
+      "needs": []
+    },
+    {
+      "workflow": "🧪 Test Pipeline",
+      "job": "📊 Coverage Check",
+      "id": 144038437151,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144038437151",
+      "key": "coverage-check",
+      "condition": "github.ref != 'refs/heads/codex/np-main-i11' && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+      "needs": [
+        "go-tests",
+        "frontend-tests"
+      ]
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成工作负载数据",
+      "id": 144036148550,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359/job/144036148550",
+      "key": "generate-workload",
+      "condition": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && ((github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository)))",
+      "needs": "check-pgo"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "性能基准测试",
+      "id": 144036149899,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359/job/144036149899",
+      "key": "performance-benchmark",
+      "condition": "success()",
+      "needs": "pgo-optimized-build"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "收集性能数据",
+      "id": 144036150004,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359/job/144036150004",
+      "key": "collect-profile",
+      "condition": "(github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+      "needs": "generate-workload"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "PGO优化构建",
+      "id": 144036150481,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359/job/144036150481",
+      "key": "pgo-optimized-build",
+      "condition": "success()",
+      "needs": "collect-profile"
+    },
+    {
+      "workflow": "PGO优化工作流",
+      "job": "生成PGO构建报告",
+      "id": 144036151064,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056359/job/144036151064",
+      "key": "pgo-report",
+      "condition": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && (always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository)))",
+      "needs": [
+        "pgo-optimized-build",
+        "performance-benchmark"
+      ]
+    },
+    {
+      "workflow": "安全测试工作流",
+      "job": "扩展安全测试",
+      "id": 144035973530,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056406/job/144035973530",
+      "key": "extended-security-tests",
+      "condition": "github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_heavy_tests == 'true')",
+      "needs": []
+    }
+  ],
+  "artifacts": {
+    "47043056551": 0,
+    "47043056399": 0,
+    "47043056666": 0,
+    "47043056359": 0,
+    "47043056406": 0,
+    "47043056582": 0
+  },
+  "pr_cache_count": 0
+}

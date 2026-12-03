@@ -1,0 +1,94 @@
+{
+  "base_job": 143871547921,
+  "pr_job": 144035971337,
+  "base_checkout": "1b43004ea531baaed622943d58f07645b82bd310",
+  "pr_checkout": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+  "base_sha256": "4f476cad7a45b8f7533c8a81c16b880c5575907a2bc72e4888aa3eae8f9fab82",
+  "pr_log_sha256": "58d6bf216602140aca52a2e4eedcff6f0df8196fd515154429d58821f89f3e5c",
+  "baseline": 4118,
+  "current": 4118,
+  "identical_at_location": 4104,
+  "same_ignoring_location": 4113,
+  "new_by_rule": {
+    "gocognit": 1,
+    "goconst": 3,
+    "revive": 1
+  },
+  "removed_by_rule": {
+    "gocognit": 1,
+    "goconst": 3,
+    "revive": 1
+  },
+  "changed_go_files": {
+    "internal/database/production_schema.go": {
+      "baseline": 8,
+      "candidate": 8,
+      "candidate_only": []
+    },
+    "tests/integration/production_external_evidence_test.go": {
+      "baseline": 12,
+      "candidate": 12,
+      "candidate_only": [
+        [
+          "tests/integration/production_external_evidence_test.go",
+          "cognitive complexity 21 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+          "gocognit"
+        ]
+      ]
+    }
+  },
+  "candidate_only": [
+    [
+      "tests/integration/production_external_evidence_test.go",
+      "cognitive complexity 21 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+      "gocognit"
+    ],
+    [
+      "internal/services/authorization_service.go",
+      "string `management` has 5 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_handler_simple.go",
+      "string `企业` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/dashboard_handler.go",
+      "string `approval_requests` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/services/commission_service.go",
+      "var-naming: don't use underscores in Go names; method parameter case_ should be case",
+      "revive"
+    ]
+  ],
+  "base_only": [
+    [
+      "tests/integration/production_external_evidence_test.go",
+      "cognitive complexity 23 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+      "gocognit"
+    ],
+    [
+      "internal/services/authorization_service.go",
+      "string `partner` has 7 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/dashboard_handler.go",
+      "string `risk_audit_events` has 3 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/handlers/conflict_handler_simple.go",
+      "string `ORGANIZATION` has 4 occurrences, make it a constant",
+      "goconst"
+    ],
+    [
+      "internal/services/commission_service.go",
+      "unused-parameter: parameter 'ctx' seems to be unused, consider removing or renaming it as _",
+      "revive"
+    ]
+  ]
+}

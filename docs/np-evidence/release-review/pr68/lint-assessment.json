@@ -1,0 +1,33 @@
+{
+  "linter_version": "v1.64.8",
+  "main_toolchain": "go1.25.0",
+  "pr_toolchain": "go1.26.11",
+  "changed_test": "tests/integration/production_external_evidence_test.go",
+  "baseline_diagnostics": 4118,
+  "original_pr_diagnostics": 4120,
+  "final_diagnostics": 4118,
+  "test_complexity": {
+    "main": 23,
+    "first": 25,
+    "final": 21,
+    "threshold": 20
+  },
+  "new_context_order_warnings": {
+    "first": 2,
+    "final": 0
+  },
+  "production_file": {
+    "baseline": 8,
+    "candidate": 8,
+    "candidate_only": []
+  },
+  "other_diagnostic_variation_in_unchanged_files": [
+    "internal/handlers/conflict_handler_simple.go",
+    "internal/handlers/dashboard_handler.go",
+    "internal/services/authorization_service.go",
+    "internal/services/commission_service.go"
+  ],
+  "same_message_and_file_ignoring_lines": 4113,
+  "same_message_file_and_line": 4104,
+  "status": "FAIL_RETAINED"
+}

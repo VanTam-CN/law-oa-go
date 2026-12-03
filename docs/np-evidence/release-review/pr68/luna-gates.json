@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "scope": "PR #68 final test merge: GitHub native E2E and full I11",
+  "repository": "VanTam-CN/law-oa-go",
+  "pull_request": {
+    "number": 68,
+    "url": "https://github.com/VanTam-CN/law-oa-go/pull/68",
+    "state": "OPEN",
+    "draft": true
+  },
+  "source_and_checkout": {
+    "head_sha": "0313b9f1f408d3acd691ed4a3084432503c32d77",
+    "base_sha": "1b43004ea531baaed622943d58f07645b82bd310",
+    "event": "pull_request",
+    "merge_checkout_sha": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "checkout_ref": "refs/remotes/pull/68/merge",
+    "verified_by_actions_checkout_and_verify_step": true,
+    "github_actions_head_ref": "codex/np-pg-schema-integration"
+  },
+  "native_e2e": {
+    "workflow": "tests.yml",
+    "run_id": 47043056666,
+    "run_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666",
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "job_id": 144038435669,
+    "job_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144038435669",
+    "job_status": "completed",
+    "job_conclusion": "success",
+    "checkout_sha": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "runner": "GitHub Actions Chromium / Playwright",
+    "tests": {
+      "passed": 115,
+      "failed": 0,
+      "skipped": 0,
+      "summary": "115 passed (3.7m)"
+    },
+    "playwright_report_upload": {
+      "status": "skipped",
+      "reason": "Workflow branch selector excludes this head ref"
+    },
+    "screenshot_upload": {
+      "status": "skipped",
+      "reason": "Failure-only step; E2E completed successfully"
+    }
+  },
+  "full_i11": {
+    "workflow": "tests.yml",
+    "run_id": 47043056666,
+    "run_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666",
+    "job_id": 144035973022,
+    "job_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144035973022",
+    "status": "completed",
+    "conclusion": "success",
+    "checkout_sha": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "script_source_sha": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "full_pass_marker": true,
+    "stages": [
+      {
+        "name": "fuzz-normal",
+        "exit_code": 0
+      },
+      {
+        "name": "build",
+        "exit_code": 0
+      },
+      {
+        "name": "redis",
+        "exit_code": 0
+      },
+      {
+        "name": "go",
+        "exit_code": 0
+      },
+      {
+        "name": "tagged",
+        "exit_code": 0
+      },
+      {
+        "name": "typecheck",
+        "exit_code": 0
+      },
+      {
+        "name": "jest",
+        "exit_code": 0
+      },
+      {
+        "name": "frontend-build",
+        "exit_code": 0
+      },
+      {
+        "name": "route-b",
+        "exit_code": 0
+      },
+      {
+        "name": "selection",
+        "exit_code": 0
+      },
+      {
+        "name": "storage",
+        "exit_code": 0
+      },
+      {
+        "name": "navigation",
+        "exit_code": 0
+      },
+      {
+        "name": "editing",
+        "exit_code": 0
+      },
+      {
+        "name": "tabs",
+        "exit_code": 0
+      },
+      {
+        "name": "legacy",
+        "exit_code": 0
+      },
+      {
+        "name": "prod",
+        "exit_code": 0
+      },
+      {
+        "name": "native",
+        "exit_code": 0
+      }
+    ],
+    "browser_suites": {
+      "route-b": {
+        "status": "PASS",
+        "cases": 4
+      },
+      "selection": {
+        "status": "PASS",
+        "cases": 2
+      },
+      "storage": {
+        "status": "PASS",
+        "cases": 5
+      },
+      "navigation": {
+        "status": "PASS",
+        "cases": 5
+      },
+      "editing": {
+        "status": "PASS",
+        "cases": 3
+      },
+      "tabs": {
+        "status": "PASS",
+        "cases": 1
+      },
+      "legacy": {
+        "status": "PASS",
+        "cases": 2
+      },
+      "prod": {
+        "status": "PASS",
+        "cases": 2
+      },
+      "native": {
+        "status": "PASS",
+        "cases": 10
+      }
+    },
+    "route_b_postgresql_evidence": {
+      "status": "PASS",
+      "case_count": 4,
+      "protected_row_sha256": "ac8b28a37568fb7a9f6732edfd6e75ef39413984c780c8d31dc2a795fbc4d927",
+      "sources": 3,
+      "receipts": 4,
+      "linked": 3,
+      "manual": 1,
+      "assertions": [
+        "GO_BROWSER_DIGEST_MATCH",
+        "BROWSER_PG_AFTER_OK"
+      ]
+    },
+    "skips": [
+      {
+        "step": "Run registered fuzz gate with controlled input",
+        "status": "SKIPPED",
+        "reason": "probe=full selects the isolated PostgreSQL I11 path; workflow runs this step only for probe values beginning fuzz-"
+      },
+      {
+        "go_selector": "TestNPGoDigestMatchesBrowserManifest",
+        "status": "excluded from Go selector",
+        "reason": "The real browser manifest is produced inside route-b; digest equivalence is checked in that route-b window"
+      }
+    ],
+    "failures": []
+  },
+  "separate_static_analysis_red": {
+    "run_id": 47043056399,
+    "run_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399",
+    "job_id": 144035971337,
+    "job_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056399/job/144035971337",
+    "status": "failure",
+    "exit_code": 1,
+    "reported_wrapcheck_findings": 428,
+    "scope_note": "Separate Code Quality job; native E2E and full I11 passed"
+  },
+  "first_pass_reference": {
+    "head_sha": "f7954b772db2f601df4e2967f025cd451ff547e6",
+    "merge_checkout_sha": "57191b1cf9c666ada7cf937ec2e22cf2c3942690",
+    "run_id": 47042253754,
+    "e2e_job_id": 144035472109,
+    "i11_job_id": 144033249009,
+    "e2e": "115 passed, 0 failed, 0 skipped",
+    "i11": "17 stages rc=0; route-b 4/4; preserved hash ed42ca8397eb836d04320a50b70466c5917d0898dbef74f584b7b528057c4aa1; sources=3 receipts=4 linked=3 manual=1",
+    "code_quality": "failed with 428 wrapcheck findings; raw log retained"
+  },
+  "redaction": "No credentials, DSNs, tokens, or private synthetic records included; only verification digests and row counts retained.",
+  "side_effects": {
+    "pull_request_modified": false,
+    "deployed": false
+  }
+}

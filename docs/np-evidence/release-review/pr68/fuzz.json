@@ -1,0 +1,46 @@
+{
+  "quick": {
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056551/job/144038568857",
+    "job": 144038568857,
+    "passed": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "sha256": "28e724b92c9ef47b526a5809f97d1f7faf4e40873adc6ba2f87ce8a1783b4ebc"
+  },
+  "full": {
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056582/job/144036078400",
+    "job": 144036078400,
+    "passed": [
+      "Fuzz_JWTKeyManager_ValidateToken",
+      "Fuzz_CaseValidator_Validate",
+      "Fuzz_ClientValidator_Validate",
+      "Fuzz_LawyerValidator_Validate",
+      "Fuzz_QueryBuilder_Where",
+      "Fuzz_QueryBuilder_Like",
+      "Fuzz_QueryBuilder_Order",
+      "Fuzz_CacheService_SetAndGet",
+      "Fuzz_CacheService_SetWithExpiration",
+      "Fuzz_CacheService_ConcurrentAccess",
+      "Fuzz_LayeredCache_Get",
+      "Fuzz_WorkerPool_SubmitTask",
+      "Fuzz_CircuitBreaker_Execute",
+      "Fuzz_RateLimiter_Allow",
+      "Fuzz_ConcurrentService_SubmitTask"
+    ],
+    "sha256": "336df925dc6a3c8563c399dc3707cb3fbfb067e6d39da9171fe3644f09ac2dc3"
+  }
+}

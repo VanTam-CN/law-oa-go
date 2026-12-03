@@ -1,0 +1,51 @@
+{
+  "pr": 68,
+  "draft": true,
+  "base": "1b43004ea531baaed622943d58f07645b82bd310",
+  "head": "0313b9f1f408d3acd691ed4a3084432503c32d77",
+  "merge": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+  "tree": "9f751e6d34cde7465c886fb950b0af5542001152",
+  "candidate": "a536769077e7cf89b048ffd69f67af8f89ea2ccd",
+  "candidate_tree": "abe7e8e80b9b674d1afebe65c2e74823cf1d3919",
+  "files": [
+    {
+      "path": ".github/workflows/ci-cd.yml",
+      "added_branch_checks": 12,
+      "candidate_blob": "c06c6fcbe4cb4d0e7399cf47818c91c03465da8b",
+      "merge_blob": "a46746c9b609e92899123bf381bb13a6c3cbcdbd"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "added_branch_checks": 5,
+      "candidate_blob": "cb1eeff0e807c96e3f932f3542140f8da166c867",
+      "merge_blob": "75ad82fc8465f2e97e404b1b1699d82efedbe2d8"
+    },
+    {
+      "path": ".github/workflows/fuzzing.yml",
+      "added_branch_checks": 2,
+      "candidate_blob": "8624974d560140daf1fad45b77b6bb6477e1b49e",
+      "merge_blob": "0a877475e6cbde8d3b283a8c2ef6cbf73430529b"
+    },
+    {
+      "path": ".github/workflows/pgo.yml",
+      "added_branch_checks": 6,
+      "candidate_blob": "c76e9ed985130a34cf88f53edf5df1ed73629639",
+      "merge_blob": "b2731fcbbc5f0298bec088947dcd5a8d818d80a6"
+    },
+    {
+      "path": ".github/workflows/security.yml",
+      "added_branch_checks": 7,
+      "candidate_blob": "5ce1fe5c871d89438c4fc8b82fb04fb3023dcbe8",
+      "merge_blob": "77baa0424b38b42bf8c8b27f831019c20248e68d"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "added_branch_checks": 14,
+      "candidate_blob": "d14c66dfa403628ed90091da1f605d999cf66c05",
+      "merge_blob": "c457015b1de6681b189e2f187b73b4d7dfcafb3a"
+    }
+  ],
+  "extra_test_only": [
+    "tests/integration/production_external_evidence_test.go"
+  ]
+}

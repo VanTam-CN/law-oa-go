@@ -1,0 +1,456 @@
+{
+  "refs": {
+    "pr": 68,
+    "draft": true,
+    "base": "1b43004ea531baaed622943d58f07645b82bd310",
+    "head": "f7954b772db2f601df4e2967f025cd451ff547e6",
+    "merge": "57191b1cf9c666ada7cf937ec2e22cf2c3942690",
+    "tree": "22c85508ab3be71359bf0e6c21e58e5f36c05071",
+    "candidate": "a536769077e7cf89b048ffd69f67af8f89ea2ccd",
+    "candidate_tree": "abe7e8e80b9b674d1afebe65c2e74823cf1d3919",
+    "files": [
+      {
+        "path": ".github/workflows/ci-cd.yml",
+        "added_branch_checks": 12,
+        "candidate_blob": "c06c6fcbe4cb4d0e7399cf47818c91c03465da8b",
+        "merge_blob": "a46746c9b609e92899123bf381bb13a6c3cbcdbd"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "added_branch_checks": 5,
+        "candidate_blob": "cb1eeff0e807c96e3f932f3542140f8da166c867",
+        "merge_blob": "75ad82fc8465f2e97e404b1b1699d82efedbe2d8"
+      },
+      {
+        "path": ".github/workflows/fuzzing.yml",
+        "added_branch_checks": 2,
+        "candidate_blob": "8624974d560140daf1fad45b77b6bb6477e1b49e",
+        "merge_blob": "0a877475e6cbde8d3b283a8c2ef6cbf73430529b"
+      },
+      {
+        "path": ".github/workflows/pgo.yml",
+        "added_branch_checks": 6,
+        "candidate_blob": "c76e9ed985130a34cf88f53edf5df1ed73629639",
+        "merge_blob": "b2731fcbbc5f0298bec088947dcd5a8d818d80a6"
+      },
+      {
+        "path": ".github/workflows/security.yml",
+        "added_branch_checks": 7,
+        "candidate_blob": "5ce1fe5c871d89438c4fc8b82fb04fb3023dcbe8",
+        "merge_blob": "77baa0424b38b42bf8c8b27f831019c20248e68d"
+      },
+      {
+        "path": ".github/workflows/tests.yml",
+        "added_branch_checks": 14,
+        "candidate_blob": "d14c66dfa403628ed90091da1f605d999cf66c05",
+        "merge_blob": "c457015b1de6681b189e2f187b73b4d7dfcafb3a"
+      }
+    ]
+  },
+  "review-summary": {
+    "counts": {
+      "success": 34,
+      "skipped": 18,
+      "failure": 1
+    },
+    "workflows": [
+      {
+        "name": "安全测试工作流",
+        "run": 47042253750,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253750",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "PGO优化工作流",
+        "run": 47042253985,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "🚀 CI/CD Pipeline",
+        "run": 47042253784,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784",
+        "attempt": 1,
+        "conclusion": "failure"
+      },
+      {
+        "name": "Law OA Go CI/CD Pipeline",
+        "run": 47042253796,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "🧪 Test Pipeline",
+        "run": 47042253754,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253754",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      {
+        "name": "Fuzzing测试工作流",
+        "run": 47042253751,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253751",
+        "attempt": 1,
+        "conclusion": "success"
+      }
+    ],
+    "failed": [
+      {
+        "job": "🔍 Code Quality",
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144033249279",
+        "id": 144033249279,
+        "failed_steps": [
+          "📋 静态分析"
+        ]
+      }
+    ],
+    "cancelled": [],
+    "skipped": [
+      {
+        "workflow": "安全测试工作流",
+        "job": "扩展安全测试",
+        "id": 144033250535,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253750/job/144033250535",
+        "key": "extended-security-tests",
+        "condition": "github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.run_heavy_tests == 'true')",
+        "needs": []
+      },
+      {
+        "workflow": "PGO优化工作流",
+        "job": "收集性能数据",
+        "id": 144033350561,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985/job/144033350561",
+        "key": "collect-profile",
+        "condition": "(github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+        "needs": "generate-workload"
+      },
+      {
+        "workflow": "PGO优化工作流",
+        "job": "生成工作负载数据",
+        "id": 144033350815,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985/job/144033350815",
+        "key": "generate-workload",
+        "condition": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && ((github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository)))",
+        "needs": "check-pgo"
+      },
+      {
+        "workflow": "PGO优化工作流",
+        "job": "PGO优化构建",
+        "id": 144033352280,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985/job/144033352280",
+        "key": "pgo-optimized-build",
+        "condition": "success()",
+        "needs": "collect-profile"
+      },
+      {
+        "workflow": "PGO优化工作流",
+        "job": "性能基准测试",
+        "id": 144033352623,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985/job/144033352623",
+        "key": "performance-benchmark",
+        "condition": "success()",
+        "needs": "pgo-optimized-build"
+      },
+      {
+        "workflow": "PGO优化工作流",
+        "job": "生成PGO构建报告",
+        "id": 144033352908,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253985/job/144033352908",
+        "key": "pgo-report",
+        "condition": "(github.event_name != 'push' || github.ref != 'refs/heads/main') && (always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository)))",
+        "needs": [
+          "pgo-optimized-build",
+          "performance-benchmark"
+        ]
+      },
+      {
+        "workflow": "🚀 CI/CD Pipeline",
+        "job": "🏗️ Multi-Arch Build",
+        "id": 144034573771,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144034573771",
+        "key": "build",
+        "condition": "github.event_name != 'pull_request'",
+        "needs": "quality"
+      },
+      {
+        "workflow": "🚀 CI/CD Pipeline",
+        "job": "🚀 Deploy to Production",
+        "id": 144034574308,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144034574308",
+        "key": "deploy-production",
+        "condition": "startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.environment == 'production')",
+        "needs": [
+          "quality",
+          "build",
+          "build-frontend"
+        ]
+      },
+      {
+        "workflow": "🚀 CI/CD Pipeline",
+        "job": "🎨 Frontend Build",
+        "id": 144034574662,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144034574662",
+        "key": "build-frontend",
+        "condition": "github.event_name != 'pull_request'",
+        "needs": "quality"
+      },
+      {
+        "workflow": "🚀 CI/CD Pipeline",
+        "job": "🚀 Deploy to Staging",
+        "id": 144034574663,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144034574663",
+        "key": "deploy-staging",
+        "condition": "github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'",
+        "needs": [
+          "quality",
+          "build",
+          "build-frontend"
+        ]
+      },
+      {
+        "workflow": "🚀 CI/CD Pipeline",
+        "job": "📢 Notification & Report",
+        "id": 144034575992,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253784/job/144034575992",
+        "key": "notify",
+        "condition": "always() && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+        "needs": [
+          "quality",
+          "build",
+          "build-frontend",
+          "deploy-staging",
+          "deploy-production"
+        ]
+      },
+      {
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "job": "构建Docker镜像",
+        "id": 144037622425,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796/job/144037622425",
+        "key": "docker-build",
+        "condition": "github.event_name == 'push' || github.event_name == 'release'",
+        "needs": [
+          "test"
+        ]
+      },
+      {
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "job": "部署到测试环境",
+        "id": 144037622480,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796/job/144037622480",
+        "key": "deploy-staging",
+        "condition": "github.ref == 'refs/heads/develop'",
+        "needs": [
+          "test",
+          "docker-build"
+        ]
+      },
+      {
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "job": "PGO优化构建",
+        "id": 144037622497,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796/job/144037622497",
+        "key": "pgo-build",
+        "condition": "github.event_name == 'push' && github.ref == 'refs/heads/main'",
+        "needs": "test"
+      },
+      {
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "job": "部署到生产环境",
+        "id": 144039937349,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796/job/144039937349",
+        "key": "deploy-production",
+        "condition": "github.event_name == 'release'",
+        "needs": [
+          "test",
+          "docker-build",
+          "fuzzing"
+        ]
+      },
+      {
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "job": "生成测试报告",
+        "id": 144040365537,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253796/job/144040365537",
+        "key": "generate-report",
+        "condition": "always() && (github.event_name == 'push' || github.event_name == 'schedule')",
+        "needs": [
+          "test",
+          "benchmark",
+          "fuzzing"
+        ]
+      },
+      {
+        "workflow": "🧪 Test Pipeline",
+        "job": "np-m2-early",
+        "id": 144033250132,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253754/job/144033250132",
+        "key": "np-m2-early",
+        "condition": "github.ref == 'refs/heads/codex/np-main-m2' || (github.head_ref == 'codex/np-main-m2' || github.head_ref == 'codex/np-main-m3')",
+        "needs": []
+      },
+      {
+        "workflow": "🧪 Test Pipeline",
+        "job": "📊 Coverage Check",
+        "id": 144035474464,
+        "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47042253754/job/144035474464",
+        "key": "coverage-check",
+        "condition": "github.ref != 'refs/heads/codex/np-main-i11' && (github.head_ref != 'codex/np-main-m2' && github.head_ref != 'codex/np-main-m3' && ((github.head_ref != 'codex/np-main-i11' && github.head_ref != 'codex/np-integration-ee1db31' && github.head_ref != 'codex/np-pr59-remediation' && github.head_ref != 'codex/np-pr60-imports' && github.head_ref != 'codex/np-pr61-integrate' && github.head_ref != 'codex/np-pr62-integrate' && github.head_ref != 'codex/np-pr63-integrate' && github.head_ref != 'codex/np-ci-integration-817' && github.head_ref != 'codex/np-main-image-gate' && github.head_ref != 'codex/np-deps-jwt-pgx-integration' && github.head_ref != 'codex/np-pg-schema-integration') || github.event.pull_request.head.repo.full_name != github.repository))",
+        "needs": [
+          "go-tests",
+          "frontend-tests"
+        ]
+      }
+    ],
+    "artifacts": {
+      "47042253750": 0,
+      "47042253985": 0,
+      "47042253784": 0,
+      "47042253796": 0,
+      "47042253754": 0,
+      "47042253751": 0
+    },
+    "pr_cache_count": 0
+  },
+  "static": {
+    "base_job": 143871547921,
+    "pr_job": 144033249279,
+    "base_checkout": "1b43004ea531baaed622943d58f07645b82bd310",
+    "pr_checkout": "57191b1cf9c666ada7cf937ec2e22cf2c3942690",
+    "base_sha256": "4f476cad7a45b8f7533c8a81c16b880c5575907a2bc72e4888aa3eae8f9fab82",
+    "pr_log_sha256": "9957d7c4b6a6600cecf19ace36c4c4b703869fbe285e2bd904e81d7e78f112ce",
+    "baseline": 4118,
+    "current": 4120,
+    "identical_at_location": 4102,
+    "same_ignoring_location": 4111,
+    "new_by_rule": {
+      "gocognit": 1,
+      "goconst": 6,
+      "revive": 2
+    },
+    "removed_by_rule": {
+      "gocognit": 1,
+      "goconst": 6
+    },
+    "changed_go_files": {
+      "internal/database/production_schema.go": {
+        "baseline": 8,
+        "candidate": 8,
+        "candidate_only": []
+      },
+      "tests/integration/production_external_evidence_test.go": {
+        "baseline": 12,
+        "candidate": 14,
+        "candidate_only": [
+          [
+            "tests/integration/production_external_evidence_test.go",
+            "cognitive complexity 25 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+            "gocognit"
+          ],
+          [
+            "tests/integration/production_external_evidence_test.go",
+            "context-as-argument: context.Context should be the first parameter of a function",
+            "revive"
+          ],
+          [
+            "tests/integration/production_external_evidence_test.go",
+            "context-as-argument: context.Context should be the first parameter of a function",
+            "revive"
+          ]
+        ]
+      }
+    },
+    "candidate_only": [
+      [
+        "tests/integration/production_external_evidence_test.go",
+        "cognitive complexity 25 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+        "gocognit"
+      ],
+      [
+        "internal/services/authorization_service.go",
+        "string `risk_control` has 5 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/services/authorization_service.go",
+        "string `admin` has 7 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/conflict_handler_simple.go",
+        "string `LEGAL_PERSON` has 4 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/dashboard_handler.go",
+        "string `clients` has 4 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/auth_handler.go",
+        "string `super_admin` has 5 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/dashboard_handler.go",
+        "string `approval_requests` has 3 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "tests/integration/production_external_evidence_test.go",
+        "context-as-argument: context.Context should be the first parameter of a function",
+        "revive"
+      ],
+      [
+        "tests/integration/production_external_evidence_test.go",
+        "context-as-argument: context.Context should be the first parameter of a function",
+        "revive"
+      ]
+    ],
+    "base_only": [
+      [
+        "tests/integration/production_external_evidence_test.go",
+        "cognitive complexity 23 of func `TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap` is high (> 20)",
+        "gocognit"
+      ],
+      [
+        "internal/services/authorization_service.go",
+        "string `partner` has 7 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/services/authorization_service.go",
+        "string `super_admin` has 3 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/dashboard_handler.go",
+        "string `cases` has 3 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/dashboard_handler.go",
+        "string `risk_audit_events` has 3 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/conflict_handler_simple.go",
+        "string `ORGANIZATION` has 4 occurrences, make it a constant",
+        "goconst"
+      ],
+      [
+        "internal/handlers/auth_handler.go",
+        "string `admin` has 8 occurrences, make it a constant",
+        "goconst"
+      ]
+    ]
+  },
+  "e2e_passed": 115,
+  "i11_pass": true,
+  "pg_pass": "PASS",
+  "e2e_log_sha256": "8e7f7b43d0d9d6191ac2321e034e0063bd16ef5a7cea0c2b50eb6687debf4e36",
+  "i11_log_sha256": "34ec121a325c0f6572526dd353e2664a7ae6e67d148e038f4fb348250982c03f"
+}

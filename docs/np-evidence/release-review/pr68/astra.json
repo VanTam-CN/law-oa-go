@@ -1,0 +1,775 @@
+{
+  "reviewer": "6.2 Astra",
+  "decision": "建议合并固定 head，保留 Code Quality 失败，由维护者明确接受已核对的红灯并决定解除 Draft。发布 HOLD。",
+  "refs": {
+    "pr": 68,
+    "base": "1b43004ea531baaed622943d58f07645b82bd310",
+    "head": "0313b9f1f408d3acd691ed4a3084432503c32d77",
+    "merge": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "tree": "9f751e6d34cde7465c886fb950b0af5542001152",
+    "candidate": "a536769077e7cf89b048ffd69f67af8f89ea2ccd",
+    "candidate_tree": "abe7e8e80b9b674d1afebe65c2e74823cf1d3919"
+  },
+  "routing_only": {
+    ".github/workflows/ci-cd.yml": 12,
+    ".github/workflows/ci.yml": 5,
+    ".github/workflows/fuzzing.yml": 2,
+    ".github/workflows/pgo.yml": 6,
+    ".github/workflows/security.yml": 7,
+    ".github/workflows/tests.yml": 14
+  },
+  "test_refactor": "抽取 bootstrapAndCheckVersion，两次 bootstrap、版本和法律分类断言均保留；新增 helper 以 context 为首参。",
+  "pg_local_merge": {
+    "version": "16.14 (Debian 16.14-1.pgdg13+1)",
+    "test_blob_sha256": "fbaed97cd8ead782aa8e925717f59e8ef7df07e1b4f07d49c7e5e08848a8fa1e",
+    "event_evidence": {
+      "skip": {
+        "rc": 0,
+        "outcomes": [
+          [
+            "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+            "skip"
+          ]
+        ],
+        "log_sha256": "1320462b7ffdc43f35a7ce4704db0ddb31e0e5777ccb33f071c71d46b3178ff4"
+      },
+      "pg16.14": {
+        "rc": 0,
+        "outcomes": [
+          [
+            "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+            "pass"
+          ],
+          [
+            "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+            "pass"
+          ],
+          [
+            "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+            "pass"
+          ]
+        ],
+        "log_sha256": "a0e5afe6c6036170d15d692d914e402b2eacf2212ca770e0a0008d5733caffd6"
+      }
+    },
+    "origin": "合并树本地隔离 PG；opt-in 执行迁移重复/追加保护、空 schema 首次及重复 bootstrap、关联行保留。默认对该用例记录 skip。"
+  },
+  "existing_database": {
+    "origin": "前序 db710c5 的正式 arm64 迁移 ELF 独审；本轮 raw 没有重跑既有库 CLI。已核对 db710c5 到终轮 merge 的 internal、cmd、go.mod/go.sum 和 Dockerfile 无差异。",
+    "receipt_sha256": "916174567cec2b2e4fcc22a7230bd361016cd85ae5ae0bef18e78f22628cef29",
+    "snapshot": {
+      "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+      "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+      "row_count": 2,
+      "catalog": "118",
+      "version": "postgres-mvp-2026-08-27-v14",
+      "custom_fk_valid": true
+    },
+    "boundary": "旧 CLI 初始化的合成库有两行、索引和手工外键，升级前后摘要一致。正式 CLI 禁止自动建外键。"
+  },
+  "static": {
+    "jobs_main_first_final": [
+      143871547921,
+      144033249279,
+      144035971337
+    ],
+    "log_sha256": [
+      "4f476cad7a45b8f7533c8a81c16b880c5575907a2bc72e4888aa3eae8f9fab82",
+      "9957d7c4b6a6600cecf19ace36c4c4b703869fbe285e2bd904e81d7e78f112ce",
+      "58d6bf216602140aca52a2e4eedcff6f0df8196fd515154429d58821f89f3e5c"
+    ],
+    "diagnostics_main_first_final": [
+      4118,
+      4120,
+      4118
+    ],
+    "complexity_main_first_final": [
+      23,
+      25,
+      21
+    ],
+    "threshold": 20,
+    "initial_extra_context_warnings": 2,
+    "final_extra_context_warnings": 0,
+    "identical_including_location": 4104,
+    "identical_without_location": 4113,
+    "production_file_unchanged_findings": 8,
+    "other_variation_files": [
+      "internal/handlers/conflict_handler_simple.go",
+      "internal/handlers/dashboard_handler.go",
+      "internal/services/authorization_service.go",
+      "internal/services/commission_service.go"
+    ],
+    "verdict": "FAIL_RETAINED，测试复杂度仍超阈值，告警集合并非完全等同 main。"
+  },
+  "e2e": {
+    "job": 144038435669,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144038435669",
+    "run": 47043056666,
+    "attempt": 1,
+    "checkout": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "conclusion": "success",
+    "log_sha256": "6cd7656228322c04d55747f9b05ae5a518ee5092cbce315d4fcea245621f0a57",
+    "passed": 115,
+    "files": 17,
+    "skipped": 0,
+    "retries": 0,
+    "unexpected": 0,
+    "chromium_dev_port": 3003,
+    "preview_http_4173": 200,
+    "backend_ready": true,
+    "identities_sha256": "c652c00d063b19b97f15e723f8a9fcfc9fc0694bcd38031528cd9c16f4c14230"
+  },
+  "i11": {
+    "job": 144035973022,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47043056666/job/144035973022",
+    "run": 47043056666,
+    "attempt": 1,
+    "checkout": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+    "conclusion": "success",
+    "log_sha256": "e861756e6d0ff9d1788e775f4401c56dc5afec7a2f3d2698c5619e5c5bf39463",
+    "stages_rc0": [
+      "fuzz-normal",
+      "build",
+      "redis",
+      "go",
+      "tagged",
+      "typecheck",
+      "jest",
+      "frontend-build",
+      "route-b",
+      "selection",
+      "storage",
+      "navigation",
+      "editing",
+      "tabs",
+      "legacy",
+      "prod",
+      "native"
+    ],
+    "named": {
+      "go": 32,
+      "tagged": 11,
+      "jest": 124
+    },
+    "browser_counts": {
+      "route-b": 4,
+      "storage": 5,
+      "navigation": 5,
+      "editing": 3,
+      "tabs": 1,
+      "legacy": 2,
+      "prod": 2,
+      "selection": 2,
+      "native": 10
+    },
+    "route_b_registered_titles": [
+      "真实服务：多轮核对，仅应用摘要，原生保存后新会话从原菜单重开来源",
+      "真实服务：A来源保存后，B旧版纯手工摘要不得覆盖并保留输入",
+      "真实上游断线：提交后断开TCP，重登按原键回查且重开来源",
+      "生成期间保留未发送输入；人工摘要不被候选静默覆盖"
+    ],
+    "pg": {
+      "sources_delta": 3,
+      "receipts_delta": 4,
+      "linked": 3,
+      "manual": 1,
+      "protected_sha256": "ac8b28a37568fb7a9f6732edfd6e75ef39413984c780c8d31dc2a795fbc4d927"
+    },
+    "evidence": "冻结校验器对命名集合执行断言；hosted 日志保留通过标记、计数与受保护行摘要。未直接读取 runner 数据库行。"
+  },
+  "round1": {
+    "head": "f7954b772db2f601df4e2967f025cd451ff547e6",
+    "merge": "57191b1cf9c666ada7cf937ec2e22cf2c3942690",
+    "runs": [
+      {
+        "run": 47042253784,
+        "workflow": "🚀 CI/CD Pipeline",
+        "status": "completed",
+        "result": "failure",
+        "counts": {
+          "failure": 1,
+          "skipped": 5
+        },
+        "exceptions": [
+          [
+            144033249279,
+            "🔍 Code Quality",
+            "failure"
+          ]
+        ]
+      },
+      {
+        "run": 47042253750,
+        "workflow": "安全测试工作流",
+        "status": "completed",
+        "result": "success",
+        "counts": {
+          "success": 3,
+          "skipped": 1
+        },
+        "exceptions": []
+      },
+      {
+        "run": 47042253754,
+        "workflow": "🧪 Test Pipeline",
+        "status": "completed",
+        "result": "success",
+        "counts": {
+          "success": 5,
+          "skipped": 2
+        },
+        "exceptions": []
+      },
+      {
+        "run": 47042253796,
+        "workflow": "Law OA Go CI/CD Pipeline",
+        "status": "completed",
+        "result": "success",
+        "counts": {
+          "success": 5,
+          "skipped": 5
+        },
+        "exceptions": []
+      },
+      {
+        "run": 47042253751,
+        "workflow": "Fuzzing测试工作流",
+        "status": "completed",
+        "result": "success",
+        "counts": {
+          "success": 19
+        },
+        "exceptions": []
+      },
+      {
+        "run": 47042253985,
+        "workflow": "PGO优化工作流",
+        "status": "completed",
+        "result": "success",
+        "counts": {
+          "success": 2,
+          "skipped": 5
+        },
+        "exceptions": []
+      }
+    ]
+  },
+  "final": {
+    "workflow_counts": {
+      "success": 5,
+      "failure": 1
+    },
+    "job_counts": {
+      "success": 34,
+      "failure": 1,
+      "skipped": 18,
+      "cancelled": 0
+    },
+    "jobs_total": 53,
+    "bad": [
+      {
+        "name": "🔍 Code Quality",
+        "id": 144035971337,
+        "result": "failure",
+        "skipped_steps": [
+          "📦 缓存Go模块",
+          "🔒 安全扫描",
+          "📊 测试覆盖率",
+          "🧪 运行测试",
+          "📈 上传覆盖率报告",
+          "Post 🐹 设置Go环境"
+        ],
+        "red_steps": [
+          "📋 静态分析"
+        ]
+      }
+    ],
+    "artifacts": 0,
+    "pr_ref_cache": 0,
+    "main_protected": false,
+    "required_contexts": [],
+    "main_rule_count": 0,
+    "is_draft": true,
+    "merged": false,
+    "runs": [
+      {
+        "name": "安全测试工作流",
+        "run": 47043056406,
+        "attempt": 1,
+        "result": "success",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "依赖安全扫描",
+            "id": 144035971477,
+            "result": "success",
+            "skipped_steps": [
+              "上传安全扫描报告"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "安全组件冒烟测试",
+            "id": 144035971664,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "扩展安全测试",
+            "id": 144035973530,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "生成安全测试报告",
+            "id": 144036756438,
+            "result": "success",
+            "skipped_steps": [
+              "下载安全测试产物",
+              "生成综合安全报告",
+              "上传综合安全报告",
+              "默认安全门禁"
+            ],
+            "red_steps": []
+          }
+        ]
+      },
+      {
+        "name": "🚀 CI/CD Pipeline",
+        "run": 47043056399,
+        "attempt": 1,
+        "result": "failure",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "🔍 Code Quality",
+            "id": 144035971337,
+            "result": "failure",
+            "skipped_steps": [
+              "📦 缓存Go模块",
+              "🔒 安全扫描",
+              "📊 测试覆盖率",
+              "🧪 运行测试",
+              "📈 上传覆盖率报告",
+              "Post 🐹 设置Go环境"
+            ],
+            "red_steps": [
+              "📋 静态分析"
+            ]
+          },
+          {
+            "name": "🚀 Deploy to Staging",
+            "id": 144037368526,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "🚀 Deploy to Production",
+            "id": 144037368945,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "🏗️ Multi-Arch Build",
+            "id": 144037368981,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "📢 Notification & Report",
+            "id": 144037369071,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "🎨 Frontend Build",
+            "id": 144037369163,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          }
+        ]
+      },
+      {
+        "name": "Fuzzing测试工作流",
+        "run": 47043056582,
+        "attempt": 1,
+        "result": "success",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "参数校验",
+            "id": 144035972621,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "检查Fuzzing支持",
+            "id": 144036012104,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "完整Fuzzing测试",
+            "id": 144036078400,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+            "id": 144036078463,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+            "id": 144036078488,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+            "id": 144036078494,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+            "id": 144036078502,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+            "id": 144036078516,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+            "id": 144036078528,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+            "id": 144036078542,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+            "id": 144036078546,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+            "id": 144036078551,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+            "id": 144036078556,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+            "id": 144036078596,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+            "id": 144036078602,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+            "id": 144036078610,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+            "id": 144036078614,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "安全组件Fuzzing (jwt-validation)",
+            "id": 144036078638,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "Fuzzing测试汇总报告",
+            "id": 144043345916,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          }
+        ]
+      },
+      {
+        "name": "🧪 Test Pipeline",
+        "run": 47043056666,
+        "attempt": 1,
+        "result": "success",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "🐹 Go Tests",
+            "id": 144035972611,
+            "result": "success",
+            "skipped_steps": [
+              "📦 缓存Go模块",
+              "📈 上传覆盖率到Codecov",
+              "📊 上传测试报告"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "🎨 Frontend Tests",
+            "id": 144035972651,
+            "result": "success",
+            "skipped_steps": [
+              "📈 上传覆盖率到Codecov",
+              "📊 上传测试报告"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "np-i11 (full)",
+            "id": 144035973022,
+            "result": "success",
+            "skipped_steps": [
+              "Run registered fuzz gate with controlled input"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "np-m2-early",
+            "id": 144035974699,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "🎭 E2E Tests",
+            "id": 144038435669,
+            "result": "success",
+            "skipped_steps": [
+              "📊 上传Playwright报告",
+              "📸 上传测试截图"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "📊 Coverage Check",
+            "id": 144038437151,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "📋 Test Summary",
+            "id": 144041690067,
+            "result": "success",
+            "skipped_steps": [
+              "💬 PR评论"
+            ],
+            "red_steps": []
+          }
+        ]
+      },
+      {
+        "name": "Law OA Go CI/CD Pipeline",
+        "run": 47043056551,
+        "attempt": 1,
+        "result": "success",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "集成静态分析",
+            "id": 144035972614,
+            "result": "success",
+            "skipped_steps": [
+              "上传分析报告",
+              "生成分析摘要"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "运行测试 (integration)",
+            "id": 144038568833,
+            "result": "success",
+            "skipped_steps": [
+              "上传覆盖率报告"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "基准测试",
+            "id": 144038568840,
+            "result": "success",
+            "skipped_steps": [
+              "上传基准测试结果"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "Fuzzing测试",
+            "id": 144038568857,
+            "result": "success",
+            "skipped_steps": [
+              "运行完整Fuzzing测试",
+              "上传Fuzzing结果"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "运行测试 (unit)",
+            "id": 144038568884,
+            "result": "success",
+            "skipped_steps": [
+              "上传覆盖率报告"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "PGO优化构建",
+            "id": 144040305744,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "构建Docker镜像",
+            "id": 144040306270,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "部署到测试环境",
+            "id": 144040306638,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "部署到生产环境",
+            "id": 144042510918,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "生成测试报告",
+            "id": 144042742878,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          }
+        ]
+      },
+      {
+        "name": "PGO优化工作流",
+        "run": 47043056359,
+        "attempt": 1,
+        "result": "success",
+        "artifacts": 0,
+        "jobs": [
+          {
+            "name": "检查PGO支持",
+            "id": 144035971453,
+            "result": "success",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "PGO local profiles and builds",
+            "id": 144035971814,
+            "result": "success",
+            "skipped_steps": [
+              "Prepare verified PGO artifacts",
+              "Upload verified binaries",
+              "Upload merged profiles",
+              "Upload performance report",
+              "Upload build report"
+            ],
+            "red_steps": []
+          },
+          {
+            "name": "生成工作负载数据",
+            "id": 144036148550,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "性能基准测试",
+            "id": 144036149899,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "收集性能数据",
+            "id": 144036150004,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "PGO优化构建",
+            "id": 144036150481,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          },
+          {
+            "name": "生成PGO构建报告",
+            "id": 144036151064,
+            "result": "skipped",
+            "skipped_steps": [],
+            "red_steps": []
+          }
+        ]
+      }
+    ]
+  },
+  "existing_fixture_current_merge": "在迁移子项中建三张前置表，执行 000062/000079，插入两行，再执行 000079；验证拒绝重复项和更新/删除，两行保留。另一个空 schema 子项验证首次/重复 bootstrap 与关联行保留。",
+  "static_tools": "三个作业均为 golangci-lint v1.64.8；main 使用 Go 1.25.0，两轮 PR 使用 Go 1.26.11。",
+  "isolation": "本 PR 合并引用缓存与六轮次运行产物均为 0；镜像构建、staging/production 部署及报告上传等跳过项按运行记录列于 final.runs。",
+  "release_boundary": "双门禁及隔离 PG 可归档；合并判断限于本 head/base。当前生产前端可取件证明、成套回退件及真实环境验收仍待落实。未执行合并、发布、部署。"
+}

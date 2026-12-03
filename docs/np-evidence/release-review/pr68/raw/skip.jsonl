@@ -1,0 +1,10 @@
+{"Time":"2026-12-03T13:32:12.707663+08:00","Action":"start","Package":"law-oa-go/tests/integration"}
+{"Time":"2026-12-03T13:32:15.355606+08:00","Action":"output","Package":"law-oa-go/tests/integration","Output":"2026-12-03T13:32:15.355+0800\tINFO\tlogger/logger.go:865\tLogger package initialized with default development logger\n"}
+{"Time":"2026-12-03T13:32:15.35806+08:00","Action":"run","Package":"law-oa-go/tests/integration","Test":"TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap"}
+{"Time":"2026-12-03T13:32:15.358096+08:00","Action":"output","Package":"law-oa-go/tests/integration","Test":"TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap","Output":"=== RUN   TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap\n"}
+{"Time":"2026-12-03T13:32:15.358271+08:00","Action":"output","Package":"law-oa-go/tests/integration","Test":"TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap","Output":"    production_external_evidence_test.go:24: 需要专用 LAW_OA_POSTGRES_TEST_DSN，并设置 LAW_OA_RUN_POSTGRES_EVIDENCE_INTEGRATION=1\n"}
+{"Time":"2026-12-03T13:32:15.35831+08:00","Action":"output","Package":"law-oa-go/tests/integration","Test":"TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap","Output":"--- SKIP: TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap (0.00s)\n"}
+{"Time":"2026-12-03T13:32:15.358317+08:00","Action":"skip","Package":"law-oa-go/tests/integration","Test":"TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap","Elapsed":0}
+{"Time":"2026-12-03T13:32:15.358491+08:00","Action":"output","Package":"law-oa-go/tests/integration","Output":"PASS\n"}
+{"Time":"2026-12-03T13:32:15.360224+08:00","Action":"output","Package":"law-oa-go/tests/integration","Output":"ok  \tlaw-oa-go/tests/integration\t2.651s\n"}
+{"Time":"2026-12-03T13:32:15.36027+08:00","Action":"pass","Package":"law-oa-go/tests/integration","Elapsed":2.653}
