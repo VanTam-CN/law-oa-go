@@ -1,0 +1,32 @@
+{
+  "branch": "codex/np-pg-schema-bootstrap",
+  "test_commit": "895bf26391e7ce6fb1a91f49a3b5a4b2bae5d8e1",
+  "production_commit": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+  "baseline": "c3998cc",
+  "red": {
+    "suite": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+    "postgres": "16.14",
+    "rc": 1,
+    "failure": "fresh bootstrap creates legal_statutes before legal_categories (42P01)",
+    "log_sha256": "8915a2707c8a5e15cebacbbd0be5b126de9ef8e3dfdc55f7f96cd66264b729d8"
+  },
+  "green": {
+    "suite": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+    "postgres": "16.14",
+    "rc": 0,
+    "coverage": [
+      "actual legal_statutes.category_id foreign key in isolated schema",
+      "category/statute join",
+      "repeat bootstrap preserves relation and readiness contract"
+    ],
+    "log_sha256": "69f72b6bc84d3e6104b87441c3ce70d368aad6548c8d64bfb3ff51d2d3e6c544"
+  },
+  "fix": "create LegalCategory before LegalStatute in productionSchemaModels",
+  "push": false,
+  "deploy": false,
+  "coordinator_on_test_commit": {
+    "exit": 1,
+    "sqlstate": "42P01",
+    "jsonl_sha256": "61aa6ba4951304c393369810f248bc154da794b3fffd8845ae3edf41e7cb0001"
+  }
+}

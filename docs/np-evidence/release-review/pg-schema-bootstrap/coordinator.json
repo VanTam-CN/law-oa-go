@@ -1,0 +1,119 @@
+{
+  "baseline": "c3998ccd26ab5c5bf684e55394ef2cb9135366d8",
+  "source": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+  "baseline_opt_in": {
+    "exit": 1,
+    "sha256": "8ba855e4c14db7b6ad26792e3c5be7866d0c07cf401b2c65cbfdecbdb4ebe76e",
+    "results": [
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+        "result": "pass"
+      },
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+        "result": "fail"
+      },
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+        "result": "fail"
+      },
+      {
+        "name": "law-oa-go/tests/integration",
+        "result": "fail"
+      }
+    ],
+    "missing_relation": true
+  },
+  "candidate_opt_in": {
+    "exit": 0,
+    "sha256": "e12b63d2e5072372811edbffe05c10635934072a0a3b61449831f523caef5d45",
+    "results": [
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+        "result": "pass"
+      },
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+        "result": "pass"
+      },
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+        "result": "pass"
+      },
+      {
+        "name": "law-oa-go/tests/integration",
+        "result": "pass"
+      }
+    ],
+    "missing_relation": false
+  },
+  "focused_packages": {
+    "exit": 0,
+    "sha256": "b889c1ad438f3dd68843ebe78571f64add00fc3b43c7823b092f7c45a843ea72",
+    "results": [
+      {
+        "name": "TestOptimizedDatabaseSlowQueryLogDoesNotLeakParameters",
+        "result": "pass"
+      },
+      {
+        "name": "TestOpenMySQLSQLSetsMigrationMultiStatements",
+        "result": "pass"
+      },
+      {
+        "name": "TestMySQLDriverConfigPreservesCredentials",
+        "result": "pass"
+      },
+      {
+        "name": "law-oa-go/internal/database",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestAPIEndpoints",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestCompleteCaseWorkflow",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestCompleteClientWorkflow",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestCompleteDocumentWorkflow",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestConcurrentOperations",
+        "result": "skip"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestErrorHandling",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite/TestIntegratedClientCaseWorkflow",
+        "result": "pass"
+      },
+      {
+        "name": "TestBusinessWorkflowTestSuite",
+        "result": "pass"
+      },
+      {
+        "name": "TestPostgreSQL_ElasticsearchIntegration",
+        "result": "skip"
+      },
+      {
+        "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+        "result": "skip"
+      },
+      {
+        "name": "law-oa-go/tests/integration",
+        "result": "pass"
+      }
+    ],
+    "missing_relation": false
+  },
+  "same_remaining_as_previous_oci": true,
+  "verified_22_cves_against_original_high_rows": true
+}

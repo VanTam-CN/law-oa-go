@@ -1,0 +1,302 @@
+{
+  "reviewer": "6.2 Astra",
+  "verdict": "PASS_FOR_ARCHIVE_SCOPED",
+  "base": "c3998ccd26ab5c5bf684e55394ef2cb9135366d8",
+  "test_history": [
+    "606c7dd1f85582c266b5ec08bd7217d2350a058c",
+    "895bf26391e7ce6fb1a91f49a3b5a4b2bae5d8e1"
+  ],
+  "candidate": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+  "production_delta": "仅交换 LegalCategory 和 LegalStatute 建表顺序，引用表先建。测试在 895bf26 收敛到原有 opt-in。",
+  "test_receipts": {
+    "baseline": {
+      "exit": 1,
+      "missing_relation_42P01": true,
+      "outcomes": [
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+          "result": "pass"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+          "result": "fail"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "result": "fail"
+        },
+        {
+          "name": "law-oa-go/tests/integration",
+          "result": "fail"
+        }
+      ]
+    },
+    "fixed-test-red": {
+      "exit": 1,
+      "missing_relation_42P01": true,
+      "outcomes": [
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+          "result": "pass"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+          "result": "fail"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "result": "fail"
+        },
+        {
+          "name": "law-oa-go/tests/integration",
+          "result": "fail"
+        }
+      ]
+    },
+    "green": {
+      "exit": 0,
+      "missing_relation_42P01": false,
+      "outcomes": [
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only",
+          "result": "pass"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+          "result": "pass"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "result": "pass"
+        },
+        {
+          "name": "law-oa-go/tests/integration",
+          "result": "pass"
+        }
+      ]
+    },
+    "packages": {
+      "exit": 0,
+      "missing_relation_42P01": false,
+      "outcomes": [
+        {
+          "name": "TestOptimizedDatabaseSlowQueryLogDoesNotLeakParameters",
+          "result": "pass"
+        },
+        {
+          "name": "TestOpenMySQLSQLSetsMigrationMultiStatements",
+          "result": "pass"
+        },
+        {
+          "name": "TestMySQLDriverConfigPreservesCredentials",
+          "result": "pass"
+        },
+        {
+          "name": "law-oa-go/internal/database",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestAPIEndpoints",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestCompleteCaseWorkflow",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestCompleteClientWorkflow",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestCompleteDocumentWorkflow",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestConcurrentOperations",
+          "result": "skip"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestErrorHandling",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite/TestIntegratedClientCaseWorkflow",
+          "result": "pass"
+        },
+        {
+          "name": "TestBusinessWorkflowTestSuite",
+          "result": "pass"
+        },
+        {
+          "name": "TestPostgreSQL_ElasticsearchIntegration",
+          "result": "skip"
+        },
+        {
+          "name": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+          "result": "skip"
+        },
+        {
+          "name": "law-oa-go/tests/integration",
+          "result": "pass"
+        }
+      ]
+    }
+  },
+  "assertions": "迁移 000062/000079 后重放 000079；拒绝重复写入、UPDATE 和 DELETE，保留两行。测试直接以默认 GORM 配置 bootstrap，查同 schema 的 FK 元数据，插入分类及关联法条，重复 bootstrap 后联查仍为一条。FK 查询用表名与约束定义中的 category_id 匹配，未逐列比对 conkey/confkey 或测试孤儿插入。",
+  "cli_replay": {
+    "方法": "Astra 独立起无外网、tmpfs 的 arm64 PG 16.14，核对 server_version_num=160014，使用指定新旧 ELF，各从空库开始；development 配置，完成后移除临时容器。",
+    "previous_migrate": "sha256:b15828da6effd948445f498ba9c89feb335ff6edf24441b69a555ef0be5350dd",
+    "current_migrate": "sha256:930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+    "结果": "新 CLI 首次与重复 bootstrap、旧 CLI 初始化后用新 CLI bootstrap 均成功。新旧 CLI 的空库均实查该关系自动外键为 0；植入两行、表达式索引和已验证外键后，新库重复及旧库升级前后均匹配相同快照。",
+    "一致快照": {
+      "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+      "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+      "row_count": 2,
+      "catalog": "118",
+      "version": "postgres-mvp-2026-08-27-v14",
+      "custom_fk_valid": true
+    },
+    "边界": "InitWithConfig 禁用自动外键。植入的 category_id → legal_categories.id 外键和表达式索引在重跑后保留；不能据此声称 CLI 会新增或补建该外键。DDL 摘要覆盖所测 schema，数据摘要仅覆盖两行。"
+  },
+  "oci": {
+    "candidate": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+    "tree": "48250fe95d95512e803fef3dda40e7b71ce2e5ac",
+    "tar": "sha256:8e9d6131a4dd124d5fd8f626868de7b7dc20b08ea8a9eeae9511bbb72c55085b",
+    "index": "sha256:ef61fa661a8957887475ba2eddf263a7871d144943e2a1e7436866ec862cfe27",
+    "images": {
+      "amd64": {
+        "manifest": "sha256:7a52d89860a61dd018764eba93476ef9676abf267bf1cb553b8978d003cf08b9",
+        "config": "sha256:279e8d1aa5809b43ca709fb213103083486f8a2ac0bf457369f57b99faf520d6",
+        "programs": {
+          "app/law-oa-go": {
+            "sha256": "sha256:ee138a37917a923ae0278c621171a4dd3c78ddc669c25f3ba2d6b13575109756",
+            "go": "go1.26.11",
+            "modules": {
+              "golang.org/x/crypto": "v0.58.0",
+              "golang.org/x/net": "v0.62.0",
+              "golang.org/x/sync": "v0.24.0",
+              "golang.org/x/sys": "v0.49.0",
+              "golang.org/x/text": "v0.43.0",
+              "golang.org/x/tools": "v0.51.0"
+            },
+            "pgx": "v5.9.2",
+            "jwt": "v5.2.2"
+          },
+          "app/law-oa-migrate": {
+            "sha256": "sha256:df319cb5d94ace22634e972fb765d45a488aa3b240e0fbedd639346f916f625a",
+            "go": "go1.26.11",
+            "modules": {
+              "golang.org/x/crypto": "v0.58.0",
+              "golang.org/x/net": "v0.62.0",
+              "golang.org/x/sync": "v0.24.0",
+              "golang.org/x/sys": "v0.49.0",
+              "golang.org/x/text": "v0.43.0"
+            },
+            "pgx": "v5.9.2",
+            "jwt": null
+          }
+        }
+      },
+      "arm64": {
+        "manifest": "sha256:aed908df24041ebb05eba717862c26f2185055edd6984fe6e56db3974412b539",
+        "config": "sha256:853ab90c0c8515d79114a91741bc9dbdde2315a56611c1c5b9c8f43f63bafba2",
+        "programs": {
+          "app/law-oa-go": {
+            "sha256": "sha256:76270631e7a68bd8bd551165befa216f32230c3e28e19c6a70f0192a7183ac60",
+            "go": "go1.26.11",
+            "modules": {
+              "golang.org/x/crypto": "v0.58.0",
+              "golang.org/x/net": "v0.62.0",
+              "golang.org/x/sync": "v0.24.0",
+              "golang.org/x/sys": "v0.49.0",
+              "golang.org/x/text": "v0.43.0",
+              "golang.org/x/tools": "v0.51.0"
+            },
+            "pgx": "v5.9.2",
+            "jwt": "v5.2.2"
+          },
+          "app/law-oa-migrate": {
+            "sha256": "sha256:930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+            "go": "go1.26.11",
+            "modules": {
+              "golang.org/x/crypto": "v0.58.0",
+              "golang.org/x/net": "v0.62.0",
+              "golang.org/x/sync": "v0.24.0",
+              "golang.org/x/sys": "v0.49.0",
+              "golang.org/x/text": "v0.43.0"
+            },
+            "pgx": "v5.9.2",
+            "jwt": null
+          }
+        }
+      }
+    },
+    "db_sha256": "4cb8d7e7325d0090a96bd9923d668e568398b6f91df0ac0a1838f0391a9179c0",
+    "reports": {
+      "amd64": {
+        "baseline": "c593c671eff35f39a06c6ff80526210fec44ba2e14f8a3c9bcfc8ce0485b693c",
+        "candidate": "fc3a1df3b89328713bd062816a92f1ea94feba79fb12ba099d1538ad6e63d99e"
+      },
+      "arm64": {
+        "baseline": "1b403481c2c3adbe7951cdfb626f3b47258f7e0e30ac16cd4db7da8c3ae204bc",
+        "candidate": "4d891b9f4c8a244a3fe20df699744eb7e692d9877ce6cf7ad6b4efd01fa26d08"
+      }
+    },
+    "old22": [
+      "CVE-2025-47913",
+      "CVE-2026-111943",
+      "CVE-2026-25681",
+      "CVE-2026-27136",
+      "CVE-2026-33814",
+      "CVE-2026-39821",
+      "CVE-2026-39828",
+      "CVE-2026-39829",
+      "CVE-2026-39830",
+      "CVE-2026-39831",
+      "CVE-2026-39832",
+      "CVE-2026-39835",
+      "CVE-2026-42508",
+      "CVE-2026-46597",
+      "CVE-2026-46600",
+      "CVE-2026-56851",
+      "CVE-2026-56852",
+      "CVE-2026-56854",
+      "CVE-2026-78661",
+      "CVE-2026-78667",
+      "CVE-2026-78669",
+      "CVE-2026-97031"
+    ],
+    "remaining": [
+      [
+        "CVE-2026-26958",
+        "LOW",
+        "filippo.io/edwards25519",
+        "v1.1.0",
+        "1.1.1"
+      ],
+      [
+        "GO-2026-5932",
+        "UNKNOWN",
+        "golang.org/x/crypto",
+        "v0.58.0",
+        "0.58.1-0.20261009181718-2f1f834330b2"
+      ]
+    ]
+  },
+  "scan_scope": "双架构、两程序、相同冻结库，原 22 个 HIGH ID（23 个 ID/模块组合）均不再命中；四程序各剩 1 LOW、1 UNKNOWN，同前一版 OCI。remaining 字段依次为 ID、级别、模块、安装版本、扫描器修复版本。",
+  "limits": [
+    "PG 定向修复与正式 arm64 迁移程序合成测试可归档。两包默认运行仍有跳过；未执行全应用回归、浏览器 E2E、全套迁移、生产数据升级或恢复演练。",
+    "amd64 ELF 已静态核验，CLI 实测仅 arm64；未发布、部署或进行真实试用。"
+  ],
+  "evidence_sha256": {
+    "baseline.jsonl": "8ba855e4c14db7b6ad26792e3c5be7866d0c07cf401b2c65cbfdecbdb4ebe76e",
+    "fixed-test-red.jsonl": "61aa6ba4951304c393369810f248bc154da794b3fffd8845ae3edf41e7cb0001",
+    "green.jsonl": "e12b63d2e5072372811edbffe05c10635934072a0a3b61449831f523caef5d45",
+    "packages.jsonl": "b889c1ad438f3dd68843ebe78571f64add00fc3b43c7823b092f7c45a843ea72",
+    "coordinator.json": "62e125310ea8b73cb24571d2e911a3efb198015a53c6e9cdb31bcbe84af9e4b0",
+    "cli-pg.json": "32b0cbb1d610ee9b1ff6e877f961f370a482380fe923399bc3b710173d6bfe43",
+    "pg-before.json": "ca677f8c81958da940a41b2c2ebf5c772377da7f8b6f439eb5f2825f52359051",
+    "pgcheck.py": "2482665e1607798e3622b6826d8c2a44a11cebcd936023ff8fc1526522fea1df",
+    "pg-suite.sh": "650d3cbd479669ac0756200d54dc3de5f596b31fa3c60191d82e25ce06ae02cb"
+  }
+}
