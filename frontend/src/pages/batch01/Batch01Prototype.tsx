@@ -1971,7 +1971,7 @@ export function DashboardCommandCenter() {
       {assistantEnabled && (
         <section className='intake-assistant-entry' aria-label='接案助手'>
           <div><h2>接案助手</h2><p>打开草稿，和模型一起整理案情、核对出处。</p></div>
-          <Button type='primary' icon={<CommentOutlined />} onClick={() => navigate('/case/create?mode=assistant')}>
+          <Button type='primary' aria-label='开始接案整理' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/case/create?mode=assistant')}>
             开始接案整理
           </Button>
         </section>
@@ -5381,6 +5381,7 @@ function IntakeEditor() {
   const assistantPanel = !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
     <NarrowPilotAssistant
       key={intakeMemoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
+      initialMode={assistantMode ? 'provider' : 'legacy'}
       intakeId={form.intakeId} revision={form.revision} description={form.description}
       apiRequest={apiRequest} onInvalidate={narrowPilot.invalidate}
       onUnsentInputChange={handleAssistantUnsentInput}

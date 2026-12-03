@@ -41,11 +41,12 @@ function loginUser(roles: string[], permissions: string[] = []) {
   })
 }
 
-async function renderDashboard() {
-  global.fetch = jest.fn().mockResolvedValue({
+async function renderDashboard(assistantEnabled = false) {
+  global.fetch = jest.fn().mockImplementation(async (path) => ({
     ok: true,
-    json: async () => ({ data: dashboardPayload }),
-  })
+    json: async () => ({ data: path === '/api/v1/case-intake-assist/capabilities'
+      ? { enabled: assistantEnabled } : dashboardPayload }),
+  }))
 
   const { container } = render(<DashboardCommandCenter />)
 
@@ -75,6 +76,13 @@ describe('DashboardCommandCenter action permissions', () => {
     expect(shortcuts.queryByText('数据看板')).not.toBeInTheDocument()
     expect(shortcuts.queryByText('经营分析')).not.toBeInTheDocument()
     expect(screen.queryByText('申请立案指引')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '开始接案整理' })).not.toBeInTheDocument()
+  })
+
+  it('opens the assistant entry to an enabled lawyer', async () => {
+    loginUser(['lawyer'])
+    await renderDashboard(true)
+    expect(await screen.findByRole('button', { name: '开始接案整理' })).toBeInTheDocument()
   })
 
   it('hides inaccessible intake and workflow links from a plain user and shows guidance', async () => {
