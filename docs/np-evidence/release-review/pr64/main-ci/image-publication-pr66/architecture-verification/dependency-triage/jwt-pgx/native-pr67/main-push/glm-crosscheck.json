@@ -1,0 +1,351 @@
+{
+  "collector": "glm-flash",
+  "crosscheck": "Coordinator matched the six run IDs and each of the 59 job IDs and conclusions to independent GitHub API reads.",
+  "event": "push",
+  "head_sha": "1b43004ea531baaed622943d58f07645b82bd310",
+  "runs": [
+    {
+      "run": 46994905176,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994905176",
+      "name": "安全测试工作流",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 143871548694,
+          "name": "依赖安全扫描",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871549042,
+          "name": "安全组件冒烟测试",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871551081,
+          "name": "扩展安全测试",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143872829362,
+          "name": "生成安全测试报告",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 46994904808,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904808",
+      "name": "Fuzzing测试工作流",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 143871547908,
+          "name": "参数校验",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871595306,
+          "name": "检查Fuzzing支持",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708796,
+          "name": "安全组件Fuzzing (jwt-validation)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708874,
+          "name": "完整Fuzzing测试",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708880,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Where)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708888,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Like)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708907,
+          "name": "并发Fuzzing (Fuzz_RateLimiter_Allow)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708920,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetAndGet)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708930,
+          "name": "数据库Fuzzing (Fuzz_QueryBuilder_Order)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708972,
+          "name": "验证器Fuzzing (Fuzz_CaseValidator_Validate)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708986,
+          "name": "并发Fuzzing (Fuzz_WorkerPool_SubmitTask)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708988,
+          "name": "缓存Fuzzing (Fuzz_CacheService_ConcurrentAccess)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871708998,
+          "name": "验证器Fuzzing (Fuzz_LawyerValidator_Validate)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871709003,
+          "name": "验证器Fuzzing (Fuzz_ClientValidator_Validate)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871709004,
+          "name": "并发Fuzzing (Fuzz_ConcurrentService_SubmitTask)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871709038,
+          "name": "缓存Fuzzing (Fuzz_LayeredCache_Get)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871709065,
+          "name": "缓存Fuzzing (Fuzz_CacheService_SetWithExpiration)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871709160,
+          "name": "并发Fuzzing (Fuzz_CircuitBreaker_Execute)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143880924231,
+          "name": "Fuzzing测试汇总报告",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 46994904939,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904939",
+      "name": "🧪 Test Pipeline",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 143871548067,
+          "name": "🎨 Frontend Tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871548547,
+          "name": "🐹 Go Tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871550596,
+          "name": "np-m2-early",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143871550616,
+          "name": "np-i11",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143875606808,
+          "name": "📊 Coverage Check",
+          "conclusion": "success"
+        },
+        {
+          "id": 143875606829,
+          "name": "🎭 E2E Tests",
+          "conclusion": "success"
+        },
+        {
+          "id": 143879723196,
+          "name": "📋 Test Summary",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 46994904795,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904795",
+      "name": "🚀 CI/CD Pipeline",
+      "result": "failure",
+      "jobs": [
+        {
+          "id": 143871547921,
+          "name": "🔍 Code Quality",
+          "conclusion": "failure"
+        },
+        {
+          "id": 143874146875,
+          "name": "📢 Notification & Report",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874148967,
+          "name": "🚀 Deploy to Production",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143874149001,
+          "name": "🎨 Frontend Build",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143874149026,
+          "name": "🏗️ Multi-Arch Build",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143874149674,
+          "name": "🚀 Deploy to Staging",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 46994905107,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994905107",
+      "name": "PGO优化工作流",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 143871549401,
+          "name": "PGO local profiles and builds",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871549735,
+          "name": "检查PGO支持",
+          "conclusion": "success"
+        },
+        {
+          "id": 143871754363,
+          "name": "收集性能数据",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143871754921,
+          "name": "生成工作负载数据",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143871756116,
+          "name": "生成PGO构建报告",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143871756144,
+          "name": "性能基准测试",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143871756352,
+          "name": "PGO优化构建",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "run": 46994904955,
+      "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904955",
+      "name": "Law OA Go CI/CD Pipeline",
+      "result": "success",
+      "jobs": [
+        {
+          "id": 143871548034,
+          "name": "集成静态分析",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874573805,
+          "name": "运行测试 (integration)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874573845,
+          "name": "Fuzzing测试",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874573865,
+          "name": "基准测试",
+          "conclusion": "success"
+        },
+        {
+          "id": 143874573936,
+          "name": "运行测试 (unit)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143876543278,
+          "name": "构建Docker镜像",
+          "conclusion": "success"
+        },
+        {
+          "id": 143876543466,
+          "name": "PGO优化构建 / 检查PGO支持",
+          "conclusion": "success"
+        },
+        {
+          "id": 143876543559,
+          "name": "PGO优化构建 / PGO local profiles and builds",
+          "conclusion": "success"
+        },
+        {
+          "id": 143876700856,
+          "name": "PGO优化构建 / 收集性能数据",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143876701103,
+          "name": "PGO优化构建 / 生成工作负载数据",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143876702667,
+          "name": "PGO优化构建 / PGO优化构建",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143876703039,
+          "name": "PGO优化构建 / 性能基准测试",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143876703043,
+          "name": "PGO优化构建 / 生成PGO构建报告",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143879891209,
+          "name": "部署到测试环境",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 143891698810,
+          "name": "生成测试报告",
+          "conclusion": "success"
+        },
+        {
+          "id": 143891701129,
+          "name": "部署到生产环境",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ]
+}

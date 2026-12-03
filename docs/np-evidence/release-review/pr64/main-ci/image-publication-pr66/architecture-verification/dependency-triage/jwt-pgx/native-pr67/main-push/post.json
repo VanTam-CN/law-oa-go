@@ -1,0 +1,25 @@
+{
+  "premerge": {
+    "pr": 67,
+    "base": "91411652c9344f79d2744f35c9b2b3263144944c",
+    "head": "49c101ad28d215d42824a4c3dfccb5f4c6922a7b",
+    "test_merge": "e6484a2132337f37f7416920ae8ec8b164bb84f5",
+    "tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+    "test_merge_parents": [
+      "91411652c9344f79d2744f35c9b2b3263144944c",
+      "49c101ad28d215d42824a4c3dfccb5f4c6922a7b"
+    ],
+    "draft": false,
+    "mergeable": true,
+    "github_merge_state": "unstable"
+  },
+  "actual_merge": "1b43004ea531baaed622943d58f07645b82bd310",
+  "actual_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "main": "1b43004ea531baaed622943d58f07645b82bd310",
+  "parents": [
+    "91411652c9344f79d2744f35c9b2b3263144944c",
+    "49c101ad28d215d42824a4c3dfccb5f4c6922a7b"
+  ],
+  "files_changed_vs_accepted_tree": 0,
+  "merged_at": "2026-12-02T23:28:13Z"
+}
