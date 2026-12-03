@@ -1,0 +1,65 @@
+{
+  "scope": "Independent Ubuntu synthetic trial only",
+  "time_utc": "2026-12-03T11:00:40.244589+00:00",
+  "source_commit": "ba4b551efe37e6301b17d84a08b2d3461b64e604",
+  "base_main": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+  "server_sha256_running": "abc7eb42b750fb5a1d7ba9fb377c2a598f641803b8ca0feff8319a2b6bc81aee",
+  "index_sha256_loaded": "fc89239144c66c67b21352400ae78cc77b7939156e1609f569fa6b584dfd1421",
+  "isolated_checks": {
+    "go_race_tests_with_isolated_pg16_available": [
+      "TestNPPostgresCreateReplayCarriesSourceHistoryFact",
+      "TestNPLLMTurnsPreserveCorrectionsReplayAndAssistantQuestion",
+      "TestNPLLMInFlightHidesOldCandidateFromReadAndSourcePreparation",
+      "TestNPLLMFailureAndKeyBoundariesDoNotAdvance",
+      "TestNPLLMContextModeAndOriginAreBound",
+      "TestNPLLMRejectsAPIKeyInRawOrEncodedBasePath",
+      "TestNPModelTestUsesSyntheticPingAndRejectsKeyEcho",
+      "TestNPLLMProviderErrorCodesAndStrictOutput",
+      "TestNPLLMSSRFOriginAndPinnedTransport",
+      "TestNPPostgresSaveReopenConcurrencyAndReceipts",
+      "TestNPPostgresActualDisconnectAfterCommit",
+      "TestNPPostgresActualDisconnectBeforeCommit",
+      "TestNPPostgresParallelWritersAndBusyAbandon",
+      "TestNPPostgresSourcePermissionsAndStrictBoundary",
+      "TestNPPostgresLegacySaveAfterStrictManualStillChecksRevision",
+      "TestNPPostgresDescriptionWhitespaceIsExact",
+      "TestNPPostgresProtectedDigestDetectsControlAndMemberChanges",
+      "TestNPPostgresNativeCannotForgeSourcePointer",
+      "TestNPPostgresLegacyNullMetadataIsInitialized",
+      "TestNPPostgresMalformedIntakeIDIsBadRequest"
+    ],
+    "postgres_cases_including_subtests": 17,
+    "skipped": 0,
+    "frontend_jest": "83 passed, 83 total",
+    "typecheck": "PASS",
+    "production_frontend_build": "PASS"
+  },
+  "ubuntu_browser": {
+    "remote_index": "fc89239144c66c67b21352400ae78cc77b7939156e1609f569fa6b584dfd1421",
+    "home_to_model_settings": true,
+    "invalid_synthetic_key": {
+      "status": 502,
+      "code": "LLM_API_KEY_INVALID"
+    },
+    "error_visible": true,
+    "key_absent_from_storage": true,
+    "key_cleared_on_recipient_change": true,
+    "simulated_turn_responses_in_real_browser": {
+      "correction_visible": true,
+      "source_count": 2,
+      "requires_human_confirmation": true
+    },
+    "client_exceptions": 0,
+    "status": "PASS"
+  },
+  "isolation": {
+    "trial_record_and_source_receipt_counts_equal": true,
+    "previous_instance_container_ids_unchanged": 4,
+    "trial_database_cache_container_ids_unchanged": 2,
+    "synthetic_marker_occurrences_in_captured_app_web_logs": 0
+  },
+  "independent_review": "四项原意见静态关闭。本轮限定两处未见剩余阻塞。",
+  "provider_success_with_user_owned_key": "PENDING_USER_KEY",
+  "successful_two_turn_provider_response_in_tests": "synthetic",
+  "user_case_data_used": false
+}
