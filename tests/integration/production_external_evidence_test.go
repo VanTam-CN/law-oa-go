@@ -94,11 +94,8 @@ func TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap(t *testing.T
 		if err != nil {
 			t.Fatalf("初始化 GORM PostgreSQL 连接失败: %v", err)
 		}
-		if err := database.BootstrapProductionSchema(gormDB.Session(&gorm.Session{NewDB: true, Logger: gormDB.Logger})); err != nil {
-			t.Fatalf("fresh PostgreSQL bootstrap 失败: %v", err)
-		}
-
-		assertProductionSchemaVersion(t, ctx, conn, database.ProductionSchemaVersion)
+		bootstrapAndCheckVersion(ctx, t, gormDB, conn)
+		assertLegalCategoryBootstrapContract(ctx, t, conn)
 		assertExternalEvidenceUniqueIndex(t, ctx, conn)
 		seedExternalEvidenceReview(t, ctx, conn, "G2", "release-manager", "operations", "2026-08-27T08:00:00Z")
 		assertExternalEvidenceDuplicateRejected(t, ctx, conn, "G2", "release-manager")
@@ -110,7 +107,68 @@ func TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap(t *testing.T
 		)
 		assertExternalEvidenceReadinessQuery(t, ctx, conn, "G2", "release-manager")
 		assertExternalEvidenceRowCount(t, ctx, conn, "G2", 1)
+		bootstrapAndCheckVersion(ctx, t, gormDB, conn)
+		assertLegalCategoryRelation(ctx, t, conn)
 	})
+}
+
+func bootstrapAndCheckVersion(ctx context.Context, t *testing.T, db *gorm.DB, conn *sql.Conn) {
+	t.Helper()
+	if err := database.BootstrapProductionSchema(db.Session(&gorm.Session{NewDB: true, Logger: db.Logger})); err != nil {
+		t.Fatalf("PostgreSQL bootstrap 失败: %v", err)
+	}
+	assertProductionSchemaVersion(t, ctx, conn, database.ProductionSchemaVersion)
+}
+
+func assertLegalCategoryBootstrapContract(ctx context.Context, t *testing.T, conn *sql.Conn) {
+	t.Helper()
+	var foreignKey bool
+	if err := conn.QueryRowContext(ctx, `
+		SELECT EXISTS (
+			SELECT 1 FROM pg_constraint c
+			JOIN pg_class src ON src.oid = c.conrelid
+			JOIN pg_namespace src_ns ON src_ns.oid = src.relnamespace
+			JOIN pg_class dst ON dst.oid = c.confrelid
+			JOIN pg_namespace dst_ns ON dst_ns.oid = dst.relnamespace
+			WHERE c.contype = 'f' AND src.relname = 'legal_statutes'
+			  AND dst.relname = 'legal_categories'
+			  AND src_ns.nspname = current_schema()
+			  AND dst_ns.nspname = current_schema()
+			  AND pg_get_constraintdef(c.oid) LIKE '%(category_id)%'
+		)
+	`).Scan(&foreignKey); err != nil {
+		t.Fatalf("读取法条分类外键失败: %v", err)
+	}
+	if !foreignKey {
+		t.Fatal("legal_statutes.category_id 缺少指向 legal_categories.id 的真实外键")
+	}
+	if _, err := conn.ExecContext(ctx, `
+		INSERT INTO legal_categories (id, name, code) VALUES (91001, 'bootstrap-test', 'bootstrap-test')
+	`); err != nil {
+		t.Fatalf("插入测试法条分类失败: %v", err)
+	}
+	if _, err := conn.ExecContext(ctx, `
+		INSERT INTO legal_statutes (id, statute_number, title, content, category_id, law_name)
+		VALUES (91001, 'bootstrap-test', 'bootstrap-test', 'bootstrap-test', 91001, 'bootstrap-test')
+	`); err != nil {
+		t.Fatalf("插入关联测试法条失败: %v", err)
+	}
+	assertLegalCategoryRelation(ctx, t, conn)
+}
+
+func assertLegalCategoryRelation(ctx context.Context, t *testing.T, conn *sql.Conn) {
+	t.Helper()
+	var count int
+	if err := conn.QueryRowContext(ctx, `
+		SELECT COUNT(*) FROM legal_statutes s
+		JOIN legal_categories c ON c.id = s.category_id
+		WHERE s.id = 91001 AND c.id = 91001
+	`).Scan(&count); err != nil {
+		t.Fatalf("查询法条分类关联失败: %v", err)
+	}
+	if count != 1 {
+		t.Fatalf("法条分类关联记录数期望 1，实际 %d", count)
+	}
 }
 
 func executeMigrationFiles(t *testing.T, ctx context.Context, conn *sql.Conn, filenames ...string) {

@@ -1,0 +1,57 @@
+{
+  "commit": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+  "image": "sha256:ef61fa661a8957887475ba2eddf263a7871d144943e2a1e7436866ec862cfe27",
+  "migrate_sha256": "sha256:930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+  "fixture": "PostgreSQL 16.14, isolated network, tmpfs, two new databases",
+  "fresh": {
+    "exit": 0,
+    "log_sha256": "0b86682be79ebd03616df0d6c9e4273802c39367ca32f4b8a33398141ef341e4"
+  },
+  "repeat": {
+    "exit": 0,
+    "log_sha256": "905abb603747c4d3f3e2bc0ea18b56e0950c14de59b604ff6102ccc24b4433f3"
+  },
+  "before_repeat": {
+    "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+    "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+    "row_count": 2,
+    "catalog": "118",
+    "version": "postgres-mvp-2026-08-27-v14",
+    "custom_fk_valid": true
+  },
+  "after_repeat": {
+    "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+    "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+    "row_count": 2,
+    "catalog": "118",
+    "version": "postgres-mvp-2026-08-27-v14",
+    "custom_fk_valid": true
+  },
+  "previous": {
+    "prior_binary": "sha256:b15828da6effd948445f498ba9c89feb335ff6edf24441b69a555ef0be5350dd",
+    "baseline_bootstrap": {
+      "exit": 0,
+      "log_sha256": "c2005b7fa9b476930b20d55c0cf19403ba2386262f1c9724afa07ea010c81e55"
+    },
+    "legacy": {
+      "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+      "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+      "row_count": 2,
+      "catalog": "118",
+      "version": "postgres-mvp-2026-08-27-v14",
+      "custom_fk_valid": true
+    }
+  },
+  "existing_upgrade": {
+    "exit": 0,
+    "log_sha256": "905abb603747c4d3f3e2bc0ea18b56e0950c14de59b604ff6102ccc24b4433f3"
+  },
+  "after_upgrade": {
+    "ddl_sha256": "a8faf57b933cea6dfb054c30561aac13599abe97706088cd9cdf2a2bb88c46b3",
+    "two_rows_sha256": "4220994b57a94c0871f04e2268ced34296950d4bb577ece9b5f354a8a529d66b",
+    "row_count": 2,
+    "catalog": "118",
+    "version": "postgres-mvp-2026-08-27-v14",
+    "custom_fk_valid": true
+  }
+}

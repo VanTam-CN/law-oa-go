@@ -1,0 +1,167 @@
+{
+  "reviewer": "6.2 Astra",
+  "verdict": "PASS_FIXED_DB_SCAN_ONLY",
+  "candidate": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+  "base": "1b43004ea531baaed622943d58f07645b82bd310",
+  "tree": "01377b568089c96789a7755233baaf4c25b59d48",
+  "tar": "sha256:25c345cdbdcb1326637baf5375bbb8da52e67a3b36db13d21f02b516ddff2eaa",
+  "index": "sha256:96250529ea18776070d7ed4571b8d6ffb9681d9cc42a2adad6e1c9f329ffb8d2",
+  "stage": "production",
+  "images": {
+    "amd64": {
+      "manifest": "sha256:12cfcc8ec88226df85309bebfbd4371914e3430908a21d5e345aee8044764585",
+      "config": "sha256:9441552e4bd43c01abd3fee062e270b2fa4b52c5c6563c2fa505f71b0fa81235",
+      "programs": {
+        "app/law-oa-go": {
+          "sha256": "sha256:2971bf0d447af4dc8023351d787cb6b3cfc1fe34a6eb54245f2a1f8a830f9be4",
+          "go": "go1.26.11",
+          "modules": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0",
+            "golang.org/x/tools": "v0.51.0"
+          },
+          "pgx": "v5.9.2",
+          "jwt": "v5.2.2"
+        },
+        "app/law-oa-migrate": {
+          "sha256": "sha256:10a25fb98344578aa9c58cd7279941c05e6108567d8e17563ce9a9c40605bd57",
+          "go": "go1.26.11",
+          "modules": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0"
+          },
+          "pgx": "v5.9.2",
+          "jwt": null
+        }
+      }
+    },
+    "arm64": {
+      "manifest": "sha256:a83db7daeb9c5aee48776094bf4291804a47c02f30c2de1d9e0a15381a12070a",
+      "config": "sha256:cd5fc59deb32485f46725a3cfe10364c65a0b0699fe4062758714624972701a8",
+      "programs": {
+        "app/law-oa-go": {
+          "sha256": "sha256:acbed15116c2e65adb90adbc33b260f78fc71f86917b915ae845f3f9d5a3622b",
+          "go": "go1.26.11",
+          "modules": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0",
+            "golang.org/x/tools": "v0.51.0"
+          },
+          "pgx": "v5.9.2",
+          "jwt": "v5.2.2"
+        },
+        "app/law-oa-migrate": {
+          "sha256": "sha256:b15828da6effd948445f498ba9c89feb335ff6edf24441b69a555ef0be5350dd",
+          "go": "go1.26.11",
+          "modules": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0"
+          },
+          "pgx": "v5.9.2",
+          "jwt": null
+        }
+      }
+    }
+  },
+  "raw_report_sha256": {
+    "amd64": {
+      "baseline": "c593c671eff35f39a06c6ff80526210fec44ba2e14f8a3c9bcfc8ce0485b693c",
+      "candidate": "501448fbf71b3bf63ddb9c1eb68c0440e928edc737cf276c1bae9b9b3ac77981"
+    },
+    "arm64": {
+      "baseline": "1b403481c2c3adbe7951cdfb626f3b47258f7e0e30ac16cd4db7da8c3ae204bc",
+      "candidate": "3874cc049a6dcb160dc650778159520b3042ea48c10b0c232bbfbd7685420f46"
+    }
+  },
+  "database": {
+    "trivy": "0.77.0",
+    "db_sha256": "4cb8d7e7325d0090a96bd9923d668e568398b6f91df0ac0a1838f0391a9179c0",
+    "db_blob": "sha256:0cfa3e779496a8d00543ad2d0a5f3ffc13a45ad4eb070aff185b69b5c9eaa7ec",
+    "db_manifest": "sha256:c3b159fb37f0279bd4e7ca9bc6aeebbc18a7818f7547e4b6d58a6e2a813de6df",
+    "evidence": "两次扫描各自冻结缓存实物摘要、各自前后摘要记录及离线参数；数据库摘要来自扫描上下文，非原始 JSON 自证。"
+  },
+  "baseline_high": {
+    "ids": 22,
+    "id_module_pairs": 23,
+    "per_binary_hits": 23,
+    "overlap_id_modules": [
+      "golang.org/x/net",
+      "stdlib"
+    ],
+    "target_ids_absent_in_all": [
+      "CVE-2025-47913",
+      "CVE-2026-111943",
+      "CVE-2026-25681",
+      "CVE-2026-27136",
+      "CVE-2026-33814",
+      "CVE-2026-39821",
+      "CVE-2026-39828",
+      "CVE-2026-39829",
+      "CVE-2026-39830",
+      "CVE-2026-39831",
+      "CVE-2026-39832",
+      "CVE-2026-39835",
+      "CVE-2026-42508",
+      "CVE-2026-46597",
+      "CVE-2026-46600",
+      "CVE-2026-56851",
+      "CVE-2026-56852",
+      "CVE-2026-56854",
+      "CVE-2026-78661",
+      "CVE-2026-78667",
+      "CVE-2026-78669",
+      "CVE-2026-97031"
+    ]
+  },
+  "candidate_per_binary": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 1,
+    "unknown": 1
+  },
+  "remaining": [
+    {
+      "id": "CVE-2026-26958",
+      "severity": "LOW",
+      "module": "filippo.io/edwards25519",
+      "installed": "v1.1.0",
+      "scanner_fixed_version": "1.1.1"
+    },
+    {
+      "id": "GO-2026-5932",
+      "severity": "UNKNOWN",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.58.0",
+      "scanner_fixed_version": "0.58.1-0.20261009181718-2f1f834330b2"
+    }
+  ],
+  "changed_files": [
+    ".github/workflows/ci-cd.yml",
+    ".github/workflows/ci.yml",
+    ".github/workflows/pgo.yml",
+    ".github/workflows/security.yml",
+    ".github/workflows/tests.yml",
+    "Dockerfile",
+    "go.mod",
+    "go.sum",
+    "scripts/start.sh"
+  ],
+  "toolchain_changes": "go.mod、Docker 构建基线、五个工作流 GO_VERSION 和本地启动最低版本更新至 1.26.11；ci-cd 原为 1.25，另外四个原为 1.25.0。fuzzing.yml 保留独立 Go 1.27.4；tests.yml 的覆盖率辅助临时模块仍声明 go 1.25.0。CI 仅审配置，未验证本候选原生运行。",
+  "builder_base_digest": "sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab",
+  "application_regression": "PENDING_INDEPENDENT_FINAL_REVIEW",
+  "release": "HOLD",
+  "scope": "仅固定候选、双平台四个 Go 程序及本次冻结库；未重跑扫描、执行目标程序、发布或部署。"
+}

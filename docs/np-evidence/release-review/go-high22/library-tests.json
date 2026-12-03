@@ -1,0 +1,34 @@
+{
+  "source": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+  "go": "go1.26.11",
+  "exit": 0,
+  "packages_passed": [
+    "golang.org/x/crypto/bcrypt",
+    "golang.org/x/net/idna",
+    "crypto/tls",
+    "golang.org/x/text/unicode/norm",
+    "crypto/x509"
+  ],
+  "named_tests": {
+    "golang.org/x/crypto/bcrypt": [
+      "TestBcryptingIsCorrect"
+    ],
+    "golang.org/x/net/idna": [
+      "TestIDNA",
+      "TestPunycode"
+    ],
+    "golang.org/x/text/unicode/norm": [
+      "TestReader",
+      "TestWriter"
+    ],
+    "crypto/tls": [
+      "TestX509KeyPair"
+    ],
+    "crypto/x509": [
+      "TestParseECPrivateKey"
+    ]
+  },
+  "skipped": [],
+  "failed": [],
+  "raw_sha256": "65d8001944ed71c149d2baf9331e5a89b43543f79bd963218069dd4ce58ab232"
+}

@@ -44,7 +44,7 @@ check_dependencies() {
 
     # 检查版本
     GO_VERSION=$(go version | awk '{print $3}' | sed 's/go//')
-    REQUIRED_VERSION="1.19"
+    REQUIRED_VERSION="1.26.11"
     if [ "$(printf '%s\n' "$REQUIRED_VERSION" "$GO_VERSION" | sort -V | head -n1)" != "$REQUIRED_VERSION" ]; then
         log_error "Go 版本过低，需要 $REQUIRED_VERSION 或更高版本，当前版本：$GO_VERSION"
         exit 1

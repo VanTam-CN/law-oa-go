@@ -1,0 +1,135 @@
+{
+  "reviewer": "6.2 Astra",
+  "candidate": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+  "base": "1b43004ea531baaed622943d58f07645b82bd310",
+  "verdict": "升级候选已执行的定向回归签核；全量应用验收未通过，保留基线同现的 PG 红灯。",
+  "release": "HOLD",
+  "scope": "本机 darwin/amd64 Go 1.26.11、隔离合成 PG 16.14 / Redis 7；两个测试源码归档逐文件与对应提交 Git blob 一致。",
+  "scan": "沿用 astra-scan.json 的固定库双架构判定。",
+  "race": {
+    "顶层通过": 530,
+    "顶层跳过": 19,
+    "子项通过": 439,
+    "子项跳过": 10,
+    "包通过": 25,
+    "无测试文件的包": 25,
+    "包通过但无测试执行": [
+      "internal/benchmark"
+    ],
+    "失败事件": 0,
+    "说明": "父项通过可能包含跳过的子项。"
+  },
+  "skip_accounting": {
+    "同名定向PG补绿_11顶层加2子项": [
+      "TestNPPostgresActualDisconnectAfterCommit",
+      "TestNPPostgresActualDisconnectBeforeCommit",
+      "TestNPPostgresCreateReplayCarriesSourceHistoryFact",
+      "TestNPPostgresDescriptionWhitespaceIsExact",
+      "TestNPPostgresLegacyNullMetadataIsInitialized/manual",
+      "TestNPPostgresLegacyNullMetadataIsInitialized/source",
+      "TestNPPostgresLegacySaveAfterStrictManualStillChecksRevision",
+      "TestNPPostgresMalformedIntakeIDIsBadRequest",
+      "TestNPPostgresNativeCannotForgeSourcePointer",
+      "TestNPPostgresParallelWritersAndBusyAbandon",
+      "TestNPPostgresProtectedDigestDetectsControlAndMemberChanges",
+      "TestNPPostgresSaveReopenConcurrencyAndReceipts",
+      "TestNPPostgresSourcePermissionsAndStrictBoundary"
+    ],
+    "父项原通过但两个子项跳过": "TestNPPostgresLegacyNullMetadataIsInitialized",
+    "定向补测仍红": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+    "其余未见同名通过": [
+      "TestAuthHandler_ChangePassword",
+      "TestAuthHandler_GetProfile",
+      "TestAuthHandler_RefreshToken/Refresh_Token_Invalid_Token",
+      "TestAuthHandler_RefreshToken/Refresh_Token_Success",
+      "TestAuthHandler_UpdateProfile",
+      "TestBusinessWorkflowTestSuite/TestConcurrentOperations",
+      "TestCacheService_Exists/检查缓存存在",
+      "TestCacheService_Get/缓存未命中",
+      "TestCacheService_Increment/递增计数器",
+      "TestCacheService_Ping/测试Redis连接",
+      "TestCacheService_Set/设置缓存值",
+      "TestCaseHandler_CreateCase",
+      "TestNPGoDigestMatchesBrowserManifest",
+      "TestOnEntityAddedToCase",
+      "TestPostgreSQL_ElasticsearchIntegration"
+    ],
+    "说明": "另有 Redis 缓存隔离测试通过，不能替代通用 Redis 操作的五个跳过子项。"
+  },
+  "pg": {
+    "初期红灯": [
+      "production 禁用 SSL 被配置校验拒绝",
+      "隔离库认证 28P01；首轮 handler 12 顶层失败，浏览器摘要跳过",
+      "修正认证后仍有 SAVE_SCHEMA_REQUIRED 等失败，10 顶层失败，2 通过，浏览器摘要跳过"
+    ],
+    "准备": "development bootstrap 及重复执行均完成；校正夹具后另见 v14 bootstrap 完成，000086 首次追加并事务校验通过，重复仅校验通过。",
+    "handler": {
+      "顶层通过": 12,
+      "子项通过": 5
+    },
+    "tagged": {
+      "顶层通过": 6,
+      "子项通过": 5,
+      "具名校验器通过": 11
+    }
+  },
+  "extra_pg": {
+    "对照": "两个独立无预置应用 schema 的 PG 16.14 临时库；基线 Go 1.25.14、候选 1.26.11。",
+    "迁移幂等及仅追加": "两侧 PASS",
+    "空schema bootstrap": "两侧 FAIL，LegalStatute 建表时缺 legal_categories，SQLSTATE 42P01；顶层与包均 FAIL。",
+    "判定": "该失败已在升级前版本复现；继续阻塞此路径验收，不能用 NP schema 验证抵销。"
+  },
+  "redis": "TestI11ResponseCacheRealRedis 具名 PASS，验证受保护路由与缓存隔离。",
+  "libraries": {
+    "golang.org/x/crypto/bcrypt": [
+      "TestBcryptingIsCorrect"
+    ],
+    "golang.org/x/net/idna": [
+      "TestIDNA",
+      "TestPunycode"
+    ],
+    "golang.org/x/text/unicode/norm": [
+      "TestReader",
+      "TestWriter"
+    ],
+    "crypto/tls": [
+      "TestX509KeyPair"
+    ],
+    "crypto/x509": [
+      "TestParseECPrivateKey"
+    ]
+  },
+  "gaps": [
+    "完整浏览器 E2E、完整 I11、原生 CI、前端、生产与真实用户试用均无本轮通过证据。",
+    "基础库测试为 5 包 7 个指定顶层用例，不能外推到库全套或应用线上路径。"
+  ],
+  "evidence_sha256": {
+    "all-unit-tests-race.jsonl": "24e5792dd4ead588e31d4df58cebb043e3bd6413fd4db7d12e6c2c6c43f4955e",
+    "postgres-targeted-fixed.jsonl": "f0d43537ba7dda78dfcbdf738090c9bd29ad8f94702571f83475a871327845ce",
+    "tagged.jsonl": "98b6bd16b0add9464e94d91bc4978a1ad98c5471aecab7fb2e1bf8825897cf7e",
+    "library-tests.jsonl": "65d8001944ed71c149d2baf9331e5a89b43543f79bd963218069dd4ce58ab232",
+    "library-tests.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "extra-pg-base.jsonl": "248e387b1ff8e6c1dcf851e55a22d43209463701535d1918197aaeecf0d9c32f",
+    "extra-pg.jsonl": "ab86c006db6dda8256ed0bdbd0f82ca6445b15b6c82b0ac1fc183df4230bf3e8",
+    "postgres-targeted.log": "716d17ba1980cb82aef6d568720738d9eb996775330b7fcf243cf0e6bb7b8b36",
+    "postgres-targeted-rerun.log": "5227f9d4c18d25f39e56e2c02160bdb6d5ea9d6f48276958f8439874d40a96a1",
+    "postgres-bootstrap-development.log": "c5edc01704224aae28f7e65bebc5fa69adc18d6338dbf704fd9a2b743624e4e2",
+    "postgres-bootstrap-repeat.log": "f83deadd8c7c98c2177f8d22df67baa91fe95abca6c7fdc4f0a7f98f284f1a96",
+    "postgres-bootstrap-corrected.log": "7879e1de808711939c3dee1278721513bf5255c419600d86a0c152bb5f92bf24",
+    "postgres-bootstrap-1.log": "064f08ecce73c58d30187464f1112471c11ef0785c22324f04def95136ac943b",
+    "postgres-bootstrap-trust.log": "86d23a8fe837bda9332cf33dc836866f11514dee78de02e505eb9c0903d1afa6",
+    "schema-000086.log": "e5eaae97c342ec4f475df223fe4ae45118bbb2f39eb0eb99202ad7d000022f48",
+    "schema-000086-repeat.log": "b9bafe0839611f658f6e879d8b32b8d9a32539be378dbdcff5bbcec2717ec6fb",
+    "postgres-identity-schema.txt": "daa4db183d6314c3e0f237d02fd8966e2b86a24a3dce25c2ac07362f57ee1337",
+    "redis-targeted.log": "792cf359df927e909748f8ae67777d8ebc54f84a4baed27c957c01648e20c4c6",
+    "auth-fresh.log": "62256018449062a72cfb23bac038c3f2180df90c1a9e4cde83f40f0b0a0afe34",
+    "database-fresh.log": "6b53a795b6adcc79a32d84a9965e51c0f8670edda7bca47fc53bd6be9e21c82b",
+    "toolchain-mod.log": "5e8fc866548bb6e571419cb97131b85697e4dc11fec369edf2ac298143338680",
+    "library-tests.json": "9d6d4520c562e4b7a35339374073288da5c228306ce3c9b81ea2ca03eea4ddbd",
+    "coordinator-tests.json": "188341262fda16f802104473c5df5c9e1b734b3a8a4ff452719ed5f516189ea0",
+    "extra-pg-differential.json": "9efe2c03d2e7c5ac0667f111c22487b2aef4f7e26e738cac050b25ac94a850a7",
+    "extra-pg.sh": "18e39e72b252313f44730c68b21878e02d4664cb600283b33e60eea3e9bdb3b5",
+    "extra-pg-base.sh": "1d2b60caca96cadd81ae98854e2cf5be4872423bcd0e472d721702b4aad2a757",
+    "astra-scan.json": "66351b1a61ff0eacf827d54c9af9427bd53b83042d0e3e35be10e662f32f9385"
+  }
+}

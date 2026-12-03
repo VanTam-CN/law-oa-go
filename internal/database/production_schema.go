@@ -943,7 +943,7 @@ func productionSchemaModels() []interface{} {
 		// Legal search and analytics are PostgreSQL-compatible standard models;
 		// they are included because their routes are enabled in the production
 		// router even when the conflict MVP is the primary workflow.
-		&models.LegalStatute{}, &models.LegalCategory{}, &models.LegalHierarchy{},
+		&models.LegalCategory{}, &models.LegalStatute{}, &models.LegalHierarchy{},
 		&models.LegalStatuteVersion{}, &models.UserLegalFavorite{}, &models.LegalSearchHistory{},
 		&models.LegalTag{}, &models.LegalStatuteTag{},
 		&models.AnalyticsUserSession{}, &models.PageView{}, &models.AnalyticsUserEvent{},

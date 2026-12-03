@@ -1,0 +1,127 @@
+{
+  "all_race": {
+    "count_top_level": {
+      "package_skip": 25,
+      "test_pass": 530,
+      "package_pass": 25,
+      "test_skip": 19
+    },
+    "skipped": [
+      [
+        "law-oa-go/internal/services",
+        "TestOnEntityAddedToCase"
+      ],
+      [
+        "law-oa-go/tests/integration",
+        "TestPostgreSQL_ElasticsearchIntegration"
+      ],
+      [
+        "law-oa-go/tests/integration",
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestAuthHandler_GetProfile"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestAuthHandler_UpdateProfile"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestAuthHandler_ChangePassword"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestCaseHandler_CreateCase"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresCreateReplayCarriesSourceHistoryFact"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresSaveReopenConcurrencyAndReceipts"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresActualDisconnectAfterCommit"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresActualDisconnectBeforeCommit"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresParallelWritersAndBusyAbandon"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresSourcePermissionsAndStrictBoundary"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresLegacySaveAfterStrictManualStillChecksRevision"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresDescriptionWhitespaceIsExact"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresProtectedDigestDetectsControlAndMemberChanges"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPGoDigestMatchesBrowserManifest"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresNativeCannotForgeSourcePointer"
+      ],
+      [
+        "law-oa-go/internal/handlers",
+        "TestNPPostgresMalformedIntakeIDIsBadRequest"
+      ]
+    ],
+    "suite_sha256": "24e5792dd4ead588e31d4df58cebb043e3bd6413fd4db7d12e6c2c6c43f4955e"
+  },
+  "handler_pg": {
+    "count_top_level": {
+      "test_pass": 12,
+      "package_pass": 1
+    },
+    "skipped": [],
+    "suite_sha256": "f0d43537ba7dda78dfcbdf738090c9bd29ad8f94702571f83475a871327845ce",
+    "passed": [
+      "TestNPPostgresCreateReplayCarriesSourceHistoryFact",
+      "TestNPPostgresSaveReopenConcurrencyAndReceipts",
+      "TestNPPostgresActualDisconnectAfterCommit",
+      "TestNPPostgresActualDisconnectBeforeCommit",
+      "TestNPPostgresParallelWritersAndBusyAbandon",
+      "TestNPPostgresSourcePermissionsAndStrictBoundary",
+      "TestNPPostgresLegacySaveAfterStrictManualStillChecksRevision",
+      "TestNPPostgresDescriptionWhitespaceIsExact",
+      "TestNPPostgresProtectedDigestDetectsControlAndMemberChanges",
+      "TestNPPostgresNativeCannotForgeSourcePointer",
+      "TestNPPostgresLegacyNullMetadataIsInitialized",
+      "TestNPPostgresMalformedIntakeIDIsBadRequest"
+    ]
+  },
+  "tagged_pg": {
+    "count_top_level": {
+      "test_pass": 6,
+      "package_pass": 1
+    },
+    "skipped": [],
+    "suite_sha256": "98b6bd16b0add9464e94d91bc4978a1ad98c5471aecab7fb2e1bf8825897cf7e",
+    "passed": [
+      "TestAsyncPGCompletionAfterNativeEdit",
+      "TestAsyncPGFormalDetectorCompletesOnce",
+      "TestConflictPGLinkAdvancesRevisionOnce",
+      "TestM3ConflictCompletionAfterSourceSave",
+      "TestNativeConcurrentDraftAndHistory",
+      "TestSchemaRequiresFrozenKeysAndTypes"
+    ]
+  }
+}

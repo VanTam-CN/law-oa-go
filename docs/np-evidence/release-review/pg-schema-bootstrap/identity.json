@@ -1,0 +1,86 @@
+{
+  "commit": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+  "tree": "48250fe95d95512e803fef3dda40e7b71ce2e5ac",
+  "stage": "production",
+  "tar_bytes": 48013312,
+  "tar_sha256": "sha256:8e9d6131a4dd124d5fd8f626868de7b7dc20b08ea8a9eeae9511bbb72c55085b",
+  "index_digest": "sha256:ef61fa661a8957887475ba2eddf263a7871d144943e2a1e7436866ec862cfe27",
+  "platforms": {
+    "amd64": {
+      "manifest": "sha256:7a52d89860a61dd018764eba93476ef9676abf267bf1cb553b8978d003cf08b9",
+      "config": "sha256:279e8d1aa5809b43ca709fb213103083486f8a2ac0bf457369f57b99faf520d6",
+      "files": {
+        "app/law-oa-go": {
+          "sha256": "sha256:ee138a37917a923ae0278c621171a4dd3c78ddc669c25f3ba2d6b13575109756",
+          "toolchain": "go1.26.11",
+          "pgx": "v5.9.2",
+          "jwt": "v5.2.2",
+          "selected": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0",
+            "golang.org/x/tools": "v0.51.0"
+          },
+          "elf_machine": 62
+        },
+        "app/law-oa-migrate": {
+          "sha256": "sha256:df319cb5d94ace22634e972fb765d45a488aa3b240e0fbedd639346f916f625a",
+          "toolchain": "go1.26.11",
+          "pgx": "v5.9.2",
+          "jwt": null,
+          "selected": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0"
+          },
+          "elf_machine": 62
+        }
+      },
+      "revision": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+      "uid": "1001",
+      "environment": "production"
+    },
+    "arm64": {
+      "manifest": "sha256:aed908df24041ebb05eba717862c26f2185055edd6984fe6e56db3974412b539",
+      "config": "sha256:853ab90c0c8515d79114a91741bc9dbdde2315a56611c1c5b9c8f43f63bafba2",
+      "files": {
+        "app/law-oa-go": {
+          "sha256": "sha256:76270631e7a68bd8bd551165befa216f32230c3e28e19c6a70f0192a7183ac60",
+          "toolchain": "go1.26.11",
+          "pgx": "v5.9.2",
+          "jwt": "v5.2.2",
+          "selected": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0",
+            "golang.org/x/tools": "v0.51.0"
+          },
+          "elf_machine": 183
+        },
+        "app/law-oa-migrate": {
+          "sha256": "sha256:930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+          "toolchain": "go1.26.11",
+          "pgx": "v5.9.2",
+          "jwt": null,
+          "selected": {
+            "golang.org/x/crypto": "v0.58.0",
+            "golang.org/x/net": "v0.62.0",
+            "golang.org/x/sync": "v0.24.0",
+            "golang.org/x/sys": "v0.49.0",
+            "golang.org/x/text": "v0.43.0"
+          },
+          "elf_machine": 183
+        }
+      },
+      "revision": "db710c5446f0e4186b32bea37ea30a8aa5f98164",
+      "uid": "1001",
+      "environment": "production"
+    }
+  }
+}

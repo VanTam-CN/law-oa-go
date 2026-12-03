@@ -1,0 +1,37 @@
+{
+  "fixture": "Each run used a new disposable postgres:16.14 container on a random loopback port and tmpfs database. No seeded application schema.",
+  "scenario": "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap",
+  "finding": "BASELINE_AND_CANDIDATE_RED",
+  "runs": {
+    "baseline": {
+      "commit": "1b43004ea531baaed622943d58f07645b82bd310",
+      "toolchain": "go1.25.14",
+      "exit": 1,
+      "top_level": "FAIL",
+      "passed": [
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only"
+      ],
+      "failed": [
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap"
+      ],
+      "diagnosis": "production_external_evidence_test.go:98: fresh PostgreSQL bootstrap 失败: 创建生产表 *models.LegalStatute 失败: ERROR: relation \"legal_categories\" does not exist (SQLSTATE 42P01)",
+      "sha256": "248e387b1ff8e6c1dcf851e55a22d43209463701535d1918197aaeecf0d9c32f"
+    },
+    "candidate": {
+      "commit": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+      "toolchain": "go1.26.11",
+      "exit": 1,
+      "top_level": "FAIL",
+      "passed": [
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/migration_is_idempotent_and_append-only"
+      ],
+      "failed": [
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap/fresh_bootstrap_installs_readiness_contract",
+        "TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap"
+      ],
+      "diagnosis": "production_external_evidence_test.go:98: fresh PostgreSQL bootstrap 失败: 创建生产表 *models.LegalStatute 失败: ERROR: relation \"legal_categories\" does not exist (SQLSTATE 42P01)",
+      "sha256": "ab86c006db6dda8256ed0bdbd0f82ca6445b15b6c82b0ac1fc183df4230bf3e8"
+    }
+  }
+}
