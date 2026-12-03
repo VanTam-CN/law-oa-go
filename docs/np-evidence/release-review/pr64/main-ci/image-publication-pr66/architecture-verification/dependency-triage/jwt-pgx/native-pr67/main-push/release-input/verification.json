@@ -1,0 +1,299 @@
+{
+  "base": {
+    "head": "91411652c9344f79d2744f35c9b2b3263144944c",
+    "run": 46793818787,
+    "job": 143162760323,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46793818787/job/143162760323",
+    "job_result": "success",
+    "scanner_exit": 3,
+    "artifact": 15562288222,
+    "zip_digest": "sha256:9497d27d823681d89ec47298b18d810bd3bca82ee26fe56c5a5b150b726373bb",
+    "markdown_sha256": "55fba660f49c33edc17559feea78799894ca83a85903d69ba2374c01b0ae738c",
+    "report_utc": "2026-12-02 02:18:15 UTC",
+    "symbol_ids": [
+      "GO-2025-3540",
+      "GO-2025-3553",
+      "GO-2025-4006",
+      "GO-2025-4007",
+      "GO-2025-4008",
+      "GO-2025-4009",
+      "GO-2025-4010",
+      "GO-2025-4011",
+      "GO-2025-4012",
+      "GO-2025-4013",
+      "GO-2025-4155",
+      "GO-2025-4175",
+      "GO-2026-4337",
+      "GO-2026-4340",
+      "GO-2026-4341",
+      "GO-2026-4394",
+      "GO-2026-4601",
+      "GO-2026-4603",
+      "GO-2026-4865",
+      "GO-2026-4870",
+      "GO-2026-4918",
+      "GO-2026-4946",
+      "GO-2026-4947",
+      "GO-2026-4971",
+      "GO-2026-4977",
+      "GO-2026-4980",
+      "GO-2026-4982",
+      "GO-2026-4985",
+      "GO-2026-4986",
+      "GO-2026-5004",
+      "GO-2026-5026",
+      "GO-2026-5037",
+      "GO-2026-5039",
+      "GO-2026-5506",
+      "GO-2026-5856",
+      "GO-2026-5970",
+      "GO-2026-5972",
+      "GO-2026-6061",
+      "GO-2026-6088",
+      "GO-2026-6089",
+      "GO-2026-6090",
+      "GO-2026-6091",
+      "GO-2026-6218",
+      "GO-2026-6348",
+      "GO-2026-6505",
+      "GO-2026-6599",
+      "GO-2026-6600",
+      "GO-2026-6603",
+      "GO-2026-6605",
+      "GO-2026-6607",
+      "GO-2026-6608",
+      "GO-2026-6609",
+      "GO-2026-6610",
+      "GO-2026-6611",
+      "GO-2026-6612",
+      "GO-2026-6613",
+      "GO-2026-6617",
+      "GO-2026-6629",
+      "GO-2026-6809",
+      "GO-2026-6859",
+      "GO-2026-6974"
+    ],
+    "symbol_count": 61,
+    "modules_plus_stdlib": 10,
+    "package_only_count": 25,
+    "module_only_count": 25
+  },
+  "main": {
+    "head": "1b43004ea531baaed622943d58f07645b82bd310",
+    "run": 46994905176,
+    "job": 143871548694,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994905176/job/143871548694",
+    "job_result": "success",
+    "scanner_exit": 3,
+    "artifact": 15664954364,
+    "zip_digest": "sha256:f66847b43dbe6bfa9bcd41d59cabb336b7eea0344b34d36bab609203026af9e9",
+    "markdown_sha256": "0d5d4a8dd5c081b523fd480687ad049cf4159f71c419eb65af6df97651a75c60",
+    "report_utc": "2026-12-02 23:29:58 UTC",
+    "symbol_ids": [
+      "GO-2025-3540",
+      "GO-2025-4006",
+      "GO-2025-4007",
+      "GO-2025-4008",
+      "GO-2025-4009",
+      "GO-2025-4010",
+      "GO-2025-4011",
+      "GO-2025-4012",
+      "GO-2025-4013",
+      "GO-2025-4155",
+      "GO-2025-4175",
+      "GO-2026-4337",
+      "GO-2026-4340",
+      "GO-2026-4341",
+      "GO-2026-4394",
+      "GO-2026-4601",
+      "GO-2026-4603",
+      "GO-2026-4865",
+      "GO-2026-4870",
+      "GO-2026-4918",
+      "GO-2026-4946",
+      "GO-2026-4947",
+      "GO-2026-4971",
+      "GO-2026-4977",
+      "GO-2026-4980",
+      "GO-2026-4982",
+      "GO-2026-4985",
+      "GO-2026-4986",
+      "GO-2026-5026",
+      "GO-2026-5037",
+      "GO-2026-5039",
+      "GO-2026-5506",
+      "GO-2026-5856",
+      "GO-2026-5970",
+      "GO-2026-5972",
+      "GO-2026-6061",
+      "GO-2026-6088",
+      "GO-2026-6089",
+      "GO-2026-6090",
+      "GO-2026-6091",
+      "GO-2026-6218",
+      "GO-2026-6348",
+      "GO-2026-6505",
+      "GO-2026-6599",
+      "GO-2026-6600",
+      "GO-2026-6603",
+      "GO-2026-6605",
+      "GO-2026-6607",
+      "GO-2026-6608",
+      "GO-2026-6609",
+      "GO-2026-6610",
+      "GO-2026-6611",
+      "GO-2026-6612",
+      "GO-2026-6613",
+      "GO-2026-6617",
+      "GO-2026-6629",
+      "GO-2026-6809",
+      "GO-2026-6859",
+      "GO-2026-6974"
+    ],
+    "symbol_count": 59,
+    "modules_plus_stdlib": 8,
+    "package_only_count": 23,
+    "module_only_count": 25
+  },
+  "removed_from_symbol_list": [
+    "GO-2025-3553",
+    "GO-2026-5004"
+  ],
+  "added_to_symbol_list": [],
+  "shared_symbol_count": 59,
+  "four_dependency_targets": [
+    "GO-2025-3553",
+    "GO-2026-4771",
+    "GO-2026-4772",
+    "GO-2026-5004"
+  ],
+  "artifacts": [
+    {
+      "run": 46994904808,
+      "workflow": ".github/workflows/fuzzing.yml",
+      "artifacts": []
+    },
+    {
+      "run": 46994904939,
+      "workflow": ".github/workflows/tests.yml",
+      "artifacts": [
+        {
+          "name": "frontend-test-report",
+          "id": 15667442823,
+          "size": 1869437
+        },
+        {
+          "name": "playwright-report",
+          "id": 15666573687,
+          "size": 349664
+        },
+        {
+          "name": "go-test-report",
+          "id": 15665814609,
+          "size": 21873
+        }
+      ]
+    },
+    {
+      "run": 46994904795,
+      "workflow": ".github/workflows/ci.yml",
+      "artifacts": [
+        {
+          "name": "deployment-report",
+          "id": 15665698322,
+          "size": 576
+        }
+      ]
+    },
+    {
+      "run": 46994904955,
+      "workflow": ".github/workflows/ci-cd.yml",
+      "artifacts": [
+        {
+          "name": "ci-report",
+          "id": 15669521441,
+          "size": 1165
+        },
+        {
+          "name": "fuzzing-results",
+          "id": 15669147046,
+          "size": 590
+        },
+        {
+          "name": "benchmark-results",
+          "id": 15668490907,
+          "size": 9964
+        },
+        {
+          "name": "pgo-build",
+          "id": 15667993721,
+          "size": 16661713
+        },
+        {
+          "name": "coverage-report-unit",
+          "id": 15666907382,
+          "size": 1182944
+        },
+        {
+          "name": "coverage-report-integration",
+          "id": 15665613711,
+          "size": 1183002
+        },
+        {
+          "name": "static-analysis-reports-512",
+          "id": 15664954904,
+          "size": 133032
+        }
+      ]
+    },
+    {
+      "run": 46994905107,
+      "workflow": ".github/workflows/pgo.yml",
+      "artifacts": [
+        {
+          "name": "pgo-optimized-binaries",
+          "id": 15668582944,
+          "size": 33187585
+        },
+        {
+          "name": "pgo-build-report",
+          "id": 15668428304,
+          "size": 329
+        },
+        {
+          "name": "pgo-performance-report",
+          "id": 15667783065,
+          "size": 241
+        },
+        {
+          "name": "profile-data",
+          "id": 15667568167,
+          "size": 723306
+        }
+      ]
+    },
+    {
+      "run": 46994905176,
+      "workflow": ".github/workflows/security.yml",
+      "artifacts": [
+        {
+          "name": "comprehensive-security-report",
+          "id": 15664964513,
+          "size": 422
+        },
+        {
+          "name": "security-scan-report",
+          "id": 15664954364,
+          "size": 17796
+        }
+      ]
+    }
+  ],
+  "docker": {
+    "id": 143876543278,
+    "log_sha256": "a741342428b42021023b4fcdda04b08e6d9456f3d8c3d50cd317519a51fa438f",
+    "runner_warning": "WARNING: No output specified with docker-container driver. Build result will only remain in the build cache. To push result image into registry use --push or to load image into docker use --load",
+    "push_input": false,
+    "registry_login": "skipped"
+  }
+}

@@ -32,3 +32,5 @@
 主干 push 按已有分流跳过 np-i11、np-m2-early、定时扩展安全检查和旧 PGO 路径。独立与复用的 PGO 本地剖析/构建均通过。常规 CI 中静态失败后两个依赖构建跳过，四个部署作业均跳过。单独的 Docker 作业成功，实际日志有 `PUBLISH_IMAGE: false` 与 `push: false`，登录步骤跳过，buildx 实际命令无推送参数。该 SHA 的 GitHub deployments 回查为 0。[Docker 构建日志](https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904955/job/143876543278)
 
 Hermes `t_d4924284`。本次验证止于已合并源码和主干 CI。拟发布镜像按摘要复扫、剩余风险的具名处置及真实试用继续按原发布门禁处理。
+
+后续读取了依赖安全作业的实际扫描报告及主干构建产物。[源码报告对照和拟发布制品缺口](release-input/README.md)
