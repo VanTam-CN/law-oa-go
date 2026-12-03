@@ -1,6 +1,8 @@
 import React from 'react'
 import { intakeMemoryOnly } from '@/config/intakePilot'
-import { Alert, Button, Checkbox, Input, Tag } from 'antd'
+import { Alert, Button, Checkbox, Input, Radio, Select, Tag } from 'antd'
+import { useAppStore } from '@/stores/useAppStore'
+import './NarrowPilotAssistant.less'
 
 export interface NarrowPilotSource {
   id: string
@@ -13,6 +15,33 @@ export interface NarrowPilotCandidate {
   id: string
   description: string
   sources: NarrowPilotSource[]
+  follow_up?: string
+}
+export interface NarrowPilotLLMConfig {
+  base_url: string
+  model: string
+  api_key: string
+}
+type NarrowPilotMode = 'provider' | 'legacy'
+type ProviderPreset = 'custom' | 'openai' | 'deepseek'
+const PROVIDER_PRESETS: Record<Exclude<ProviderPreset, 'custom'>, { label: string; baseUrl: string }> = {
+  openai: { label: 'OpenAI', baseUrl: 'https://api.openai.com/v1' },
+  deepseek: { label: 'DeepSeek', baseUrl: 'https://api.deepseek.com' },
+}
+interface NarrowPilotConversationTurn {
+  id: string
+  input: string
+  mode: NarrowPilotMode
+  followUp: string
+  candidate: NarrowPilotCandidate | null
+}
+interface RetryTurn {
+  text: string
+  mode: NarrowPilotMode
+  baseUrl: string
+  model: string
+  credentialVersion: number
+  requestId: string
 }
 export interface NarrowPilotContextView {
   id: string
@@ -44,6 +73,7 @@ interface NarrowPilotSnapshot {
   source?: NarrowPilotSavedSource | null
 }
 export interface NarrowPilotAssistantProps {
+  initialMode?: 'provider' | 'legacy'
   intakeId: string
   revision: string
   description: string
@@ -63,6 +93,12 @@ const INVALIDATING_CODES = new Set([
   'ACCESS_SESSION_REQUIRED',
   'OBJECT_ACCESS_DENIED',
   'ASSISTANT_DISABLED',
+])
+const SESSION_CLEAR_CODES = new Set([
+  'ACCESS_SESSION_REQUIRED',
+  'OBJECT_ACCESS_DENIED',
+  'CONTEXT_EXPIRING',
+  'CONTEXT_UNAVAILABLE',
 ])
 
 function newRequestId(): string {
@@ -89,11 +125,69 @@ function errorCodeOf(error: unknown): string {
 function errorTextOf(error: unknown): string {
   return error instanceof Error && error.message ? error.message : '操作未完成，输入已保留，请重试'
 }
+function providerBaseUrlError(value: string): boolean {
+  try {
+    const parsed = new URL(value.trim())
+    return parsed.protocol !== 'https:' || Boolean(parsed.username || parsed.password || parsed.search || parsed.hash)
+  } catch {
+    return true
+  }
+}
+function providerOrigin(value: string): string | null {
+  try {
+    const parsed = new URL(value.trim())
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null
+    return parsed.origin
+  } catch {
+    return null
+  }
+}
+function crossesProviderOrigin(previous: string, next: string): boolean {
+  if (!previous && !next) return false
+  const oldOrigin = providerOrigin(previous)
+  const newOrigin = providerOrigin(next)
+  return oldOrigin === null || newOrigin === null || oldOrigin !== newOrigin
+}
+function containsApiKeyLikeText(value: string, apiKey = ''): boolean {
+  return Boolean(apiKey && value.includes(apiKey))
+}
+function misplacedApiKey(config: NarrowPilotLLMConfig): boolean {
+  if (containsApiKeyLikeText(config.base_url, config.api_key) || containsApiKeyLikeText(config.model, config.api_key)) return true
+  try {
+    const url = new URL(config.base_url.trim())
+    const decodedPath = decodeURIComponent(url.pathname)
+    return Boolean(config.api_key && (decodedPath.includes(config.api_key) || url.pathname.includes(encodeURIComponent(config.api_key))))
+  } catch {
+    return false
+  }
+}
+function providerFailureMessage(error: unknown): string {
+  const code = errorCodeOf(error).toUpperCase()
+  if (code === 'TURN_IN_PROGRESS') return '上一轮仍在处理，请稍后重试。已保留本次会话和重试键。'
+  if (['LLM_API_KEY_INVALID', 'MODEL_API_KEY_INVALID', 'PROVIDER_AUTH_FAILED', 'UPSTREAM_UNAUTHORIZED', 'UPSTREAM_AUTH_FAILED', 'LLM_AUTHENTICATION_FAILED'].includes(code)) {
+    return '提供方拒绝了 API Key。请在当前页面重新填写该提供方的 Key，再测试或重试。'
+  }
+  if (['LLM_MODEL_UNAVAILABLE', 'MODEL_UNAVAILABLE', 'MODEL_NOT_FOUND', 'UPSTREAM_MODEL_NOT_FOUND', 'MODEL_NOT_SUPPORTED'].includes(code)) {
+    return '提供方未找到此模型或当前账号无权使用。请核对模型名和该账号的模型权限。'
+  }
+  if (['LLM_NETWORK_ERROR', 'MODEL_NETWORK_ERROR', 'UPSTREAM_TIMEOUT', 'UPSTREAM_UNAVAILABLE', 'PROVIDER_CONNECTION_FAILED', 'PROVIDER_NETWORK_ERROR', 'MODEL_TIMEOUT'].includes(code)) {
+    return '暂时无法连接模型提供方。请检查网络、代理或服务状态后重试；本轮原文仍保留。'
+  }
+  if (['LLM_BASE_URL_INVALID', 'MODEL_BASE_URL_INVALID', 'PROVIDER_URL_INVALID', 'INVALID_BASE_URL', 'INVALID_PROVIDER_URL'].includes(code)) {
+    return '提供方地址无效或无法访问。请检查 Base URL 后重试；修改地址会清除旧 Key。'
+  }
+  if (code === 'LLM_ORIGIN_MISMATCH') return '本次会话绑定了其他提供方地址。请切换为新会话后重试；旧会话内容不会转发。'
+  if (code === 'LLM_SENSITIVE_CONTENT_REJECTED') return '检测到 API Key 可能误贴在地址、模型名或原话中；已阻止本次发送，请移除后重试。'
+  if (code === 'LLM_RATE_LIMITED') return '提供方请求过于频繁。请稍后重试；本轮原话仍保留。'
+  if (code === 'LLM_RESPONSE_INVALID') return '提供方返回格式无法用于摘要。原话仍保留，请核对模型名或稍后重试。'
+  return '模型请求未完成，原始错误已隐藏。本轮原文仍保留；请检查目标地址、模型名和 Key 后重试。'
+}
 
 function SourceList({ items }: { items: NarrowPilotSource[] }) {
+  const lawyerSources = items.filter((item) => item.kind === 'user_input')
   return (
     <ul style={{ margin: '4px 0', paddingLeft: 20 }}>
-      {items.map((item) => (
+      {lawyerSources.map((item) => (
         <li key={item.id}>
           <Tag>{item.turn ? `第 ${item.turn} 轮录入原句` : '本次录入原句'}</Tag>
           <span>{item.text}</span>
@@ -104,6 +198,7 @@ function SourceList({ items }: { items: NarrowPilotSource[] }) {
 }
 
 export function NarrowPilotAssistant({
+  initialMode = 'legacy',
   intakeId,
   revision,
   description,
@@ -112,19 +207,41 @@ export function NarrowPilotAssistant({
   onInvalidate,
   onUnsentInputChange,
 }: NarrowPilotAssistantProps) {
+  const currentUserId = useAppStore((state) => state.user?.id ?? null)
+  const isAuthenticated = useAppStore((state) => state.isAuthenticated)
   // A monotonic epoch also rejects late responses after switching away and back.
-  const scope = `${intakeId}|${revision}`
+  const scope = `${currentUserId ?? ''}|${isAuthenticated ? 'signed-in' : 'signed-out'}|${intakeId}|${revision}`
   const scopeRef = React.useRef(scope)
   const requestEpochRef = React.useRef(0)
   if (scopeRef.current !== scope) { scopeRef.current = scope; requestEpochRef.current++ }
   const [enabled, setEnabled] = React.useState(false)
   const [snapshot, setSnapshot] = React.useState<NarrowPilotSnapshot | null>(null)
   const [ctx, setCtx] = React.useState<NarrowPilotContextView | null>(null)
+  const ctxRef = React.useRef(ctx)
+  ctxRef.current = ctx
+  const storeContext = (next: NarrowPilotContextView | null) => {
+    ctxRef.current = next
+    setCtx(next)
+  }
   const [input, setInput] = React.useState('')
   const [reviewed, setReviewed] = React.useState(false)
   const [busy, setBusy] = React.useState(false)
   const [error, setError] = React.useState('')
   const [appliedHint, setAppliedHint] = React.useState('')
+  const [mode, setMode] = React.useState<NarrowPilotMode>(initialMode)
+  const [providerPreset, setProviderPreset] = React.useState<ProviderPreset>('custom')
+  const [llm, setLlm] = React.useState<NarrowPilotLLMConfig>({ base_url: '', model: '', api_key: '' })
+  const llmRef = React.useRef(llm)
+  llmRef.current = llm
+  const [modelTestBusy, setModelTestBusy] = React.useState(false)
+  const [modelTestState, setModelTestState] = React.useState<'idle' | 'success' | 'failure'>('idle')
+  const [modelTestFailure, setModelTestFailure] = React.useState('')
+  const modelTestEpochRef = React.useRef(0)
+  const modelTestAbortRef = React.useRef<AbortController | null>(null)
+  const turnAbortRef = React.useRef<AbortController | null>(null)
+  const credentialVersionRef = React.useRef(0)
+  const retryTurnRef = React.useRef<RetryTurn | null>(null)
+  const [conversation, setConversation] = React.useState<NarrowPilotConversationTurn[]>([])
   const hasUnappliedContext = Boolean(ctx && !appliedHint)
   React.useEffect(() => {
     onUnsentInputChange?.(input, hasUnappliedContext)
@@ -138,30 +255,86 @@ export function NarrowPilotAssistant({
   const descriptionRef = React.useRef(description)
   descriptionRef.current = description
   const aliveRef = React.useRef(true)
+  const unsentChangeRef = React.useRef(onUnsentInputChange)
+  unsentChangeRef.current = onUnsentInputChange
   const invalidateRef = React.useRef(onInvalidate)
   invalidateRef.current = onInvalidate
+  const clearSensitiveSessionRef = React.useRef<(message?: string) => void>(() => {})
   React.useEffect(() => {
     aliveRef.current = true
     return () => {
       aliveRef.current = false
+      requestEpochRef.current++
+      modelTestEpochRef.current++
+      modelTestAbortRef.current?.abort()
+      turnAbortRef.current?.abort()
+      retryTurnRef.current = null
+      llmRef.current = { base_url: '', model: '', api_key: '' }
     }
   }, [])
   React.useEffect(() => {
     if (!ctx) return
     const timer = window.setTimeout(() => {
-      setCtx(null); setReviewed(false); setStalePair(null); baselineRef.current = null
-      setError('本次整理已到期，已应用文字保留，请重新开始整理并核对来源。')
-      invalidateRef.current?.()
+      clearSensitiveSessionRef.current('本次会话已过期；模型 Key、对话和未发送内容已清除。请重新开始整理。')
     }, Math.max(0, Date.parse(ctx.expires_at) - Date.now()))
     return () => window.clearTimeout(timer)
   }, [ctx?.id, ctx?.expires_at])
 
+  const clearSensitiveSession = (message?: string) => {
+    requestEpochRef.current++
+    modelTestEpochRef.current++
+    modelTestAbortRef.current?.abort()
+    turnAbortRef.current?.abort()
+    modelTestAbortRef.current = null
+    turnAbortRef.current = null
+    credentialVersionRef.current++
+    retryTurnRef.current = null
+    const emptyLlm = { base_url: '', model: '', api_key: '' }
+    llmRef.current = emptyLlm
+    setLlm(emptyLlm)
+    setProviderPreset('custom')
+    setModelTestBusy(false)
+    setModelTestState('idle')
+    setModelTestFailure('')
+    setMode(initialMode)
+    setConversation([])
+    setInput('')
+    storeContext(null)
+    setReviewed(false)
+    setStalePair(null)
+    setAppliedHint('')
+    setBusy(false)
+    baselineRef.current = null
+    setError(message || '')
+    invalidateRef.current?.()
+    unsentChangeRef.current?.('', false)
+  }
+  clearSensitiveSessionRef.current = clearSensitiveSession
+
+  const clearConversationForProviderSwitch = () => {
+    requestEpochRef.current++
+    turnAbortRef.current?.abort()
+    turnAbortRef.current = null
+    retryTurnRef.current = null
+    setBusy(false)
+    setConversation([])
+    setInput('')
+    storeContext(null)
+    setReviewed(false)
+    setStalePair(null)
+    setAppliedHint('')
+    baselineRef.current = null
+    invalidateRef.current?.()
+    unsentChangeRef.current?.('', false)
+  }
+
   React.useEffect(() => {
     let cancelled = false
+    clearSensitiveSession()
     setBusy(false)
     setSnapshot(null)
     setEnabled(false)
-    setCtx(null)
+    storeContext(null)
     if (!intakeMemoryOnly) setInput('')
     setReviewed(false)
     setError('')
@@ -191,10 +364,10 @@ export function NarrowPilotAssistant({
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope])
+  }, [scope, initialMode])
 
   const invalidateCandidate = (text: string, notifyParent: boolean) => {
-    setCtx(null)
+    storeContext(null)
     setReviewed(false)
     setStalePair(null)
     setAppliedHint('')
@@ -203,8 +376,120 @@ export function NarrowPilotAssistant({
     if (notifyParent) onInvalidate?.()
   }
   const clearDeniedContent = (error: unknown) => {
-    if (['ACCESS_SESSION_REQUIRED', 'OBJECT_ACCESS_DENIED'].includes(errorCodeOf(error))) {
-      setSnapshot(null); setEnabled(false); setInput('')
+    if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
+      setSnapshot(null)
+      setEnabled(false)
+      const code = errorCodeOf(error)
+      clearSensitiveSession(code === 'CONTEXT_EXPIRING' || code === 'CONTEXT_UNAVAILABLE'
+        ? '本次会话已过期或不可用；模型 Key、对话和未发送内容已清除。请重新开始整理。'
+        : '当前账号已失去此草稿的访问权限。模型 Key、对话和未发送内容已清除。')
+    }
+  }
+
+  const updateLlm = (next: Partial<NarrowPilotLLMConfig>) => {
+    const current = llmRef.current
+    const baseUrlChanged = next.base_url !== undefined && next.base_url !== current.base_url
+    const keyChanged = next.api_key !== undefined && next.api_key !== current.api_key
+    const updated = {
+      ...current,
+      ...next,
+      ...(baseUrlChanged ? { model: '', api_key: '' } : {}),
+    }
+    if (baseUrlChanged || keyChanged) {
+      credentialVersionRef.current++
+      retryTurnRef.current = null
+    }
+    const hasPriorSession = Boolean(conversation.length || ctxRef.current || input || retryTurnRef.current)
+    const crossedOriginWithSession = Boolean(baseUrlChanged && current.base_url &&
+      crossesProviderOrigin(current.base_url, String(next.base_url ?? '')) && hasPriorSession)
+    if (crossedOriginWithSession) {
+      clearConversationForProviderSwitch()
+      setError('提供方地址已跨 origin；本次会话、轮次、未发送原话、候选和旧 Key 已清除。已写入案情摘要保留。')
+    }
+    modelTestEpochRef.current++
+    modelTestAbortRef.current?.abort()
+    modelTestAbortRef.current = null
+    setModelTestBusy(false)
+    llmRef.current = updated
+    setLlm(updated)
+    setModelTestState('idle')
+    setModelTestFailure('')
+    if (baseUrlChanged) setProviderPreset('custom')
+    if ((baseUrlChanged || keyChanged || next.model !== undefined) && !crossedOriginWithSession) setError('')
+  }
+
+  const selectProviderPreset = (preset: ProviderPreset) => {
+    if (preset === providerPreset) return
+    const hadPreviousState = Boolean(llmRef.current.base_url || llmRef.current.model || llmRef.current.api_key ||
+      modelTestState !== 'idle' || conversation.length || ctxRef.current || input || retryTurnRef.current)
+    if (hadPreviousState) clearConversationForProviderSwitch()
+    credentialVersionRef.current++
+    retryTurnRef.current = null
+    modelTestEpochRef.current++
+    modelTestAbortRef.current?.abort()
+    modelTestAbortRef.current = null
+    setModelTestBusy(false)
+    setModelTestState('idle')
+    setModelTestFailure('')
+    setProviderPreset(preset)
+    setProviderPreset(preset)
+    const updated = {
+      base_url: preset === 'custom' ? '' : PROVIDER_PRESETS[preset].baseUrl,
+      model: '',
+      api_key: '',
+    }
+    llmRef.current = updated
+    setLlm(updated)
+    setError(hadPreviousState ? '提供方已切换；旧 Key、连接状态和本次对话已清除。已写入案情摘要保留。' : '')
+  }
+
+  const testModelConnection = async () => {
+    const config = { ...llmRef.current }
+    if (!config.base_url.trim() || !config.model.trim() || !config.api_key) {
+      setModelTestState('failure')
+      setModelTestFailure('请填写提供方地址、模型名和 API Key。')
+      return
+    }
+    if (providerBaseUrlError(config.base_url)) {
+      setModelTestState('failure')
+      setModelTestFailure('地址无效。请输入 HTTPS Base URL，且不要在地址中嵌入账号、密码、查询参数或片段。')
+      return
+    }
+    if (misplacedApiKey(config)) {
+      setModelTestState('failure')
+      setModelTestFailure('疑似把 API Key 粘贴在 Base URL 或模型名中；已阻止发送。请只将 Key 填入密码框。')
+      return
+    }
+    const epoch = ++modelTestEpochRef.current
+    const controller = new AbortController()
+    modelTestAbortRef.current?.abort()
+    modelTestAbortRef.current = controller
+    setModelTestBusy(true)
+    setModelTestState('idle')
+    setModelTestFailure('')
+    try {
+      await apiRequest('/case-intake-assist/model-test', {
+        method: 'POST',
+        body: JSON.stringify({ llm: config }),
+        signal: controller.signal,
+      })
+      if (aliveRef.current && modelTestEpochRef.current === epoch) setModelTestState('success')
+    } catch (error) {
+      if (aliveRef.current && modelTestEpochRef.current === epoch) {
+        if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
+          setSnapshot(null)
+          setEnabled(false)
+          clearSensitiveSession('当前会话已失权或过期；模型 Key、对话和未发送内容已清除。')
+          return
+        }
+        setModelTestState('failure')
+        setModelTestFailure(providerFailureMessage(error))
+      }
+    } finally {
+      if (aliveRef.current && modelTestEpochRef.current === epoch) {
+        setModelTestBusy(false)
+        modelTestAbortRef.current = null
+      }
     }
   }
 
@@ -212,40 +497,80 @@ export function NarrowPilotAssistant({
     // 仅判空用 trim；原句原样提交，服务端 Stub 逐字保存为可核对来源。
     const hasText = input.trim().length > 0
     if (!hasText || !intakeId || !revision || busy) return
+    const sentText = input
+    const sentMode = mode
+    const sentLlm = sentMode === 'provider' ? { ...llmRef.current } : null
+    if (containsApiKeyLikeText(sentText, llmRef.current.api_key)) {
+      setError('输入中检测到疑似 API Key；已阻止发送。请移除密钥后再试，密钥只应放在密码框。')
+      return
+    }
+    if (sentMode === 'provider' && (!sentLlm?.base_url.trim() || !sentLlm.model.trim() || !sentLlm.api_key)) {
+      setError('请先填写 Base URL、模型名和 API Key，再发送本轮内容。')
+      return
+    }
+    if (sentLlm && providerBaseUrlError(sentLlm.base_url)) {
+      setError('提供方地址格式无效。请修正 Base URL 后重试；地址变化会清除旧 Key。')
+      return
+    }
+    if (sentLlm && misplacedApiKey(sentLlm)) {
+      setError('疑似把 API Key 粘贴在 Base URL 或模型名中；已阻止发送。请只将 Key 填入密码框。')
+      return
+    }
+    const retry = retryTurnRef.current
+    const retryMatches = Boolean(retry && retry.text === sentText && retry.mode === sentMode &&
+      retry.baseUrl === (sentLlm?.base_url || '') && retry.model === (sentLlm?.model || '') &&
+      retry.credentialVersion === credentialVersionRef.current)
+    const requestId = retryMatches && retry ? retry.requestId : newRequestId()
     const epoch = ++requestEpochRef.current
     const stillCurrent = () => aliveRef.current && requestEpochRef.current === epoch
-    const sentText = input
+    const controller = new AbortController()
+    turnAbortRef.current?.abort()
+    turnAbortRef.current = controller
     // 新输入一旦发出即保守失效旧选择：即便请求失败、状态不明，
     // 旧 selection 也不能再随保存提交；表单文字保持不动。
     onInvalidate?.()
-    setCtx(current => current ? { ...current, candidate: null } : null)
+    const currentContext = ctxRef.current
+    if (currentContext) storeContext({ ...currentContext, candidate: null })
     setReviewed(false)
     setBusy(true)
     setError('')
     setAppliedHint('')
     const pageDescription = description
     try {
-      const current = ctx
+      const current = ctxRef.current
       const view = current
         ? current
         : await apiRequest<NarrowPilotContextView>('/case-intake-assist/contexts', {
             method: 'POST',
             body: JSON.stringify({ intake_id: intakeId, expected_revision: revision }),
+            signal: controller.signal,
           })
       if (!stillCurrent()) return
+      if (!current) storeContext(view)
       const updated = await apiRequest<NarrowPilotContextView>(
         `/case-intake-assist/contexts/${view.id}/turns`,
         {
           method: 'POST',
           body: JSON.stringify({
-            request_id: newRequestId(),
+            request_id: requestId,
             expected_context_version: view.context_version,
             text: sentText,
+            ...(sentLlm ? { llm: sentLlm } : {}),
           }),
+          signal: controller.signal,
         },
       )
       if (!stillCurrent()) return
-      setCtx(updated)
+      if (!updated.candidate) throw new Error('NP_ASSISTANT_CANDIDATE_MISSING')
+      storeContext(updated)
+      setConversation((currentTurns) => [...currentTurns, {
+        id: newRequestId(),
+        input: sentText,
+        mode: sentMode,
+        followUp: updated.candidate?.follow_up || '',
+        candidate: updated.candidate,
+      }])
+      retryTurnRef.current = null
       setInput(current => current === sentText ? '' : current)
       if (updated.candidate) {
         baselineRef.current = {
@@ -258,14 +583,31 @@ export function NarrowPilotAssistant({
       }
     } catch (turnError) {
       if (!stillCurrent()) return
+      retryTurnRef.current = {
+        text: sentText,
+        mode: sentMode,
+        baseUrl: sentLlm?.base_url || '',
+        model: sentLlm?.model || '',
+        credentialVersion: credentialVersionRef.current,
+        requestId,
+      }
       clearDeniedContent(turnError)
-      if (INVALIDATING_CODES.has(errorCodeOf(turnError))) {
+      if (SESSION_CLEAR_CODES.has(errorCodeOf(turnError))) {
+        clearDeniedContent(turnError)
+      } else if (INVALIDATING_CODES.has(errorCodeOf(turnError))) {
         invalidateCandidate('整理上下文或草稿版本已失效，请核对当前草稿后重新开始', true)
       } else {
-        setError(errorTextOf(turnError))
+        setError(turnError instanceof Error && turnError.message === 'NP_ASSISTANT_CANDIDATE_MISSING'
+          ? '本轮未返回摘要候选；原话仍保留，未将原文当作成功结果。请检查后重试。'
+          : sentMode === 'provider'
+            ? providerFailureMessage(turnError)
+          : errorTextOf(turnError))
       }
     } finally {
-      if (stillCurrent()) setBusy(false)
+      if (stillCurrent()) {
+        setBusy(false)
+        turnAbortRef.current = null
+      }
     }
   }
 
@@ -301,7 +643,7 @@ export function NarrowPilotAssistant({
     try {
       const view = await apiRequest<NarrowPilotContextView>(`/case-intake-assist/contexts/${context.id}`)
       if (!stillCurrent()) return
-      setCtx(view)
+      storeContext(view)
       const current = view.candidate
       if (!current || view.context_version !== baseline.version || current.id !== baseline.candidateId) {
         invalidateCandidate('候选已失效（已有新输入或上下文变化），请重新生成并核对来源', true)
@@ -339,17 +681,25 @@ export function NarrowPilotAssistant({
   const pageChanged = Boolean(candidate && baseline && description !== baseline.description)
   // 来源读取不依赖助手开关：白名单未启用时仍展示已保存来源供重开核对。
   const saved = snapshot?.source ?? null
-  const showAssistant = enabled && Boolean(intakeId && revision)
+  const showAssistant = Boolean(intakeId && revision)
+  const llmReady = Boolean(llm.base_url.trim() && llm.model.trim() && llm.api_key &&
+    !providerBaseUrlError(llm.base_url) && !misplacedApiKey(llm))
 
   return (
     <section className='np-assistant' aria-label='窄版摘要助手'>
-      <h3>窄版摘要助手（首切片：仅案情摘要）</h3>
+      <header className='np-assistant__header'>
+        <div>
+          <h3>案情摘要对话</h3>
+          <p>逐轮保留原话、回应、摘要候选和来源；选择应用前请人工核对。</p>
+        </div>
+        {ctx && <Tag color='blue'>本次整理有效至 {new Date(ctx.expires_at).toLocaleTimeString()}</Tag>}
+      </header>
       {saved ? (
-        <div style={{ margin: '8px 0', padding: 8, background: '#fafafa' }}>
+        <div className='np-assistant__saved'>
           <strong>已保存摘要来源</strong>
           {saved.description !== description && <Alert type='info' message='当前表单摘要已变化；以下仅为已保存版本的出处，不代表当前输入仍有自动来源关联。' />}
           <p style={{ margin: '4px 0' }}>{saved.description}</p>
-          <SourceList items={saved.sources} />
+          <SourceList items={saved.sources.filter((source) => source.kind === 'user_input')} />
           {saved.reviewed_by && (
             <p style={{ margin: '4px 0', color: '#666' }}>
               核对人：{saved.reviewed_by}
@@ -362,31 +712,200 @@ export function NarrowPilotAssistant({
       )}
       {showAssistant ? (
         <>
+          <div className='np-assistant__mode'>
+            <span className='np-assistant__eyebrow'>整理方式</span>
+            <Radio.Group
+              aria-label='整理方式'
+              value={mode}
+              onChange={(event) => {
+                const nextMode = event.target.value as NarrowPilotMode
+                if (nextMode !== mode) {
+                  clearSensitiveSession('整理方式已切换；本次对话、Key、重试和未发送原话已清除，已应用到表单的摘要保留。')
+                }
+                setMode(nextMode)
+              }}
+              disabled={busy || modelTestBusy}
+            >
+              <Radio value='provider'>OpenAI 兼容模型</Radio>
+              <Radio value='legacy'>旧版内置整理模式</Radio>
+            </Radio.Group>
+          </div>
+
+          {mode === 'provider' ? (
+            <section className='np-assistant__model' aria-label='模型设置'>
+              <div className='np-assistant__model-heading'>
+                <div>
+                  <strong>模型连接设置</strong>
+                  <p>仅保存在当前页面内存；关闭、切换草稿或账号后清除，不写入浏览器存储。</p>
+                </div>
+                <Tag>OpenAI 兼容接口</Tag>
+              </div>
+              <div className='np-assistant__preset'>
+                <label htmlFor='np-assist-preset'>提供方预设</label>
+                <Select
+                  id='np-assist-preset'
+                  aria-label='选择兼容提供方'
+                  value={providerPreset}
+                  disabled={busy || modelTestBusy}
+                  onChange={(value: ProviderPreset) => selectProviderPreset(value)}
+                  options={[
+                    { value: 'custom', label: '自定义 OpenAI 兼容服务（HTTPS）' },
+                    { value: 'openai', label: 'OpenAI' },
+                    { value: 'deepseek', label: 'DeepSeek' },
+                  ]}
+                />
+              </div>
+              <div className='np-assistant__model-fields'>
+                <div>
+                  <label htmlFor='np-assist-base-url'>Base URL</label>
+                  <Input
+                    id='np-assist-base-url'
+                    aria-label='模型 Base URL'
+                    value={llm.base_url}
+                    autoComplete='url'
+                    placeholder='https://api.example.com/v1'
+                    disabled={busy || modelTestBusy}
+                    onChange={(event) => updateLlm({ base_url: event.target.value })}
+                  />
+                </div>
+                <div>
+                  <label htmlFor='np-assist-model'>模型名</label>
+                  <Input
+                    id='np-assist-model'
+                    aria-label='模型名'
+                    value={llm.model}
+                    autoComplete='off'
+                    placeholder='例如：模型提供方给出的名称'
+                    disabled={busy || modelTestBusy}
+                    onChange={(event) => updateLlm({ model: event.target.value })}
+                  />
+                </div>
+                <div className='np-assistant__api-key'>
+                  <label htmlFor='np-assist-api-key'>API Key</label>
+                  <Input.Password
+                    id='np-assist-api-key'
+                    aria-label='模型 API Key'
+                    value={llm.api_key}
+                    autoComplete='new-password'
+                    visibilityToggle={false}
+                    disabled={busy || modelTestBusy}
+                    onChange={(event) => updateLlm({ api_key: event.target.value })}
+                  />
+                </div>
+              </div>
+              <div className='np-assistant__model-actions'>
+                <Button onClick={() => void testModelConnection()} loading={modelTestBusy} disabled={!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm) || busy}>
+                  测试连接
+                </Button>
+                {modelTestState === 'success' && <span role='status' className='np-assistant__success'>连接测试通过；Key 仍只保存在当前页面内存。</span>}
+                {modelTestState === 'failure' && <span role='alert' className='np-assistant__failure'>{modelTestFailure || '连接测试失败。请核对 URL、模型名和 Key 后重试。'}</span>}
+              </div>
+              <p className='np-assistant__privacy'>连接测试只发送模型设置，不发送案情内容。对话时，本次会话历轮原话和上轮追问会由后端发送到当前目标提供方；事实来源仍只认律师原话，模型回应与追问不作为事实来源。</p>
+              <p className='np-assistant__privacy'>只接受 HTTPS Base URL。通义、智谱、OpenAI 和 DeepSeek 已支持；其他网关域名需先加入服务端允许名单。更换地址会清除 Key 和测试状态；跨 origin 或切换预设会清空本次对话、轮次、候选与未发送原话。已应用到表单的摘要保留。</p>
+              {misplacedApiKey(llm) && <Alert type='warning' showIcon message='疑似 API Key 被粘贴到了 Base URL 或模型名；已阻止出站。请将 Key 移至密码框。' />}
+            </section>
+          ) : (
+            <Alert
+              className='np-assistant__legacy-note'
+              type='info'
+              showIcon
+              message='旧版内置整理模式'
+              description='不使用 OpenAI 兼容模型，也不发送模型设置；本轮仍会保留原话、摘要候选和可核对来源。'
+            />
+          )}
+
+          {!enabled && <Alert type='warning' showIcon message='当前账号暂未启用摘要整理；模型设置仍可检查，启用后可开始对话。' />}
           {error && <Alert type='warning' message={error} showIcon />}
-          {ctx && <p>本次整理到期时间：{new Date(ctx.expires_at).toLocaleString()}</p>}
-          <div className='batch-field'>
-            <label htmlFor='np-assist-input'>摘要对话输入</label>
+
+          {conversation.length > 1 && (
+            <div className='np-assistant__conversation' aria-label='本次对话记录'>
+              {conversation.slice(0, -1).map((turn, index) => (
+                <article className='np-assistant__turn' key={turn.id}>
+                  <div className='np-assistant__turn-heading'>
+                    <strong>第 {index + 1} 轮</strong>
+                    <Tag>{turn.mode === 'provider' ? 'OpenAI 兼容模型' : '旧版内置整理'}</Tag>
+                  </div>
+                  <div className='np-assistant__message np-assistant__message--lawyer'>
+                    <span>律师原话</span>
+                    <p>{turn.input}</p>
+                  </div>
+                  <div className='np-assistant__message np-assistant__message--assistant'>
+                    <span>{turn.mode === 'provider' ? '模型回应' : '旧版模式回应'}</span>
+                    <p>{turn.followUp || (turn.mode === 'provider' ? '本轮未返回追问；请对照候选摘要和来源核实。' : '旧版内置整理已返回本轮结果。')}</p>
+                  </div>
+                  {turn.candidate && (
+                    <div className='np-assistant__turn-candidate'>
+                      <strong>本轮摘要候选</strong>
+                      <p>{turn.candidate.description}</p>
+                      <strong>本轮律师原话来源（{turn.candidate.sources.filter((source) => source.kind === 'user_input').length} 条）</strong>
+                      <SourceList items={turn.candidate.sources} />
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          )}
+
+          <div className='np-assistant__composer'>
+            {mode === 'provider' && (
+              <div className='np-assistant__target' aria-live='polite'>
+                <strong>本次对话的历轮原话将发送至</strong>
+                <code>{providerOrigin(llm.base_url) || '请先填写有效的 HTTPS Base URL'}</code>
+                <span>此处只显示规范化 origin；连接测试不发送案情内容，来源只标记律师原话。</span>
+              </div>
+            )}
+            {conversation.length > 0 && mode === 'provider' && (
+              <Alert
+                className='np-assistant__correction-tip'
+                type='info'
+                showIcon
+                message={`第 ${conversation.length + 1} 轮：补充 / 更正`}
+                description='本轮会结合本次会话此前的原话和上轮追问；每轮原话分别展示，只有律师原话作为事实来源。'
+              />
+            )}
+            <label htmlFor='np-assist-input'>{conversation.length ? `第 ${conversation.length + 1} 轮补充或更正` : '补充或更正案情'}</label>
             <Input.TextArea
               id='np-assist-input'
+              aria-label='摘要对话输入'
               rows={3}
               value={input}
               onChange={(event) => setInput(event.target.value)}
-              placeholder='输入案情事实、补充或更正；原句会作为可核对来源保留'
+              placeholder={conversation.length ? '继续补充事实或更正前文；例如“是”或“下周三”也会结合本次会话追问理解' : '输入案情事实；后续轮次可补充或更正'}
+              disabled={busy || !enabled}
             />
+            <div className='np-assistant__composer-footer'>
+              <span>{mode === 'provider'
+                ? `本次对话的历轮原话会发往 ${providerOrigin(llm.base_url) || '待配置的提供方 origin'}；结果仅供核对，不会自动改写摘要。`
+                : '当前使用旧版内置整理，不调用外部模型；结果仅供核对。'}</span>
+              <Button
+                type='primary'
+                aria-label={mode === 'legacy'
+                  ? candidate ? '生成摘要候选' : '开始摘要整理'
+                  : retryTurnRef.current ? '重试本轮' : conversation.length ? `发送第 ${conversation.length + 1} 轮补充或更正` : '发送原话并生成候选'}
+                disabled={!input.trim() || busy || !enabled || containsApiKeyLikeText(input, llm.api_key) ||
+                  (mode === 'provider' && (!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm)))}
+                loading={busy}
+                onClick={sendTurn}
+              >
+                {mode === 'legacy'
+                  ? candidate ? '生成摘要候选' : '开始摘要整理'
+                  : retryTurnRef.current ? '重试本轮' : conversation.length ? `发送第 ${conversation.length + 1} 轮补充 / 更正` : '发送原话并生成候选'}
+              </Button>
+            </div>
           </div>
-          <Button
-            aria-label={candidate ? '生成摘要候选' : '开始摘要整理'}
-            disabled={!input.trim() || busy}
-            loading={busy}
-            onClick={sendTurn}
-          >
-            {candidate ? '生成摘要候选' : '开始摘要整理'}
-          </Button>
           {candidate && baseline && (
-            <div style={{ marginTop: 12 }}>
-              <strong>摘要候选</strong>
-              <pre style={{ whiteSpace: 'pre-wrap', background: '#f6f6f6', padding: 8 }}>{candidate.description}</pre>
-              <strong>可核对来源（{candidate.sources.length} 条）</strong>
+            <div className='np-assistant__apply'>
+              {conversation.length > 0 && (
+                <div className='np-assistant__current-turn'>
+                  <span>本轮律师原话</span>
+                  <p>{conversation[conversation.length - 1].input}</p>
+                  <span>{mode === 'provider' ? '模型回应 / 追问' : '旧版模式回应'}</span>
+                  <p>{conversation[conversation.length - 1].followUp || '本轮没有追问内容。'}</p>
+                </div>
+              )}
+              <strong>当前待应用摘要候选</strong>
+              <pre>{candidate.description}</pre>
+              <strong>当前候选律师原话来源（{candidate.sources.filter((source) => source.kind === 'user_input').length} 条）</strong>
               <SourceList items={candidate.sources} />
               {pageChanged && (
                 <Alert
@@ -402,7 +921,6 @@ export function NarrowPilotAssistant({
               <Button
                 type='primary'
                 aria-label='应用摘要'
-                style={{ marginLeft: 12 }}
                 disabled={!reviewed || busy}
                 loading={busy}
                 onClick={() => requestApply(false)}
@@ -413,16 +931,16 @@ export function NarrowPilotAssistant({
             </div>
           )}
           {stalePair && (
-            <div role='alertdialog' aria-label='覆盖确认' style={{ marginTop: 12, border: '1px solid #faad14', padding: 12 }}>
+            <div role='alertdialog' aria-label='覆盖确认' className='np-assistant__conflict'>
               <strong>页面当前摘要与生成时不一致，请对比后明确确认</strong>
-              <div style={{ display: 'flex', gap: 12, marginTop: 8 }}>
+              <div className='np-assistant__comparison'>
                 <div style={{ flex: 1 }}>
                   <p>页面当前（将被覆盖）</p>
-                  <pre style={{ whiteSpace: 'pre-wrap', background: '#fff7e6', padding: 8 }}>{stalePair.pageText || '（已清空）'}</pre>
+                  <pre>{stalePair.pageText || '（已清空）'}</pre>
                 </div>
                 <div style={{ flex: 1 }}>
                   <p>候选摘要（应用后）</p>
-                  <pre style={{ whiteSpace: 'pre-wrap', background: '#f6ffed', padding: 8 }}>{stalePair.candidate.description}</pre>
+                  <pre>{stalePair.candidate.description}</pre>
                 </div>
               </div>
               <Button danger onClick={() => requestApply(true)} disabled={busy}>
@@ -435,9 +953,7 @@ export function NarrowPilotAssistant({
           )}
         </>
       ) : (
-        !enabled && intakeId && revision && (
-          <p style={{ margin: '8px 0 0', color: '#999' }}>当前账号未启用摘要助手，仅展示已保存来源。</p>
-        )
+        intakeId && revision && <p className='np-assistant__empty'>读取草稿版本后可开始摘要对话。</p>
       )}
     </section>
   )
