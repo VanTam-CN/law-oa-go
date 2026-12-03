@@ -40,10 +40,13 @@ type npCandidate struct {
 	ID          string     `json:"id"`
 	Description string     `json:"description"`
 	Sources     []npSource `json:"sources"`
+	FollowUp    *string    `json:"follow_up,omitempty"`
 }
 type npTurnReplay struct {
 	Body    string
 	Version int
+	Mode    string
+	Origin  string
 }
 type npContext struct {
 	ID                                      string       `json:"id"`
@@ -55,12 +58,20 @@ type npContext struct {
 	Sources                                 []npSource
 	Replays                                 map[string]npTurnReplay
 	Saving                                  bool
+	LLMInFlight                             bool
+	LLMRequestID                            string
+	LLMText                                 string
+	LLMVersion                              int
+	LastFollowUp                            string
+	Mode                                    string
+	LLMOrigin                               string
+	LLMInFlightOrigin                       string
 	timer                                   *time.Timer
 }
 
 // NewNarrowPilotHandler registers the assistant surface on the aggregate handler.
 func NewNarrowPilotHandler(h *DemoAggregateHandler) *NarrowPilotHandler {
-	n := &NarrowPilotHandler{h: h, db: h.db.Session(&gorm.Session{Logger: logger.Default.LogMode(logger.Silent)}), allowed: map[string]bool{}, contexts: map[string]*npContext{}}
+	n := &NarrowPilotHandler{h: h, db: h.db.Session(&gorm.Session{Logger: logger.Default.LogMode(logger.Silent)}), allowed: map[string]bool{}, contexts: map[string]*npContext{}, llm: newNPLLMClient(), rateLog: map[string][]time.Time{}}
 	for _, id := range strings.Split(os.Getenv("NP_ASSISTANT_ACTORS"), ",") {
 		if parsed, err := strconv.ParseUint(strings.TrimSpace(id), 10, 64); err == nil && parsed > 0 {
 			n.allowed[strconv.FormatUint(parsed, 10)] = true
@@ -171,7 +182,7 @@ func npExpiry(x *npContext) time.Time {
 }
 
 func npView(x *npContext) gin.H {
-	return gin.H{"id": x.ID, "context_version": x.Version, "expires_at": npExpiry(x), "candidate": x.Candidate, "saving": x.Saving}
+	return gin.H{"id": x.ID, "context_version": x.Version, "expires_at": npExpiry(x), "candidate": x.Candidate, "saving": x.Saving || x.LLMInFlight}
 }
 
 // CreateContext opens a new assistant context for one draft revision.
@@ -278,7 +289,7 @@ func (n *NarrowPilotHandler) GetContext(c *gin.Context) {
 		return
 	}
 	view := npView(x)
-	if x.Saving {
+	if x.Saving || x.LLMInFlight {
 		view["candidate"] = nil
 	}
 	response.data = view
@@ -300,7 +311,7 @@ func (n *NarrowPilotHandler) DeleteContext(c *gin.Context) {
 	response, release := n.lockResponse(c)
 	defer release()
 	x := n.contexts[c.Param("id")]
-	if x == nil || x.Actor != actor || x.Access != access || x.Version != body.Version || x.Saving {
+	if x == nil || x.Actor != actor || x.Access != access || x.Version != body.Version || x.Saving || x.LLMInFlight {
 		response.err = &npError{"CONTEXT_STALE", 409}
 		return
 	}
@@ -311,9 +322,10 @@ func (n *NarrowPilotHandler) DeleteContext(c *gin.Context) {
 // Turn runs one assistant turn inside the remaining request budget.
 func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 	var body struct {
-		Request string `json:"request_id"`
-		Version int    `json:"expected_context_version"`
-		Text    string `json:"text"`
+		Request string       `json:"request_id"`
+		Version int          `json:"expected_context_version"`
+		Text    string       `json:"text"`
+		LLM     *npLLMConfig `json:"llm,omitempty"`
 	}
 	if !npDecode(c, &body) {
 		return
@@ -327,14 +339,22 @@ func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 		npFail(c, e)
 		return
 	}
+	if body.LLM != nil {
+		n.turnWithLLM(c, actor, access, body.Request, body.Version, body.Text, *body.LLM)
+		return
+	}
 	response, release := n.lockResponse(c)
 	defer release()
 	x := n.contexts[c.Param("id")]
-	if x == nil || x.Actor != actor || x.Access != access || !time.Now().Before(npExpiry(x)) || x.Saving {
+	if x == nil || x.Actor != actor || x.Access != access || !time.Now().Before(npExpiry(x)) || x.Saving || x.LLMInFlight {
 		response.err = &npError{"CONTEXT_UNAVAILABLE", 409}
 		return
 	}
 	if prior, ok := x.Replays[body.Request]; ok {
+		if prior.Mode != "stub" || prior.Origin != "" || x.Mode != "" && x.Mode != "stub" {
+			response.err = &npError{"CONTEXT_MODE_MISMATCH", http.StatusConflict}
+			return
+		}
 		if prior.Body != body.Text || prior.Version != body.Version {
 			response.err = &npError{"TURN_KEY_REUSED", 409}
 			return
@@ -344,6 +364,10 @@ func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 	}
 	if x.Version != body.Version {
 		response.err = &npError{"CONTEXT_STALE", 409}
+		return
+	}
+	if x.Mode != "" && x.Mode != "stub" {
+		response.err = &npError{"CONTEXT_MODE_MISMATCH", http.StatusConflict}
 		return
 	}
 	if len(x.Sources) >= 8 || time.Until(npExpiry(x)) < 45*time.Second {
@@ -359,9 +383,11 @@ func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 		return
 	}
 	x.Sources = append(x.Sources, npSource{ID: uuid.NewString(), Kind: "user_input", Text: body.Text, Turn: len(x.Sources) + 1, EnteredBy: actor, AcceptedAt: time.Now().UTC()})
-	x.Replays[body.Request] = npTurnReplay{Body: body.Text, Version: body.Version}
+	x.Replays[body.Request] = npTurnReplay{Body: body.Text, Version: body.Version, Mode: "stub"}
+	x.Mode, x.LLMOrigin = "stub", ""
 	x.Version++
 	x.Touched = time.Now()
+	x.LastFollowUp = ""
 	texts := make([]string, 0, len(x.Sources))
 	for _, s := range x.Sources {
 		texts = append(texts, s.Text)
@@ -388,7 +414,7 @@ func (n *NarrowPilotHandler) prepareSource(c *gin.Context, row map[string]interf
 	n.mu.Lock()
 	defer n.mu.Unlock()
 	x := n.contexts[selection.ContextID]
-	if x == nil || x.Actor != actor || x.Access != access || x.Intake != valueString(row, "id") || x.Client != strconv.FormatUint(uint64(intakeClientID(row["client_id"])), 10) || x.Revision != intakeDraftRevisionFor(x.Intake, row["metadata"]) || x.Version != selection.ExpectedContextVersion || !time.Now().Before(npExpiry(x)) || x.Saving || x.Candidate == nil || x.Candidate.ID != field.CandidateID || x.Candidate.Description != description {
+	if x == nil || x.Actor != actor || x.Access != access || x.Intake != valueString(row, "id") || x.Client != strconv.FormatUint(uint64(intakeClientID(row["client_id"])), 10) || x.Revision != intakeDraftRevisionFor(x.Intake, row["metadata"]) || x.Version != selection.ExpectedContextVersion || !time.Now().Before(npExpiry(x)) || x.Saving || x.LLMInFlight || x.Candidate == nil || x.Candidate.ID != field.CandidateID || x.Candidate.Description != description {
 		return nil, &npError{"SOURCE_SELECTION_STALE", 409}
 	}
 	x.Saving = true

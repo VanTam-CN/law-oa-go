@@ -19,6 +19,9 @@ type NarrowPilotHandler struct {
 	allowed  map[string]bool
 	mu       sync.Mutex
 	contexts map[string]*npContext
+	llm      *npLLMClient
+	rateMu   sync.Mutex
+	rateLog  map[string][]time.Time
 }
 
 type npError struct {
@@ -29,6 +32,13 @@ type npError struct {
 func (e *npError) Error() string { return e.Code }
 func npFail(c *gin.Context, e *npError) {
 	message := map[string]string{
+		"LLM_API_KEY_INVALID":            "模型服务认证未通过，请检查当前填写的 Key。",
+		"LLM_MODEL_UNAVAILABLE":          "模型服务未找到该模型或当前账号无权使用。",
+		"LLM_RATE_LIMITED":               "模型服务请求过于频繁，请稍后重试。",
+		"LLM_NETWORK_ERROR":              "暂时无法连接模型服务，请稍后重试。",
+		"LLM_RESPONSE_INVALID":           "模型服务返回内容无法安全解析，本轮未接受。",
+		"LLM_BASE_URL_INVALID":           "模型服务地址不受允许或无法安全连接。",
+		"LLM_SENSITIVE_CONTENT_REJECTED": "输入或模型回复含有当前 Key，本轮已拒绝且未发送或接受。",
 		"INTAKE_DRAFT_REVISION_CONFLICT": "草稿版本已变化，本次未写入。未保存输入已保留，请重新加载后逐字段核对。",
 		"UPDATE_PROTOCOL_REQUIRED":       "此草稿已有来源历史，请刷新页面；首切片仅支持摘要的局部保存。",
 		"SOURCE_SELECTION_STALE":         "候选或来源已失效，请重新整理并核对；当前文字保留。",

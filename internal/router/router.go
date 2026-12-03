@@ -1014,6 +1014,7 @@ func registerIntakeRoutes(protected *gin.RouterGroup, demoAggregateHandler *hand
 	intakeAssist := protected.Group("/case-intake-assist")
 	intakeAssist.Use(narrowPilotHandler.RequestBudget)
 	intakeAssist.GET("/capabilities", narrowPilotHandler.Capabilities)
+	intakeAssist.POST("/model-test", narrowPilotHandler.ModelTest)
 	intakeAssist.POST("/contexts", narrowPilotHandler.CreateContext)
 	intakeAssist.GET("/contexts/:id", narrowPilotHandler.GetContext)
 	intakeAssist.POST("/contexts/:id/turns", narrowPilotHandler.Turn)
