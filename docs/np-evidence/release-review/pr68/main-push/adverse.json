@@ -1,0 +1,203 @@
+[
+  {
+    "workflow": ".github/workflows/security.yml",
+    "job": "扩展安全测试",
+    "id": 144049563451,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126432/job/144049563451",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "仅在计划任务或显式启用的手工运行时执行"
+  },
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "🔍 Code Quality",
+    "id": 144049561557,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144049561557",
+    "conclusion": "failure",
+    "previous_main": "failure",
+    "failed_steps": [
+      "📋 静态分析"
+    ]
+  },
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "🎨 Frontend Build",
+    "id": 144050991092,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144050991092",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "依赖 Code Quality，该作业静态检查失败"
+  },
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "🏗️ Multi-Arch Build",
+    "id": 144050991835,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144050991835",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "依赖 Code Quality，该作业静态检查失败"
+  },
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "🚀 Deploy to Production",
+    "id": 144050992021,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144050992021",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "生产部署条件未满足；本事件为 main push"
+  },
+  {
+    "workflow": ".github/workflows/ci.yml",
+    "job": "🚀 Deploy to Staging",
+    "id": 144050992231,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126435/job/144050992231",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "测试部署条件未满足；本事件为 main push"
+  },
+  {
+    "workflow": ".github/workflows/pgo.yml",
+    "job": "生成工作负载数据",
+    "id": 144049764892,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126369/job/144049764892",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/pgo.yml",
+    "job": "PGO优化构建",
+    "id": 144049765925,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126369/job/144049765925",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/pgo.yml",
+    "job": "性能基准测试",
+    "id": 144049766148,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126369/job/144049766148",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/pgo.yml",
+    "job": "收集性能数据",
+    "id": 144049766675,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126369/job/144049766675",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/pgo.yml",
+    "job": "生成PGO构建报告",
+    "id": 144049767438,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126369/job/144049767438",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/tests.yml",
+    "job": "np-m2-early",
+    "id": 144049562496,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126357/job/144049562496",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "仅在 M2/M3 早期集成分支执行"
+  },
+  {
+    "workflow": ".github/workflows/tests.yml",
+    "job": "np-i11",
+    "id": 144049630716,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126357/job/144049630716",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 不命中 I11 专用引用或指定 PR 分流；完整正向 I11 的实跑回执绑定 PR 测试合并提交"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "PGO优化构建 / 生成工作负载数据",
+    "id": 144054497992,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054497992",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "PGO优化构建 / PGO优化构建",
+    "id": 144054498844,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054498844",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "PGO优化构建 / 收集性能数据",
+    "id": 144054498983,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054498983",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "PGO优化构建 / 性能基准测试",
+    "id": 144054499357,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054499357",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "PGO优化构建 / 生成PGO构建报告",
+    "id": 144054500032,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144054500032",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "main push 启用合成 PG/Redis 的 PGO 作业，常规链上该作业的事件条件或上游依赖未满足"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "部署到测试环境",
+    "id": 144057400620,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144057400620",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "测试部署条件未满足；本事件为 main push"
+  },
+  {
+    "workflow": ".github/workflows/ci-cd.yml",
+    "job": "部署到生产环境",
+    "id": 144066627356,
+    "url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/47047126574/job/144066627356",
+    "conclusion": "skipped",
+    "previous_main": "skipped",
+    "failed_steps": [],
+    "reason": "生产部署条件未满足；本事件为 main push"
+  }
+]

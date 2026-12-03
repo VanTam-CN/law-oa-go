@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "success": 400,
+    "skipped": 19,
+    "failure": 1
+  },
+  "failure_or_other": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "job": "🔍 Code Quality",
+      "step": "📋 静态分析",
+      "occurrence": 1,
+      "conclusion": "failure"
+    }
+  ],
+  "deltas_vs_previous_main": []
+}

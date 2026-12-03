@@ -1,0 +1,38 @@
+[
+  {
+    "workflow_group": "ci",
+    "direct_sha256": "f8b6b8504cf8e75ed0baa37f2d372a013c3f430f476f991028645c86cb66b760",
+    "coordinator_sha256": "f8b6b8504cf8e75ed0baa37f2d372a013c3f430f476f991028645c86cb66b760",
+    "identical_values": true
+  },
+  {
+    "workflow_group": "cicd",
+    "direct_sha256": "99495de9869de1416c9572ccee23b53337a27fa9d51e8976a377ee76c82c06d3",
+    "coordinator_sha256": "99495de9869de1416c9572ccee23b53337a27fa9d51e8976a377ee76c82c06d3",
+    "identical_values": true
+  },
+  {
+    "workflow_group": "fuzz",
+    "direct_sha256": "755da500774373aa3d1d4cc26e3c9afcac764fa03e0b337ede4134b353915bd1",
+    "coordinator_sha256": "755da500774373aa3d1d4cc26e3c9afcac764fa03e0b337ede4134b353915bd1",
+    "identical_values": true
+  },
+  {
+    "workflow_group": "pgo",
+    "direct_sha256": "dc0d6dee46eccced02ce7b715e184e80820ca0499e8f92a356b5b89b262d5cc7",
+    "coordinator_sha256": "dc0d6dee46eccced02ce7b715e184e80820ca0499e8f92a356b5b89b262d5cc7",
+    "identical_values": true
+  },
+  {
+    "workflow_group": "security",
+    "direct_sha256": "8a029fc66ae8c1f3aa9e5a62b46c4d48890e663ce5b483205a244785d09a4ebf",
+    "coordinator_sha256": "8a029fc66ae8c1f3aa9e5a62b46c4d48890e663ce5b483205a244785d09a4ebf",
+    "identical_values": true
+  },
+  {
+    "workflow_group": "tests",
+    "direct_sha256": "33ec97d98821fe39c0777ad67f91818f93858b6da408ad903a687bfd53769aca",
+    "coordinator_sha256": "33ec97d98821fe39c0777ad67f91818f93858b6da408ad903a687bfd53769aca",
+    "identical_values": true
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-03T06:02:45.184659+00:00",
+  "base": "1b43004ea531baaed622943d58f07645b82bd310",
+  "main": "1b43004ea531baaed622943d58f07645b82bd310",
+  "head": "0313b9f1f408d3acd691ed4a3084432503c32d77",
+  "merge": "46b4da3f4d6397cd5e44a48a5a98ed6ac5ed714e",
+  "parents": [
+    "1b43004ea531baaed622943d58f07645b82bd310",
+    "0313b9f1f408d3acd691ed4a3084432503c32d77"
+  ],
+  "tree": "9f751e6d34cde7465c886fb950b0af5542001152",
+  "head_tree": "9f751e6d34cde7465c886fb950b0af5542001152",
+  "draft": true,
+  "state": "open",
+  "merged": false,
+  "mergeable": true
+}
