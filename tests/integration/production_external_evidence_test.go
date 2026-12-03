@@ -94,12 +94,8 @@ func TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap(t *testing.T
 		if err != nil {
 			t.Fatalf("初始化 GORM PostgreSQL 连接失败: %v", err)
 		}
-		if err := database.BootstrapProductionSchema(gormDB.Session(&gorm.Session{NewDB: true, Logger: gormDB.Logger})); err != nil {
-			t.Fatalf("fresh PostgreSQL bootstrap 失败: %v", err)
-		}
-
-		assertProductionSchemaVersion(t, ctx, conn, database.ProductionSchemaVersion)
-		assertLegalCategoryBootstrapContract(t, ctx, conn)
+		bootstrapAndCheckVersion(ctx, t, gormDB, conn)
+		assertLegalCategoryBootstrapContract(ctx, t, conn)
 		assertExternalEvidenceUniqueIndex(t, ctx, conn)
 		seedExternalEvidenceReview(t, ctx, conn, "G2", "release-manager", "operations", "2026-08-27T08:00:00Z")
 		assertExternalEvidenceDuplicateRejected(t, ctx, conn, "G2", "release-manager")
@@ -111,15 +107,20 @@ func TestPostgreSQL_ProductionExternalEvidenceMigrationAndBootstrap(t *testing.T
 		)
 		assertExternalEvidenceReadinessQuery(t, ctx, conn, "G2", "release-manager")
 		assertExternalEvidenceRowCount(t, ctx, conn, "G2", 1)
-		if err := database.BootstrapProductionSchema(gormDB.Session(&gorm.Session{NewDB: true, Logger: gormDB.Logger})); err != nil {
-			t.Fatalf("repeat PostgreSQL bootstrap 失败: %v", err)
-		}
-		assertProductionSchemaVersion(t, ctx, conn, database.ProductionSchemaVersion)
-		assertLegalCategoryRelation(t, ctx, conn)
+		bootstrapAndCheckVersion(ctx, t, gormDB, conn)
+		assertLegalCategoryRelation(ctx, t, conn)
 	})
 }
 
-func assertLegalCategoryBootstrapContract(t *testing.T, ctx context.Context, conn *sql.Conn) {
+func bootstrapAndCheckVersion(ctx context.Context, t *testing.T, db *gorm.DB, conn *sql.Conn) {
+	t.Helper()
+	if err := database.BootstrapProductionSchema(db.Session(&gorm.Session{NewDB: true, Logger: db.Logger})); err != nil {
+		t.Fatalf("PostgreSQL bootstrap 失败: %v", err)
+	}
+	assertProductionSchemaVersion(t, ctx, conn, database.ProductionSchemaVersion)
+}
+
+func assertLegalCategoryBootstrapContract(ctx context.Context, t *testing.T, conn *sql.Conn) {
 	t.Helper()
 	var foreignKey bool
 	if err := conn.QueryRowContext(ctx, `
@@ -152,10 +153,10 @@ func assertLegalCategoryBootstrapContract(t *testing.T, ctx context.Context, con
 	`); err != nil {
 		t.Fatalf("插入关联测试法条失败: %v", err)
 	}
-	assertLegalCategoryRelation(t, ctx, conn)
+	assertLegalCategoryRelation(ctx, t, conn)
 }
 
-func assertLegalCategoryRelation(t *testing.T, ctx context.Context, conn *sql.Conn) {
+func assertLegalCategoryRelation(ctx context.Context, t *testing.T, conn *sql.Conn) {
 	t.Helper()
 	var count int
 	if err := conn.QueryRowContext(ctx, `
