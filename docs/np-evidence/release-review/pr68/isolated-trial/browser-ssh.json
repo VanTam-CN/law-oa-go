@@ -1,0 +1,40 @@
+{
+  "source": {
+    "commit": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+    "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9"
+  },
+  "outcome": "PASS",
+  "target_url_recorded": false,
+  "remote_assets": {
+    "index_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+    "javascript_sha256": [
+      "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+      "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+      "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70",
+      "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e"
+    ],
+    "stylesheet_sha256": [
+      "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924"
+    ]
+  },
+  "stages": {
+    "preflight": "PASS",
+    "browser_launch": "PASS",
+    "remote_page_load": "PASS",
+    "login": "PASS",
+    "draft_detail": "PASS",
+    "cleanup": "PASS"
+  },
+  "login_http_status": 200,
+  "draft_list_http_status": 200,
+  "draft_detail_http_status": 200,
+  "draft_list_count": 1,
+  "draft_list_unique": true,
+  "list_page_matches_response": true,
+  "detail_matches_list": true,
+  "detail_page_matches_response": true,
+  "blocked_non_login_writes": 0,
+  "blocked_unrelated_api_reads": 11,
+  "blocked_cross_origin_requests": 0,
+  "sensitive_values_recorded": false
+}

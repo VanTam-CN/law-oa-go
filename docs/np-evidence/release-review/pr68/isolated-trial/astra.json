@@ -1,0 +1,30 @@
+{
+  "reviewer": "6.2 Astra",
+  "verdict": "通过 CE520F2 隔离试用部署的远端 HTTPS 浏览器读取、静态制品身份及指定隔离检查。",
+  "browser": "两套 Chromium 回执终态均通过：登录、草稿列表和详情均为 HTTP 200。首套校验登录用户、角色、草稿字段及页面摘要；Luna 确认唯一一条草稿、列表与详情及其页面相符。",
+  "isolation": "项目独立，使用专用 PG 卷和内部网络，只有 Web 绑定回环端口。原 final5 四实例的 ID、启动信息、重启计数与名称快照前后散列相等。试用 PG 证明查询前后散列相等，覆盖合成接案行及其摘要、归属、角色、schema 和两类计数；来源与写入回执计数均为 0。独审核对回执，未读取原始业务行或登录。",
+  "identity": "identity.json 记录从真实 HTTPS 取得全部七个静态文件；逐路径、逐散列匹配 2ff98ed 归档的候选双平台 dist。Luna 浏览器独立覆盖其中六个。迁移 CLI 散列与归档一致。运行中 arm64 server 的 /proc/1/exe 散列引用本轮回执；Git 归档未提供该 server 散列的独立构建对照。实际部署以既有 Caddy 基础镜像只读挂载 server。",
+  "boundary": "签核范围为目标机独立试用栈、合成草稿读取与指定快照。真人业务试用、全库无变化、原库迁移或恢复、原 final5 切换及生产发布均未签核。",
+  "index_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+  "receipt_sha256": {
+    "compose.yaml": "63df7ebecc62a7d9dae3d66593e779a7804e4981004a66627722891427bc85e8",
+    "Caddyfile": "794d554f9be23eda98e21465179d01c9659ac496a747376dc79877ef65176288",
+    "check.cjs": "ec44d362d36a9f8aa87c17d5b7cf462ab2bb8014aee743ba7b632ff363506724",
+    "https-check.json": "8a9ca6d5ba94e211ef4871a594f71aadf04997c58ea4e5a4de70266d7f3ce8f3",
+    "isolation.txt": "7cbbbcc41ee74053e5198dcebaed6b6b1e60f41abf2d08454c05be333ac94a75",
+    "proof.sql": "4ab209863f4f62047d84da78e93df2a1c279388003ea55eb12e1797aee98bd88",
+    "browser/result.json": "06adb42f8deba950fa494d6456cf2a6082dd5df7dc2f71e27b935cdc1661ef64",
+    "identity.json": "1ec20d582c1d4a2ca8055d3074c55e37c21149d1fb4f8524511dc30eefe48f11"
+  },
+  "additional_browser_receipt": "保留首轮：Luna 在登录阶段报 UNEXPECTED_AUTOMATION_ERROR，未记录登录 HTTP 状态。终轮六个阶段通过。",
+  "first_red_receipt_sha256": "ca4b20edc3b554367922efa37bcb44f076fbfe008006e8fb27a8f6147c709550",
+  "identity_and_snapshot_digests": {
+    "server_arm64_running_sha256": "31bf095764b4bd26e74d8ebc4c2fab44373e4ade84cfc7a0b5f5b38f20ae4dd3",
+    "migration_sha256": "930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+    "before_pg_receipt_sha256": "c4e88e5a22cde33647c4db5f7c6c5b6dd76ae7ade2b199978484a1927d9d107d",
+    "after_pg_receipt_sha256": "c4e88e5a22cde33647c4db5f7c6c5b6dd76ae7ade2b199978484a1927d9d107d",
+    "before_final5_instances_sha256": "8117eae6c59208d2678eeb265ca070e36b2e3d3e5f6bbfa19435b380157afaa3",
+    "after_final5_instances_sha256": "8117eae6c59208d2678eeb265ca070e36b2e3d3e5f6bbfa19435b380157afaa3"
+  },
+  "schema_reported": "v14 with migration 000086"
+}

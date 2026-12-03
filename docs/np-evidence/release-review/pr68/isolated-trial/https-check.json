@@ -1,0 +1,21 @@
+{
+  "transport": "Tailnet HTTPS, pinned target DNS resolution, normal certificate verification",
+  "stages": {
+    "login": 200,
+    "list": 200,
+    "detail": 200
+  },
+  "index_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+  "detail_keys": [
+    "client",
+    "has_source_history",
+    "intake",
+    "materials",
+    "parties",
+    "revision",
+    "team"
+  ],
+  "displayed_summary_matches_pg": true,
+  "authenticated_owner_and_record_match": true,
+  "result": "PASS"
+}

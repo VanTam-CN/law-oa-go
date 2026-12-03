@@ -1,0 +1,28 @@
+{
+  "checked_at": "2026-12-03T08:37:49.017269+00:00",
+  "main": "309e9f497ba8715d0220f1f8a4c771265fb348cc",
+  "server_arm64_running_sha256": "31bf095764b4bd26e74d8ebc4c2fab44373e4ade84cfc7a0b5f5b38f20ae4dd3",
+  "migration_sha256": "930f149404052358189d47732836d29d40fca2425ea22a5d19885bd5eeaaaad2",
+  "schema": "v14 with migration 000086",
+  "runtime_base": "existing Caddy Alpine image with new server binary mounted read only",
+  "handoff_static_tar": "747f6190fd2c240f1bc646fc0a47e297b22c53bd43523bec3f4580a2c1dd1015",
+  "fetched_https_static_files_sha256": {
+    "assets/antd-DE71Qzwt.js": "8c2363ea524001213c2ca0220510e06d630ad66b6cd0e4ea87bf0129750dda70",
+    "assets/index-BqE5DKtm.css": "746deb6e079985c6c299d9cc38b873bab3da5b3b65d464018c4f8e22ac3f4924",
+    "assets/index-D7ajRufQ.js": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+    "assets/router-BfPx1TT_.js": "2907e27b6c011a55c935a9f0fcd1cd4b00b9a60e0f030f8be321f06646cee73f",
+    "assets/utils-DuKr6Dq_.js": "baf87a58da49a54943574b2b18fd7e023c5b8bec5f831b9cf663cb0a1d05c475",
+    "assets/vendor-DGvbWsQX.js": "97c009ec7c34778ba699ab341759d7b54b58fe21804f7a900107cd765000b29e",
+    "index.html": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0"
+  },
+  "before_pg_receipt_sha256": "c4e88e5a22cde33647c4db5f7c6c5b6dd76ae7ade2b199978484a1927d9d107d",
+  "after_pg_receipt_sha256": "c4e88e5a22cde33647c4db5f7c6c5b6dd76ae7ade2b199978484a1927d9d107d",
+  "comparison_scope": "intake row md5 plus synthetic id, owner, title, description, status, role, schema and source/receipt counts",
+  "before_after_sources": 0,
+  "before_after_receipts": 0,
+  "before_final5_instances_sha256": "8117eae6c59208d2678eeb265ca070e36b2e3d3e5f6bbfa19435b380157afaa3",
+  "after_final5_instances_sha256": "8117eae6c59208d2678eeb265ca070e36b2e3d3e5f6bbfa19435b380157afaa3",
+  "final5_count": 4,
+  "final5_snapshot_scope": "IDs, startup, restart counters, names",
+  "funnel": false
+}
