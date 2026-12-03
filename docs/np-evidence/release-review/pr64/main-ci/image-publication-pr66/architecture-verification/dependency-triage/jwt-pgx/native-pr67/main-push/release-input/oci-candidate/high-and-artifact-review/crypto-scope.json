@@ -1,0 +1,214 @@
+{
+  "commit": "1b43004ea531baaed622943d58f07645b82bd310",
+  "source_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+  "toolchain": "go1.25.14",
+  "build_flags": [
+    "GOOS=linux",
+    "CGO_ENABLED=0",
+    "GOARCH=<each>",
+    "GOWORK=off",
+    "-mod=readonly"
+  ],
+  "method": "go list -deps for actual Dockerfile entries; exact binary hashes compared to OCI. Graph-level import evidence, not binary symbol analysis or formal owner acceptance.",
+  "advisories": [
+    {
+      "id": "CVE-2025-47913",
+      "go_id": "GO-2025-4116",
+      "url": "https://vuln.go.dev/ID/GO-2025-4116.json",
+      "sha256": "b7279521b4dd3d7de2965f01f28d8fb414c72d1fd2fa189011cda663a4ead83f",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh/agent"
+      ]
+    },
+    {
+      "id": "CVE-2026-39828",
+      "go_id": "GO-2026-5014",
+      "url": "https://vuln.go.dev/ID/GO-2026-5014.json",
+      "sha256": "8881518e9af9fdf2d7739e90b41f342338c35326de711fe5e7cb9ed69abdba55",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-39829",
+      "go_id": "GO-2026-5018",
+      "url": "https://vuln.go.dev/ID/GO-2026-5018.json",
+      "sha256": "879ffd14c792d727369d49dcde915ffedc76232853e72b76caba851f7777a8a0",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-39830",
+      "go_id": "GO-2026-5017",
+      "url": "https://vuln.go.dev/ID/GO-2026-5017.json",
+      "sha256": "fbb033eb529bb5198e2203664842555b119aa81925af3f87f2da7585201a5fea",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-39831",
+      "go_id": "GO-2026-5019",
+      "url": "https://vuln.go.dev/ID/GO-2026-5019.json",
+      "sha256": "f924ec0c7031420d825c2f0f10c73b158174305877cb896208516f3aef251eaf",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-39832",
+      "go_id": "GO-2026-5006",
+      "url": "https://vuln.go.dev/ID/GO-2026-5006.json",
+      "sha256": "152d008ff7e07a87383be519b62d51a527e737888f36eb5ecb198e720c0846f6",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh/agent"
+      ]
+    },
+    {
+      "id": "CVE-2026-39835",
+      "go_id": "GO-2026-5015",
+      "url": "https://vuln.go.dev/ID/GO-2026-5015.json",
+      "sha256": "a2eafff52b85bc439e9f91d923f13a2c8e92dc50988d224b0ec9fa7743a6c364",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-42508",
+      "go_id": "GO-2026-5021",
+      "url": "https://vuln.go.dev/ID/GO-2026-5021.json",
+      "sha256": "4f82e7ac5204567584bae41c4f8a8031a847990d4cf21f9d0c17d7562a54a9bb",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh/knownhosts"
+      ]
+    },
+    {
+      "id": "CVE-2026-46597",
+      "go_id": "GO-2026-5013",
+      "url": "https://vuln.go.dev/ID/GO-2026-5013.json",
+      "sha256": "cb3eaa424df27b95938aa35b9a4920afc5cf92fadd21ac55faae972a83911fd5",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    },
+    {
+      "id": "CVE-2026-56854",
+      "go_id": "GO-2026-6303",
+      "url": "https://vuln.go.dev/ID/GO-2026-6303.json",
+      "sha256": "55275661179f83a58b740dd4e3100bfcb56d29d511cc55d68ad9fa80461d4b5a",
+      "affected_root_module_imports": [
+        "golang.org/x/crypto/ssh"
+      ]
+    }
+  ],
+  "dependency_graphs": [
+    {
+      "arch": "amd64",
+      "entry": "./main.go",
+      "binary": "law-oa-go",
+      "binary_sha256": "54790e543eef98e7649944a78029d13ff9d23dea6e5e95de55488d5699b9355e",
+      "dependency_count": 1141,
+      "import_set_sha256": "38618f0d4d36d43d77d2397d1099fdecf86d89bdd4f0dea39f90ff2f58ac1f9c",
+      "crypto_imports": [
+        "golang.org/x/crypto/bcrypt",
+        "golang.org/x/crypto/blowfish",
+        "golang.org/x/crypto/sha3"
+      ],
+      "affected_imports_found": [],
+      "binary_extraction_keys": [
+        "goVersion",
+        "goarch",
+        "goos",
+        "modules",
+        "path"
+      ],
+      "binary_extract_format": {
+        "name": "govulncheck-extract",
+        "version": "0.1.0"
+      },
+      "binary_extraction_sha256": "881db4ace1d3f00fbe96149d27f291f47d9fdfba5924d10bfa3d1575d8ce262a"
+    },
+    {
+      "arch": "amd64",
+      "entry": "./cmd/migrate",
+      "binary": "law-oa-migrate",
+      "binary_sha256": "98f81d2e426ff09cb4e1adb7815c36ec3d9b2c4a5c8e124883925e2027b746b0",
+      "dependency_count": 1060,
+      "import_set_sha256": "220db262c4fbf044ed48415eee16ecb9982d7942c970ba9481e3db42ce8d6fa9",
+      "crypto_imports": [
+        "golang.org/x/crypto/bcrypt",
+        "golang.org/x/crypto/blowfish",
+        "golang.org/x/crypto/sha3"
+      ],
+      "affected_imports_found": [],
+      "binary_extraction_keys": [
+        "goVersion",
+        "goarch",
+        "goos",
+        "main",
+        "modules",
+        "path"
+      ],
+      "binary_extract_format": {
+        "name": "govulncheck-extract",
+        "version": "0.1.0"
+      },
+      "binary_extraction_sha256": "a538004a55b2d6f0936c1f6e3e4bb50b93bcd7c706f9dd0dc2cf99b16e67126f"
+    },
+    {
+      "arch": "arm64",
+      "entry": "./main.go",
+      "binary": "law-oa-go",
+      "binary_sha256": "a565f8ad7530159239ce36100935d390e0f944fc3cf1b56c74bd7dfbbbd164f7",
+      "dependency_count": 1140,
+      "import_set_sha256": "15d03b9b1d97c1f0c22e3019dadeed22d7751955519f381af89532bed736aff3",
+      "crypto_imports": [
+        "golang.org/x/crypto/bcrypt",
+        "golang.org/x/crypto/blowfish",
+        "golang.org/x/crypto/sha3"
+      ],
+      "affected_imports_found": [],
+      "binary_extraction_keys": [
+        "goVersion",
+        "goarch",
+        "goos",
+        "modules",
+        "path"
+      ],
+      "binary_extract_format": {
+        "name": "govulncheck-extract",
+        "version": "0.1.0"
+      },
+      "binary_extraction_sha256": "31ac4bd9ed82166c60a283bbd780bdf521ef06122492f577f0a9d70eacb21db0"
+    },
+    {
+      "arch": "arm64",
+      "entry": "./cmd/migrate",
+      "binary": "law-oa-migrate",
+      "binary_sha256": "641f922eb07932c5896d9f1dac7b15f615869ccbb1199f4ced14ad4629267691",
+      "dependency_count": 1059,
+      "import_set_sha256": "3d76afbdfba69eb17436b1bd2a34520b5bc03f7981ace2a77c2335dde4f5df9d",
+      "crypto_imports": [
+        "golang.org/x/crypto/bcrypt",
+        "golang.org/x/crypto/blowfish",
+        "golang.org/x/crypto/sha3"
+      ],
+      "affected_imports_found": [],
+      "binary_extraction_keys": [
+        "goVersion",
+        "goarch",
+        "goos",
+        "main",
+        "modules",
+        "path"
+      ],
+      "binary_extract_format": {
+        "name": "govulncheck-extract",
+        "version": "0.1.0"
+      },
+      "binary_extraction_sha256": "4b727a5010f4f58ccb1188935a0cb715df95bb7cdb9608a80cba8aa333a5ee4e"
+    }
+  ],
+  "binary_scope": "The four stripped binaries expose module/build metadata in govulncheck extraction. No package/symbol list was returned. Negative package findings here are from the frozen source import graphs."
+}

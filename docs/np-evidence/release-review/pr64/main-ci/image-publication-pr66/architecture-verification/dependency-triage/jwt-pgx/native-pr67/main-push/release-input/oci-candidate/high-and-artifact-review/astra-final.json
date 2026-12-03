@@ -1,0 +1,68 @@
+{
+  "审核": "6.2 Astra",
+  "签核": "修订登记及限定范围的适用性证据通过独审；发布维持 HOLD。",
+  "固定提交": "1b43004ea531baaed622943d58f07645b82bd310",
+  "后端索引": "sha256:28e4617921cfcf83a7ff2d541c7cca65cc7e01ef99f623ac9c27cb54cac6a65a",
+  "审核文件SHA256": {
+    "README.md": "3935b33bf5afef93ad3248ae8e063a11a1945c7521dff669b68fcd136d8bc186",
+    "high-register.json": "7c804dfc50798422cd3fdda128b45a8f5a7763d921db50e5ee2821ab7f5ebe87",
+    "crypto-scope.json": "bf60ef12d69fca884f5bb5aae62ac3cc7913bfa29012f975b87fda17b455cfcd",
+    "astra.json": "7f7ad5f373caa381c11a6979d841375a54c22fa230f15b3d4a61f42bce13de72"
+  },
+  "初审处置": "保留 astra.json。已补齐 x/crypto 间接要求 x/text v0.43.0、x/text 直接要求 x/tools v0.51.0。",
+  "模块清单独立解析": {
+    "net": {
+      "版本": "v0.62.0",
+      "require数": 4,
+      "indirect": []
+    },
+    "crypto": {
+      "版本": "v0.58.0",
+      "require数": 4,
+      "indirect": [
+        "golang.org/x/text"
+      ]
+    },
+    "text": {
+      "版本": "v0.43.0",
+      "require数": 3,
+      "indirect": [
+        "golang.org/x/mod",
+        "golang.org/x/sync"
+      ]
+    }
+  },
+  "官方公告": "10 份官方 Go 公告逐一核对原文摘要、GO ID、CVE 别名和受影响路径。x/crypto 根模块下 ssh 7 项、ssh/agent 2 项、ssh/knownhosts 1 项。",
+  "四图独立复算": [
+    {
+      "架构": "amd64",
+      "入口": "./main.go",
+      "依赖数": 1141,
+      "导入集合SHA256": "38618f0d4d36d43d77d2397d1099fdecf86d89bdd4f0dea39f90ff2f58ac1f9c",
+      "受影响包命中": 0
+    },
+    {
+      "架构": "amd64",
+      "入口": "./cmd/migrate",
+      "依赖数": 1060,
+      "导入集合SHA256": "220db262c4fbf044ed48415eee16ecb9982d7942c970ba9481e3db42ce8d6fa9",
+      "受影响包命中": 0
+    },
+    {
+      "架构": "arm64",
+      "入口": "./main.go",
+      "依赖数": 1140,
+      "导入集合SHA256": "15d03b9b1d97c1f0c22e3019dadeed22d7751955519f381af89532bed736aff3",
+      "受影响包命中": 0
+    },
+    {
+      "架构": "arm64",
+      "入口": "./cmd/migrate",
+      "依赖数": 1059,
+      "导入集合SHA256": "3d76afbdfba69eb17436b1bd2a34520b5bc03f7981ace2a77c2335dde4f5df9d",
+      "受影响包命中": 0
+    }
+  ],
+  "图与制品边界": "相同 Git 树、Go 1.25.14、Linux、CGO=0 的四图均仅导入 x/crypto 下 bcrypt、blowfish、sha3。四个 ELF 散列绑定 OCI，独立静态提取只得到模块及构建元数据，含 x/crypto v0.41.0，未给出包或符号列表。零命中来自源码依赖图。",
+  "处置": "10 项可提交具名负责人对固定制品作适用性认定。22 项仍待认领，修复关闭 0，未形成风险接受或发布许可。"
+}

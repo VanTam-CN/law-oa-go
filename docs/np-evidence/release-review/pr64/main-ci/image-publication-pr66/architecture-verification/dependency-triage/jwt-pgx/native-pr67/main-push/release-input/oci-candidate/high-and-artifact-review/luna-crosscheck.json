@@ -1,0 +1,13 @@
+{
+  "model": "gpt-6-luna",
+  "parallel_reviews": {
+    "advisory_by_dependency": "b913f1a2f8cb7a33807b64c5b8722c0d9e91291f635e25fa8fbf612dad5027ce",
+    "frontend_and_rollback": "4028703b5f3c5513f0952a452ae6a042aaecf1d01d37f0cb431f5916671ec282"
+  },
+  "coordinator_checks": [
+    "22 unique CVEs; all 23 advisory/module pairs match both raw reports and the Luna worksheet.",
+    "Source equivalence refers to application/frontend Git trees, not the evidence branch tree. Two retained synthetic dist inventories differ; a recorded historical image configuration does not establish retrieval.",
+    "All 10 crypto advisories have official affected paths outside the four checked source dependency graphs. Stripped binaries provide no complete symbol inventory. A scoped applicability decision remains with the owner.",
+    "Module require lists parsed with Go mod edit JSON including standalone and indirect requirements."
+  ]
+}

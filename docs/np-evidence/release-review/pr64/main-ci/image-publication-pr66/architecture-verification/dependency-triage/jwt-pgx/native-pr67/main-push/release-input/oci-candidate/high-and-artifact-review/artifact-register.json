@@ -1,0 +1,335 @@
+{
+  "trees": {
+    "candidate": {
+      "commit": "1b43004ea531baaed622943d58f07645b82bd310",
+      "root_tree": "23be048c9b133390b47b1a2606c1faf5ceec3c31",
+      "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9"
+    },
+    "previous_main": {
+      "commit": "91411652c9344f79d2744f35c9b2b3263144944c",
+      "root_tree": "c274caaafa0bf5adce117725dc0f3a2463e52d2f",
+      "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9"
+    },
+    "previous_front_build": {
+      "commit": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+      "root_tree": "c274caaafa0bf5adce117725dc0f3a2463e52d2f",
+      "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9"
+    }
+  },
+  "main_front_job": {
+    "id": 143874149001,
+    "html_url": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46994904795/job/143874149001",
+    "name": "🎨 Frontend Build",
+    "conclusion": "skipped"
+  },
+  "main_actions": [
+    {
+      "run": 46994905176,
+      "workflow": ".github/workflows/security.yml",
+      "artifacts": [
+        {
+          "name": "comprehensive-security-report",
+          "artifact_id": 15664964513,
+          "archive_digest": "sha256:7739b1f7efbd28c7d01b58fa2514990dfbd565a8a01912399fb2f8d250811e7c",
+          "expired": false
+        },
+        {
+          "name": "security-scan-report",
+          "artifact_id": 15664954364,
+          "archive_digest": "sha256:f66847b43dbe6bfa9bcd41d59cabb336b7eea0344b34d36bab609203026af9e9",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run": 46994904808,
+      "workflow": ".github/workflows/fuzzing.yml",
+      "artifacts": []
+    },
+    {
+      "run": 46994904939,
+      "workflow": ".github/workflows/tests.yml",
+      "artifacts": [
+        {
+          "name": "frontend-test-report",
+          "artifact_id": 15667442823,
+          "archive_digest": "sha256:7414d0bdfa78cb1d8c326916720cfca485541997c16b9e13d99d4b754f260e79",
+          "expired": false
+        },
+        {
+          "name": "playwright-report",
+          "artifact_id": 15666573687,
+          "archive_digest": "sha256:4f37613e43c3b3db99d934f1e1dc1d8d3f94c53626be127fe40eeefc04771b59",
+          "expired": false
+        },
+        {
+          "name": "go-test-report",
+          "artifact_id": 15665814609,
+          "archive_digest": "sha256:d39487a42cf23aa76ece876a4dc8c05b2a1f0a476d73303e383449f6894b1d7f",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run": 46994904795,
+      "workflow": ".github/workflows/ci.yml",
+      "artifacts": [
+        {
+          "name": "deployment-report",
+          "artifact_id": 15665698322,
+          "archive_digest": "sha256:5474350ba31328b0c699676a91fa309b5b75cbbd4e237e43c4ad1d8f253ad35e",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run": 46994905107,
+      "workflow": ".github/workflows/pgo.yml",
+      "artifacts": [
+        {
+          "name": "pgo-optimized-binaries",
+          "artifact_id": 15668582944,
+          "archive_digest": "sha256:295a5cebfbee463deec5575e4e17d108b3bda4fad6579ac3a57cdbc700d579be",
+          "expired": false
+        },
+        {
+          "name": "pgo-build-report",
+          "artifact_id": 15668428304,
+          "archive_digest": "sha256:97f17940255b8db5bbb7a3bc2fa599ce9f221b9176e70116dea5eb3a3927569a",
+          "expired": false
+        },
+        {
+          "name": "pgo-performance-report",
+          "artifact_id": 15667783065,
+          "archive_digest": "sha256:e44f3cfa2c6bffa4e6b9792fe4075d890d681fc26fbf42bf553ed3b772ba0340",
+          "expired": false
+        },
+        {
+          "name": "profile-data",
+          "artifact_id": 15667568167,
+          "archive_digest": "sha256:c0baa9880863f8743a5a49229294c364938e082fae341165322ce17346717618",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "run": 46994904955,
+      "workflow": ".github/workflows/ci-cd.yml",
+      "artifacts": [
+        {
+          "name": "ci-report",
+          "artifact_id": 15669521441,
+          "archive_digest": "sha256:b6dea3b5d834f6aafd07008f244c2d9cba91341ca44e57d2be203e06b609f87f",
+          "expired": false
+        },
+        {
+          "name": "fuzzing-results",
+          "artifact_id": 15669147046,
+          "archive_digest": "sha256:6f8c5f59a92065d2b5c2bf1c48bf28ac9c47cea80270329f19431db9a2941b95",
+          "expired": false
+        },
+        {
+          "name": "benchmark-results",
+          "artifact_id": 15668490907,
+          "archive_digest": "sha256:3ab7c2e30166a12324173dacc3b1085bb9fa81c374090c14101cfccc7b297e50",
+          "expired": false
+        },
+        {
+          "name": "pgo-build",
+          "artifact_id": 15667993721,
+          "archive_digest": "sha256:10c37d6b1044ee93b32aed80e359da8bdb0bf418901892cc5f41990ff5148cdb",
+          "expired": false
+        },
+        {
+          "name": "coverage-report-unit",
+          "artifact_id": 15666907382,
+          "archive_digest": "sha256:14f76cbe179dc5d7934f625274d706121edc510bdbf2dfc8bbdbc16bf9b9f92c",
+          "expired": false
+        },
+        {
+          "name": "coverage-report-integration",
+          "artifact_id": 15665613711,
+          "archive_digest": "sha256:2c7d342a2c00e4b4e99eb921b8778df2ea86d58a913f3e9d0ad812fb6f2247c8",
+          "expired": false
+        },
+        {
+          "name": "static-analysis-reports-512",
+          "artifact_id": 15664954904,
+          "archive_digest": "sha256:6e51e0b4e3e1199a9244c46b003c858e640ae45ba12ea46191750e6fd48ac7c9",
+          "expired": false
+        }
+      ]
+    }
+  ],
+  "historical_front": {
+    "run": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46631897064",
+    "event_commit": "084bbe01e800e08bcb87872593d27c08ab1edf15",
+    "checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+    "artifacts": 0,
+    "amd64": {
+      "arch": "amd64",
+      "config": "sha256:9ed19401994451d7a4a78bb396860396dfcbe983d8e8bc43572b295d71152127",
+      "health": "200",
+      "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+      "asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+      "spa": "match"
+    },
+    "arm64": {
+      "arch": "arm64",
+      "config": "sha256:5542c0815a8dbd582baaa829e9a99a0421f33da4bc67cfbc93330a2e649b8e20",
+      "health": "200",
+      "home_sha256": "c99efddb725385490e9725efe98292aa5e68b2fc4367a4a014b8bad48acab1b0",
+      "asset_sha256": "4359a4983f53ffd64914eceb48963d23e4cde5774a69c2070df63d4dbe4d6fcd",
+      "spa": "match"
+    }
+  },
+  "prior_main": {
+    "commit": "91411652c9344f79d2744f35c9b2b3263144944c",
+    "tree": "c274caaafa0bf5adce117725dc0f3a2463e52d2f",
+    "docker_job": 143167612801,
+    "docker_job_receipt": {
+      "name": "构建Docker镜像",
+      "id": 143167612801,
+      "conclusion": "success",
+      "failed_steps": [],
+      "log_sha256": "66937dbc6629cc7e2bb1f99df5df4af3c3e15b14908b2f1db0eee9ee46798e43",
+      "login_steps": [
+        {
+          "name": "登录到Container Registry",
+          "conclusion": "skipped"
+        }
+      ],
+      "build_steps": [
+        {
+          "name": "构建并推送Docker镜像",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post 构建并推送Docker镜像",
+          "conclusion": "success"
+        }
+      ],
+      "build_push_false_input": true,
+      "publish_image_false": true,
+      "build_command_count": 1,
+      "build_with_push_flag": false
+    }
+  },
+  "historic_backend": {
+    "run": "https://github.com/VanTam-CN/law-oa-go/actions/runs/46633041789",
+    "event_commit": "2400f430fb40fb91b4d573d48580a12f6bc38105",
+    "checkout": "2bd7ca34f6b8152a55e3ed58e4fd09cdfc0ef728",
+    "artifacts": 0,
+    "images": {
+      "amd64": {
+        "manifest": "sha256:fc875ecaac31ba086f531e1df099a949e57bd6d65effea6ae6ee0b3e114345c4",
+        "config": "sha256:54932994f11e09e57fe47160dc6eeaf387234a9c3b5457c133ab1b98d28829d4"
+      },
+      "arm64": {
+        "manifest": "sha256:e4faae7c2937a9feac5cafdd1b536d8d2035447eea8e17e0912d3f7f102a5ae1",
+        "config": "sha256:4dd3b5c26b039cabdb3a8b090e0b58fa5056f8e2fc96ba3ef469abf214efb5aa"
+      }
+    }
+  },
+  "local_image_observations": [
+    {
+      "tag": "law-oa-frontend:latest",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:d2e6e7af7b4bca88830c3ad845ec6e2e94bbc46a4704d61696be690c4e7b402f",
+      "revision": null,
+      "repo_digests": []
+    },
+    {
+      "tag": "law-oa-frontend:qa-arm64",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:05524c8f12440563b6e05be6d406d2bcee778e7f09e4e17f53dc904c02c10d04",
+      "revision": null,
+      "repo_digests": []
+    },
+    {
+      "tag": "law-oa-go:latest",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:46a92c87133243658f7319e17bac47c8a38a4876b628bdd05d6e30289827b5f5",
+      "revision": "local",
+      "repo_digests": []
+    },
+    {
+      "tag": "law-oa-go:p0-readiness",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:fdd267370b73eb44285d9ee3ca4dd67c4228f2aa54faa0071bc9270df0f2f9c2",
+      "revision": "local",
+      "repo_digests": []
+    },
+    {
+      "tag": "law-oa-go:qa-arm64",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:d6e87b8d36f984a0a06ee126ba4b4fc8eb7e5af05a7e4c7b165bd62466670240",
+      "revision": "qa",
+      "repo_digests": []
+    },
+    {
+      "tag": "law-oa-trial-backend:20261008-arm64-v3",
+      "os": "linux",
+      "arch": "arm64",
+      "config_digest": "sha256:b8ff1babcf1989b481f9a66e0160aa2e9507a53802b08583244db3a8ecf91196",
+      "revision": null,
+      "repo_digests": []
+    }
+  ],
+  "registry_visibility": "Configured private registry not queried. GitHub owner package list returned HTTP 403 (read:packages). No access to production inventory or deployed reference was used.",
+  "github_releases": 0,
+  "github_deployment_records_in_first_page": 0,
+  "real_rollback_owner": null,
+  "historical_rollback_drill": {
+    "records": [
+      {
+        "stage": "legacy",
+        "embedded_commit": "d9c92fbd583a0cbbf7f9b4c071e1f2329981f4d7",
+        "running_binary_sha256": "8c5b22d68ae078aae38646a12ba4d56b19af64a5795a33acd7540c35709771c8"
+      },
+      {
+        "stage": "candidate",
+        "embedded_commit": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+        "running_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+      },
+      {
+        "stage": "restart",
+        "embedded_commit": "61bcc9fb8b49e78f1c2df68563a290277b9f473f",
+        "running_binary_sha256": "3581b9c63399e5c14c45d90506bee164a5bb9ec6d4061efd69c0ea067ba81757"
+      },
+      {
+        "stage": "rollback",
+        "embedded_commit": "89f2eb9eace9a2f72f31375a83cc34d97289c4dc",
+        "running_binary_sha256": "427b17ecd2564a55d1e20161d8f7b953119b8cc33342145691af48258aad6db0"
+      }
+    ],
+    "scope": "Local single-host arm64 synthetic PG protective rollback, not target-environment rollback nor a paired frontend/backend release."
+  },
+  "retained_test_dist": [
+    {
+      "test": "e2e",
+      "checkout": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+      "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+      "regular_file_count": 7,
+      "inventory_sha256": "304db52eca1cfa059f2266aa9d84a9e055a9da036e414f26a807c5a201d84301",
+      "inventory_method": "Sorted relative paths; UTF-8 lines <file sha256>  <relative path> LF.",
+      "entry_js_sha256": "8f1794d0281d1be68c073d3b9640ef72876df7a162351061e227a7f935051497",
+      "matches_recorded_e2e_entry": true
+    },
+    {
+      "test": "i11",
+      "checkout": "9fbc75d7153812784bd82dccf443c4a21b2a09a7",
+      "frontend_tree": "7885151c1a04f70f52c0c0176944387cfba5b0b9",
+      "regular_file_count": 7,
+      "inventory_sha256": "90443b80ce6e180a607f4ec7b4b965a69e8757cc998c2f3447b1b6a428917d88",
+      "inventory_method": "Sorted relative paths; UTF-8 lines <file sha256>  <relative path> LF.",
+      "entry_js_sha256": "c7158a4391b6cdb58ddd949bba2c8496f0ee2280eedf47589f415532e1c4edcc",
+      "matches_recorded_e2e_entry": false
+    }
+  ]
+}

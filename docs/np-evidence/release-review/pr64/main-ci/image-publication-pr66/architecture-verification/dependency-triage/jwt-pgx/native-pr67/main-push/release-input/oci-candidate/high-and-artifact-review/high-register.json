@@ -1,0 +1,845 @@
+{
+  "commit": "1b43004ea531baaed622943d58f07645b82bd310",
+  "oci_index": "sha256:28e4617921cfcf83a7ff2d541c7cca65cc7e01ef99f623ac9c27cb54cac6a65a",
+  "checks": {
+    "amd64": {
+      "manifest": "sha256:b72accf7f0ae7919ebf971c8e71cd14e9d6bdfa7340f32a065a1eaf5ac32213f",
+      "config": "sha256:1ece400a3942cbe643c7a68d721656c3d0255d9d1f1d17b70666f15fdff6a9ec",
+      "report_sha256": "c593c671eff35f39a06c6ff80526210fec44ba2e14f8a3c9bcfc8ce0485b693c",
+      "high_occurrences": 46
+    },
+    "arm64": {
+      "manifest": "sha256:e73b0a79d2a953c6046bb489353afc94fffed40a8b2a59d2d207970e29f4cc53",
+      "config": "sha256:5c6de5553a4386b3cdb1a5b39a877fe551bc44b7d04fc95d85fa71aa43a8b00a",
+      "report_sha256": "1b403481c2c3adbe7951cdfb626f3b47258f7e0e30ac16cd4db7da8c3ae204bc",
+      "high_occurrences": 46
+    }
+  },
+  "unique_high_ids": [
+    "CVE-2025-47913",
+    "CVE-2026-111943",
+    "CVE-2026-25681",
+    "CVE-2026-27136",
+    "CVE-2026-33814",
+    "CVE-2026-39821",
+    "CVE-2026-39828",
+    "CVE-2026-39829",
+    "CVE-2026-39830",
+    "CVE-2026-39831",
+    "CVE-2026-39832",
+    "CVE-2026-39835",
+    "CVE-2026-42508",
+    "CVE-2026-46597",
+    "CVE-2026-46600",
+    "CVE-2026-56851",
+    "CVE-2026-56852",
+    "CVE-2026-56854",
+    "CVE-2026-78661",
+    "CVE-2026-78667",
+    "CVE-2026-78669",
+    "CVE-2026-97031"
+  ],
+  "advisory_module_rows": 23,
+  "open_unique": 22,
+  "closed_unique": 0,
+  "source_report_scope": "govulncheck ./... on fixed main. ID-level membership only; cannot assign a symbol path to each module or both binaries.",
+  "source_report_job": 143871548694,
+  "candidate_mod_metadata": {
+    "net": {
+      "version": "v0.62.0",
+      "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.62.0.mod",
+      "sha256": "7bbcec6b6af859939ec01bbe5234e556c867bf80e171abc23ad16c2c8e3951fe",
+      "go_directive": "1.26.0",
+      "require": [
+        [
+          "golang.org/x/crypto",
+          "v0.58.0"
+        ],
+        [
+          "golang.org/x/sys",
+          "v0.49.0"
+        ],
+        [
+          "golang.org/x/term",
+          "v0.47.0"
+        ],
+        [
+          "golang.org/x/text",
+          "v0.43.0"
+        ]
+      ],
+      "indirect": []
+    },
+    "crypto": {
+      "version": "v0.58.0",
+      "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.58.0.mod",
+      "sha256": "938883ec4a74e7fc05c46269e924dda334c2b7ca7ca219e4d27ca56d1891ccd3",
+      "go_directive": "1.26.0",
+      "require": [
+        [
+          "golang.org/x/net",
+          "v0.60.0"
+        ],
+        [
+          "golang.org/x/sys",
+          "v0.49.0"
+        ],
+        [
+          "golang.org/x/term",
+          "v0.47.0"
+        ],
+        [
+          "golang.org/x/text",
+          "v0.43.0"
+        ]
+      ],
+      "indirect": [
+        "golang.org/x/text"
+      ]
+    },
+    "text": {
+      "version": "v0.43.0",
+      "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.43.0.mod",
+      "sha256": "63270b8ca6290a720212e1d6e58b8d12a8aa315a1cb960411d7ec2998c0aab59",
+      "go_directive": "1.26.0",
+      "require": [
+        [
+          "golang.org/x/tools",
+          "v0.51.0"
+        ],
+        [
+          "golang.org/x/mod",
+          "v0.41.0"
+        ],
+        [
+          "golang.org/x/sync",
+          "v0.24.0"
+        ]
+      ],
+      "indirect": [
+        "golang.org/x/mod",
+        "golang.org/x/sync"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "id": "CVE-2025-47913",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.43.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2025-4116"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-111943",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "fixed": "1.26.10, 1.27.3",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6809"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6809"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "Go 工具链与镜像维护方（待认领）；平台证书与数据库接入协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-25681",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.55.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5029"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）；文档处理协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-27136",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.55.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5030"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）；文档处理协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-33814",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.53.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-4918"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-4918"
+      ],
+      "historical_scope": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "后端网络集成维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-39821",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.57.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5026"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-5026"
+      ],
+      "historical_scope": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "后端网络集成维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-39828",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5014"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-39829",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5018"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-39830",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5017"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-39831",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5019"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-39832",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5006"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-39835",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5015"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-42508",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5021"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-46597",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.52.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5013"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-46600",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.56.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5942"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "后端网络集成维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-56851",
+      "module": "golang.org/x/text",
+      "installed": "v0.29.0",
+      "fixed": "0.41.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6629"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6629"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "数据库接入维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-56852",
+      "module": "golang.org/x/text",
+      "installed": "v0.29.0",
+      "fixed": "0.39.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-5970"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-5970"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "数据库接入维护方（待认领）；Go 依赖维护方协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-56854",
+      "module": "golang.org/x/crypto",
+      "installed": "v0.41.0",
+      "fixed": "0.55.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6303"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "module",
+        "amd64-migrate": "module",
+        "arm64-server": "module",
+        "arm64-migrate": "module"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null,
+      "applicability_evidence": "crypto-scope.json: affected imports absent in four build graphs; owner disposition pending"
+    },
+    {
+      "id": "CVE-2026-78661",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.62.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6860"
+      ],
+      "source_report_symbol_ids": [],
+      "historical_scope": {
+        "amd64-server": "package",
+        "amd64-migrate": "package",
+        "arm64-server": "package",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "Go 依赖维护方（待认领）；文档处理协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-78667",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "fixed": "1.26.9, 1.27.2",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6609"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6609"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "package",
+        "arm64-server": "symbol",
+        "arm64-migrate": "package"
+      },
+      "suggested_role": "Go 工具链与镜像维护方（待认领）；文件服务协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-78669",
+      "module": "golang.org/x/net",
+      "installed": "v0.43.0",
+      "fixed": "0.60.0",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6611"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6611"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "后端网络集成维护方（待认领）",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-78669",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "fixed": "1.26.9, 1.27.2",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6611"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6611"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "Go 工具链与镜像维护方（待认领）；网络集成协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    },
+    {
+      "id": "CVE-2026-97031",
+      "module": "stdlib",
+      "installed": "v1.25.14",
+      "fixed": "1.26.9, 1.27.2",
+      "targets_by_arch": {
+        "amd64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ],
+        "arm64": [
+          "app/law-oa-go",
+          "app/law-oa-migrate"
+        ]
+      },
+      "go_ids": [
+        "GO-2026-6607"
+      ],
+      "source_report_symbol_ids": [
+        "GO-2026-6607"
+      ],
+      "historical_scope": {
+        "amd64-server": "symbol",
+        "amd64-migrate": "symbol",
+        "arm64-server": "symbol",
+        "arm64-migrate": "symbol"
+      },
+      "suggested_role": "Go 工具链与镜像维护方（待认领）；网关维护方协验",
+      "status": "OPEN_UNASSIGNED",
+      "owner_ref": null,
+      "accepted_risk_ref": null
+    }
+  ]
+}
