@@ -197,6 +197,10 @@ func TestNPLLMInFlightHidesOldCandidateFromReadAndSourcePreparation(t *testing.T
 	case <-time.After(2 * time.Second):
 		t.Fatal("LLM request did not enter the synthetic provider")
 	}
+	inFlightCode, inFlightOut := npCall(t, r, token, http.MethodPost, "/contexts/"+ctxID+"/turns", map[string]interface{}{"request_id": "025ed80a-38ce-43c8-845b-3f833d50bb43", "expected_context_version": 2, "text": "第二轮原话", "llm": llm})
+	if inFlightCode != http.StatusConflict || inFlightOut["error"].(map[string]interface{})["code"] != "TURN_IN_PROGRESS" || providerCalls.Load() != 2 {
+		t.Fatalf("same-session retry did not return TURN_IN_PROGRESS without another provider call: %d %#v calls=%d", inFlightCode, inFlightOut, providerCalls.Load())
+	}
 	getCode, getOut := npCall(t, r, token, http.MethodGet, "/contexts/"+ctxID, nil)
 	view := npData(t, getCode, getOut)
 	if view["saving"] != true || view["candidate"] != nil {

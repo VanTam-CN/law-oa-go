@@ -603,6 +603,23 @@ func (n *NarrowPilotHandler) ModelTest(c *gin.Context) {
 
 func (n *NarrowPilotHandler) turnWithLLM(c *gin.Context, actor, access, requestID string, version int, text string, cfg npLLMConfig) {
 	id := c.Param("id")
+	// Preserve the normal unavailable response for missing, expired, or foreign
+	// contexts, while allowing the owning live session to distinguish a turn
+	// already doing provider work from a stale context.
+	n.mu.Lock()
+	x := n.contexts[id]
+	if x == nil || x.Actor != actor || x.Access != access || !time.Now().Before(npExpiry(x)) || x.Saving {
+		n.mu.Unlock()
+		npFail(c, &npError{"CONTEXT_UNAVAILABLE", http.StatusConflict})
+		return
+	}
+	if x.LLMInFlight {
+		n.mu.Unlock()
+		npFail(c, &npError{"TURN_IN_PROGRESS", http.StatusConflict})
+		return
+	}
+	n.mu.Unlock()
+
 	if npURLPathContainsKey(cfg) {
 		npFail(c, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest})
 		return
@@ -614,10 +631,15 @@ func (n *NarrowPilotHandler) turnWithLLM(c *gin.Context, actor, access, requestI
 	}
 	origin := prepared.origin
 	n.mu.Lock()
-	x := n.contexts[id]
-	if x == nil || x.Actor != actor || x.Access != access || !time.Now().Before(npExpiry(x)) || x.Saving || x.LLMInFlight {
+	x = n.contexts[id]
+	if x == nil || x.Actor != actor || x.Access != access || !time.Now().Before(npExpiry(x)) || x.Saving {
 		n.mu.Unlock()
 		npFail(c, &npError{"CONTEXT_UNAVAILABLE", http.StatusConflict})
+		return
+	}
+	if x.LLMInFlight {
+		n.mu.Unlock()
+		npFail(c, &npError{"TURN_IN_PROGRESS", http.StatusConflict})
 		return
 	}
 	if prior, ok := x.Replays[requestID]; ok {
