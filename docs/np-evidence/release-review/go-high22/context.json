@@ -1,0 +1,49 @@
+{
+  "scanner": "Trivy 0.77.0",
+  "db_blob": "sha256:0cfa3e779496a8d00543ad2d0a5f3ffc13a45ad4eb070aff185b69b5c9eaa7ec",
+  "db_oci_manifest": "sha256:c3b159fb37f0279bd4e7ca9bc6aeebbc18a7818f7547e4b6d58a6e2a813de6df",
+  "db_metadata": {
+    "Version": 2,
+    "NextUpdate": "2026-12-04T01:13:53.815589477Z",
+    "UpdatedAt": "2026-12-03T01:13:53.815589918Z",
+    "DownloadedAt": "0001-01-01T00:00:00Z"
+  },
+  "cache_db_sha256": "4cb8d7e7325d0090a96bd9923d668e568398b6f91df0ac0a1838f0391a9179c0",
+  "scanner_archive_sha256": "83a0ed9b360e31c07b9bdfed3dadea01136f83fbe3b7f6f57112b2aa033783c5",
+  "builder_base_tag": "1.26.11-alpine",
+  "builder_base_digest": "sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab",
+  "build_log_sha256": "eb495588e797b3710b1e42571b40734de784a467ba9ea73cc021bb97c0340f95",
+  "source_commit": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+  "source_tree": "01377b568089c96789a7755233baaf4c25b59d48",
+  "build_args": [
+    "--platform linux/amd64,linux/arm64",
+    "--target production",
+    "--build-arg BUILD_COMMIT=<source_commit>",
+    "--build-arg BUILD_DATE=<commit ISO time>",
+    "--output type=oci"
+  ],
+  "scanner_binary_sha256": "eb265d494ade6a6a90dbd0af98b3443e4c8787bd3e2b6f2c7863d73b253a84b2",
+  "scanner_args": [
+    "image",
+    "--skip-db-update",
+    "--skip-java-db-update",
+    "--offline-scan",
+    "--disable-telemetry",
+    "--skip-version-check",
+    "--scanners",
+    "vuln",
+    "--list-all-pkgs",
+    "--platform",
+    "linux/<arch>",
+    "--input",
+    "<validated single-platform OCI layout>",
+    "--format",
+    "json"
+  ],
+  "scan_exit": {
+    "amd64": 0,
+    "arm64": 0
+  },
+  "baseline_reg": "e88493ef03190eb00af13f49e22b900cfb8ae201",
+  "release_status": "HELD"
+}

@@ -1,0 +1,178 @@
+{
+  "source": "cd94e61a2308a2dfec19ce1b4d6d74f7b3cf6b25",
+  "model": "gpt-6-luna",
+  "raw_sha256": "d0aa5a9f5f1c462f9b636c3eadbfaf09b49a8c2ae0bc2549c313a80ee957ffb1",
+  "checks": [
+    {
+      "id": "go1.26.11-module-integrity",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "5e8fc866548bb6e571419cb97131b85697e4dc11fec369edf2ac298143338680"
+      }
+    },
+    {
+      "id": "compile-all",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "id": "all-unit-tests-race-initial",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "9aa51bff6881cfdd35787ddcc8855d35b40efc58cc4f919cb895c887dd16bbfb"
+      }
+    },
+    {
+      "id": "all-unit-tests-race-structured-rerun",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "24e5792dd4ead588e31d4df58cebb043e3bd6413fd4db7d12e6c2c6c43f4955e"
+      }
+    },
+    {
+      "id": "auth-authorization-fresh",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "62256018449062a72cfb23bac038c3f2180df90c1a9e4cde83f40f0b0a0afe34"
+      }
+    },
+    {
+      "id": "database-package-fresh",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "6b53a795b6adcc79a32d84a9965e51c0f8670edda7bca47fc53bd6be9e21c82b"
+      }
+    },
+    {
+      "id": "migration-cli",
+      "status": "COMPILED_NO_TEST_FILES",
+      "exit_code": 0,
+      "note": "Included by go build ./...; cmd/migrate reports no test files."
+    },
+    {
+      "id": "postgres-bootstrap-and-000086-schema",
+      "status": "PASS_AFTER_FIXTURE_REPAIRS",
+      "attempts": [
+        {
+          "id": "production-mode-disabled-ssl-bootstrap",
+          "exit_code": 1,
+          "result": "FAIL",
+          "reason": "Expected guard rejected sslmode=disable for production config."
+        },
+        {
+          "id": "development-bootstrap",
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        {
+          "id": "bootstrap-repeat",
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        {
+          "id": "bootstrap-without-password-env",
+          "exit_code": 1,
+          "result": "FAIL",
+          "reason": "Synthetic PG authentication rejected the second connection."
+        },
+        {
+          "id": "bootstrap-with-test-password-env",
+          "exit_code": 0,
+          "result": "PASS"
+        },
+        {
+          "id": "apply-000086-first",
+          "exit_code": 0,
+          "result": "PASS",
+          "note": "Migration appended and shared catalog check passed."
+        },
+        {
+          "id": "apply-000086-repeat-and-identity-schema-check",
+          "exit_code": 0,
+          "result": "PASS",
+          "database_identity": "np_first_slice_dev:np_m1:160014",
+          "bootstrap_version": "postgres-mvp-2026-08-27-v14",
+          "required_tables_present": true
+        }
+      ],
+      "evidence": [
+        {
+          "sha256": "daa4db183d6314c3e0f237d02fd8966e2b86a24a3dce25c2ac07362f57ee1337"
+        },
+        {
+          "sha256": "b9bafe0839611f658f6e879d8b32b8d9a32539be378dbdcff5bbcec2717ec6fb"
+        }
+      ]
+    },
+    {
+      "id": "postgres-targeted-first-red-no-password-env",
+      "status": "FAIL_RETAINED",
+      "exit_code": 1,
+      "reason": "The synthetic PostgreSQL password was omitted from the test process environment; the value is not recorded.",
+      "evidence": {
+        "sha256": "716d17ba1980cb82aef6d568720738d9eb996775330b7fcf243cf0e6bb7b8b36"
+      }
+    },
+    {
+      "id": "postgres-targeted-second-red-schema-not-applied",
+      "status": "FAIL_RETAINED",
+      "exit_code": 1,
+      "reason": "Authentication fixed; 000086 NP schema was not yet applied, causing SAVE_SCHEMA_REQUIRED/SAVE_RESULT_UNKNOWN.",
+      "evidence": {
+        "sha256": "5227f9d4c18d25f39e56e2c02160bdb6d5ea9d6f48276958f8439874d40a96a1"
+      }
+    },
+    {
+      "id": "postgres-targeted-after-auth-and-schema-fix",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "f0d43537ba7dda78dfcbdf738090c9bd29ad8f94702571f83475a871327845ce"
+      }
+    },
+    {
+      "id": "TestNPGoDigestMatchesBrowserManifest",
+      "status": "SKIP",
+      "reason": "Requires isolated browser before snapshot; excluded by full-i11.sh Go selector; browser/frontend not in scope."
+    },
+    {
+      "id": "redis7-real-service-tagged-regression",
+      "status": "PASS",
+      "exit_code": 0,
+      "evidence": {
+        "sha256": "792cf359df927e909748f8ae67777d8ebc54f84a4baed27c957c01648e20c4c6"
+      },
+      "note": "Loopback-only Redis 7, tagged response cache test."
+    },
+    {
+      "id": "full-i11-tagged-pg-stage",
+      "status": "PASS",
+      "test_exit_code": 0,
+      "checker_attempts": [
+        {
+          "exit_code": 137,
+          "result": "FAIL_RETAINED",
+          "reason": "First checker process killed without diagnostic."
+        },
+        {
+          "exit_code": 0,
+          "result": "PASS",
+          "interpreter": "/usr/bin/python3"
+        }
+      ],
+      "evidence": {
+        "sha256": "98b6bd16b0add9464e94d91bc4978a1ad98c5471aecab7fb2e1bf8825897cf7e",
+        "checker_log_sha256": "38206e181c5d799a6cb4a57b8c9d2975bdf1472f1d59cb6eb60286adc545feb3"
+      }
+    }
+  ],
+  "cleanup": "COMPLETE"
+}
