@@ -5,61 +5,69 @@ for (const viewport of [
   { width: 360, height: 640 },
   { width: 1440, height: 900 },
 ]) {
-  test(`${viewport.width}px 首屏可点击输入框并发送，两轮请求沿用同一对话`, async ({ page }) => {
+  test(`${viewport.width}px 首屏输入，补充后选择字段带入全新原生表单`, async ({ page }) => {
     await page.setViewportSize(viewport)
     await seedAuthenticatedUser(page)
+    const title = '工程款争议'
+    const initial = '工程款争议，已交付验收。'
+    const extra = '更正：仍在验收中。'
     const requests: unknown[] = []
-    const first = '首次访谈需要哪些材料？'
-    const reply = '请先整理合同与付款凭证。'
-    const next = '付款凭证需要哪些信息？'
+    const writes: string[] = []
+    page.on('request', (request) => {
+      if (
+        request.method() !== 'GET' &&
+        new URL(request.url()).pathname.startsWith('/api/v1/case-intakes')
+      )
+        writes.push(request.url())
+    })
     await page.route('**/api/v1/case-intake-assist/model-settings', (route) =>
       route.fulfill({
-        json: { success: true, data: { configured: true, model: '模拟模型', version: 'v1' } },
+        json: { success: true, data: { configured: true, version: 'v1', model: '模拟模型' } },
       }),
     )
-    await page.route('**/api/v1/case-intake-assist/chat', (route) => {
+    await page.route('**/api/v1/case-intake-assist/intake-preview', (route) => {
       expect(route.request().method()).toBe('POST')
       requests.push(route.request().postDataJSON())
+      const excerpt = requests.length === 1 ? '已交付验收' : '仍在验收中'
       return route.fulfill({
         json: {
           success: true,
-          data: { reply: requests.length === 1 ? reply : '请核对日期、金额及双方账户。' },
+          data: {
+            fields: [
+              { key: 'title', value: title, quote: title },
+              { key: 'description', value: excerpt, quote: excerpt },
+            ],
+            questions: ['争议发生在哪一天？'],
+          },
         },
       })
     })
     await page.goto('/assistant')
-    const editor = page.getByRole('textbox', { name: '你的问题' })
-    const send = page.getByRole('button', { name: '发送消息' })
-    const welcome = page.getByRole('heading', { name: '今天，想先聊聊哪段案情？' })
-    await expect(welcome).toBeInViewport({ ratio: 1 })
-    await expect(editor).toBeInViewport({ ratio: 1 })
-    await expect(send).toBeInViewport({ ratio: 1 })
-    await expect(page.getByText('Ctrl / ⌘ + Enter 发送')).toBeInViewport({ ratio: 1 })
-    await expect(page.getByText('当前模型 · 模拟模型')).toBeVisible()
-    await page.screenshot({ path: test.info().outputPath('welcome.png'), animations: 'disabled' })
-    const point = await editor.boundingBox()
-    if (!point) throw new Error('找不到首屏输入框')
-    await page.mouse.click(point.x + point.width / 2, point.y + point.height / 2)
-    await expect(editor).toBeFocused()
-    await page.getByRole('button', { name: '准备首次访谈' }).click()
-    await expect(editor).toHaveValue(/首次接案访谈提纲/)
-    await editor.fill(first)
-    await send.click()
-    await expect(page.getByRole('log')).toContainText(reply)
-    await expect(welcome).toHaveCount(0)
-    await expect(page.getByRole('region', { name: '常用起手问题' })).toHaveCount(0)
-    await page.screenshot({ path: test.info().outputPath('conversation.png'), animations: 'disabled' })
-    const followUp = page.getByRole('textbox', { name: '继续追问' })
-    await followUp.fill(next)
-    await followUp.press('Control+Enter')
-    await expect(page.getByRole('log')).toContainText('请核对日期、金额及双方账户。')
-    const user = { role: 'user', content: first }
+    const input = page.getByRole('textbox', { name: '初始陈述' })
+    const generate = page.getByRole('button', { name: '生成接案预览' })
+    await expect(input).toBeInViewport({ ratio: 1 })
+    await expect(generate).toBeInViewport({ ratio: 1 })
+    await input.click()
+    await expect(input).toBeFocused()
+    await input.fill(initial)
+    await generate.click()
+    await expect(page.getByRole('heading', { name: '待确认问题' })).toBeVisible()
+    await page.getByRole('button', { name: '补充陈述' }).click()
+    await expect(page.getByRole('checkbox')).toHaveCount(0)
+    await page.getByRole('textbox', { name: '补充陈述 1' }).fill(extra)
+    await generate.click()
+    await expect(page.locator('blockquote').filter({ hasText: '仍在验收中' })).toContainText(
+      '陈述 2',
+    )
+    await page.getByRole('checkbox', { name: '案件名称' }).uncheck()
+    await page.getByRole('button', { name: '填入新建接案表单' }).click()
+    await expect(page).toHaveURL(/\/case\/create$/)
+    await expect(page.locator('#intake-description')).toHaveValue('仍在验收中')
+    await expect(page.locator('#intake-title')).toHaveValue('')
     expect(requests).toEqual([
-      { saved_model_version: 'v1', messages: [user] },
-      {
-        saved_model_version: 'v1',
-        messages: [user, { role: 'assistant', content: reply }, { role: 'user', content: next }],
-      },
+      { saved_model_version: 'v1', statements: [initial] },
+      { saved_model_version: 'v1', statements: [initial, extra] },
     ])
+    expect(writes).toEqual([])
   })
 }

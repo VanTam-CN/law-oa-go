@@ -1,341 +1,181 @@
-.assistant-chat {
-  --ac-ink: #153e39;
-  --ac-muted: #546962;
-  width: 100%;
-  max-width: 76rem;
-  min-height: min(45rem, 78svh);
+.intake-prep {
+  color: #172b48;
+  max-width: 64rem;
   margin: 0 auto;
-  padding: 1rem clamp(1rem, 3vw, 2.6rem) clamp(1.5rem, 4vw, 3.5rem);
-  color: var(--ac-ink);
-  background: radial-gradient(ellipse at 52% 34%, #e7f0e8 0%, transparent 48%), #fafaf6;
-  border-radius: 1.25rem;
-  font-family: inherit;
+  padding: clamp(0.35rem, 2vw, 1.5rem);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-.assistant-chat,
-.assistant-chat * {
+.intake-prep,
+.intake-prep * {
   box-sizing: border-box;
 }
-.assistant-chat button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  font: inherit;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-}
-.assistant-chat button:disabled {
-  cursor: default;
-}
-.assistant-chat button:focus-visible,
-.assistant-chat [tabindex]:focus-visible {
-  outline: 2px solid #277060;
-  outline-offset: 3px;
-}
-.ac-heading,
-.ac-heading h1,
-.ac-heading nav,
-.ac-actions,
-.ac-starters {
+.ip-heading,
+.ip-heading nav,
+.ip-actions {
   display: flex;
   align-items: center;
-}
-.ac-heading {
-  justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
-.ac-heading h1 {
-  gap: 0.55rem;
+.ip-heading,
+.ip-actions {
+  justify-content: space-between;
+}
+.ip-heading {
+  margin: 0 0 1.3rem;
+}
+.ip-heading h1 {
   margin: 0;
-  font: inherit;
-  font-size: 1.05rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 650;
 }
-.ac-heading h1 .anticon {
-  color: #317364;
+.ip-heading p,
+.ip-subtitle,
+.ip-note,
+.ip-status {
+  color: #52637b;
 }
-.ac-heading nav {
-  gap: 0.15rem;
+.ip-heading p {
+  margin: 0.3rem 0 0;
 }
-.ac-heading button {
-  padding: 0.55rem 0.65rem;
-  font-size: 0.86rem;
-  color: #436257;
-  border-radius: 0.6rem;
-}
-.ac-heading button:not(:disabled):hover {
-  background: #e8eee7;
-}
-.ac-workspace {
-  width: 100%;
-  max-width: 47rem;
-  margin: 0 auto;
-}
-.ac-welcome {
-  padding: clamp(2rem, 7svh, 5rem) 0 clamp(1.35rem, 3.5svh, 2.4rem);
-  text-align: center;
-}
-.ac-mark {
-  display: grid;
-  place-items: center;
-  margin: 0 auto 1.25rem;
-  width: 4.35rem;
-  height: 4.35rem;
-  background: linear-gradient(145deg, #305d51, #133c35);
-  border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
-  color: #fffdf3;
-  font-size: 2.05rem;
-  box-shadow: 0 5px 14px #224c391a;
-}
-.ac-welcome h2 {
-  margin: 0;
-  color: var(--ac-ink);
+.intake-prep button {
+  padding: 0.45rem 0.85rem;
   font: inherit;
-  font-size: clamp(1.5rem, 3vw, 2.5rem);
-  font-weight: 650;
-  letter-spacing: -0.035em;
-  line-height: 1.35;
+  border: 1px solid #c9d6e7;
+  border-radius: 0.45rem;
+  background: white;
+  color: #245895;
+  cursor: pointer;
 }
-.ac-welcome p {
-  margin: 0.55rem 0 0;
-  color: var(--ac-muted);
-  font-size: 0.95rem;
+.intake-prep button:not(:disabled):hover {
+  border-color: #3578c9;
+  background: #eef5ff;
 }
-.ac-composer {
-  position: relative;
-  padding: 1.15rem 1.25rem 0.9rem;
-  background: #fffffd;
-  border-radius: 1.35rem;
-  border: 1px solid #c2d1c6;
-  box-shadow:
-    0 10px 30px -14px #294d3d38,
-    0 2px 5px #294d3d08;
+.intake-prep .ip-primary {
+  color: #fff;
+  background: #1869c8;
+  border-color: #1869c8;
+  font-weight: 600;
 }
-.ac-composer:focus-within {
-  border-color: #5b8b79;
-  box-shadow:
-    0 0 0 2px #66998324,
-    0 10px 30px -14px #294d3d38;
+.intake-prep .ip-primary:not(:disabled):hover {
+  background: #1054a8;
 }
-.ac-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+.intake-prep button:disabled {
+  opacity: 0.52;
+  cursor: default;
 }
-.ac-composer textarea {
+.intake-prep :focus-visible {
+  outline: 2px solid #246ecc;
+  outline-offset: 2px;
+}
+.ip-sheet {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 2.6vw, 1.75rem);
+  border: 1px solid #dce4ef;
+  background: #fff;
+  border-radius: 0.8rem;
+}
+.ip-sheet h2 {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+}
+.ip-statement {
+  margin: 0.8rem 0;
+}
+.ip-statement label,
+.ip-field label {
+  font-size: 0.93rem;
+  font-weight: 600;
+}
+.ip-statement textarea {
   display: block;
   width: 100%;
-  min-height: 6.5rem;
-  height: 6.5rem;
-  padding: 0.1rem 0.25rem;
-  margin: 0 0 0.6rem;
-  color: var(--ac-ink);
-  border: 0;
-  outline: none;
-  background: transparent;
+  margin: 0.35rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid #adbed3;
+  border-radius: 0.5rem;
   resize: vertical;
   font: inherit;
-  font-size: 1.08rem;
-  line-height: 1.7;
+  color: inherit;
 }
-.ac-composer textarea::placeholder {
-  color: #61766c;
+.ip-statement textarea::placeholder {
+  color: #68788d;
 }
-.ac-actions {
-  gap: 0.8rem;
-  justify-content: flex-end;
+.ip-status,
+.ip-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.85rem;
 }
-.ac-actions > span,
-.ac-status,
-.ac-footnote {
-  font-size: 0.8rem;
-  color: var(--ac-muted);
-}
-.ac-model {
-  margin-right: auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-#assistant-chat-shortcut {
-  flex-shrink: 0;
-}
-.ac-actions button {
-  flex-shrink: 0;
-  padding: 0.6rem 1.05rem;
-  border-radius: 0.85rem;
-  background: var(--ac-ink);
-  color: #fff;
-  font-weight: 650;
-}
-.ac-actions button:disabled {
-  background: #536e63;
-  color: white;
-}
-.ac-actions button:not(:disabled):hover {
-  background: #276352;
-}
-.ac-status:not(:empty) {
-  margin-top: 0.65rem;
-}
-.ac-status p {
-  color: #754220;
+.ip-status p {
   margin: 0.3rem 0;
+  color: #795014;
 }
-.ac-status button {
-  padding: 0.25rem;
-  text-decoration: underline;
-  text-underline-offset: 0.22em;
+.ip-field {
+  padding: 0.8rem 0;
+  border-top: 1px solid #e6ebf2;
 }
-.ac-starters {
-  flex-wrap: wrap;
+.ip-field label {
+  display: inline-flex;
+  align-items: center;
   gap: 0.55rem;
-  justify-content: center;
-  margin: 1.25rem 0 0;
+  cursor: pointer;
 }
-.ac-starters button {
-  min-height: 2.65rem;
-  padding: 0.5rem 0.95rem;
-  background: #ffffffc9;
-  border: 1px solid #d3ded4;
-  border-radius: 2rem;
-  font-size: 0.9rem;
+.ip-field input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #1869c8;
 }
-.ac-starters button .anticon {
-  color: #427161;
-}
-.ac-starters button:hover {
-  background: #e8f0e8;
-  border-color: #8ead9c;
-}
-.ac-footnote {
-  margin: 1.4rem 0 0;
-  text-align: center;
-  line-height: 1.65;
-}
-.ac-active {
-  padding-top: 1.5rem;
-}
-.ac-log {
-  position: relative;
-  max-height: min(53svh, 35rem);
-  min-height: min(30svh, 18rem);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-right: 0.5rem;
-  margin-bottom: 1rem;
-}
-.ac-message {
-  width: fit-content;
-  max-width: 92%;
-  margin: 0.4rem 0 1.35rem;
-}
-.ac-message strong {
-  font-size: 0.82rem;
-  color: #375d4f;
-}
-.ac-message p {
-  margin: 0.4rem 0 0;
+.ip-value,
+.ip-field blockquote span {
   white-space: pre-wrap;
-  line-height: 1.8;
 }
-.ac-user {
-  margin-left: auto;
-  background: #e1ece2;
-  border-radius: 1rem 1rem 0.25rem 1rem;
-  padding: 0.65rem 1rem;
+.ip-value {
+  margin: 0.25rem 0 0.4rem 1.6rem;
 }
-.ac-pending {
-  color: var(--ac-muted);
-  font-size: 0.9rem;
+.ip-field blockquote {
+  margin: 0 0 0 1.6rem;
+  padding: 0.45rem 0.75rem;
+  border-left: 3px solid #b5cce9;
+  color: #415671;
+  background: #f5f8fc;
 }
-.ac-active textarea {
-  min-height: 4rem;
-  height: 4rem;
+.ip-field blockquote small {
+  display: block;
+  color: #5e7089;
+}
+.ip-questions {
+  margin: 0.75rem 0 1rem;
+}
+.ip-questions h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.ip-questions ul {
+  margin: 0.25rem 0;
+  padding-left: 1.4rem;
+}
+.ip-fallback {
+  padding: 0.25rem 0;
+}
+.ip-fallback p {
+  margin: 0 0 0.4rem;
 }
 @media (max-width: 600px) {
-  .assistant-chat {
-    padding: 0.55rem 0.8rem 1.35rem;
-    min-height: 0;
-    border-radius: 0.95rem;
-  }
-  .ac-heading h1 {
-    font-size: 0.95rem;
-  }
-  .ac-heading nav {
-    gap: 0;
-  }
-  .ac-heading button {
-    font-size: 0.78rem;
-    padding: 0.55rem 0.3rem;
-    gap: 0.22rem;
-    min-height: 44px;
-  }
-  .ac-welcome {
-    padding: clamp(1.15rem, 3.5svh, 2.5rem) 0 1.15rem;
-  }
-  .ac-mark {
-    width: 3.1rem;
-    height: 3.1rem;
-    font-size: 1.6rem;
-    border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+  .ip-heading {
+    gap: 0.6rem;
     margin-bottom: 0.8rem;
   }
-  .ac-welcome p {
-    max-width: 20rem;
-    margin: 0.45rem auto 0;
-    font-size: 0.84rem;
+  .ip-heading p {
+    font-size: 0.9rem;
   }
-  .ac-composer {
-    padding: 0.8rem;
+  .intake-prep button {
+    min-height: 44px;
   }
-  .ac-composer textarea {
-    height: 4.8rem;
-    min-height: 4.8rem;
+  .ip-actions {
+    gap: 0.35rem;
+  }
+  .ip-statement textarea {
     font-size: 1rem;
-  }
-  .ac-actions {
-    flex-wrap: wrap;
-    gap: 0.35rem 0.55rem;
-  }
-  .ac-model {
-    width: 100%;
-  }
-  #assistant-chat-shortcut {
-    margin-right: auto;
-    font-size: 0.75rem;
-  }
-  .ac-actions button {
-    min-height: 44px;
-    padding: 0.45rem 0.8rem;
-  }
-  .ac-starters {
-    margin-top: 0.85rem;
-    gap: 0.4rem;
-  }
-  .ac-starters button {
-    min-height: 44px;
-    padding: 0.4rem 0.6rem;
-    font-size: 0.83rem;
-  }
-  .ac-footnote {
-    margin-top: 0.85rem;
-    font-size: 0.74rem;
-  }
-  .ac-active {
-    padding-top: 0.7rem;
-  }
-  .ac-log {
-    max-height: 38svh;
-    min-height: 24svh;
   }
 }
