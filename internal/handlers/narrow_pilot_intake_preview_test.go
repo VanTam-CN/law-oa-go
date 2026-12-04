@@ -301,3 +301,46 @@ func TestNPIntakePreviewDisputeDateAndCorrections(t *testing.T) {
 		})
 	}
 }
+
+func TestNPIntakePreviewRepresentationAnswerAndCorrection(t *testing.T) {
+	const title = "虚构甲社与虚构乙社合同纠纷"
+	const facts = "约定交货后仍未付款"
+	original := "案名是" + title + "，" + facts + "，诉讼地为广州。"
+	statements := []string{original, "我方代表虚构甲社", "更正：我方代表虚构乙社，不是虚构甲社；诉讼地改为深圳。"}
+	model := npIntakePreview{Fields: []npPreviewField{
+		{"title", "虚构甲社", "虚构甲社"}, {"description", "我方代表虚构甲社", "我方代表虚构甲社"},
+		{"title", title, "案名是" + title}, {"description", facts, facts},
+		{"jurisdiction", "广州", "诉讼地为广州"}, {"jurisdiction", "深圳", "诉讼地改为深圳"},
+		{"clientId", "虚构甲社", "虚构甲社"}, {"opponent", "虚构乙社", "虚构乙社"}, {"representationNote", "我方代表虚构甲社", "我方代表虚构甲社"},
+	}, Questions: []string{}}
+	content, err := json.Marshal(model)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		turns int
+		place string
+	}{{2, "广州"}, {3, "深圳"}} {
+		preview, e, _ := readNPIntakePreview(string(content), statements[:tc.turns], npSyntheticAPIKey)
+		want := []npPreviewField{{"title", title, "案名是" + title}, {"description", facts, facts}, {"jurisdiction", tc.place, "诉讼地为广州"}}
+		if tc.turns == 3 {
+			want[2].Quote = "诉讼地改为深圳"
+		}
+		if e != nil || !reflect.DeepEqual(preview.Fields, want) {
+			t.Fatalf("turn %d: fields %v, error %v", tc.turns, preview.Fields, e)
+		}
+	}
+}
+
+func TestNPIntakePreviewRepresentationAlone(t *testing.T) {
+	const reply = "我代表虚构劳动争议研究社"
+	for _, content := range []string{
+		`{"fields":[{"key":"title","value":"我代表虚构劳动争议研究社","quote":"我代表虚构劳动争议研究社"}],"questions":["description"]}`,
+		`{"fields":{"description":{"value":"虚构劳动争议研究社","quote":"我代表虚构劳动争议研究社"}}}`,
+	} {
+		got, e, reason := readNPIntakePreview(content, []string{reply}, npSyntheticAPIKey)
+		if len(got.Fields) != 0 || (e == nil && len(got.Questions) == 0) || (e != nil && reason != npNoVerifiedFields) {
+			t.Fatalf("unsafe representation-only result %v %v %v", got, e, reason)
+		}
+	}
+}
