@@ -332,7 +332,7 @@ type npChatMessage struct {
 type npChatResponse struct {
 	Choices []struct {
 		FinishReason string `json:"finish_reason"`
-		Message      struct {
+		Message      *struct {
 			Content string `json:"content"`
 		} `json:"message"`
 	} `json:"choices"`
@@ -494,7 +494,7 @@ func (c *npLLMClient) completion(ctx context.Context, cfg npLLMConfig, messages 
 	if choice.FinishReason == "length" {
 		return "", npCompletionTruncated
 	}
-	if choice.FinishReason != "stop" {
+	if choice.FinishReason != "stop" || choice.Message == nil {
 		return "", &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
 	}
 	content := choice.Message.Content

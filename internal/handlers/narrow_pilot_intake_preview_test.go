@@ -6,6 +6,7 @@ import (
 	"io"
 	"net/http"
 	"reflect"
+	"slices"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -180,7 +181,8 @@ func TestNPIntakePreviewGameInfringementKeepsVerifiedFields(t *testing.T) {
 			map[string]interface{}{"key": "title", "value": tc.title, "quote": tc.title},
 			map[string]interface{}{"key": "description", "value": fact, "quote": fact},
 		}
-		if !reflect.DeepEqual(data["fields"], want) || !reflect.DeepEqual(data["questions"], []interface{}{npIntakeQuestions["caseType"]}) {
+		questions := []interface{}{npIntakeQuestions["caseType"], npIntakeQuestions["title"]}
+		if !reflect.DeepEqual(data["fields"], want) || !reflect.DeepEqual(data["questions"], questions) {
 			t.Fatalf("unexpected preview %v", data)
 		}
 	}
@@ -191,5 +193,103 @@ func TestNPIntakePreviewGameInfringementKeepsVerifiedFields(t *testing.T) {
 		n.llm.doer = npResponseDoer(200, npCompletion(content), nil)
 		status, out := npCall(t, r, token, "POST", npPreviewPath, body)
 		npRequireSettingsError(t, status, out, 502, "LLM_SENSITIVE_CONTENT_REJECTED")
+	}
+}
+
+func TestNPIntakePreviewFencedSixFieldSupplement(t *testing.T) {
+	statements := []string{"游戏侵权咨询", "案件类型为知识产权，业务领域为争议解决，子领域为商事诉讼，诉讼地为广州，争议发生于2026年5月1日，案源为律师转介。"}
+	want := []npPreviewField{
+		{"caseType", "intellectual", "案件类型为知识产权"}, {"businessArea", "争议解决", "业务领域为争议解决"},
+		{"subArea", "商事诉讼", "商事诉讼"}, {"jurisdiction", "广州", "诉讼地为广州"},
+		{"disputeDate", "2026-05-01", "争议发生于2026年5月1日"}, {"sourceChannel", "律师转介", "案源为律师转介。"},
+	}
+	fields := append([]npPreviewField{{"title", "杜撰", "未出现的原话"}}, want...)
+	raw, err := json.Marshal(npIntakePreview{fields, []string{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, content := range []string{string(raw), "```json\n" + string(raw) + "\n```", " \r\n```JSON\r\n" + string(raw) + "\r\n```\r\n", "```\n" + string(raw) + "\n```"} {
+		got, e := parseNPIntakePreview(content, statements, npSyntheticAPIKey)
+		if e != nil || !reflect.DeepEqual(got.Fields, want) {
+			t.Fatalf("six-field supplement: %v, %v", got, e)
+		}
+	}
+	example, e := parseNPIntakePreview(npExamplePreview, []string{npExampleStatement}, npSyntheticAPIKey)
+	if e != nil || len(example.Fields) != 4 || !reflect.DeepEqual(example.Questions, []string{npIntakeQuestions["disputeDate"]}) {
+		t.Fatal("prompt example does not satisfy the validator")
+	}
+}
+
+func TestNPIntakePreviewContentFreeDiagnostics(t *testing.T) {
+	fenced := "```json\n{\"fields\":[],\"questions\":[]}\n```"
+	for _, tc := range []struct{ name, providerBody, category string }{
+		{"before", npCompletion("private_marker\n" + fenced), "format"}, {"after", npCompletion(fenced + "\nprivate_marker"), "format"},
+		{"two fences", npCompletion(fenced + "\n" + fenced), "format"}, {"wrong fence", npCompletion(strings.Replace(fenced, "json", "js", 1)), "format"},
+		{"incomplete", npCompletion(strings.TrimSuffix(fenced, "```")), "format"},
+		{"trailing json", npCompletion(`{"fields":[],"questions":[]} {}`), "format"},
+		{"duplicate", npCompletion(`{"fields":[],"fields":[],"questions":[]}`), "format"},
+		{"missing", npCompletion(`{"fields":[]}`), "shape"}, {"extra", npCompletion(`{"fields":[],"questions":[],"private_marker":true}`), "shape"},
+		{"case alias", npCompletion(`{"Fields":[],"questions":[]}`), "shape"}, {"non-array", npCompletion(`{"fields":{},"questions":[]}`), "shape"},
+		{"null", npCompletion("null"), "shape"}, {"bad item", npCompletion(`{"fields":[null],"questions":[]}`), "shape"},
+		{"outer json", "private_marker", "envelope"}, {"outer choices", `{"choices":[]}`, "envelope"}, {"missing message", `{"choices":[{"finish_reason":"stop"}]}`, "envelope"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			n, r, token, version := npChatFixture(t)
+			r.POST(npPreviewPath, n.IntakePreview)
+			n.llm.doer = npResponseDoer(200, tc.providerBody, nil)
+			status, out := npCall(t, r, token, "POST", npPreviewPath, gin.H{"saved_model_version": version, "statements": []string{"private_marker"}})
+			npRequireSettingsError(t, status, out, 502, "LLM_RESPONSE_INVALID")
+			detail := out["error"].(map[string]interface{})
+			if detail["category"] != tc.category || len(detail) != 3 || strings.Contains(detail["message"].(string), "private_marker") {
+				t.Fatalf("unexpected diagnostic %v", detail)
+			}
+		})
+	}
+}
+
+func TestNPIntakePreviewDisputeDateAndCorrections(t *testing.T) {
+	const old = "2026年5月1日"
+	const next = "2026年5月2日"
+	day := npPreviewField{"disputeDate", "2026-05-01", "争议发生于" + old}
+	oldPlace := npPreviewField{"jurisdiction", "广州", "广州"}
+	for _, tc := range []struct {
+		name         string
+		statements   []string
+		fields, want []npPreviewField
+		question     string
+	}{
+		{"signing day", []string{old + "签约，争议日期未定"}, []npPreviewField{{"disputeDate", "2026-05-01", old + "签约"}}, nil, ""},
+		{"quote spans unrelated clauses", []string{old + "签约，后发生争议"}, []npPreviewField{{"disputeDate", "2026-05-01", old + "签约，后发生争议"}}, nil, ""},
+		{"quote excludes negation", []string{"并非争议发生于" + old}, []npPreviewField{day}, nil, ""},
+		{"uncertain question", []string{day.Quote + "？"}, []npPreviewField{day}, nil, ""},
+		{"unlabelled correction", []string{"诉讼地为广州", "更正为深圳"}, []npPreviewField{oldPlace}, nil, "jurisdiction"},
+		{"pending later", []string{day.Quote, "补充：争议日期未定"}, []npPreviewField{day}, nil, "disputeDate"},
+		{"corrected date", []string{day.Quote, "争议日期改为" + next}, []npPreviewField{day, {"disputeDate", "2026-05-02", "争议日期改为" + next}}, []npPreviewField{{"disputeDate", "2026-05-02", "争议日期改为" + next}}, ""},
+		{"corrected place", []string{"诉讼地为广州", "诉讼地从广州改为深圳"}, []npPreviewField{oldPlace, {"jurisdiction", "深圳", "诉讼地从广州改为深圳"}}, []npPreviewField{{"jurisdiction", "深圳", "诉讼地从广州改为深圳"}}, ""},
+		{"place pending", []string{"诉讼地为广州", "更正：诉讼地待定"}, []npPreviewField{oldPlace}, nil, "jurisdiction"},
+		{"title pending", []string{"游戏侵权，案名待定"}, []npPreviewField{{"title", "游戏侵权", "游戏侵权"}}, nil, "title"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw, err := json.Marshal(npIntakePreview{tc.fields, []string{}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, e := parseNPIntakePreview(string(raw), tc.statements, npSyntheticAPIKey)
+			if e != nil {
+				t.Fatal(e)
+			}
+			var fields []npPreviewField
+			for _, f := range got.Fields {
+				if f.Key == tc.fields[0].Key {
+					fields = append(fields, f)
+				}
+			}
+			if !reflect.DeepEqual(tc.want, fields) {
+				t.Fatalf("unexpected fields %v", got.Fields)
+			}
+			if tc.question != "" && !slices.Contains(got.Questions, npIntakeQuestions[tc.question]) {
+				t.Fatalf("missing confirmation in %v", got.Questions)
+			}
+		})
 	}
 }

@@ -58,7 +58,16 @@ func npFail(c *gin.Context, e *npError) {
 	if message == "" {
 		message = "操作未完成，请保留输入并核对当前草稿或保存结果"
 	}
-	c.JSON(e.Status, gin.H{"success": false, "error": gin.H{"code": e.Code, "message": message}})
+	detail := gin.H{"code": e.Code, "message": message}
+	switch e {
+	case npPreviewFormat:
+		detail["category"] = "format"
+	case npPreviewShape:
+		detail["category"] = "shape"
+	case npPreviewEnvelope:
+		detail["category"] = "envelope"
+	}
+	c.JSON(e.Status, gin.H{"success": false, "error": detail})
 }
 
 type npFieldSelection struct {
