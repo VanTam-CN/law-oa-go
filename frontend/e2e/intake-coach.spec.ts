@@ -77,15 +77,57 @@ test('帮我办查利冲时，缺项在原生表单提示，零模型和正式�
   expect(writes).toEqual([])
 })
 
-test('资料齐全时忽略否定和转述，明确查利冲才写入并在当前表单展示回执', async ({ page }) => {
-  const writes = await enterCoach(page, 'talk')
+async function fillCaseDetails(page: Page) {
   await page.locator('#intake-title').fill(title)
-  await selectIntakeOption(page.locator('#intake-client'), client)
   await page.locator('#intake-opponent').fill('合成对方公司')
   await page.locator('#intake-opponent-identity-number').fill('91310000TESTWORKFLOW01')
   await selectIntakeOption(page.locator('#intake-case-type'), '商事诉讼')
   await selectIntakeOption(page.locator('#intake-business-area'), '公司与并购')
   await selectIntakeOption(page.locator('#intake-sub-area'), '投资与融资')
+}
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`缺项清单定位与返回对话，齐备后询问仍只读（${viewport.width}×${viewport.height}）`, async ({ page }) => {
+    await page.setViewportSize(viewport)
+    const writes = await enterCoach(page, 'talk')
+    await fillCaseDetails(page)
+    await send(page, '还差什么')
+
+    const list = page.getByRole('region', { name: '利冲检查下一步' })
+    const items = list.locator('[data-coach-missing]')
+    const command = page.locator('#intake-coach-command')
+    const back = list.getByRole('button', { name: '返回对话', exact: true })
+    const fields = [
+      { key: 'client', label: '客户', value: client },
+      { key: 'lawyer', label: '负责律师', value: '张律师 · 争议解决部' },
+    ]
+    await expect(items).toHaveCount(fields.length)
+    for (const { key, label, value } of fields) {
+      const item = list.getByRole('button', { name: new RegExp(label) })
+      await item.click()
+      const control = page.locator('#intake-' + key)
+      await expect(control).toBeFocused()
+      await expect(control).toBeInViewport()
+      await selectIntakeOption(control, value)
+      await expect(list).toBeVisible()
+      await expect(item).toHaveCount(0)
+      await expect(back).toBeInViewport()
+      await back.click()
+      await expect(command).toBeFocused()
+      await expect(command).toBeInViewport()
+    }
+    await send(page, '还差什么')
+    await expect(command).toHaveValue('')
+    await expect(list).toContainText('必填信息已齐')
+    await expect(items).toHaveCount(0)
+    expect(writes).toEqual([])
+  })
+}
+
+test('资料齐全时忽略否定和转述，明确查利冲才写入并在当前表单展示回执', async ({ page }) => {
+  const writes = await enterCoach(page, 'talk')
+  await fillCaseDetails(page)
+  await selectIntakeOption(page.locator('#intake-client'), client)
   await selectIntakeOption(page.getByRole('combobox', { name: '负责律师预览' }), '张律师 · 争议解决部')
 
   for (const text of ['不要保存', '对方说：查利冲']) {
