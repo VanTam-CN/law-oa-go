@@ -18,17 +18,17 @@ const (
 	npNoVerifiedFields npShapeReason = "no_verified_fields"
 )
 
-func readNPIntakePreview(content string, statements []string, key string) (npIntakePreview, *npError, npShapeReason) {
-	strict, e := parseNPIntakePreview(content, statements, key)
+func readNPIntakePreview(content string, statements []string, key string, prompts ...string) (npVerifiedPreview, *npError, npShapeReason) {
+	strict, e := parseNPIntakePreview(content, statements, key, prompts...)
 	if e == nil {
 		// A strict clarification-only response may legitimately ask about a missing field.
-		if strict.verifiedFields == 0 && !strict.modelAskedQuestion {
-			return npIntakePreview{}, npPreviewShape, npNoVerifiedFields
+		if strict.verifiedFields == 0 && !strict.clarificationOnly {
+			return npVerifiedPreview{}, npPreviewShape, npNoVerifiedFields
 		}
-		return strict.npIntakePreview, nil, ""
+		return strict, nil, ""
 	}
 	if e != npPreviewShape {
-		return npIntakePreview{}, e, ""
+		return npVerifiedPreview{}, e, ""
 	}
 
 	// Strict parsing already checked the byte budget, fence, UTF-8, duplicate keys and trailing JSON.
@@ -36,18 +36,18 @@ func readNPIntakePreview(content string, statements []string, key string) (npInt
 	d.UseNumber()
 	var value any
 	if d.Decode(&value) != nil {
-		return npIntakePreview{}, npPreviewFormat, ""
+		return npVerifiedPreview{}, npPreviewFormat, ""
 	}
 	if npPreviewContainsSecret(value, key) {
-		return npIntakePreview{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}, ""
+		return npVerifiedPreview{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}, ""
 	}
 	object, ok := value.(map[string]any)
 	if !ok {
-		return npIntakePreview{}, npPreviewShape, npObjectExpected
+		return npVerifiedPreview{}, npPreviewShape, npObjectExpected
 	}
 	fields, exists := object["fields"]
 	if !exists {
-		return npIntakePreview{}, npPreviewShape, npFieldsMissing
+		return npVerifiedPreview{}, npPreviewShape, npFieldsMissing
 	}
 
 	var rows []npPreviewField
@@ -77,10 +77,10 @@ func readNPIntakePreview(content string, statements []string, key string) (npInt
 			appendRow(name, fields[name])
 		}
 	default:
-		return npIntakePreview{}, npPreviewShape, npFieldsWrongType
+		return npVerifiedPreview{}, npPreviewShape, npFieldsWrongType
 	}
 	if len(rows) == 0 {
-		return npIntakePreview{}, npPreviewShape, npRowsUnusable
+		return npVerifiedPreview{}, npPreviewShape, npRowsUnusable
 	}
 	var questions []*string
 	items, _ := object["questions"].([]any)
@@ -89,14 +89,14 @@ func readNPIntakePreview(content string, statements []string, key string) (npInt
 			questions = append(questions, &field)
 		}
 	}
-	verified, e := verifyNPPreviewRows(rows, questions, statements, key, false)
+	verified, e := verifyNPPreviewRows(rows, questions, statements, key, false, prompts)
 	if e != nil {
-		return npIntakePreview{}, e, ""
+		return npVerifiedPreview{}, e, ""
 	}
 	if verified.verifiedFields == 0 {
-		return npIntakePreview{}, npPreviewShape, npNoVerifiedFields
+		return npVerifiedPreview{}, npPreviewShape, npNoVerifiedFields
 	}
-	return verified.npIntakePreview, nil, ""
+	return verified, nil, ""
 }
 
 // Check decoded strings even in metadata and skipped rows, including JSON-escaped keys.

@@ -181,6 +181,12 @@ func TestNPIntakePreviewGameInfringementKeepsVerifiedFields(t *testing.T) {
 			map[string]interface{}{"key": "title", "value": tc.title, "quote": tc.title},
 			map[string]interface{}{"key": "description", "value": fact, "quote": fact},
 		}
+		for index, row := range want {
+			if index == 1 || tc.title == fact {
+				row.(map[string]interface{})["origin"] = "statement_excerpt"
+				row.(map[string]interface{})["statement_number"] = float64(1)
+			}
+		}
 		questions := []interface{}{npIntakeQuestions["caseType"], npIntakeQuestions["title"]}
 		if !reflect.DeepEqual(data["fields"], want) || !reflect.DeepEqual(data["questions"], questions) {
 			t.Fatalf("unexpected preview %v", data)
@@ -342,5 +348,110 @@ func TestNPIntakePreviewRepresentationAlone(t *testing.T) {
 		if len(got.Fields) != 0 || (e == nil && len(got.Questions) == 0) || (e != nil && reason != npNoVerifiedFields) {
 			t.Fatalf("unsafe representation-only result %v %v %v", got, e, reason)
 		}
+	}
+}
+
+func TestNPIntakePreviewGuidedShortAnswers(t *testing.T) {
+	n, r, token, version := npChatFixture(t)
+	r.POST(npPreviewPath, n.IntakePreview)
+	statements := []string{"虚构甲杉社诉虚构乙沙社游戏侵权。", "甲杉社", "虚构星港", "2026-05-01"}
+	prompts := []string{"", npRepresentationQuestion, npIntakeQuestions["jurisdiction"], npIntakeQuestions["disputeDate"]}
+	content := `{"fields":[{"key":"description","value":"甲杉社","quote":"甲杉社"},{"key":"title","value":"虚构星港","quote":"虚构星港"},{"key":"clientId","value":"甲杉社","quote":"甲杉社"},{"key":"jurisdiction","value":"诉讼地","quote":"诉讼地是否已经确定？"},{"key":"jurisdiction","value":"虚构星港","quote":"虚构星港"},{"key":"disputeDate","value":"2026-05-01","quote":"2026-05-01"}],"questions":[]}`
+	n.llm.doer = npDoerFunc(func(req *http.Request) (*http.Response, error) {
+		var sent npChatRequest
+		if err := json.NewDecoder(req.Body).Decode(&sent); err != nil {
+			t.Fatal(err)
+		}
+		want := []npChatMessage{{"system", npPreviewPrompt()}, {"user", statements[0]}}
+		for i := 1; i < len(statements); i++ {
+			want = append(want, npChatMessage{"assistant", prompts[i]}, npChatMessage{"user", statements[i]})
+		}
+		if !reflect.DeepEqual(sent.Messages, want) {
+			t.Fatal("provider lost question/answer pairing")
+		}
+		return npResponseDoer(200, npCompletion(content), nil).Do(req)
+	})
+	status, out := npCall(t, r, token, "POST", npPreviewPath, gin.H{"saved_model_version": version, "statements": statements, "prompts": prompts})
+	fields := npData(t, status, out)["fields"]
+	want := []interface{}{map[string]interface{}{"key": "jurisdiction", "value": "虚构星港", "quote": "虚构星港"}, map[string]interface{}{"key": "disputeDate", "value": "2026-05-01", "quote": "2026-05-01"}}
+	if !reflect.DeepEqual(fields, want) {
+		t.Fatalf("unexpected guided fields %v", fields)
+	}
+}
+
+func TestNPIntakePreviewGuidedCorrectionAndAbstention(t *testing.T) {
+	const day = `{"key":"disputeDate","value":"2026-05-01","quote":"2026-05-01"}`
+	const place = `{"key":"jurisdiction","value":"虚构星港","quote":"虚构星港"}`
+	for _, tc := range []struct {
+		name                string
+		statements, prompts []string
+		rows                string
+		want                []npPreviewField
+	}{
+		{"revised place", []string{"虚构星港", "更正：诉讼地改为虚构云港"}, []string{npIntakeQuestions["jurisdiction"], npSupplementQuestion}, place + `,{"key":"jurisdiction","value":"虚构云港","quote":"诉讼地改为虚构云港"}`, []npPreviewField{{"jurisdiction", "虚构云港", "诉讼地改为虚构云港"}}},
+		{"revised day", []string{"2026-05-01", "2026-05-02"}, []string{npIntakeQuestions["disputeDate"], npIntakeQuestions["disputeDate"]}, day + `,{"key":"disputeDate","value":"2026-05-02","quote":"2026-05-02"}`, []npPreviewField{{"disputeDate", "2026-05-02", "2026-05-02"}}},
+		{"withdrawn day", []string{"2026-05-01", "争议日期未定"}, []string{npIntakeQuestions["disputeDate"], npSupplementQuestion}, day, nil},
+		{"ambiguous location", []string{"已确定"}, []string{npIntakeQuestions["jurisdiction"]}, `{"key":"jurisdiction","value":"已确定","quote":"已确定"}`, nil},
+		{"signing day", []string{"2026-05-01签约"}, []string{npIntakeQuestions["disputeDate"]}, day, nil},
+		{"role only", []string{"甲杉社"}, []string{npRepresentationQuestion}, `{"key":"clientId","value":"甲杉社","quote":"甲杉社"},{"key":"title","value":"甲杉社","quote":"甲杉社"}`, nil},
+		{"question as quote", []string{"不知道"}, []string{npIntakeQuestions["jurisdiction"]}, `{"key":"jurisdiction","value":"诉讼地","quote":"诉讼地是否已经确定？"}`, nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			got, e, reason := readNPIntakePreview(`{"fields":[`+tc.rows+`],"questions":null}`, tc.statements, npSyntheticAPIKey, tc.prompts...)
+			if tc.want == nil {
+				if e != npPreviewShape || reason != npNoVerifiedFields || len(got.Fields) != 0 {
+					t.Fatalf("accepted unsupported answer %v", got)
+				}
+				return
+			}
+			if e != nil || !reflect.DeepEqual(got.Fields, tc.want) {
+				t.Fatalf("unexpected fields %v, error %v", got.Fields, e)
+			}
+		})
+	}
+}
+
+func TestNPIntakePreviewGuidedRepresentationRetainsFirstExcerpt(t *testing.T) {
+	n, r, token, version := npChatFixture(t)
+	r.POST(npPreviewPath, n.IntakePreview)
+	const first = "虚构甲杉社诉虚构乙沙社游戏侵权。"
+	body := gin.H{"saved_model_version": version, "statements": []string{first, "我方代表虚构甲杉社（原告）。"}, "prompts": []string{"", npRepresentationQuestion}}
+	for _, content := range []string{
+		`{"fields":[{"key":"title","value":"游戏侵权","quote":"游戏侵权"}],"questions":[]}`,
+		`{"fields":{"title":{"value":"游戏侵权","quote":"游戏侵权"}}}`,
+		`{"fields":[],"questions":["caseType"]}`,
+	} {
+		n.llm.doer = npResponseDoer(200, npCompletion(content), nil)
+		status, out := npCall(t, r, token, "POST", npPreviewPath, body)
+		fields := npData(t, status, out)["fields"].([]interface{})
+		want := map[string]interface{}{"key": "description", "value": first, "quote": first, "origin": "statement_excerpt", "statement_number": float64(1)}
+		if len(fields) != 2 || !reflect.DeepEqual(fields[1], want) {
+			t.Fatalf("missing attributed case summary: %v", fields)
+		}
+	}
+}
+
+func TestNPIntakePreviewGuidedExcerptCannotRescueInvalidResponse(t *testing.T) {
+	n, r, token, version := npChatFixture(t)
+	r.POST(npPreviewPath, n.IntakePreview)
+	const first = "虚构甲杉社诉虚构乙沙社游戏侵权。"
+	body := gin.H{"saved_model_version": version, "statements": []string{first, "我方代表虚构甲杉社（原告）。"}, "prompts": []string{"", npRepresentationQuestion}}
+	for _, bad := range []string{`{"fields":[{"key":"title","value":"虚构甲杉社","quote":"虚构甲杉社"}],"questions":["caseType"]}`, `not JSON`, `{"fields":[],"questions":[]}`, `{"fields":{"title":{"value":"虚构甲杉社","quote":"虚构甲杉社"}}}`} {
+		n.llm.doer = npResponseDoer(200, npCompletion(bad), nil)
+		status, out := npCall(t, r, token, "POST", npPreviewPath, body)
+		npRequireSettingsError(t, status, out, 502, "LLM_RESPONSE_INVALID")
+	}
+}
+
+func TestNPIntakePreviewRejectsInvalidPrompts(t *testing.T) {
+	n, r, token, version := npChatFixture(t)
+	r.POST(npPreviewPath, n.IntakePreview)
+	n.llm.doer = npDoerFunc(func(*http.Request) (*http.Response, error) {
+		t.Fatal("invalid prompts reached provider")
+		return nil, nil
+	})
+	for _, prompts := range []any{nil, "bad", []string{}, []string{"", ""}, []any{nil}, []string{"未知问题"}} {
+		status, out := npCall(t, r, token, "POST", npPreviewPath, gin.H{"saved_model_version": version, "statements": []string{"原话"}, "prompts": prompts})
+		npRequireSettingsError(t, status, out, 400, "INVALID_REQUEST")
 	}
 }
