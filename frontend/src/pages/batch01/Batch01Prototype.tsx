@@ -1179,6 +1179,7 @@ interface IntakeRuntimeState {
 }
 
 interface ClientOption {
+  identityStatus?: string
   entityType?: string
   id: number
   name: string
@@ -1438,6 +1439,7 @@ function normalizeClientOptions(data: any): ClientOption[] {
     .map((item: any) => ({
       id: numberValue(item.id),
       entityType: textValue(item.type, "company"),
+      identityStatus: textValue(item.identity_status, ""),
       name: textValue(item.name, ''),
       email: textValue(item.email, ''),
       phone: textValue(item.phone, ''),
@@ -4795,7 +4797,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
           party_role: 'client',
           ...(!existing ? { relation_depth: 0 } : {}),
         },
-        {
+        ...(existing || form.opponentName.trim() || form.opponentIdentityNumber.trim() || form.opponentAliases.trim() ? [{
           entity_name: form.opponentName,
           entity_type: form.opponentEntityType,
           party_role: 'opposing_party',
@@ -4803,7 +4805,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
           identity_type: form.opponentIdentityType,
           identity_number: form.opponentIdentityNumber,
           ...(!existing || savedOpponentAliases.current !== form.opponentAliases ? { aliases: form.opponentAliases } : {}),
-        },
+        }] : []),
         ...relatedParties.map((party) => ({
           entity_name: party.name,
           entity_type: party.entityType,
@@ -5758,7 +5760,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
                             placeholder='选择数据库客户'
                             options={clientOptions.map((client) => ({
                               value: client.id,
-                              label: client.displayLabel,
+                              label: client.identityStatus === '未登记' ? `${client.displayLabel} · 身份资料待补` : client.displayLabel,
                             }))}
                             style={{ minWidth: 240 }}
                           />
