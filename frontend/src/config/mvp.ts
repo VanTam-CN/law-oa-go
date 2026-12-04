@@ -1,5 +1,6 @@
 export const MVP_MENU_KEYS = [
   'dashboard',
+  'assistant',
   'case',
   'conflict',
   'conflict-governance',

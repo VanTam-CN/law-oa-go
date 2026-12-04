@@ -4,7 +4,7 @@
  */
 
 import React from 'react'
-import { Routes, Route, Navigate } from 'react-router'
+import { Routes, Route, Navigate, useLocation } from 'react-router'
 import { ConfigProvider, App as AntdApp, Button, Result } from 'antd'
 import zhCN from 'antd/locale/zh_CN'
 
@@ -43,6 +43,7 @@ import {
   LawyerProfileCenter,
   LawyerResourceCenter,
   TrialModelSettings,
+  TrialAssistantChat,
   UserAccessCenter,
 } from './pages/batch01/Batch01Prototype'
 
@@ -156,6 +157,8 @@ const withAccess = (
 )
 
 const AppContent: React.FC = () => {
+  const location = useLocation()
+  const returningToAssistant = new URLSearchParams(location.search).get('next') === 'assistant'
   const { isAuthenticated } = useAppStore()
   const { message: appMessage } = AntdApp.useApp()
 
@@ -181,7 +184,7 @@ const AppContent: React.FC = () => {
         {/* 公开路由 - 未登录用户可访问 */}
         <Route
           path='/login'
-          element={isAuthenticated ? <Navigate to='/dashboard' replace /> : <LoginPage />}
+          element={isAuthenticated ? <Navigate to={returningToAssistant ? '/assistant' : '/dashboard'} replace /> : <LoginPage />}
         />
         {enableDevRoutes && DevTestLogin && (
           <Route
@@ -193,8 +196,9 @@ const AppContent: React.FC = () => {
         {/* 受保护的路由 - 需要登录 */}
         <Route
           path='/'
-          element={isAuthenticated ? <MainLayout /> : <Navigate to='/login' replace />}
+          element={isAuthenticated ? <MainLayout /> : <Navigate to={location.pathname === '/assistant' ? '/login?next=assistant' : '/login'} replace />}
         >
+          <Route path='assistant' element={<TrialAssistantChat />} />
           <Route index element={<Navigate to='/dashboard' replace />} />
           <Route
             path='dashboard'

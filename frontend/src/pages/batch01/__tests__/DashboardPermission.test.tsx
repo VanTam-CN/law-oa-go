@@ -76,13 +76,13 @@ describe('DashboardCommandCenter action permissions', () => {
     expect(shortcuts.queryByText('数据看板')).not.toBeInTheDocument()
     expect(shortcuts.queryByText('经营分析')).not.toBeInTheDocument()
     expect(screen.queryByText('申请立案指引')).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: '开始接案整理' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /开始对话/ })).not.toBeInTheDocument()
   })
 
   it('opens the assistant entry to an enabled lawyer', async () => {
     loginUser(['lawyer'])
     await renderDashboard(true)
-    expect(await screen.findByRole('button', { name: '开始接案整理' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /开始对话/ })).toBeInTheDocument()
   })
 
   it('hides inaccessible intake and workflow links from a plain user and shows guidance', async () => {

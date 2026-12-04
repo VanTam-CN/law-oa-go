@@ -8,6 +8,7 @@ import {
   ToolOutlined,
   MoneyCollectOutlined,
   DashboardOutlined,
+  CommentOutlined,
   UserOutlined,
   BankOutlined,
   TeamOutlined,
@@ -90,6 +91,7 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, onWidthChang
       '/finance': 'finance',
       '/trust': 'trust',
       '/settings': 'settings',
+      '/assistant': 'assistant',
     }
 
     // 精确匹配
@@ -134,6 +136,13 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, onWidthChang
       onClick: () => navigate('/dashboard'),
       color: 'var(--color-primary)',
       permission: 'dashboard:view',
+    },
+    {
+      key: 'assistant',
+      label: '接案助手',
+      icon: <CommentOutlined />,
+      onClick: () => navigate('/assistant'),
+      permission: 'case:manage',
     },
     {
       key: 'case',

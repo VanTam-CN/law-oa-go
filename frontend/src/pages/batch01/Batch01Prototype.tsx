@@ -1,3 +1,4 @@
+import AssistantChat from '@/pages/assistant/AssistantChat'
 import React from 'react'
 import {
   Avatar,
@@ -1970,11 +1971,11 @@ export function DashboardCommandCenter() {
 
       {assistantEnabled && (
         <section className='intake-assistant-entry' aria-label='接案助手'>
-          <div><h2>接案助手</h2><p>打开草稿，和模型一起整理案情、核对出处。</p></div>
+          <div><h2>接案助手</h2><p>直接提问、补充案情，或打开已有草稿核对摘要。</p></div>
           <Space wrap>
-            <Button onClick={() => navigate('/settings')}>配置模型</Button>
-            <Button type='primary' aria-label='开始接案整理' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/case/create?mode=assistant')}>
-              开始接案整理
+            <Button onClick={() => navigate('/case/create?mode=assistant')}>整理已有草稿</Button>
+            <Button type='primary' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/assistant')}>
+              开始对话
             </Button>
           </Space>
         </section>
@@ -5396,7 +5397,7 @@ function IntakeEditor() {
   if (assistantMode && !form.intakeId) {
     return (
       <div className='batch-page intake-page'>
-        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择本人草稿开始对话。' actions={<Button onClick={() => navigate('/settings')}>配置模型</Button>} />
+        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择一份草稿整理摘要。也可以直接和助手交谈。' actions={<Button type='primary' onClick={() => navigate('/assistant')}>直接对话</Button>} />
         <SectionCard title='我的接案草稿'>
           <Space wrap>
             {serverDrafts.map(draft => <Button key={draft.intakeId} onClick={() => restoreServerDraft(draft)}>{draft.title || draft.intakeCode}</Button>)}
@@ -10222,14 +10223,21 @@ export function UserAccessCenter() {
   )
 }
 
+export function TrialAssistantChat() {
+  const navigate = useNavigate()
+  const userId = useAppStore(state => state.user?.id)
+  return <AssistantChat key={userId} apiRequest={apiRequest} onSettings={() => navigate('/settings')} onDrafts={() => navigate('/case/create?mode=assistant')} />
+}
+
 export function TrialModelSettings() {
   const navigate = useNavigate()
   return (
     <div className='batch-page'>
-      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='配置当前账号的接案模型，保存后可在下次登录时继续使用。' />
+      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='保存后即可与助手对话，下次登录仍可使用。'
+        actions={<Button type='primary' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/assistant')}>开始对话</Button>} />
       <NarrowPilotAssistant settingsOnly initialMode='provider' intakeId='' revision='' description=''
         apiRequest={apiRequest} onApply={() => {}} />
-      <Button onClick={() => navigate('/case/create?mode=assistant')}>进入接案助手</Button>
+      <Button type='link' onClick={() => navigate('/assistant')}>进入对话 →</Button>
     </div>
   )
 }

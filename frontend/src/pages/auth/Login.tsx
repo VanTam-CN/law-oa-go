@@ -7,7 +7,7 @@ import {
   LockOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { login, setToken } from '@/services/auth'
 import { getCurrentUserPermissions, getCurrentUserRoles } from '@/services/role'
 import { useAppStore } from '@/stores/useAppStore'
@@ -31,6 +31,7 @@ const normalizeLoginIdentifier = (value: string) => {
 
 const LoginPage: React.FC = () => {
   const navigate = useNavigate()
+  const location = useLocation()
   const { login: appStoreLogin } = useAppStore()
   const [form] = Form.useForm<LoginFormValues>()
   const [loading, setLoading] = React.useState(false)
@@ -95,7 +96,7 @@ const LoginPage: React.FC = () => {
         appStoreLogin(user, token)
         message.success('登录成功')
 
-        navigate('/')
+        navigate(new URLSearchParams(location.search).get('next') === 'assistant' ? '/assistant' : '/')
       } else {
         throw new Error('未获取到有效的登录凭证')
       }

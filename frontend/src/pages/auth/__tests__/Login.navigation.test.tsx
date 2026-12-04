@@ -31,7 +31,8 @@ jest.mock('@/stores/useAppStore', () => ({
 const loginMock = login as jest.MockedFunction<typeof login>
 
 describe('LoginPage navigation', () => {
-  it('登录成功后立即导航，无 500ms 延迟', async () => {
+  it.each([['/login', '/'], ['/login?next=assistant', '/assistant'], ['/login?next=https://example.invalid', '/']])('登录后从 %s 返回 %s', async (entry, destination) => {
+    navigateMock.mockClear()
     jest.useFakeTimers()
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime })
     loginMock.mockResolvedValue({
@@ -39,7 +40,7 @@ describe('LoginPage navigation', () => {
       user: { id: 7, username: 'lawyer', status: 'active' },
     } as any)
     render(
-      <MemoryRouter initialEntries={['/login']}>
+      <MemoryRouter initialEntries={[entry]}>
         <AntdApp>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
@@ -52,7 +53,7 @@ describe('LoginPage navigation', () => {
     await user.type(screen.getByPlaceholderText('密码'), 'Secret123!')
     await user.click(screen.getByRole('button', { name: /登\s*录/ }))
     await waitFor(() => {
-      expect(navigateMock).toHaveBeenCalledWith('/')
+      expect(navigateMock).toHaveBeenCalledWith(destination)
     })
     // The old build waited 500ms before redirecting; assert no timer remains.
     jest.runAllTimers()

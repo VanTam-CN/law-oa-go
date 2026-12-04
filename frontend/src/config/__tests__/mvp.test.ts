@@ -10,6 +10,7 @@ describe('mvp route configuration', () => {
   it('keeps director MVP menu keys including conflict', () => {
     expect(MVP_MENU_KEYS).toEqual([
       'dashboard',
+      'assistant',
       'case',
       'conflict',
       'conflict-governance',
