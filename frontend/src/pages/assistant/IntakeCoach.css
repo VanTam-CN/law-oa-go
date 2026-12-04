@@ -74,6 +74,22 @@
 .ic-advanced {
   margin-top: 0.85rem;
 }
+.ic-checklist {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #dce5ef;
+}
+.ic-checklist p {
+  margin: 0 0 0.6rem;
+}
+.ic-checklist ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
 .ic-review > div {
   padding: 0.6rem 0;
   border-top: 1px solid #dce5ef;

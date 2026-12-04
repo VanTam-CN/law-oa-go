@@ -11,6 +11,7 @@ export type IntakeCoachProps = {
   form: Pick<IntakeFormState, 'title' | 'description' | 'disputeDate' | 'representationNote'>
   missing: readonly ConflictCheckRequiredField[]
   conflictState: 'unchecked' | 'stale' | 'checked' | 'review' | 'limited'
+  reopenRequired?: boolean
   onRevealStep: (step: number) => void
   onApply: (fields: IntakePrefill) => void
   onSave: () => unknown
@@ -122,6 +123,12 @@ const fieldCommands: Record<string, Key> = {
   争议发生日期: 'disputeDate',
 }
 
+const receiptGuidance = {
+  checked: '已有检测回执，请查看检测结果和处置要求。',
+  review: '本次检测需要复核，请查看回执中的命中明细和复核要求。',
+  limited: '本次检查覆盖受限，请查看回执，人工核实未覆盖的事项。',
+}
+
 function nativeDate(raw: string) {
   const m =
     /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw) ?? /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(raw)
@@ -141,7 +148,13 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const [notice, setNotice] = useState('')
   const [advanced, setAdvanced] = useState(false)
   const [opened, setOpened] = useState(false)
-  const [located, setLocated] = useState(false)
+  const [located, setLocated] = useState<IntakeCoachMode | null>(null)
+  const [showChecklist, setShowChecklist] = useState(false)
+  const commandBox = useRef<HTMLTextAreaElement>(null)
+  const receipt =
+    props.conflictState === 'unchecked' || props.conflictState === 'stale'
+      ? ''
+      : receiptGuidance[props.conflictState]
   const [acting, setActing] = useState(false)
   const running = useRef(false)
   const mounted = useRef(true)
@@ -166,8 +179,8 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     }
   }, [])
 
-  function locate(item = target) {
-    props.onRevealStep(item.step)
+  function locate(item: Pick<Target, 'id' | 'label'> & { step?: number } = target) {
+    if (item.step !== undefined) props.onRevealStep(item.step)
     window.cancelAnimationFrame(frame.current)
     window.clearTimeout(timer.current)
     highlighted.current?.classList.remove('intake-coach-highlight')
@@ -177,7 +190,7 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         setNotice('请在原生表单中打开相应步骤，找到“' + item.label + '”。')
         return
       }
-      setLocated(true)
+      setLocated(mode)
       const visible = control.closest<HTMLElement>('.ant-select') ?? control
       highlighted.current = visible
       visible.classList.add('intake-coach-highlight')
@@ -188,6 +201,13 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         3000,
       )
     })
+  }
+
+  function returnToCommand() {
+    highlighted.current?.classList.remove('intake-coach-highlight')
+    setLocated(null)
+    commandBox.current?.scrollIntoView?.({ block: 'center' })
+    commandBox.current?.focus({ preventScroll: true })
   }
 
   function candidate(key: Key, value: string, source: string): Candidate {
@@ -227,11 +247,11 @@ export default function IntakeCoach(props: IntakeCoachProps) {
       else await props.onSave()
       if (mounted.current) {
         setInput('')
-        setNotice(
-          kind === 'check'
-            ? '已请求原生利益冲突检查，请查看表单中的结果或缺项提示。'
-            : '已请求原生保存，请查看表单中的保存结果。',
-        )
+        if (kind === 'save') setNotice('已请求原生保存，请查看表单中的保存结果。')
+        else
+          setNotice(
+            props.missing.length ? '' : '已请求原生利益冲突检查，请查看表单中的结果或缺项提示。',
+          )
       }
     } catch {
       if (mounted.current) setNotice('操作未完成，请核对原生表单提示后重试。')
@@ -245,6 +265,12 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     const raw = input.trim()
     if (!raw || blocked || running.current || candidates.length) return
     const command = raw.replace(/[。！!]$/u, '')
+    if (/^(?:还[差缺]什么|下一步(?:怎么做)?)[？?]?$/.test(command)) {
+      setShowChecklist(true)
+      setInput('')
+      setNotice('')
+      return
+    }
     if (matter) {
       const note = representationQuote(raw, true, matter)
       if (!note && command !== '尚待确定') {
@@ -263,6 +289,12 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         command,
       )
     ) {
+      if (props.reopenRequired || props.missing.length) setShowChecklist(true)
+      if (props.reopenRequired) {
+        setNotice('')
+        setInput('')
+        return
+      }
       void execute('check')
       return
     }
@@ -342,7 +374,7 @@ export default function IntakeCoach(props: IntakeCoachProps) {
                 可选：补充案情摘要
               </button>
             )}
-          {located && (
+          {located === 'guide' && (
             <button
               type='button'
               id='intake-coach-next'
@@ -369,14 +401,16 @@ export default function IntakeCoach(props: IntakeCoachProps) {
               {matter && <blockquote>{matter}</blockquote>}
               <textarea
                 id='intake-coach-command'
+                ref={commandBox}
                 rows={2}
                 value={input}
-                disabled={blocked || !!candidates.length}
+                disabled={blocked}
+                readOnly={!!candidates.length}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={
                   matter
                     ? '写明当事人名称、原告或被告，或答“尚待确定”。'
-                    : '可输入案情、“案名改为…”、“查利冲”或“保存草稿”。'
+                    : '可输入案情、问“还差什么？”，或说“查利冲”“保存草稿”。'
                 }
               />
               <button
@@ -385,6 +419,15 @@ export default function IntakeCoach(props: IntakeCoachProps) {
                 disabled={blocked || !input.trim() || !!candidates.length}
               >
                 {matter ? '提交代表方答复' : '办理'}
+              </button>
+              <button
+                type='button'
+                id='intake-coach-toggle-missing'
+                aria-expanded={showChecklist}
+                aria-controls='intake-coach-missing'
+                onClick={() => setShowChecklist(!showChecklist)}
+              >
+                {showChecklist ? '收起待补项' : '查看待补项'}
               </button>
               {matter && (
                 <button
@@ -399,6 +442,69 @@ export default function IntakeCoach(props: IntakeCoachProps) {
                 </button>
               )}
             </form>
+            {showChecklist && (
+              <section
+                id='intake-coach-missing'
+                className='ic-checklist'
+                aria-label='利冲检查下一步'
+              >
+                {props.reopenRequired ? (
+                  <p role='status' id={notice ? undefined : 'intake-coach-status'}>
+                    草稿版本已变化，请重新打开最新草稿，核对后再继续办理。
+                  </p>
+                ) : (
+                  <>
+                    {receipt && (
+                      <>
+                        <p>{receipt}</p>
+                        <button
+                          type='button'
+                          id='intake-coach-view-receipt'
+                          onClick={() => locate({ id: 'intake-coach-receipt', label: '检测回执' })}
+                        >
+                          查看检测回执
+                        </button>
+                      </>
+                    )}
+                    <p role='status' id={notice ? undefined : 'intake-coach-status'}>
+                      {props.missing.length
+                        ? '还有 ' + props.missing.length + ' 项必填信息待补，点击字段即可填写。'
+                        : '当前表单的必填信息已齐备。'}
+                    </p>
+                    {props.conflictState === 'stale' && (
+                      <p>原检测结果已过期，请核对最新输入后再发起检查。</p>
+                    )}
+                    {props.missing.length > 0 && (
+                      <ul>
+                        {props.missing.map((key) => (
+                          <li key={key}>
+                            <button
+                              type='button'
+                              data-coach-missing={key}
+                              disabled={blocked}
+                              onClick={() => locate(targets[key])}
+                            >
+                              {targets[key].label}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                )}
+                {located === 'assist' && (
+                  <button
+                    type='button'
+                    className='ic-next'
+                    id='intake-coach-return'
+                    disabled={blocked}
+                    onClick={returnToCommand}
+                  >
+                    返回对话
+                  </button>
+                )}
+              </section>
+            )}
             {candidates.length > 0 && (
               <section className='ic-review' aria-label='核对原值和候选'>
                 <h3>{candidates.length === 1 ? '核对本次修改' : '勾选已核对的字段'}</h3>

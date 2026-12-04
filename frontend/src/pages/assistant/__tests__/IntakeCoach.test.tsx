@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useState } from 'react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import IntakeCoach, { type IntakeCoachProps } from '../IntakeCoach'
 
 function setup(overrides: Partial<IntakeCoachProps> = {}) {
@@ -23,6 +24,9 @@ function setup(overrides: Partial<IntakeCoachProps> = {}) {
           <input key={field} id={'intake-' + field} />
         ))}
         <button id='intake-native-conflict'>正式检测</button>
+        <section id='intake-coach-receipt' tabIndex={-1}>
+          当前草稿检测回执
+        </section>
       </>
     )
   }
@@ -116,6 +120,127 @@ test('空表先定位客户，后续按钮定位案名和律师，摘要可跳�
   fireEvent.click(next)
   await waitFor(() => expect(document.getElementById('intake-native-conflict')).toHaveFocus())
   expect(props.onCheck).not.toHaveBeenCalled()
+})
+
+const checklist = () => screen.getByRole('region', { name: '利冲检查下一步' })
+
+test('缺项查利冲只调用原生校验；清单跨步骤定位，末项补齐仍可回到未发送的指令', async () => {
+  const validate = jest.fn()
+  const save = jest.fn()
+  const apply = jest.fn()
+  function NativeSteps() {
+    const [step, reveal] = useState(0)
+    const [missing, setMissing] = useState<IntakeCoachProps['missing']>(['client', 'lawyer'])
+    const field = step === 0 ? 'client' : 'lawyer'
+    return (
+      <>
+        <IntakeCoach
+          mode='assist'
+          onModeChange={jest.fn()}
+          form={{ title: '', description: '', disputeDate: '' }}
+          missing={missing}
+          conflictState='unchecked'
+          onRevealStep={reveal}
+          onCheck={validate}
+          onSave={save}
+          onApply={apply}
+        />
+        <input
+          key={field}
+          id={'intake-' + field}
+          onChange={() => setMissing((current) => current.filter((key) => key !== field))}
+        />
+      </>
+    )
+  }
+  render(<NativeSteps />)
+  send('查利冲')
+  await waitFor(() => expect(command()).toBeEnabled())
+  expect(validate).toHaveBeenCalledTimes(1)
+  expect(within(checklist()).getAllByRole('button')).toHaveLength(2)
+  fireEvent.change(command(), { target: { value: '待补充的案情' } })
+  for (const [key, label] of [
+    ['client', '我方当事人（客户）'],
+    ['lawyer', '负责律师'],
+  ]) {
+    fireEvent.click(within(checklist()).getByRole('button', { name: label }))
+    await waitFor(() => expect(document.getElementById('intake-' + key)).toHaveFocus())
+    const native = document.getElementById('intake-' + key)!
+    expect(native).toHaveClass('intake-coach-highlight')
+    fireEvent.change(native, { target: { value: '合成资料' } })
+    expect(within(checklist()).queryByRole('button', { name: label })).toBeNull()
+    fireEvent.click(button('返回对话'))
+    expect(command()).toHaveFocus()
+    expect(command()).toHaveValue('待补充的案情')
+  }
+  expect(checklist()).toHaveTextContent('必填信息已齐备')
+  expect(validate).toHaveBeenCalledTimes(1)
+  expect(save).not.toHaveBeenCalled()
+  expect(apply).not.toHaveBeenCalled()
+})
+
+test('一键查看与收起待补项保留在办问答和未提交的代表方答复', () => {
+  const { props } = setup({ missing: ['client'] })
+  send('甲诉乙游戏侵权')
+  fireEvent.change(command(), { target: { value: '我代表被告' } })
+  fireEvent.click(button('查看待补项'))
+  expect(button('收起待补项')).toHaveAttribute('aria-expanded', 'true')
+  expect(checklist()).toBeVisible()
+  fireEvent.click(button('收起待补项'))
+  expect(screen.queryByRole('region', { name: '利冲检查下一步' })).toBeNull()
+  expect(command()).toHaveValue('我代表被告')
+  expect(command()).toHaveAccessibleName('你代表哪一方？')
+  expect(props.onPendingChange).toHaveBeenLastCalledWith(true)
+  expect(props.onApply).not.toHaveBeenCalled()
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onSave).not.toHaveBeenCalled()
+})
+
+test.each(['还差什么？', '还差什么', '还缺什么？', '下一步', '下一步怎么做？'])(
+  '“%s”只读展示实时清单，字段齐备不启动检查',
+  (text) => {
+    const { props, update } = setup({ missing: ['client'] })
+    send(text)
+    expect(within(checklist()).getByRole('button', { name: '我方当事人（客户）' })).toBeVisible()
+    update({ missing: [], conflictState: 'stale' })
+    expect(checklist()).toHaveTextContent('必填信息已齐备')
+    expect(checklist()).toHaveTextContent('检测结果已过期')
+    expect(within(checklist()).queryByRole('button')).toBeNull()
+    expect(props.onRevealStep).not.toHaveBeenCalled()
+    expect(props.onCheck).not.toHaveBeenCalled()
+    expect(props.onSave).not.toHaveBeenCalled()
+    expect(props.onApply).not.toHaveBeenCalled()
+  },
+)
+
+test.each([
+  ['checked', '已有检测回执'],
+  ['limited', '覆盖受限'],
+  ['review', '需要复核'],
+] as const)('“下一步”在 %s 时优先引导看回执，定位不运行检测', async (state, message) => {
+  const { props } = setup({ conflictState: state })
+  send('下一步')
+  expect(checklist().querySelector('p')).toHaveTextContent(message)
+  fireEvent.click(button('查看检测回执'))
+  await waitFor(() => expect(document.getElementById('intake-coach-receipt')).toHaveFocus())
+  fireEvent.click(button('返回对话'))
+  expect(command()).toHaveFocus()
+  expect(props.onRevealStep).not.toHaveBeenCalled()
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onSave).not.toHaveBeenCalled()
+})
+
+test('版本冲突优先提示重新打开，查利冲不提交旧草稿', () => {
+  const { props, update } = setup({ conflictState: 'checked' })
+  send('下一步')
+  expect(button('查看检测回执')).toBeVisible()
+  update({ reopenRequired: true, missing: ['lawyer'] })
+  expect(checklist()).toHaveTextContent('重新打开最新草稿')
+  expect(within(checklist()).queryByRole('button')).toBeNull()
+  send('查利冲')
+  expect(checklist()).toHaveTextContent('重新打开最新草稿')
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onSave).not.toHaveBeenCalled()
 })
 
 test.each([
