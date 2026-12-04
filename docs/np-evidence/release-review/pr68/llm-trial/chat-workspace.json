@@ -1,0 +1,71 @@
+{
+  "build": {
+    "source": "2231dbe9c8c123f386cdf04c40392fa0352c18dd",
+    "server": "56948a5949bf1deb14270a800baa2222c3c8ecf65f3366416662940052cdca10",
+    "index": "190bf7ae86e584ff93903925501b10093c6deabfc2d3cd0883bb1b40b0c8134c",
+    "dir": "releases/chat-2231dbe9c8c1"
+  },
+  "original_user_journey": {
+    "configured": true,
+    "entry_in_viewport_before_scroll": true,
+    "message_inputs_before_select": 0
+  },
+  "actual_model_two_turns": {
+    "source": "e26d6e7ade8ed068b6ec4317a7baa9b594961d91",
+    "backend_sha256": "56948a5949bf1deb14270a800baa2222c3c8ecf65f3366416662940052cdca10",
+    "data": "synthetic questions only",
+    "result": {
+      "desktop": true,
+      "direct_after_login": true,
+      "mobile": true,
+      "mobile_send": true,
+      "settings_to_composer": true,
+      "real_turns": [
+        {
+          "status": 200,
+          "assisted": true,
+          "expected_phrase": true
+        },
+        {
+          "status": 200,
+          "assisted": true,
+          "expected_phrase": true
+        }
+      ],
+      "page_errors": 0,
+      "verdict": "PASS"
+    }
+  },
+  "final_browser": {
+    "desktop_viewport": [
+      1440,
+      900
+    ],
+    "mobile_viewport": [
+      390,
+      844
+    ],
+    "result": {
+      "desktop": true,
+      "direct_after_login": true,
+      "mobile": true,
+      "mobile_send": true,
+      "settings_to_composer": true,
+      "page_errors": 0,
+      "verdict": "PASS"
+    }
+  },
+  "checks": {
+    "frontend_tests_passed": 108,
+    "go_race_tests_passed": 15,
+    "typecheck": "PASS",
+    "production_build": "PASS",
+    "new_conversation_drops_previous_messages": "component regression PASS",
+    "intake_row_fingerprint_and_source_receipt_counts_unchanged": true,
+    "encrypted_model_records_unchanged_across_real_calls": true
+  },
+  "limits": [
+    "conversation history is page scoped",
+    "mobile layout tested in browser emulation"
+  ]
+}
