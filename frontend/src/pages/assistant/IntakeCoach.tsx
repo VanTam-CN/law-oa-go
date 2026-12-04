@@ -213,7 +213,9 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     props.onApply(Object.fromEntries(chosen.map((c) => [c.key, c.value])))
     setCandidates([])
     setChecked([])
-    setNotice('已填入当前表单，请核对。')
+    setNotice(
+      '已填入当前表单的' + chosen.map((field) => fieldNames[field.key]).join('、') + '，请核对。',
+    )
   }
 
   async function execute(kind: 'save' | 'check') {

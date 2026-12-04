@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { useState, type PropsWithChildren } from 'react'
 import { useAppStore, type User } from '@/stores/useAppStore'
 import AssistantChat from '../AssistantChat'
+import IntakeCoach, { type IntakeCoachMode } from '../IntakeCoach'
 
 const settings = { configured: true, version: 'v1', model: '模拟模型' }
 const matter = '甲诉乙侵权，案名为原案名。签约地广州。'
@@ -22,8 +24,10 @@ function login(id: string) {
 function mount(
   preview = jest.fn().mockResolvedValue(initial),
   model = jest.fn().mockResolvedValue(settings),
+  wrapper?: React.ComponentType<PropsWithChildren>,
 ) {
   const onFillNew = jest.fn()
+  const onPendingChange = jest.fn()
   const onSettings = jest.fn()
   const api = jest.fn((path, init) => {
     if (path === '/case-intake-assist/model-settings' && init.method === 'GET') return model()
@@ -31,15 +35,17 @@ function mount(
       throw new Error('unexpected request')
     return preview(JSON.parse(init.body))
   })
-  render(
+  const { unmount } = render(
     <AssistantChat
       apiRequest={api}
       onSettings={onSettings}
       onDrafts={jest.fn()}
       onFillNew={onFillNew}
+      onPendingChange={onPendingChange}
     />,
+    { wrapper },
   )
-  return { preview, onFillNew, model, onSettings }
+  return { preview, onFillNew, model, onSettings, onPendingChange, unmount }
 }
 function start() {
   type('intake-statement-0', matter)
@@ -59,6 +65,52 @@ async function startWithRep() {
 }
 beforeEach(() => login('A'))
 afterEach(() => act(() => useAppStore.getState().logout()))
+
+test('复杂整理将输入和问答单独上报，收起面板、切指导或手工保留原文和保护', async () => {
+  const rulePending = jest.fn()
+  function Host({ children }: PropsWithChildren) {
+    const [mode, setMode] = useState<IntakeCoachMode>('assist')
+    return (
+      <IntakeCoach
+        mode={mode}
+        onModeChange={setMode}
+        form={{ title: '', description: '', disputeDate: '' }}
+        missing={[]}
+        conflictState='unchecked'
+        onRevealStep={jest.fn()}
+        onApply={jest.fn()}
+        onSave={jest.fn()}
+        onCheck={jest.fn()}
+        onPendingChange={rulePending}
+      >
+        {children}
+      </IntakeCoach>
+    )
+  }
+  const { onPendingChange, unmount } = mount(undefined, undefined, Host)
+  fireEvent.click(btn('复杂案情整理'))
+  expect(onPendingChange).toHaveBeenLastCalledWith(false)
+  type('intake-statement-0', matter)
+  expect(onPendingChange).toHaveBeenLastCalledWith(true)
+  expect(rulePending).toHaveBeenLastCalledWith(false)
+  fireEvent.click(btn('返回简短指令'))
+  fireEvent.click(btn('教我办'))
+  fireEvent.click(btn('手工填写'))
+  expect(el('intake-statement-0')).not.toBeVisible()
+  fireEvent.click(btn('帮我办'))
+  fireEvent.click(btn('复杂案情整理'))
+  expect(el('intake-statement-0')).toHaveValue(matter)
+  expect(onPendingChange.mock.calls).toEqual([[false], [true]])
+  type('intake-statement-0', '')
+  expect(onPendingChange).toHaveBeenLastCalledWith(false)
+  await startWithRep()
+  expect(el('intake-answer')).toHaveValue('')
+  expect(attr('confirmed', 'representationNote')).toHaveTextContent(rep)
+  expect(box('案件名称')).not.toBeChecked()
+  expect(onPendingChange).toHaveBeenLastCalledWith(true)
+  unmount()
+  expect(onPendingChange).toHaveBeenLastCalledWith(false)
+})
 
 test('首问本地发起，第一条明确答复只确认律师原话；短答与实际问句逐一对应', async () => {
   const { preview, onFillNew } = mount()
@@ -221,7 +273,7 @@ test.each([
 
 test.each(['新案', '切账号'])('%s 隔离在途请求、历史、确认及草稿', async (action) => {
   let finish!: (data: typeof initial) => void
-  const { preview } = mount(
+  const { preview, onPendingChange } = mount(
     jest.fn().mockImplementation(
       () =>
         new Promise((resolve) => {
@@ -232,9 +284,11 @@ test.each(['新案', '切账号'])('%s 隔离在途请求、历史、确认及�
   start()
   answer(rep)
   await waitFor(() => expect(preview).toHaveBeenCalledTimes(1))
+  expect(onPendingChange).toHaveBeenLastCalledWith(true)
   if (action === '新案') fireEvent.click(btn('开始新案'))
   else login('B')
   await act(async () => finish(initial))
+  expect(onPendingChange).toHaveBeenLastCalledWith(false)
   expect(el('intake-statement-0')).toHaveValue('')
   expect(el('intake-fill-new')).toBeNull()
   expect(document.body).not.toHaveTextContent(rep)

@@ -8,6 +8,7 @@ type Props = {
   onSettings: () => void
   onDrafts: () => void
   onFillNew?: (fields: Partial<Record<FieldKey, string>>) => void
+  onPendingChange?: (pending: boolean) => void
 }
 const labels = {
   title: '案件名称',
@@ -283,6 +284,7 @@ function IntakePreparation({
   onSettings,
   onDrafts,
   onFillNew,
+  onPendingChange,
   session,
 }: Props & { session: string }) {
   const [settings, setSettings] = useState<Settings | null>(null)
@@ -399,6 +401,13 @@ function IntakePreparation({
   }, [readSettings])
 
   const started = entries.length > 0
+  const pending = Boolean(
+    input.trim() || started || review.candidates.length || review.confirmed.length,
+  )
+  useEffect(() => {
+    onPendingChange?.(pending)
+  }, [onPendingChange, pending])
+  useEffect(() => () => onPendingChange?.(false), [onPendingChange])
   const validSession = Boolean(session && session === sessionKey() && !denied)
   const repQuestion = question === representationQuestion
   const confirmed = review.confirmed

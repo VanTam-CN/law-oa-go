@@ -144,8 +144,16 @@ test('简短案情先问代表方，转述需澄清，只填已勾选且能追�
   expect(screen.getByText('原文 我代表原告')).toBeVisible()
   expect(screen.getAllByText('原文 ' + matter)).toHaveLength(2)
   fireEvent.click(screen.getByRole('checkbox', { name: '案情摘要' }))
+  fireEvent.click(screen.getByRole('checkbox', { name: '我方代表（律师陈述）' }))
   fireEvent.click(button('填入已核对字段'))
-  expect(props.onApply).toHaveBeenCalledWith({ description: matter })
+  expect(props.onApply).toHaveBeenCalledWith({
+    description: matter,
+    representationNote: '我代表原告',
+  })
+  expect(screen.getByRole('status')).toHaveTextContent(
+    '已填入当前表单的案情摘要、我方代表（律师陈述），请核对。',
+  )
+  expect(screen.getByRole('status')).not.toHaveTextContent('案件名称')
   expect(props.onPendingChange).toHaveBeenLastCalledWith(false)
 })
 
