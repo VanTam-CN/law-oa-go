@@ -146,3 +146,18 @@ test('空答复恢复追问，重试仅携带成功的历史轮次', async () =>
     { role: 'user', content: '追问' },
   ])
 })
+
+test('换案开启新对话，下一条消息只携带新案问题', async () => {
+  const { chat } = mount()
+  await screen.findByText(/当前模型/)
+  fireEvent.change(input(), { target: { value: '第一件事' } })
+  submit()
+  await screen.findByText('模拟答复')
+  fireEvent.change(input(), { target: { value: '第二件事' } })
+  fireEvent.click(screen.getByRole('button', { name: '开启新对话' }))
+  expect(screen.queryByRole('log')).toBeNull()
+  expect(input()).toHaveValue('第二件事')
+  submit()
+  await screen.findByText('模拟答复')
+  expect(chat.mock.calls[1][0].messages).toEqual([{ role: 'user', content: '第二件事' }])
+})

@@ -124,8 +124,12 @@ function Conversation({ apiRequest, onSettings, onDrafts, session }: Props & { s
       return Promise.resolve(null)
     if (reading.current) return reading.current
     const current = () => !signal.aborted && session === sessionKey()
+    const read = new AbortController()
+    const abort = () => read.abort()
+    signal.addEventListener('abort', abort, { once: true })
+    const timer = window.setTimeout(abort, 15000)
     reading.current = api
-      .current<Settings>('/case-intake-assist/model-settings', { method: 'GET', signal })
+      .current<Settings>('/case-intake-assist/model-settings', { method: 'GET', signal: read.signal })
       .then((data) => {
         if (!current()) return null
         if (
@@ -148,6 +152,8 @@ function Conversation({ apiRequest, onSettings, onDrafts, session }: Props & { s
         return null
       })
       .finally(() => {
+        window.clearTimeout(timer)
+        signal.removeEventListener('abort', abort)
         if (!signal.aborted) reading.current = null
       })
     return reading.current
@@ -305,7 +311,7 @@ function Conversation({ apiRequest, onSettings, onDrafts, session }: Props & { s
             value={input}
             readOnly={busy}
             rows={4}
-            placeholder={empty ? '输入案情，或从一个问题开始…' : '接着问，或补充新的案情…'}
+            placeholder={empty ? '输入案情，或从一个问题开始…' : '继续追问，或补充这件事的细节…'}
             onChange={(event) => setInput(event.target.value)}
             aria-describedby='assistant-chat-shortcut'
             onKeyDown={(event) => {
@@ -343,21 +349,19 @@ function Conversation({ apiRequest, onSettings, onDrafts, session }: Props & { s
               尚未配置个人模型。 <button onClick={onSettings}>前往设置</button>
             </>
           ) : null}
-          {limit && (
-            <p>
-              {limit}{' '}
-              {full && messages.length > 0 && (
-                <button
-                  onClick={() => {
-                    setMessages([])
-                    setNotice('')
-                    editor.current?.focus()
-                  }}
-                >
-                  开启新对话
-                </button>
-              )}
-            </p>
+          {limit && <p>{limit}</p>}
+          {messages.length > 0 && (
+            <button
+              type='button'
+              disabled={busy}
+              onClick={() => {
+                setMessages([])
+                setNotice('')
+                editor.current?.focus()
+              }}
+            >
+              开启新对话
+            </button>
           )}
           {notice && <p>{notice}</p>}
         </div>
