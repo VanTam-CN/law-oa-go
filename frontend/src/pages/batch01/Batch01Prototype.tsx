@@ -5590,12 +5590,12 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         <section id='intake-coach-receipt' tabIndex={-1} className='batch-advice' aria-label='当前草稿利冲检查'>
           <strong>当前草稿 · {form.intakeCode || form.intakeId || '尚未保存'}</strong>
           <p>客户：{form.clientName || '未选择'}　对方：{form.opponentName || '未填写'}　关联方：{relatedParties.map(p => p.name).join('、') || '未登记'}</p>
-          {(!runtime.conflict || isConflictResultStale) && !runtime.reopenRequired && (
+          {(!runtime.conflict || isConflictResultStale) && !runtime.reopenRequired && !(missingCheckNotice && currentNotice === missingCheckNotice) && (
             <p>{missingCheckFields.length
               ? '待补：' + missingCheckFields.map(key => conflictCheckRequiredFieldLabels[key]).join('、')
               : '必填项已齐备。发起检测时将确认本次当事人资料。'}</p>
           )}
-          {runtime.reopenRequired && <p role='alert'>{revisionConflictNotice}</p>}
+          {runtime.reopenRequired && currentNotice !== revisionConflictNotice && <p role='alert'>{revisionConflictNotice}</p>}
           <p>检查范围：{isConflictResultStale || !runtime.conflict ? '检索本所已登记的当事人和企业关联关系，实际覆盖以检测回执为准。'
             : conflictDecisionView.coverageLimited ? '覆盖受限，需人工核实未覆盖的档案。' : '本次登记范围覆盖完整。'}</p>
           <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>
