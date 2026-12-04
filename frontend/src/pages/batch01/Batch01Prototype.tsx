@@ -5212,6 +5212,10 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
 
   const selectedLawyer = lawyerOptions.find((lawyer) => lawyer.id === form.lawyerId)
   const missingCheckFields = getMissingConflictCheckFields(form, registeredOpponentIdentity)
+  const missingCheckNotice = missingCheckFields.length
+    ? '以下必填项未完成：' + missingCheckFields.map(field => conflictCheckRequiredFieldLabels[field]).join('、') + '。请补充后再运行冲突检查。'
+    : ''
+  const currentNotice = submissionNotice || (conflictCheckMissingFields.length ? missingCheckNotice : '')
   const missingSubmitFields: string[] = isAssistant ? [] : [
     ...missingCheckFields.map(field => conflictCheckRequiredFieldLabels[field]),
     ...(!form.description.trim() ? ['案情摘要'] : []),
@@ -5392,12 +5396,10 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     if (checkingConflict || savingDraft || submitting) return
     const missing = missingCheckFields
     if (missing.length > 0) {
-      if (coachMode) setActiveStep(1)
+      if (coachMode && coachMode !== 'assist') setActiveStep(1)
       setConflictCheckMissingFields(missing)
-      const labels = missing.map((field) => conflictCheckRequiredFieldLabels[field])
-      const notice = `以下必填项未完成：${labels.join('、')}，请补充后再运行冲突检查`
-      setSubmissionNotice(notice)
-      message.error(notice)
+      setSubmissionNotice('')
+      message.error(missingCheckNotice)
       return
     }
     setConflictCheckMissingFields([])
@@ -5575,7 +5577,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       {coachMode && coachCanConfirm && <>
         <div onChangeCapture={() => { editVersion.current++ }}>
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
-            form={form} missing={missingCheckFields} onRevealStep={setActiveStep}
+            form={form} missing={missingCheckFields} reopenRequired={runtime.reopenRequired} onRevealStep={setActiveStep}
             conflictState={isConflictResultStale ? 'stale' : !runtime.conflict ? 'unchecked'
               : conflictDecisionView.coverageLimited ? 'limited' : conflictDecisionView.canSubmit ? 'checked' : 'review'}
             onApply={applyCoachFields} onSave={handleCreateIntake} onCheck={handleRunConflictCheck}
@@ -5585,17 +5587,19 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
               onFillNew={fields => applyCoachFields(fields, true)} />
           </IntakeCoach>
         </div>
-        <section className='batch-advice' aria-label='当前草稿利冲检查'>
+        <section id='intake-coach-receipt' tabIndex={-1} className='batch-advice' aria-label='当前草稿利冲检查'>
           <strong>当前草稿 · {form.intakeCode || form.intakeId || '尚未保存'}</strong>
           <p>客户：{form.clientName || '未选择'}　对方：{form.opponentName || '未填写'}　关联方：{relatedParties.map(p => p.name).join('、') || '未登记'}</p>
-          <p>检测前需确认当事人事实。{missingCheckFields.length
-            ? '待补：' + missingCheckFields.map(key => conflictCheckRequiredFieldLabels[key]).join('、')
-            : '必填项已齐备。'}</p>
+          {(!runtime.conflict || isConflictResultStale) && !runtime.reopenRequired && (
+            <p>{missingCheckFields.length
+              ? '待补：' + missingCheckFields.map(key => conflictCheckRequiredFieldLabels[key]).join('、')
+              : '必填项已齐备。发起检测时将确认本次当事人资料。'}</p>
+          )}
           {runtime.reopenRequired && <p role='alert'>{revisionConflictNotice}</p>}
           <p>检查范围：{isConflictResultStale || !runtime.conflict ? '检索本所已登记的当事人和企业关联关系，实际覆盖以检测回执为准。'
             : conflictDecisionView.coverageLimited ? '覆盖受限，需人工核实未覆盖的档案。' : '本次登记范围覆盖完整。'}</p>
           <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>
-          {submissionNotice && <p role='alert'>{submissionNotice}</p>}
+          {currentNotice && <p role='alert'>{currentNotice}</p>}
         </section>
       </>}
       {assistantMode && assistantPanel}
@@ -6229,7 +6233,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
                     </tr>
                     <tr>
                       <td>提交提示</td>
-                      <td>{submissionNotice || conflictDecisionView.guidance}</td>
+                      <td>{currentNotice || conflictDecisionView.guidance}</td>
                     </tr>
                   </tbody>
                 </table>
