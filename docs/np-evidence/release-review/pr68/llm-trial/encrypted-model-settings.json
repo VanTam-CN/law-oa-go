@@ -1,0 +1,40 @@
+{
+  "source": "9b8f46ac6045491bf9b7199ddfa38d5208c03053",
+  "runtime_server_sha256": "e32fd576af58bc5c467b2810a498a0f2ae55954363c5722c72835149bbf26706",
+  "migration_087_sha256": "9bf359622d5f0ed08e04b384cd217e334d834a58585317216e2759ae7e9d6b6a",
+  "schema": "np_model_settings(actor_id, version, ciphertext)",
+  "crypto": "AES-256-GCM; random nonce; actor_id and version as associated data; entire config encrypted",
+  "host_master_key": "dedicated server-generated file outside PostgreSQL; read-only application mount; mode 0400",
+  "go_race_tests_including_subtests": 47,
+  "frontend_tests": 94,
+  "type_check_and_release_build": "PASS",
+  "isolated_browser": {
+    "environment": "isolated PostgreSQL and application",
+    "restarted": true,
+    "index": "3752f18a877c34e49cd37320f960ac3249444623e939e2032e59cf2b1c0212be",
+    "settings_metadata_only": true,
+    "key_field_empty": true,
+    "encrypted_pg_row": true,
+    "survives_restart_and_new_login": true,
+    "synthetic_key_probe": "LLM_API_KEY_INVALID",
+    "replaced": true,
+    "turn_uses_version_only": true,
+    "deleted": true,
+    "markers_absent_from_api_logs": true
+  },
+  "isolated_topology": "Ubuntu synthetic application process restarted against a separate temporary PostgreSQL 16.10 cluster. Synthetic key only.",
+  "target_pg": "16.14",
+  "target_test": {
+    "environment": "Ubuntu trial read-only",
+    "index": "3752f18a877c34e49cd37320f960ac3249444623e939e2032e59cf2b1c0212be",
+    "settings_metadata_only": true,
+    "key_field_empty": true
+  },
+  "draft_sources_receipts_unchanged": true,
+  "original_stack_unchanged": true,
+  "independent_review": "Verified 9b8f46a rejects explicit null model selections; concurrency and actor binding checked.",
+  "limitations": [
+    "No user provider credential exercised.",
+    "Recovery of an off-host master key backup was not exercised."
+  ]
+}
