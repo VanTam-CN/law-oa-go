@@ -240,7 +240,15 @@ func TestNPIntakePreviewContentFreeDiagnostics(t *testing.T) {
 			status, out := npCall(t, r, token, "POST", npPreviewPath, gin.H{"saved_model_version": version, "statements": []string{"private_marker"}})
 			npRequireSettingsError(t, status, out, 502, "LLM_RESPONSE_INVALID")
 			detail := out["error"].(map[string]interface{})
-			if detail["category"] != tc.category || len(detail) != 3 || strings.Contains(detail["message"].(string), "private_marker") {
+			wantSize := 3
+			if tc.category == "shape" {
+				wantSize++
+				wantReason := map[string]string{"missing": "rows_unusable", "extra": "rows_unusable", "case alias": "fields_missing", "non-array": "rows_unusable", "null": "object_expected", "bad item": "rows_unusable"}[tc.name]
+				if detail["shape_reason"] != wantReason {
+					t.Fatalf("unexpected shape reason %v", detail)
+				}
+			}
+			if detail["category"] != tc.category || len(detail) != wantSize || strings.Contains(detail["message"].(string), "private_marker") {
 				t.Fatalf("unexpected diagnostic %v", detail)
 			}
 		})

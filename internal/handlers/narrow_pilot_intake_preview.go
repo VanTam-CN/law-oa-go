@@ -229,14 +229,13 @@ func npUnfencePreview(content string) string {
 	return content
 }
 
-func parseNPIntakePreview(content string, statements []string, key string) (npIntakePreview, *npError) {
-	secret := &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
+func parseNPIntakePreview(content string, statements []string, key string) (npVerifiedPreview, *npError) {
 	if len(content) > npLLMMaxReply {
-		return npIntakePreview{}, npPreviewFormat
+		return npVerifiedPreview{}, npPreviewFormat
 	}
 	document := []byte(npUnfencePreview(content))
 	if !utf8.Valid(document) || rejectDuplicateJSONKeys(document) != nil {
-		return npIntakePreview{}, npPreviewFormat
+		return npVerifiedPreview{}, npPreviewFormat
 	}
 	var object map[string]json.RawMessage
 	var fields []map[string]*string
@@ -244,18 +243,32 @@ func parseNPIntakePreview(content string, statements []string, key string) (npIn
 	if json.Unmarshal(document, &object) != nil || len(object) != 2 ||
 		json.Unmarshal(object["fields"], &fields) != nil || fields == nil ||
 		json.Unmarshal(object["questions"], &questions) != nil || questions == nil {
-		return npIntakePreview{}, npPreviewShape
+		return npVerifiedPreview{}, npPreviewShape
 	}
-	result := npIntakePreview{Fields: []npPreviewField{}, Questions: []string{}}
-	seen := map[string]bool{}
-	review := map[string]bool{}
+	var rows []npPreviewField
 	for _, entry := range fields {
 		if len(entry) != 3 || entry["key"] == nil || entry["value"] == nil || entry["quote"] == nil {
-			return npIntakePreview{}, npPreviewShape
+			return npVerifiedPreview{}, npPreviewShape
 		}
-		f := npPreviewField{*entry["key"], *entry["value"], *entry["quote"]}
+		rows = append(rows, npPreviewField{*entry["key"], *entry["value"], *entry["quote"]})
+	}
+	return verifyNPPreviewRows(rows, questions, statements, key, true)
+}
+
+type npVerifiedPreview struct {
+	npIntakePreview
+	verifiedFields     int
+	modelAskedQuestion bool
+}
+
+func verifyNPPreviewRows(rows []npPreviewField, questions []*string, statements []string, key string, allowExcerpt bool) (npVerifiedPreview, *npError) {
+	secret := &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
+	result := npVerifiedPreview{npIntakePreview: npIntakePreview{Fields: []npPreviewField{}, Questions: []string{}}}
+	seen := map[string]bool{}
+	review := map[string]bool{}
+	for _, f := range rows {
 		if strings.Contains(f.Key, key) || strings.Contains(f.Value, key) || strings.Contains(f.Quote, key) {
-			return npIntakePreview{}, secret
+			return npVerifiedPreview{}, secret
 		}
 		if seen[f.Key] || strings.TrimSpace(f.Value) == "" || !validNPPreviewValue(f) {
 			continue
@@ -268,6 +281,7 @@ func parseNPIntakePreview(content string, statements []string, key string) (npIn
 		seen[f.Key] = true
 		result.Fields = append(result.Fields, f)
 	}
+	result.verifiedFields = len(result.Fields)
 	_, titleReview := npCurrentPreviewEvidence(npPreviewField{Key: "title"}, statements)
 	review["title"] = review["title"] || titleReview
 	if seen["title"] && len(statements) == 1 && !npMentions(statements[0], npPreviewLabels["title"]) {
@@ -275,7 +289,7 @@ func parseNPIntakePreview(content string, statements []string, key string) (npIn
 		// Keep the proposed title visible and let the lawyer confirm it.
 		seen["title"] = false
 	}
-	if excerpt := npPreviewMatterExcerpt(statements); excerpt != "" {
+	if excerpt := npPreviewMatterExcerpt(statements); allowExcerpt && excerpt != "" {
 		for _, field := range []string{"title", "description"} {
 			if !seen[field] && !review[field] {
 				result.Fields = append(result.Fields, npPreviewField{field, excerpt, excerpt})
@@ -287,17 +301,23 @@ func parseNPIntakePreview(content string, statements []string, key string) (npIn
 			}
 		}
 	}
+	for _, item := range questions {
+		if item != nil && npIntakeQuestions[*item] != "" {
+			result.modelAskedQuestion = true
+			break
+		}
+	}
 	if titleReview && !seen["title"] {
 		title := "title"
 		questions = append([]*string{&title}, questions...)
 	}
 	for _, item := range questions {
 		if item == nil {
-			return npIntakePreview{}, npPreviewShape
+			return npVerifiedPreview{}, npPreviewShape
 		}
 		question, ok := npIntakeQuestions[*item]
 		if strings.Contains(*item, key) || strings.Contains(question, key) {
-			return npIntakePreview{}, secret
+			return npVerifiedPreview{}, secret
 		}
 		if ok && !seen[*item] && len(result.Questions) < 3 {
 			result.Questions = append(result.Questions, question)
@@ -307,7 +327,7 @@ func parseNPIntakePreview(content string, statements []string, key string) (npIn
 	for _, field := range []string{"title", "disputeDate", "caseType", "businessArea", "subArea", "jurisdiction", "sourceChannel", "description"} {
 		if review[field] && !seen[field] && len(result.Questions) < 3 {
 			if strings.Contains(npIntakeQuestions[field], key) {
-				return npIntakePreview{}, secret
+				return npVerifiedPreview{}, secret
 			}
 			result.Questions = append(result.Questions, npIntakeQuestions[field])
 		}
@@ -349,9 +369,9 @@ func (n *NarrowPilotHandler) IntakePreview(c *gin.Context) {
 		npFail(c, e)
 		return
 	}
-	preview, e := parseNPIntakePreview(content, body.Statements, cfg.APIKey)
+	preview, e, reason := readNPIntakePreview(content, body.Statements, cfg.APIKey)
 	if e != nil {
-		npFail(c, e)
+		npFailWithShapeReason(c, e, reason)
 		return
 	}
 	common.APISuccess(c, preview)

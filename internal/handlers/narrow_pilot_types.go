@@ -36,6 +36,10 @@ var (
 
 func (e *npError) Error() string { return e.Code }
 func npFail(c *gin.Context, e *npError) {
+	npFailWithShapeReason(c, e, "")
+}
+
+func npFailWithShapeReason(c *gin.Context, e *npError, reason npShapeReason) {
 	message := map[string]string{
 		"MODEL_SETTINGS_CHANGED":         "模型设置已变更，请重新读取后再试。",
 		"MODEL_SETTINGS_UNAVAILABLE":     "暂时无法安全访问模型设置。",
@@ -64,6 +68,9 @@ func npFail(c *gin.Context, e *npError) {
 		detail["category"] = "format"
 	case npPreviewShape:
 		detail["category"] = "shape"
+		if reason != "" {
+			detail["shape_reason"] = reason
+		}
 	case npPreviewEnvelope:
 		detail["category"] = "envelope"
 	}
