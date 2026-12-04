@@ -1063,6 +1063,7 @@ export interface IntakeFormState {
   opponentIdentityType: string
   opponentIdentityNumber: string
   opponentAliases: string
+  representationNote?: string
   description: string
   billingMethod: string
   feeBase: string
@@ -1299,8 +1300,9 @@ function loadCaseIntakeDraft(draftKey: string): IntakeFormState | null {
 }
 
 export function persistableCaseIntakeDraft(form: IntakeFormState) {
+  const { representationNote: _representationNote, ...cacheable } = form
   return {
-    ...form,
+    ...cacheable,
     // A shared workstation must not retain a client's or opponent's identity
     // number in localStorage. The lawyer re-enters it before confirmation.
     opponentIdentityNumber: '',
@@ -1367,6 +1369,8 @@ function intakeFormFromServer(payload: Record<string, any>): IntakeFormState {
     caseType: textValue(intake.case_type, ''),
     priority: textValue(intake.priority, 'medium'),
     description: textValue(intake.description, ''),
+    representationNote: typeof recordValue(intake.metadata).representation_note === 'string'
+      ? recordValue(intake.metadata).representation_note : undefined,
     clientId: numberValue(intake.client_id, 0),
     clientName: textValue(
       clientParty?.entity_name || clientParty?.entityName || recordValue(payload.client).name,
@@ -4752,6 +4756,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       expected_revision: form.revision || undefined,
       metadata: {
         source: 'batch01_real_api',
+        ...(form.representationNote !== undefined ? { representation_note: form.representationNote } : {}),
         subject_case_id: contextCaseID || undefined,
         subject_case_number: textValue(sourceCase?.case_number, '') || undefined,
         business_area: form.businessArea,
@@ -5667,6 +5672,15 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
                     onChange={(event) => updateForm('description', event.target.value)}
                   />
                 </div>
+                {form.representationNote !== undefined && (
+                  <div className='batch-wide-label'>
+                    <label htmlFor='intake-representation-note'>我方代表（律师陈述）</label>
+                    <Input.TextArea id='intake-representation-note' rows={2}
+                      value={form.representationNote}
+                      onChange={event => updateForm('representationNote', event.target.value)} />
+                    <small>请在当事人信息中另行核对并选择客户档案。</small>
+                  </div>
+                )}
               {!assistantMode && assistantPanel}
               {(narrowPilot.notice || narrowPilot.pending) && (
                 <Alert type='warning' showIcon message={narrowPilot.notice || '原保存结果待核实'} description={(

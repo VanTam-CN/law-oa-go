@@ -1,6 +1,6 @@
 // Keep case text out of the URL, browser history and persistent browser storage.
 const allowed = [
-  'title', 'description', 'caseType', 'businessArea', 'subArea', 'jurisdiction', 'disputeDate', 'sourceChannel',
+  'title', 'description', 'caseType', 'businessArea', 'subArea', 'jurisdiction', 'disputeDate', 'sourceChannel', 'representationNote',
 ] as const
 export type IntakePrefill = Partial<Record<(typeof allowed)[number], string>>
 
