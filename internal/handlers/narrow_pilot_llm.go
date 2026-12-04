@@ -14,6 +14,7 @@ import (
 	"os"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
@@ -72,15 +73,18 @@ type npPreparedURL struct {
 	origin   string
 }
 
-func npURLPathContainsKey(cfg npLLMConfig) bool {
-	if cfg.APIKey == "" {
-		return false
+// Model names and base URLs are returned to the browser after a save.
+func npContainsModelKey(value, key string) bool {
+	for {
+		if strings.Contains(value, key) {
+			return true
+		}
+		decoded, err := url.PathUnescape(value)
+		if err != nil || decoded == value {
+			return false
+		}
+		value = decoded
 	}
-	u, err := url.Parse(cfg.BaseURL)
-	if err != nil {
-		return false
-	}
-	return strings.Contains(u.Path, cfg.APIKey) || strings.Contains(u.EscapedPath(), cfg.APIKey) || strings.Contains(u.EscapedPath(), url.PathEscape(cfg.APIKey))
 }
 
 func normalizeLLMHost(raw string) (string, error) {
@@ -259,6 +263,17 @@ func (c *npLLMClient) resolvePinned(ctx context.Context, host string) ([]netip.A
 	return ips, nil
 }
 
+func (c *npLLMClient) providerIPs(ctx context.Context, host string) ([]netip.Addr, *npError) {
+	ips, err := c.resolvePinned(ctx, host)
+	if errors.Is(err, errNPNonPublicAnswer) {
+		return nil, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest}
+	}
+	if err != nil {
+		return nil, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+	}
+	return ips, nil
+}
+
 func npPinnedTransport(host string, ips []netip.Addr) *http.Transport {
 	dialer := &net.Dialer{Timeout: 5 * time.Second, KeepAlive: 30 * time.Second}
 	return &http.Transport{
@@ -325,15 +340,30 @@ type npChatResponse struct {
 	} `json:"choices"`
 }
 
+func validateNPModel(cfg npLLMConfig) (npPreparedURL, *npError) {
+	if len(cfg.Model) == 0 || len(cfg.Model) > 120 || strings.TrimSpace(cfg.Model) != cfg.Model || strings.IndexFunc(cfg.Model, unicode.IsControl) >= 0 {
+		return npPreparedURL{}, &npError{"LLM_MODEL_UNAVAILABLE", http.StatusBadRequest}
+	}
+	if len(cfg.APIKey) < 8 || len(cfg.APIKey) > 4096 || strings.TrimSpace(cfg.APIKey) != cfg.APIKey || strings.IndexFunc(cfg.APIKey, unicode.IsControl) >= 0 {
+		return npPreparedURL{}, &npError{"LLM_API_KEY_INVALID", http.StatusBadRequest}
+	}
+	if len(cfg.BaseURL) > 2048 {
+		return npPreparedURL{}, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest}
+	}
+	if npContainsModelKey(cfg.BaseURL, cfg.APIKey) || npContainsModelKey(cfg.Model, cfg.APIKey) {
+		return npPreparedURL{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
+	}
+	prepared, err := prepareNPURL(cfg)
+	if err != nil {
+		return npPreparedURL{}, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest}
+	}
+	return prepared, nil
+}
+
 func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals []string, current, previousQuestion, expectedOrigin string, modelTest bool) (npLLMResult, *npError) {
-	if len(cfg.Model) == 0 || len(cfg.Model) > 120 || strings.TrimSpace(cfg.Model) != cfg.Model || strings.ContainsAny(cfg.Model, "\r\n\x00") {
-		return npLLMResult{}, &npError{"LLM_MODEL_UNAVAILABLE", http.StatusBadRequest}
-	}
-	if len(cfg.APIKey) < 8 || len(cfg.APIKey) > 4096 || strings.TrimSpace(cfg.APIKey) != cfg.APIKey || strings.ContainsAny(cfg.APIKey, "\r\n\x00") {
-		return npLLMResult{}, &npError{"LLM_API_KEY_INVALID", http.StatusBadRequest}
-	}
-	if npURLPathContainsKey(cfg) {
-		return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
+	prepared, configErr := validateNPModel(cfg)
+	if configErr != nil {
+		return npLLMResult{}, configErr
 	}
 	if !modelTest {
 		for _, original := range originals {
@@ -345,19 +375,12 @@ func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals [
 			return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
 		}
 	}
-	prepared, err := prepareNPURL(cfg)
-	if err != nil {
-		return npLLMResult{}, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest}
-	}
 	if expectedOrigin != "" && prepared.origin != expectedOrigin {
 		return npLLMResult{}, &npError{"LLM_ORIGIN_MISMATCH", http.StatusConflict}
 	}
-	ips, err := c.resolvePinned(ctx, prepared.host)
-	if err != nil {
-		if errors.Is(err, errNPNonPublicAnswer) {
-			return npLLMResult{}, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest}
-		}
-		return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+	ips, resolveErr := c.providerIPs(ctx, prepared.host)
+	if resolveErr != nil {
+		return npLLMResult{}, resolveErr
 	}
 	var userContent string
 	if modelTest {
@@ -570,30 +593,28 @@ func (n *NarrowPilotHandler) allowLLM(actor string) bool {
 }
 
 func (n *NarrowPilotHandler) ModelTest(c *gin.Context) {
-	var body struct {
-		LLM *npLLMConfig `json:"llm"`
+	actor, ok := n.modelSettingsActor(c)
+	if !ok {
+		return
 	}
+	var body npModelSelection
 	if !npDecode(c, &body) {
 		return
 	}
-	if body.LLM == nil {
-		npFail(c, &npError{"INVALID_REQUEST", http.StatusBadRequest})
-		return
-	}
-	actor, _, _, e := n.session(c, n.db)
+	cfg, e := n.selectedModel(c, actor, body)
 	if e != nil {
 		npFail(c, e)
 		return
 	}
-	if !n.allowed[actor] {
-		npFail(c, &npError{"ASSISTANT_DISABLED", http.StatusForbidden})
+	if cfg == nil {
+		npFail(c, &npError{"INVALID_REQUEST", http.StatusBadRequest})
 		return
 	}
 	if !n.allowLLM(actor) {
 		npFail(c, &npError{"LLM_RATE_LIMITED", http.StatusTooManyRequests})
 		return
 	}
-	if _, e := n.llm.complete(c.Request.Context(), *body.LLM, nil, "", "", "", true); e != nil {
+	if _, e := n.llm.complete(c.Request.Context(), *cfg, nil, "", "", "", true); e != nil {
 		npFail(c, e)
 		return
 	}
@@ -620,13 +641,9 @@ func (n *NarrowPilotHandler) turnWithLLM(c *gin.Context, actor, access, requestI
 	}
 	n.mu.Unlock()
 
-	if npURLPathContainsKey(cfg) {
-		npFail(c, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest})
-		return
-	}
-	prepared, err := prepareNPURL(cfg)
-	if err != nil {
-		npFail(c, &npError{"LLM_BASE_URL_INVALID", http.StatusBadRequest})
+	prepared, configErr := validateNPModel(cfg)
+	if configErr != nil {
+		npFail(c, configErr)
 		return
 	}
 	origin := prepared.origin

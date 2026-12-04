@@ -32,6 +32,8 @@ type npError struct {
 func (e *npError) Error() string { return e.Code }
 func npFail(c *gin.Context, e *npError) {
 	message := map[string]string{
+		"MODEL_SETTINGS_CHANGED":         "模型设置已变更，请重新读取后再试。",
+		"MODEL_SETTINGS_UNAVAILABLE":     "暂时无法安全访问模型设置。",
 		"LLM_API_KEY_INVALID":            "模型服务认证未通过，请检查当前填写的 Key。",
 		"LLM_MODEL_UNAVAILABLE":          "模型服务未找到该模型或当前账号无权使用。",
 		"LLM_RATE_LIMITED":               "模型服务请求过于频繁，请稍后重试。",

@@ -322,10 +322,10 @@ func (n *NarrowPilotHandler) DeleteContext(c *gin.Context) {
 // Turn runs one assistant turn inside the remaining request budget.
 func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 	var body struct {
-		Request string       `json:"request_id"`
-		Version int          `json:"expected_context_version"`
-		Text    string       `json:"text"`
-		LLM     *npLLMConfig `json:"llm,omitempty"`
+		Request string `json:"request_id"`
+		Version int    `json:"expected_context_version"`
+		Text    string `json:"text"`
+		npModelSelection
 	}
 	if !npDecode(c, &body) {
 		return
@@ -339,8 +339,13 @@ func (n *NarrowPilotHandler) Turn(c *gin.Context) {
 		npFail(c, e)
 		return
 	}
-	if body.LLM != nil {
-		n.turnWithLLM(c, actor, access, body.Request, body.Version, body.Text, *body.LLM)
+	cfg, e := n.selectedModel(c, actor, body.npModelSelection)
+	if e != nil {
+		npFail(c, e)
+		return
+	}
+	if cfg != nil {
+		n.turnWithLLM(c, actor, access, body.Request, body.Version, body.Text, *cfg)
 		return
 	}
 	response, release := n.lockResponse(c)
