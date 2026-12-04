@@ -1,14 +1,14 @@
 .assistant-chat {
-  --ac-ink: #173e39;
-  --ac-muted: #526760;
-  --ac-rule: #cbd3c9;
+  --ac-ink: #153e39;
+  --ac-muted: #546962;
   width: 100%;
-  max-width: 64rem;
+  max-width: 76rem;
+  min-height: min(45rem, 78svh);
   margin: 0 auto;
-  padding: clamp(1.1rem, 4vw, 3.5rem);
+  padding: 1rem clamp(1rem, 3vw, 2.6rem) clamp(1.5rem, 4vw, 3.5rem);
   color: var(--ac-ink);
-  background: #faf9f4;
-  border-top: 3px solid var(--ac-ink);
+  background: radial-gradient(ellipse at 52% 34%, #e7f0e8 0%, transparent 48%), #fafaf6;
+  border-radius: 1.25rem;
   font-family: inherit;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -18,211 +18,324 @@
   box-sizing: border-box;
 }
 .assistant-chat button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   font: inherit;
   color: inherit;
-  background: none;
+  background: transparent;
   border: 0;
   cursor: pointer;
 }
 .assistant-chat button:disabled {
   cursor: default;
-  opacity: 0.55;
 }
 .assistant-chat button:focus-visible,
 .assistant-chat [tabindex]:focus-visible {
-  outline: 2px solid #297065;
-  outline-offset: 2px;
+  outline: 2px solid #277060;
+  outline-offset: 3px;
 }
 .ac-heading,
-.ac-actions {
+.ac-heading h1,
+.ac-heading nav,
+.ac-actions,
+.ac-starters {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.7rem;
 }
 .ac-heading {
+  justify-content: space-between;
+  gap: 0.5rem;
   flex-wrap: wrap;
 }
 .ac-heading h1 {
+  gap: 0.55rem;
   margin: 0;
-  color: var(--ac-ink);
-  font:
-    600 clamp(1.8rem, 3.5vw, 2.8rem) / 1.15 'Songti SC',
-    'Noto Serif CJK SC',
-    serif;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.ac-heading h1 .anticon {
+  color: #317364;
 }
 .ac-heading nav {
-  display: flex;
-  gap: 1rem;
-}
-.ac-heading button,
-.ac-status button {
-  padding: 0.35rem 0;
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+  gap: 0.15rem;
 }
 .ac-heading button {
-  font-size: 0.88rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.86rem;
+  color: #436257;
+  border-radius: 0.6rem;
 }
-.ac-intro {
-  margin: 0.65rem 0 clamp(1.2rem, 3vw, 2.4rem);
+.ac-heading button:not(:disabled):hover {
+  background: #e8eee7;
+}
+.ac-workspace {
+  width: 100%;
+  max-width: 47rem;
+  margin: 0 auto;
+}
+.ac-welcome {
+  padding: clamp(2rem, 7svh, 5rem) 0 clamp(1.35rem, 3.5svh, 2.4rem);
+  text-align: center;
+}
+.ac-mark {
+  display: grid;
+  place-items: center;
+  margin: 0 auto 1.25rem;
+  width: 4.35rem;
+  height: 4.35rem;
+  background: linear-gradient(145deg, #305d51, #133c35);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.4rem;
+  color: #fffdf3;
+  font-size: 2.05rem;
+  box-shadow: 0 5px 14px #224c391a;
+}
+.ac-welcome h2 {
+  margin: 0;
+  color: var(--ac-ink);
+  font: inherit;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+}
+.ac-welcome p {
+  margin: 0.55rem 0 0;
   color: var(--ac-muted);
+  font-size: 0.95rem;
 }
 .ac-composer {
-  padding: clamp(1rem, 2.8vw, 1.75rem);
-  background: #fffefa;
-  border: 1px solid #77948a;
-  border-radius: 0.65rem;
-  box-shadow: 0 4px 16px #173e3909;
+  position: relative;
+  padding: 1.15rem 1.25rem 0.9rem;
+  background: #fffffd;
+  border-radius: 1.35rem;
+  border: 1px solid #c2d1c6;
+  box-shadow:
+    0 10px 30px -14px #294d3d38,
+    0 2px 5px #294d3d08;
 }
 .ac-composer:focus-within {
-  border-color: #285f53;
-  box-shadow: 0 0 0 2px #285f531a;
+  border-color: #5b8b79;
+  box-shadow:
+    0 0 0 2px #66998324,
+    0 10px 30px -14px #294d3d38;
 }
-.ac-composer label {
-  display: block;
-  font-size: 1.1rem;
-  font-weight: 650;
+.ac-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .ac-composer textarea {
   display: block;
   width: 100%;
-  min-height: 7rem;
-  margin: 0.65rem 0 0.9rem;
-  padding: 0.2rem 0;
+  min-height: 6.5rem;
+  height: 6.5rem;
+  padding: 0.1rem 0.25rem;
+  margin: 0 0 0.6rem;
   color: var(--ac-ink);
-  border: none;
+  border: 0;
   outline: none;
   background: transparent;
   resize: vertical;
   font: inherit;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   line-height: 1.7;
 }
 .ac-composer textarea::placeholder {
-  color: #64736b;
+  color: #61766c;
 }
 .ac-actions {
-  border-top: 1px solid #e0e5da;
-  padding-top: 0.85rem;
+  gap: 0.8rem;
+  justify-content: flex-end;
 }
 .ac-actions > span,
 .ac-status,
 .ac-footnote {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--ac-muted);
 }
+.ac-model {
+  margin-right: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#assistant-chat-shortcut {
+  flex-shrink: 0;
+}
 .ac-actions button {
-  padding: 0.6rem 1.15rem;
-  border-radius: 0.45rem;
-  color: white;
+  flex-shrink: 0;
+  padding: 0.6rem 1.05rem;
+  border-radius: 0.85rem;
   background: var(--ac-ink);
+  color: #fff;
   font-weight: 650;
 }
+.ac-actions button:disabled {
+  background: #536e63;
+  color: white;
+}
 .ac-actions button:not(:disabled):hover {
-  background: #24594e;
+  background: #276352;
 }
-.ac-actions button span {
-  margin-left: 0.3rem;
-}
-.ac-status {
-  margin: 0.55rem 0 0;
+.ac-status:not(:empty) {
+  margin-top: 0.65rem;
 }
 .ac-status p {
   color: #754220;
   margin: 0.3rem 0;
 }
-.ac-starters {
-  margin-top: clamp(1.2rem, 3vw, 2rem);
+.ac-status button {
+  padding: 0.25rem;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
-.ac-starters h2 {
-  margin: 0 0 0.4rem;
-  font-size: 0.92rem;
+.ac-starters {
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+  margin: 1.25rem 0 0;
 }
 .ac-starters button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.45rem 0;
-  margin-right: 1.5rem;
-  font-size: 0.93rem;
+  min-height: 2.65rem;
+  padding: 0.5rem 0.95rem;
+  background: #ffffffc9;
+  border: 1px solid #d3ded4;
+  border-radius: 2rem;
+  font-size: 0.9rem;
 }
-.ac-starters button span {
-  color: #54766b;
+.ac-starters button .anticon {
+  color: #427161;
 }
-.ac-starters button:hover,
-.ac-heading button:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
+.ac-starters button:hover {
+  background: #e8f0e8;
+  border-color: #8ead9c;
 }
 .ac-footnote {
-  margin: 1rem 0 0;
+  margin: 1.4rem 0 0;
+  text-align: center;
+  line-height: 1.65;
+}
+.ac-active {
+  padding-top: 1.5rem;
 }
 .ac-log {
   position: relative;
-  max-height: min(42vh, 28rem);
+  max-height: min(53svh, 35rem);
+  min-height: min(30svh, 18rem);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 0.3rem 0.45rem 0.35rem 0;
+  padding-right: 0.5rem;
   margin-bottom: 1rem;
 }
 .ac-message {
   width: fit-content;
-  max-width: 94%;
-  margin: 0.4rem 0 1rem;
-  padding: 0.25rem 1rem;
-  border-left: 3px solid #54776b;
-}
-.ac-message:last-child {
-  margin-bottom: 0.2rem;
+  max-width: 92%;
+  margin: 0.4rem 0 1.35rem;
 }
 .ac-message strong {
-  font-size: 0.85rem;
-  color: #405f54;
+  font-size: 0.82rem;
+  color: #375d4f;
 }
 .ac-message p {
-  margin: 0.3rem 0 0;
+  margin: 0.4rem 0 0;
   white-space: pre-wrap;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 .ac-user {
   margin-left: auto;
-  color: var(--ac-ink);
-  background: #e7eee6;
-  border: 0;
-  border-radius: 0.55rem;
+  background: #e1ece2;
+  border-radius: 1rem 1rem 0.25rem 1rem;
   padding: 0.65rem 1rem;
+}
+.ac-pending {
+  color: var(--ac-muted);
+  font-size: 0.9rem;
+}
+.ac-active textarea {
+  min-height: 4rem;
+  height: 4rem;
 }
 @media (max-width: 600px) {
   .assistant-chat {
-    padding: 1rem 0.85rem;
+    padding: 0.55rem 0.8rem 1.35rem;
+    min-height: 0;
+    border-radius: 0.95rem;
+  }
+  .ac-heading h1 {
+    font-size: 0.95rem;
   }
   .ac-heading nav {
-    gap: 0.75rem;
+    gap: 0;
   }
-  .ac-intro {
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
+  .ac-heading button {
+    font-size: 0.78rem;
+    padding: 0.55rem 0.3rem;
+    gap: 0.22rem;
+    min-height: 44px;
+  }
+  .ac-welcome {
+    padding: clamp(1.15rem, 3.5svh, 2.5rem) 0 1.15rem;
+  }
+  .ac-mark {
+    width: 3.1rem;
+    height: 3.1rem;
+    font-size: 1.6rem;
+    border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+    margin-bottom: 0.8rem;
+  }
+  .ac-welcome p {
+    max-width: 20rem;
+    margin: 0.45rem auto 0;
+    font-size: 0.84rem;
+  }
+  .ac-composer {
+    padding: 0.8rem;
   }
   .ac-composer textarea {
-    min-height: 5.25rem;
-    height: 5.75rem;
+    height: 4.8rem;
+    min-height: 4.8rem;
+    font-size: 1rem;
+  }
+  .ac-actions {
+    flex-wrap: wrap;
+    gap: 0.35rem 0.55rem;
+  }
+  .ac-model {
+    width: 100%;
+  }
+  #assistant-chat-shortcut {
+    margin-right: auto;
+    font-size: 0.75rem;
   }
   .ac-actions button {
     min-height: 44px;
-    padding: 0.5rem 0.85rem;
+    padding: 0.45rem 0.8rem;
   }
-  .ac-log {
-    max-height: 21svh;
+  .ac-starters {
+    margin-top: 0.85rem;
+    gap: 0.4rem;
   }
   .ac-starters button {
-    margin-right: 1rem;
     min-height: 44px;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.83rem;
   }
-}
-.ac-pending {
-  padding: 0.35rem 1rem;
-  color: var(--ac-muted);
-  font-size: 0.9rem;
-  border-left: 3px solid #54776b;
+  .ac-footnote {
+    margin-top: 0.85rem;
+    font-size: 0.74rem;
+  }
+  .ac-active {
+    padding-top: 0.7rem;
+  }
+  .ac-log {
+    max-height: 38svh;
+    min-height: 24svh;
+  }
 }

@@ -1,4 +1,14 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import {
+  ArrowUpOutlined,
+  CalendarOutlined,
+  CommentOutlined,
+  FileSearchOutlined,
+  FolderOpenOutlined,
+  FormOutlined,
+  MessageOutlined,
+  SettingOutlined,
+} from '@ant-design/icons'
 import { useAppStore } from '@/stores/useAppStore'
 import { getToken, getUserInfo } from '@/utils/storage'
 import './AssistantChat.css'
@@ -11,13 +21,22 @@ type Props = {
 type Message = { role: 'user' | 'assistant'; content: string }
 type Settings = { configured: false } | { configured: true; version: string; model: string }
 const starters = [
-  ['准备首次访谈', '请帮我列一份首次接案访谈提纲，按当事人、争议经过和委托目标整理。'],
-  ['梳理事实时间线', '请根据我接下来提供的陈述整理时间线，并标出日期或事实仍需核实的地方。'],
   [
+    CommentOutlined,
+    '准备首次访谈',
+    '请帮我列一份首次接案访谈提纲，按当事人、争议经过和委托目标整理。',
+  ],
+  [
+    CalendarOutlined,
+    '梳理事实时间线',
+    '请根据我接下来提供的陈述整理时间线，并标出日期或事实仍需核实的地方。',
+  ],
+  [
+    FileSearchOutlined,
     '列出待补材料',
     '请根据我接下来提供的案情列出已有材料和待补材料，并说明各项材料用于核实什么事实。',
   ],
-]
+] as const
 
 function sessionKey() {
   const { user, isAuthenticated } = useAppStore.getState()
@@ -222,124 +241,148 @@ function Conversation({ apiRequest, onSettings, onDrafts, session }: Props & { s
     }
   }
 
+  const empty = !busy && messages.length === 0
   return (
     <section className='assistant-chat' aria-labelledby='assistant-chat-title'>
       <header className='ac-heading'>
-        <h1 id='assistant-chat-title'>接案助手</h1>
+        <h1 id='assistant-chat-title'>
+          <MessageOutlined aria-hidden />
+          接案助手
+        </h1>
         <nav aria-label='接案工具'>
           <button type='button' disabled={busy} onClick={onDrafts}>
+            <FolderOpenOutlined aria-hidden />
             接案草稿
           </button>
           <button type='button' disabled={busy} onClick={onSettings}>
+            <SettingOutlined aria-hidden />
             模型设置
           </button>
         </nav>
       </header>
-      <p className='ac-intro'>梳理案情、准备访谈，或接着上一轮答复追问。</p>
-      {(messages.length > 0 || pending) && (
-        <div className='ac-log' ref={log} role='log' aria-label='对话记录' tabIndex={0}>
-          {(pending ? [...messages, pending] : messages).map((message, index) => (
-            <article key={index} className={`ac-message ac-${message.role}`}>
-              <strong>{message.role === 'user' ? '你' : '接案助手'}</strong>
-              <p>{message.content}</p>
-            </article>
-          ))}
-          {busy && <div className='ac-pending'>接案助手正在回复…</div>}
-        </div>
-      )}
-      <form
-        className='ac-composer'
-        onSubmit={(event) => {
-          event.preventDefault()
-          void send()
-        }}
-      >
-        <label htmlFor='assistant-chat-input'>{messages.length ? '继续追问' : '你的问题'}</label>
-        <textarea
-          ref={editor}
-          id='assistant-chat-input'
-          value={input}
-          readOnly={busy}
-          rows={4}
-          placeholder='输入案情片段，或写下想先厘清的问题……'
-          onChange={(event) => setInput(event.target.value)}
-          aria-describedby='assistant-chat-shortcut'
-          onKeyDown={(event) => {
-            if (
-              event.key === 'Enter' &&
-              (event.metaKey || event.ctrlKey) &&
-              !event.nativeEvent.isComposing
-            ) {
-              event.preventDefault()
-              void send()
-            }
-          }}
-        />
-        <div className='ac-actions'>
-          <span id='assistant-chat-shortcut'>Ctrl / ⌘ + Enter 发送</span>
-          <button type='submit' disabled={!canSend}>
-            {busy ? '生成中…' : '发送消息'} <span aria-hidden='true'>↑</span>
-          </button>
-        </div>
-      </form>
-      <div className='ac-status' role='status'>
-        {!session ? (
-          '请登录后使用接案助手。'
-        ) : !online ? (
-          '网络已断开，输入已保留。'
-        ) : settingsError ? (
-          <>
-            {settingsError} <button onClick={readSettings}>重新读取</button>
-          </>
-        ) : !settings ? (
-          '正在读取模型设置…'
-        ) : !settings.configured ? (
-          <>
-            尚未配置个人模型。 <button onClick={onSettings}>前往设置</button>
-          </>
-        ) : (
-          <>当前模型 · {settings.model}</>
+      <div className={`ac-workspace ${empty ? 'ac-empty' : 'ac-active'}`}>
+        {empty && (
+          <div className='ac-welcome'>
+            <div className='ac-mark' aria-hidden='true'>
+              <FormOutlined />
+            </div>
+            <h2>今天，想先聊聊哪段案情？</h2>
+            <p>从一段当事人陈述开始，梳理争议经过和需要追问的细节。</p>
+          </div>
         )}
-        {limit && (
-          <p>
-            {limit}{' '}
-            {full && messages.length > 0 && (
+        {(messages.length > 0 || pending) && (
+          <div className='ac-log' ref={log} role='log' aria-label='对话记录' tabIndex={0}>
+            {(pending ? [...messages, pending] : messages).map((message, index) => (
+              <article key={index} className={`ac-message ac-${message.role}`}>
+                <strong>
+                  {message.role === 'user' ? (
+                    '你'
+                  ) : (
+                    <>
+                      <MessageOutlined aria-hidden /> 接案助手
+                    </>
+                  )}
+                </strong>
+                <p>{message.content}</p>
+              </article>
+            ))}
+            {busy && <div className='ac-pending'>接案助手正在回复…</div>}
+          </div>
+        )}
+        <form
+          className='ac-composer'
+          onSubmit={(event) => {
+            event.preventDefault()
+            void send()
+          }}
+        >
+          <label className='ac-sr-only' htmlFor='assistant-chat-input'>
+            {messages.length ? '继续追问' : '你的问题'}
+          </label>
+          <textarea
+            ref={editor}
+            id='assistant-chat-input'
+            value={input}
+            readOnly={busy}
+            rows={4}
+            placeholder={empty ? '输入案情，或从一个问题开始…' : '接着问，或补充新的案情…'}
+            onChange={(event) => setInput(event.target.value)}
+            aria-describedby='assistant-chat-shortcut'
+            onKeyDown={(event) => {
+              if (
+                event.key === 'Enter' &&
+                (event.metaKey || event.ctrlKey) &&
+                !event.nativeEvent.isComposing
+              ) {
+                event.preventDefault()
+                void send()
+              }
+            }}
+          />
+          <div className='ac-actions'>
+            {settings?.configured && <span className='ac-model'>当前模型 · {settings.model}</span>}
+            <span id='assistant-chat-shortcut'>Ctrl / ⌘ + Enter 发送</span>
+            <button type='submit' disabled={!canSend}>
+              {busy ? '生成中…' : '发送消息'} <ArrowUpOutlined aria-hidden />
+            </button>
+          </div>
+        </form>
+        <div className='ac-status' role='status'>
+          {!session ? (
+            '请登录后使用接案助手。'
+          ) : !online ? (
+            '网络已断开，输入已保留。'
+          ) : settingsError ? (
+            <>
+              {settingsError} <button onClick={readSettings}>重新读取</button>
+            </>
+          ) : !settings ? (
+            '正在读取模型设置…'
+          ) : !settings.configured ? (
+            <>
+              尚未配置个人模型。 <button onClick={onSettings}>前往设置</button>
+            </>
+          ) : null}
+          {limit && (
+            <p>
+              {limit}{' '}
+              {full && messages.length > 0 && (
+                <button
+                  onClick={() => {
+                    setMessages([])
+                    setNotice('')
+                    editor.current?.focus()
+                  }}
+                >
+                  开启新对话
+                </button>
+              )}
+            </p>
+          )}
+          {notice && <p>{notice}</p>}
+        </div>
+        {empty && (
+          <section className='ac-starters' aria-label='常用起手问题'>
+            {starters.map(([Icon, label, prompt]) => (
               <button
+                type='button'
+                key={label}
+                disabled={busy}
                 onClick={() => {
-                  setMessages([])
-                  setNotice('')
+                  setInput((text) => (text ? `${text}\n${prompt}` : prompt))
                   editor.current?.focus()
                 }}
               >
-                开启新对话
+                <Icon aria-hidden />
+                {label}
               </button>
-            )}
-          </p>
+            ))}
+          </section>
         )}
-        {notice && <p>{notice}</p>}
+        <p className='ac-footnote'>
+          离开页面后，对话记录将清空。点击发送，本次发言和本页对话记录会发给你已配置的模型服务。
+        </p>
       </div>
-      {!busy && !messages.length && (
-        <section className='ac-starters' aria-label='常用起手问题'>
-          <h2>从这里开始</h2>
-          {starters.map(([label, prompt]) => (
-            <button
-              type='button'
-              key={label}
-              disabled={busy}
-              onClick={() => {
-                setInput((text) => (text ? `${text}\n${prompt}` : prompt))
-                editor.current?.focus()
-              }}
-            >
-              {label}
-              <span aria-hidden='true'>↗</span>
-            </button>
-          ))}
-        </section>
-      )}
-      <p className='ac-footnote'>
-        离开页面后，对话记录将清空。点击发送，本次发言和本页对话记录会发给你已配置的模型服务。
-      </p>
     </section>
   )
 }
