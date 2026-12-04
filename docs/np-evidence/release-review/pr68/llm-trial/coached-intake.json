@@ -1,0 +1,67 @@
+{
+  "build": "f738e3cda481ad6efd8ebc071e469612c524841e",
+  "trial_frontend_sha256": "d7352a76d8e2b9c841f6b8508f1dc5bb76eb66cf48151b353e9c312b9e9b37a9",
+  "environment": "CE520F2 isolated synthetic trial",
+  "path": [
+    "choose the guided entry",
+    "locate and select the registered synthetic client",
+    "switch to conversation on the same form",
+    "review and apply the narrative and corrected representation",
+    "select native classification, lawyer and opposing identity",
+    "save the native draft",
+    "explicitly request the formal conflict check"
+  ],
+  "model_calls_on_verified_path": 0,
+  "events": [
+    {
+      "action": "create",
+      "phase": "save draft"
+    },
+    {
+      "operation": "case-intakes",
+      "http": 201,
+      "phase": "save draft"
+    },
+    {
+      "action": "facts",
+      "phase": "formal conflict check"
+    },
+    {
+      "operation": "facts-confirmation",
+      "http": 200,
+      "phase": "formal conflict check"
+    },
+    {
+      "action": "check",
+      "phase": "formal conflict check"
+    },
+    {
+      "operation": "conflict-check",
+      "http": 200,
+      "phase": "formal conflict check"
+    }
+  ],
+  "persisted_drafts": 1,
+  "persisted_checks": 1,
+  "same_draft_check_id_and_facts_revision_verified": true,
+  "draft_state": "conflict_ready",
+  "viewer_status": "COMPLETED",
+  "viewer_decision": "REVIEW_REQUIRED",
+  "coverage": "COVERAGE_LIMITED",
+  "manual_review_required": true,
+  "unsaved_subject_edit_marks_result_stale": true,
+  "formal_cases_created": 0,
+  "approvals_created": 0,
+  "verification_correction": "First comparison equated lawyer-visible risk with the stored machine risk. Role projection returns REVIEW_REQUIRED to the requesting lawyer. Compared the machine risk with its stored result, then verified the original receipt, database linkage and stale-result screenshot without repeating writes.",
+  "isolated_validation": {
+    "jest": 75,
+    "browser_checks": 5,
+    "typecheck": "PASS",
+    "trial_build": "PASS"
+  },
+  "visuals": {
+    "01-entries.png": "f62d8f2ea2d9a895933793be0979582f3e226ea863cdf97fad80a508b658425a",
+    "02-guide.png": "e0e874d1c0afec071702934aafa6bd604d4c3f98a601cfa02a5f256a4a127059",
+    "05b-review.png": "47e0e61da843796536430db92626ebe5251eec5247261aaff59e697628342210"
+  }
+}
