@@ -1,0 +1,16 @@
+.assistant-shell .app-sidebar {
+  background: #193a36 !important;
+  border-right-color: #254944 !important;
+  box-shadow: none !important;
+}
+.assistant-shell .app-header {
+  background: #213f3b !important;
+  box-shadow: none !important;
+}
+.assistant-shell .sidebar-menu .ant-menu-item.ant-menu-item-selected {
+  background: #355b54 !important;
+  box-shadow: none !important;
+}
+.assistant-shell .sidebar-menu .ant-menu-item:hover {
+  background: #2c4b46 !important;
+}

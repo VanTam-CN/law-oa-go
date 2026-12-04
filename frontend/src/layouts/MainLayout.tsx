@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Layout, Alert } from 'antd'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
+import './assistant-shell.css'
 import Header from '@/components/layout/Header'
 import Sidebar from '@/components/layout/Sidebar'
 import { useAppStore } from '@/stores/useAppStore'
@@ -9,6 +10,7 @@ import { Navigate } from 'react-router'
 const { Content } = Layout
 
 const MainLayout: React.FC = () => {
+  const assistantWorkspace = useLocation().pathname === '/assistant'
   const { user, isAuthenticated, isLoading } = useAppStore()
   const [collapsed, setCollapsed] = useState(false)
   const [sidebarWidth, setSidebarWidth] = useState(220)
@@ -74,7 +76,7 @@ const MainLayout: React.FC = () => {
   }
 
   return (
-    <Layout style={{ height: '100vh', overflow: 'hidden' }}>
+    <Layout className={assistantWorkspace ? 'assistant-shell' : undefined} style={{ height: '100vh', overflow: 'hidden' }}>
       <Sidebar
         collapsed={collapsed}
         setCollapsed={setCollapsed}
@@ -95,7 +97,7 @@ const MainLayout: React.FC = () => {
             margin: compactViewport ? '56px 8px 8px 8px' : '56px 16px 16px 16px',
             marginLeft: mobileViewport ? 0 : 'var(--sidebar-width, 220px)',
             padding: compactViewport ? 12 : 16,
-            background: '#f5f7fa',
+            background: assistantWorkspace ? '#faf9f4' : '#f5f7fa',
             flex: 1,
             overflowY: 'auto',
             overflowX: 'hidden',
