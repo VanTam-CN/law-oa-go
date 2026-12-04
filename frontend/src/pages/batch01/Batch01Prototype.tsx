@@ -1369,8 +1369,6 @@ function intakeFormFromServer(payload: Record<string, any>): IntakeFormState {
     caseType: textValue(intake.case_type, ''),
     priority: textValue(intake.priority, 'medium'),
     description: textValue(intake.description, ''),
-    representationNote: typeof recordValue(intake.metadata).representation_note === 'string'
-      ? recordValue(intake.metadata).representation_note : undefined,
     clientId: numberValue(intake.client_id, 0),
     clientName: textValue(
       clientParty?.entity_name || clientParty?.entityName || recordValue(payload.client).name,
@@ -4575,6 +4573,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     const aliasColumn = opponentParty?.aliases ?? opponentParty?.entityAliases
     return {
       ...form,
+      representationNote: typeof metadata.representation_note === 'string' ? metadata.representation_note : undefined,
       businessArea: textValue(metadata.business_area, ''),
       subArea: textValue(metadata.sub_area, ''),
       disputeAmount: textValue(metadata.dispute_amount, ''),
