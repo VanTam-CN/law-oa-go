@@ -2,7 +2,7 @@ import React from 'react'
 import { intakeMemoryOnly } from '@/config/intakePilot'
 import { Alert, Button, Checkbox, Input, Radio, Select, Tag } from 'antd'
 import { useAppStore } from '@/stores/useAppStore'
-import { getToken } from '@/utils/storage'
+import { getToken, getUserInfo } from '@/utils/storage'
 import './NarrowPilotAssistant.less'
 
 export interface NarrowPilotSource {
@@ -23,14 +23,16 @@ export interface NarrowPilotLLMConfig {
   model: string
   api_key: string
 }
-// This trial keeps a personal connection for this signed-in tab only.
-let sessionModel: { token: string; actor: number | string; config: NarrowPilotLLMConfig } | null = null
-useAppStore.subscribe((state, previous) => {
-  if (!state.isAuthenticated || state.user?.id !== previous.user?.id) sessionModel = null
-})
-function currentModel(actor: number | string | null) {
-  if (sessionModel && (sessionModel.token !== getToken() || sessionModel.actor !== actor)) sessionModel = null
-  return sessionModel?.config
+type ModelSettings = { configured: false } | {
+  configured: true
+  base_url: string
+  model: string
+  version: string
+}
+const settingsPath = '/case-intake-assist/model-settings'
+function subscribeStorage(notify: () => void) {
+  window.addEventListener('storage', notify)
+  return () => window.removeEventListener('storage', notify)
 }
 type NarrowPilotMode = 'provider' | 'legacy'
 type ProviderPreset = 'custom' | 'openai' | 'deepseek'
@@ -223,11 +225,21 @@ export function NarrowPilotAssistant({
 }: NarrowPilotAssistantProps) {
   const currentUserId = useAppStore((state) => state.user?.id ?? null)
   const isAuthenticated = useAppStore((state) => state.isAuthenticated)
+  const managed = settingsOnly || Boolean(onOpenModelSettings)
+  const providerOnly = managed && initialMode === 'provider'
+  const token = React.useSyncExternalStore(subscribeStorage, () => managed ? getToken() : null)
+  const sameSession = () => !managed || Boolean(token && token === getToken() &&
+    useAppStore.getState().isAuthenticated && currentUserId != null && useAppStore.getState().user?.id === currentUserId && getUserInfo()?.id === currentUserId)
   // A monotonic epoch also rejects late responses after switching away and back.
   const scope = `${currentUserId ?? ''}|${isAuthenticated ? 'signed-in' : 'signed-out'}|${intakeId}|${revision}`
   const scopeRef = React.useRef(scope)
   const requestEpochRef = React.useRef(0)
-  if (scopeRef.current !== scope) { scopeRef.current = scope; requestEpochRef.current++ }
+  const tokenRef = React.useRef(token)
+  if (scopeRef.current !== scope || tokenRef.current !== token) {
+    scopeRef.current = scope
+    tokenRef.current = token
+    requestEpochRef.current++
+  }
   const [enabled, setEnabled] = React.useState(false)
   const [snapshot, setSnapshot] = React.useState<NarrowPilotSnapshot | null>(null)
   const [ctx, setCtx] = React.useState<NarrowPilotContextView | null>(null)
@@ -343,9 +355,70 @@ export function NarrowPilotAssistant({
   }
 
   const [settingsNotice, setSettingsNotice] = React.useState('')
-  React.useEffect(() => {
+  const [savedSettings, setSavedSettings] = React.useState<ModelSettings | null>(null)
+  const [settingsBusy, setSettingsBusy] = React.useState(false)
+  const settingsEpoch = React.useRef(0)
+  const [capabilityError, setCapabilityError] = React.useState(false)
+
+  const settingsChanged = () => {
+    clearSensitiveSession()
+    setMode(mode)
+    setSavedSettings(null)
+    setSettingsNotice(settingsOnly ? '模型配置已变更，请重新加载配置并核对后再继续。' : '模型配置已变更，旧对话已清除。请重新加载配置并核对后再继续。')
+  }
+  const requestSettings = async (method: 'GET' | 'PUT' | 'DELETE') => {
+    if (!sameSession() || (method !== 'GET' && !savedSettings)) return
+    const epoch = ++settingsEpoch.current
+    const current = () => epoch === settingsEpoch.current && aliveRef.current && sameSession()
+    const expectedVersion = savedSettings?.configured ? savedSettings.version : ''
+    setSettingsBusy(true)
+    setSettingsNotice('')
+    try {
+      const data = await apiRequest<ModelSettings>(settingsPath, {
+        method,
+        ...(method === 'GET' ? {} : { body: JSON.stringify({
+          ...(method === 'PUT' ? llmRef.current : {}), expected_version: expectedVersion,
+        }) }),
+      })
+      if (!current()) return
+      if (typeof data?.configured !== 'boolean' || (data.configured && (
+        typeof data.version !== 'string' || !data.version.trim() || typeof data.model !== 'string' ||
+        !data.model.trim() || typeof data.base_url !== 'string' || providerBaseUrlError(data.base_url)
+      )) || (method === 'PUT' && !data.configured) || (method === 'DELETE' && data.configured)) throw new Error()
+      const settings: ModelSettings = data.configured
+        ? { configured: true, base_url: data.base_url, model: data.model, version: data.version }
+        : { configured: false }
+      setSavedSettings(settings)
+      if (settingsOnly) {
+        const fields = { base_url: settings.configured ? settings.base_url : '', model: settings.configured ? settings.model : '', api_key: '' }
+        llmRef.current = fields
+        setLlm(fields)
+        setProviderPreset('custom')
+        setModelTestState('idle')
+        setModelTestFailure('')
+      }
+      if (method !== 'GET') setSettingsNotice(method === 'PUT' ? '个人模型设置已保存。' : '个人模型配置已删除。')
+    } catch (error) {
+      if (!current()) return
+      if (errorCodeOf(error) === 'MODEL_SETTINGS_CHANGED' || (error as { status?: number })?.status === 409) {
+        settingsChanged()
+      } else {
+        clearSensitiveSession()
+        setSavedSettings(null)
+        setSettingsNotice('无法确认个人模型配置，请重新加载配置。')
+      }
+    } finally {
+      if (current()) setSettingsBusy(false)
+    }
+  }
+
+  React.useLayoutEffect(() => {
     let cancelled = false
     clearSensitiveSession()
+    settingsEpoch.current++
+    setSavedSettings(null)
+    setSettingsBusy(false)
+    setCapabilityError(false)
     setSettingsNotice('')
     setBusy(false)
     setSnapshot(null)
@@ -357,35 +430,34 @@ export function NarrowPilotAssistant({
     setAppliedHint('')
     setStalePair(null)
     baselineRef.current = null
+    if (managed && !sameSession()) return
     if ((!intakeId || !revision) && !settingsOnly) return
     apiRequest<{ enabled: boolean }>('/case-intake-assist/capabilities')
       .then((data) => {
-        if (cancelled) return
+        if (cancelled || !sameSession()) return
         setEnabled(data?.enabled === true)
         if (!data?.enabled) {
-          sessionModel = null
           clearSensitiveSession()
-        } else if (settingsOnly || onOpenModelSettings) {
-          const config = currentModel(currentUserId)
-          if (config) { llmRef.current = config; setLlm(config) }
+        } else if (managed) {
+          void requestSettings('GET')
         }
       })
       .catch(() => {
-        if (!cancelled) { setEnabled(false); clearSensitiveSession() }
+        if (!cancelled && sameSession()) { setCapabilityError(true); setEnabled(false); clearSensitiveSession() }
       })
     if (!intakeId || !revision) return () => { cancelled = true }
     apiRequest<NarrowPilotSnapshot>(`/case-intakes/${intakeId}/source-snapshots/${revision}`)
       .then((data) => {
-        if (!cancelled) setSnapshot(data ?? null)
+        if (!cancelled && sameSession()) setSnapshot(data ?? null)
       })
       .catch(() => {
-        if (!cancelled) setSnapshot(null)
+        if (!cancelled && sameSession()) setSnapshot(null)
       })
     return () => {
       cancelled = true
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, initialMode])
+  }, [scope, initialMode, token, managed, settingsOnly])
 
   const invalidateCandidate = (text: string, notifyParent: boolean) => {
     storeContext(null)
@@ -398,7 +470,7 @@ export function NarrowPilotAssistant({
   }
   const clearDeniedContent = (error: unknown) => {
     if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
-      sessionModel = null
+      setSavedSettings(null)
       setSnapshot(null)
       setEnabled(false)
       const code = errorCodeOf(error)
@@ -469,7 +541,9 @@ export function NarrowPilotAssistant({
 
   const testModelConnection = async () => {
     const config = { ...llmRef.current }
-    if (!config.base_url.trim() || !config.model.trim() || !config.api_key) {
+    if (!sameSession()) return
+    const version = canTestSaved && savedSettings?.configured ? savedSettings.version : undefined
+    if (!version && (!config.base_url.trim() || !config.model.trim() || !config.api_key)) {
       setModelTestState('failure')
       setModelTestFailure('请填写提供方地址、模型名和 API Key。')
       return
@@ -494,14 +568,15 @@ export function NarrowPilotAssistant({
     try {
       await apiRequest('/case-intake-assist/model-test', {
         method: 'POST',
-        body: JSON.stringify({ llm: config }),
+        body: JSON.stringify(version ? { saved_model_version: version } : { llm: config }),
         signal: controller.signal,
       })
-      if (aliveRef.current && modelTestEpochRef.current === epoch) setModelTestState('success')
+      if (aliveRef.current && sameSession() && modelTestEpochRef.current === epoch) setModelTestState('success')
     } catch (error) {
-      if (aliveRef.current && modelTestEpochRef.current === epoch) {
+      if (aliveRef.current && sameSession() && modelTestEpochRef.current === epoch) {
+        if (version && errorCodeOf(error) === 'MODEL_SETTINGS_CHANGED') { settingsChanged(); return }
         if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
-          sessionModel = null
+          setSavedSettings(null)
           setSnapshot(null)
           setEnabled(false)
           clearSensitiveSession('当前会话已失权或过期；模型 Key、对话和未发送内容已清除。')
@@ -511,7 +586,7 @@ export function NarrowPilotAssistant({
         setModelTestFailure(providerFailureMessage(error))
       }
     } finally {
-      if (aliveRef.current && modelTestEpochRef.current === epoch) {
+      if (aliveRef.current && sameSession() && modelTestEpochRef.current === epoch) {
         setModelTestBusy(false)
         modelTestAbortRef.current = null
       }
@@ -521,15 +596,17 @@ export function NarrowPilotAssistant({
   const sendTurn = async () => {
     // 仅判空用 trim；原句原样提交，服务端 Stub 逐字保存为可核对来源。
     const hasText = input.trim().length > 0
-    if (!hasText || !intakeId || !revision || busy) return
+    if (!hasText || !intakeId || !revision || busy || !enabled || !sameSession()) return
     const sentText = input
     const sentMode = mode
-    const sentLlm = sentMode === 'provider' ? { ...llmRef.current } : null
+    const savedVersion = managed && sentMode === 'provider' && savedSettings?.configured ? savedSettings.version : undefined
+    if (managed && sentMode === 'provider' && !savedVersion) return
+    const sentLlm = !managed && sentMode === 'provider' ? { ...llmRef.current } : null
     if (containsApiKeyLikeText(sentText, llmRef.current.api_key)) {
       setError('输入中检测到疑似 API Key；已阻止发送。请移除密钥后再试，密钥只应放在密码框。')
       return
     }
-    if (sentMode === 'provider' && (!sentLlm?.base_url.trim() || !sentLlm.model.trim() || !sentLlm.api_key)) {
+    if (sentLlm && (!sentLlm.base_url.trim() || !sentLlm.model.trim() || !sentLlm.api_key)) {
       setError('请先填写 Base URL、模型名和 API Key，再发送本轮内容。')
       return
     }
@@ -547,7 +624,7 @@ export function NarrowPilotAssistant({
       retry.credentialVersion === credentialVersionRef.current)
     const requestId = retryMatches && retry ? retry.requestId : newRequestId()
     const epoch = ++requestEpochRef.current
-    const stillCurrent = () => aliveRef.current && requestEpochRef.current === epoch
+    const stillCurrent = () => aliveRef.current && sameSession() && requestEpochRef.current === epoch
     const controller = new AbortController()
     turnAbortRef.current?.abort()
     turnAbortRef.current = controller
@@ -580,7 +657,7 @@ export function NarrowPilotAssistant({
             request_id: requestId,
             expected_context_version: view.context_version,
             text: sentText,
-            ...(sentLlm ? { llm: sentLlm } : {}),
+            ...(savedVersion ? { saved_model_version: savedVersion } : sentLlm ? { llm: sentLlm } : {}),
           }),
           signal: controller.signal,
         },
@@ -616,7 +693,10 @@ export function NarrowPilotAssistant({
         credentialVersion: credentialVersionRef.current,
         requestId,
       }
-      clearDeniedContent(turnError)
+      if (savedVersion && errorCodeOf(turnError) === 'MODEL_SETTINGS_CHANGED') {
+        settingsChanged()
+        return
+      }
       if (SESSION_CLEAR_CODES.has(errorCodeOf(turnError))) {
         clearDeniedContent(turnError)
       } else if (INVALIDATING_CODES.has(errorCodeOf(turnError))) {
@@ -660,9 +740,9 @@ export function NarrowPilotAssistant({
     const context = ctx
     const candidate = context?.candidate
     const baseline = baselineRef.current
-    if (!context || !candidate || !baseline || !reviewed || busy) return
+    if (!context || !candidate || !baseline || !reviewed || busy || !sameSession()) return
     const epoch = ++requestEpochRef.current
-    const stillCurrent = () => aliveRef.current && requestEpochRef.current === epoch
+    const stillCurrent = () => aliveRef.current && sameSession() && requestEpochRef.current === epoch
     setBusy(true)
     setError('')
     try {
@@ -707,15 +787,26 @@ export function NarrowPilotAssistant({
   // 来源读取不依赖助手开关：白名单未启用时仍展示已保存来源供重开核对。
   const saved = snapshot?.source ?? null
   const showAssistant = Boolean(intakeId && revision)
-  const llmReady = Boolean(llm.base_url.trim() && llm.model.trim() && llm.api_key &&
+  const llmReady = Boolean(llm.base_url.trim() && llm.model.trim() && llm.api_key.trim() &&
     !providerBaseUrlError(llm.base_url) && !misplacedApiKey(llm))
+
+  const canTestSaved = settingsOnly && savedSettings?.configured === true && !llm.api_key &&
+    llm.base_url === savedSettings.base_url && llm.model === savedSettings.model
+  const providerReady = managed ? savedSettings?.configured === true : llmReady
+  const targetUrl = managed ? (savedSettings?.configured ? savedSettings.base_url : '') : llm.base_url
+  const settingsStatus = settingsNotice || (settingsBusy ? '正在读取或更新个人模型配置…' :
+    savedSettings?.configured ? `当前模型 · ${savedSettings.model}` : savedSettings ? '尚未配置个人模型' : '')
+  const settingsFeedback = <>
+    {settingsStatus && <p role='status'>{settingsStatus}</p>}
+    {enabled && !settingsBusy && !savedSettings && settingsNotice && <Button aria-label='重新加载配置' onClick={() => void requestSettings('GET')}>重新加载配置</Button>}
+  </>
 
   const modelSettings = (
     <section className='np-assistant__model' aria-label='模型设置'>
       <div className='np-assistant__model-heading'>
         <div>
           <strong>模型连接设置</strong>
-          <p>保存后可在本标签页的接案助手使用。刷新、退出账号或关闭标签页会清除 Key。</p>
+          <p>{settingsOnly ? '设置保存在当前账号，重新登录后仍可使用。更换地址、模型或密钥时请填写新 Key。' : '本次连接使用当前页面输入的 Key。'}</p>
         </div>
         <Tag>OpenAI 兼容接口</Tag>
       </div>
@@ -725,7 +816,7 @@ export function NarrowPilotAssistant({
           id='np-assist-preset'
           aria-label='选择兼容提供方'
           value={providerPreset}
-          disabled={busy || modelTestBusy}
+          disabled={busy || modelTestBusy || settingsBusy}
           onChange={(value: ProviderPreset) => selectProviderPreset(value)}
           options={[
             { value: 'custom', label: '自定义 OpenAI 兼容服务（HTTPS）' },
@@ -743,7 +834,7 @@ export function NarrowPilotAssistant({
             value={llm.base_url}
             autoComplete='url'
             placeholder='https://api.example.com/v1'
-            disabled={busy || modelTestBusy}
+            disabled={busy || modelTestBusy || settingsBusy}
             onChange={(event) => updateLlm({ base_url: event.target.value })}
           />
         </div>
@@ -755,7 +846,7 @@ export function NarrowPilotAssistant({
             value={llm.model}
             autoComplete='off'
             placeholder='例如：模型提供方给出的名称'
-            disabled={busy || modelTestBusy}
+            disabled={busy || modelTestBusy || settingsBusy}
             onChange={(event) => updateLlm({ model: event.target.value })}
           />
         </div>
@@ -767,16 +858,16 @@ export function NarrowPilotAssistant({
             value={llm.api_key}
             autoComplete='new-password'
             visibilityToggle={false}
-            disabled={busy || modelTestBusy}
+            disabled={busy || modelTestBusy || settingsBusy}
             onChange={(event) => updateLlm({ api_key: event.target.value })}
           />
         </div>
       </div>
       <div className='np-assistant__model-actions'>
-        <Button onClick={() => void testModelConnection()} loading={modelTestBusy} disabled={!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm) || busy}>
+        <Button onClick={() => void testModelConnection()} loading={modelTestBusy} aria-label='测试连接' disabled={(!llmReady && !canTestSaved) || busy || settingsBusy}>
           测试连接
         </Button>
-        {modelTestState === 'success' && <span role='status' className='np-assistant__success'>连接测试通过；Key 仍只保存在当前页面内存。</span>}
+        {modelTestState === 'success' && <span role='status' className='np-assistant__success'>连接测试通过。</span>}
         {modelTestState === 'failure' && <span role='alert' className='np-assistant__failure'>{modelTestFailure || '连接测试失败。请核对 URL、模型名和 Key 后重试。'}</span>}
       </div>
       <p className='np-assistant__privacy'>连接测试只发送模型设置，不发送案情内容。对话时，本次会话历轮原话和上轮追问会由后端发送到当前目标提供方；事实来源仍只认律师原话，模型回应与追问不作为事实来源。</p>
@@ -786,19 +877,15 @@ export function NarrowPilotAssistant({
   )
 
   if (settingsOnly) {
-    return enabled ? <section className='np-assistant'>{modelSettings}
-      <div><Button type='primary' disabled={!llmReady} onClick={() => {
-        const token = getToken()
-        if (!token || currentUserId == null) { setSettingsNotice('登录已过期，请重新登录后保存。'); return }
-        sessionModel = { token, actor: currentUserId, config: { ...llm } }
-        setSettingsNotice('已保存到本次登录，可进入接案助手。')
-      }}>保存模型设置</Button> <Button onClick={() => {
-        sessionModel = null
-        clearSensitiveSession()
-        setSettingsNotice('本标签页的模型配置已清除。')
-      }}>清除配置</Button></div>
-      {settingsNotice && <p role='status'>{settingsNotice}</p>}
-    </section> : <p role='status'>模型设置仅向已开通接案助手的账号显示。</p>
+    return enabled ? <section className='np-assistant'>
+      {settingsFeedback}
+      {savedSettings && <>{modelSettings}
+        <div>
+          <Button type='primary' aria-label='保存模型设置' disabled={!llmReady || settingsBusy || modelTestBusy} onClick={() => void requestSettings('PUT')}>保存模型设置</Button>
+          <Button aria-label='删除模型配置' disabled={!savedSettings.configured || settingsBusy || modelTestBusy} onClick={() => void requestSettings('DELETE')}>删除模型配置</Button>
+        </div>
+      </>}
+    </section> : <p role='status'>{error || (capabilityError ? '无法读取接案助手权限，请刷新重试。' : '模型设置仅向已开通接案助手的账号显示。')}</p>
   }
 
   return (
@@ -828,7 +915,7 @@ export function NarrowPilotAssistant({
       )}
       {showAssistant ? (
         <>
-          <div className='np-assistant__mode'>
+          {!providerOnly && <div className='np-assistant__mode'>
             <span className='np-assistant__eyebrow'>整理方式</span>
             <Radio.Group
               aria-label='整理方式'
@@ -838,20 +925,16 @@ export function NarrowPilotAssistant({
                 if (nextMode !== mode) {
                   clearSensitiveSession('整理方式已切换；本次对话、Key、重试和未发送原话已清除，已应用到表单的摘要保留。')
                 }
-                if (nextMode === 'provider' && onOpenModelSettings && enabled) {
-                  const config = currentModel(currentUserId)
-                  if (config) { llmRef.current = config; setLlm(config) }
-                }
                 setMode(nextMode)
               }}
-              disabled={busy || modelTestBusy}
+              disabled={busy || modelTestBusy || settingsBusy}
             >
               <Radio value='provider'>OpenAI 兼容模型</Radio>
               <Radio value='legacy'>旧版内置整理模式</Radio>
             </Radio.Group>
-          </div>
+          </div>}
 
-          {mode === 'provider' ? (onOpenModelSettings ? <div className='np-assistant__model-actions'><span>{llmReady ? `当前模型 · ${llm.model}` : '尚未配置本次登录的模型'}</span><Button onClick={onOpenModelSettings}>前往系统设置</Button></div> : modelSettings) : (
+          {mode === 'provider' ? (onOpenModelSettings ? <div className='np-assistant__model-actions'>{settingsFeedback}<Button onClick={onOpenModelSettings}>前往系统设置</Button></div> : modelSettings) : (
             <Alert
               className='np-assistant__legacy-note'
               type='info'
@@ -861,7 +944,7 @@ export function NarrowPilotAssistant({
             />
           )}
 
-          {!enabled && <Alert type='warning' showIcon message='当前账号暂未启用摘要整理；模型设置仍可检查，启用后可开始对话。' />}
+          {!enabled && <Alert type='warning' showIcon message={capabilityError ? '无法读取接案助手权限，请刷新重试。' : '当前账号暂未启用摘要整理；启用后可开始对话。'} />}
           {error && <Alert type='warning' message={error} showIcon />}
 
           {conversation.length > 1 && (
@@ -897,7 +980,7 @@ export function NarrowPilotAssistant({
             {mode === 'provider' && (
               <div className='np-assistant__target' aria-live='polite'>
                 <strong>本次对话的历轮原话将发送至</strong>
-                <code>{providerOrigin(llm.base_url) || '请先填写有效的 HTTPS Base URL'}</code>
+                <code>{providerOrigin(targetUrl) || '请先填写有效的 HTTPS Base URL'}</code>
                 <span>此处只显示规范化 origin；连接测试不发送案情内容，来源只标记律师原话。</span>
               </div>
             )}
@@ -922,7 +1005,7 @@ export function NarrowPilotAssistant({
             />
             <div className='np-assistant__composer-footer'>
               <span>{mode === 'provider'
-                ? `本次对话的历轮原话会发往 ${providerOrigin(llm.base_url) || '待配置的提供方 origin'}；结果仅供核对，不会自动改写摘要。`
+                ? `本次对话的历轮原话会发往 ${providerOrigin(targetUrl) || '待配置的提供方 origin'}；结果仅供核对，不会自动改写摘要。`
                 : '当前使用旧版内置整理，不调用外部模型；结果仅供核对。'}</span>
               <Button
                 type='primary'
@@ -930,7 +1013,7 @@ export function NarrowPilotAssistant({
                   ? candidate ? '生成摘要候选' : '开始摘要整理'
                   : retryTurnRef.current ? '重试本轮' : conversation.length ? `发送第 ${conversation.length + 1} 轮补充或更正` : '发送原话并生成候选'}
                 disabled={!input.trim() || busy || !enabled || containsApiKeyLikeText(input, llm.api_key) ||
-                  (mode === 'provider' && (!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm)))}
+                  (mode === 'provider' && !providerReady)}
                 loading={busy}
                 onClick={sendTurn}
               >

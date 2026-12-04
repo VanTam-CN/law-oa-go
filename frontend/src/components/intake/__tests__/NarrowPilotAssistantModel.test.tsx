@@ -1,5 +1,4 @@
 import React from 'react'
-import { setToken } from '@/utils/storage'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { NarrowPilotAssistant } from '../NarrowPilotAssistant'
 import { useAppStore } from '@/stores/useAppStore'
@@ -80,9 +79,11 @@ function modelApi(overrides: Record<string, (init?: RequestInit) => unknown> = {
 }
 
 async function fillProviderSettings() {
-  fireEvent.change(screen.getByLabelText('模型 Base URL'), { target: { value: llm.base_url } })
-  fireEvent.change(screen.getByLabelText('模型名'), { target: { value: llm.model } })
-  fireEvent.change(screen.getByLabelText('模型 API Key'), { target: { value: llm.api_key } })
+  await act(async () => {
+    fireEvent.change(screen.getByLabelText('模型 Base URL'), { target: { value: llm.base_url } })
+    fireEvent.change(screen.getByLabelText('模型名'), { target: { value: llm.model } })
+    fireEvent.change(screen.getByLabelText('模型 API Key'), { target: { value: llm.api_key } })
+  })
 }
 
 beforeEach(() => {
@@ -302,25 +303,182 @@ test('HTTPS 校验失败时不请求连接测试；旧版默认按钮 aria 名�
   expect(screen.getByRole('radio', { name: '旧版内置整理模式' })).toBeChecked()
 })
 
-test('系统设置无需选择草稿，保存的个人连接可在助手使用，退出后会清除', async () => {
-  setToken(`test.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 600 }))}.fixture`)
-  useAppStore.setState({ user: { id: 1 } as any, isAuthenticated: true })
-  const api = modelApi()
-  const shared = { apiRequest: api, onApply: jest.fn(), initialMode: 'provider' as const, description: '' }
-  const settings = <NarrowPilotAssistant {...shared} settingsOnly intakeId='' revision='' />
-  const view = render(settings)
-  await screen.findByLabelText('模型 API Key')
+const settingsPath = '/case-intake-assist/model-settings'
+const publicSettings = { configured: true, base_url: llm.base_url, model: llm.model, version: 'v1' }
+const conflict = Object.assign(new Error('private upstream detail'), { code: 'MODEL_SETTINGS_CHANGED', status: 409 })
+const button = (name: string) => screen.getByRole('button', { name })
+function login(actor = 1) {
+  const payload = btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 600, sub: actor }))
+  act(() => useAppStore.getState().login({ id: actor } as any, `test.${payload}.fixture`))
+}
+function managedPage(apiRequest: ApiFn, settingsOnly = true) {
+  return <NarrowPilotAssistant apiRequest={apiRequest} settingsOnly={settingsOnly} initialMode='provider'
+    intakeId={settingsOnly ? '' : 'intake-1'} revision={settingsOnly ? '' : 'revision-1'} description=''
+    onApply={jest.fn()} onOpenModelSettings={settingsOnly ? undefined : jest.fn()} />
+}
+function bodies(api: ApiFn, method: string, path: string) {
+  return (api as jest.Mock).mock.calls.filter(([p, init]) => p === path && init?.method === method)
+    .map(([, init]) => JSON.parse(init.body))
+}
+
+test('创建、重登读取、临时测试、版本替换及删除均绑定当前配置', async () => {
+  login()
+  let stored: { configured: boolean; base_url?: string; model?: string; version?: string } = { configured: false }
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => stored,
+    [`PUT ${settingsPath}`]: init => {
+      const { base_url, model } = JSON.parse(String(init?.body))
+      return (stored = { configured: true, base_url, model, version: stored.configured ? 'v2' : 'v1' })
+    },
+    [`DELETE ${settingsPath}`]: () => (stored = { configured: false }),
+  })
+  const view = render(managedPage(api))
+  await screen.findByText('尚未配置个人模型')
   await fillProviderSettings()
-  fireEvent.click(screen.getByRole('button', { name: '保存模型设置' }))
-  expect(await screen.findByText(/已保存到本次登录/)).toBeInTheDocument()
-  expect((api as jest.Mock).mock.calls.every(([path]) => path.endsWith('/capabilities'))).toBe(true)
+  fireEvent.click(button('保存模型设置'))
+  await screen.findByText('个人模型设置已保存。')
+  expect(bodies(api, 'PUT', settingsPath)).toEqual([{ ...llm, expected_version: '' }])
+  expect(screen.getByLabelText('模型 API Key')).toHaveValue('')
   view.unmount()
-  const draft = render(<NarrowPilotAssistant {...shared} intakeId='intake-1' revision='revision-1' onOpenModelSettings={jest.fn()} />)
-  expect(await screen.findByText('当前模型 · model-test')).toBeInTheDocument()
+  act(() => useAppStore.getState().logout())
+  login()
+  render(managedPage(api))
+  await screen.findByText('当前模型 · model-test')
+  expect(screen.getByLabelText('模型 API Key')).toHaveValue('')
+  expect(button('保存模型设置')).toBeDisabled()
+  fireEvent.click(button('测试连接'))
+  await screen.findByText('连接测试通过。')
+  expect(bodies(api, 'POST', '/case-intake-assist/model-test')).toEqual([{ saved_model_version: 'v1' }])
+  fireEvent.change(screen.getByLabelText('模型 API Key'), { target: { value: 'unsent-key' } })
+  fireEvent.change(screen.getByLabelText('模型 Base URL'), { target: { value: 'https://other.example/v1' } })
+  fireEvent.change(screen.getByLabelText('模型名'), { target: { value: 'new-model' } })
+  expect(screen.getByLabelText('模型 API Key')).toHaveValue('')
+  expect(button('保存模型设置')).toBeDisabled()
+  expect(button('测试连接')).toBeDisabled()
+  fireEvent.change(screen.getByLabelText('模型 API Key'), { target: { value: 'new-key' } })
+  fireEvent.click(button('测试连接'))
+  await screen.findByText('连接测试通过。')
+  const replacement = { base_url: 'https://other.example/v1', model: 'new-model', api_key: 'new-key' }
+  expect(bodies(api, 'POST', '/case-intake-assist/model-test')[1]).toEqual({ llm: replacement })
+  expect(bodies(api, 'PUT', settingsPath)).toHaveLength(1)
+  fireEvent.click(button('保存模型设置'))
+  await screen.findByText('个人模型设置已保存。')
+  expect(bodies(api, 'PUT', settingsPath)[1]).toEqual({ ...replacement, expected_version: 'v1' })
+  fireEvent.click(button('删除模型配置'))
+  await screen.findByText('个人模型配置已删除。')
+  expect(bodies(api, 'DELETE', settingsPath)).toEqual([{ expected_version: 'v2' }])
+  for (const label of ['模型 Base URL', '模型名', '模型 API Key']) expect(screen.getByLabelText(label)).toHaveValue('')
+  expect(button('测试连接')).toBeDisabled()
+  expect(JSON.stringify((api as jest.Mock).mock.calls)).not.toContain('unsent-key')
+})
+
+test.each(['PUT', 'DELETE'])('%s 发生并发冲突后必须重新读取，不能重发旧请求', async method => {
+  login()
+  let reads = 0
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => (++reads === 1 ? publicSettings : { ...publicSettings, version: 'v2', model: 'other-tab' }),
+    [`${method} ${settingsPath}`]: () => Promise.reject({ status: 409 }),
+  })
+  render(managedPage(api))
+  await screen.findByText('当前模型 · model-test')
+  fireEvent.change(screen.getByLabelText('模型 API Key'), { target: { value: 'replacement-key' } })
+  fireEvent.click(button(method === 'PUT' ? '保存模型设置' : '删除模型配置'))
+  await screen.findByText(/模型配置已变更/)
+  expect(reads).toBe(1)
+  expect(screen.queryByLabelText('保存模型设置')).toBeNull()
+  fireEvent.click(button('重新加载配置'))
+  await screen.findByText('当前模型 · other-tab')
+  expect(screen.getByLabelText('模型 API Key')).toHaveValue('')
+  expect(bodies(api, method, settingsPath)).toHaveLength(1)
+})
+
+test('托管对话仅发送固定版本，冲突后清理上下文并禁止回退', async () => {
+  login()
+  let changed = false
+  const path = '/case-intake-assist/contexts/ctx-1/turns'
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => changed ? { configured: false } : publicSettings,
+    [`POST ${path}`]: () => changed ? Promise.reject(conflict) : {
+      id: 'ctx-1', context_version: 2, expires_at: new Date(Date.now() + 60_000).toISOString(),
+      candidate: candidate('c', '待清除的候选', '下一轮', '第一轮'),
+    },
+  })
+  render(managedPage(api, false))
+  await screen.findByText('当前模型 · model-test')
+  expect(screen.queryByRole('radio', { name: '旧版内置整理模式' })).toBeNull()
   expect(screen.queryByLabelText('模型 API Key')).toBeNull()
-  draft.unmount()
-  act(() => useAppStore.setState({ user: null, isAuthenticated: false }))
-  act(() => useAppStore.setState({ user: { id: 1 } as any, isAuthenticated: true }))
-  render(settings)
-  expect(await screen.findByLabelText('模型 API Key')).toHaveValue('')
+  fireEvent.change(screen.getByLabelText('摘要对话输入'), { target: { value: '第一轮' } })
+  fireEvent.click(button('发送原话并生成候选'))
+  await screen.findByText('待清除的候选')
+  changed = true
+  fireEvent.change(screen.getByLabelText('摘要对话输入'), { target: { value: '第二轮' } })
+  fireEvent.click(button('发送第 2 轮补充或更正'))
+  await screen.findByText(/旧对话已清除/)
+  expect(screen.queryByText('待清除的候选')).toBeNull()
+  expect(screen.getByLabelText('摘要对话输入')).toHaveValue('')
+  for (const body of bodies(api, 'POST', path)) {
+    expect(body).toEqual({ saved_model_version: 'v1', request_id: expect.any(String), text: expect.any(String), expected_context_version: expect.any(Number) })
+  }
+  fireEvent.click(button('重新加载配置'))
+  await screen.findByText('尚未配置个人模型')
+  fireEvent.change(screen.getByLabelText('摘要对话输入'), { target: { value: '未发送' } })
+  expect(button('发送原话并生成候选')).toBeDisabled()
+  expect(bodies(api, 'POST', path)).toHaveLength(2)
+})
+
+test('读取失败有重试入口，切换账号后丢弃旧账号迟到的保存结果', async () => {
+  login()
+  let reads = 0
+  let complete!: (value: typeof publicSettings) => void
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => ++reads === 1 ? Promise.reject(new Error(llm.api_key)) : { configured: false },
+    [`PUT ${settingsPath}`]: () => new Promise(resolve => { complete = resolve }),
+  })
+  render(managedPage(api))
+  await screen.findByText(/无法确认个人模型配置/)
+  expect(screen.queryByText(llm.api_key)).toBeNull()
+  fireEvent.click(button('重新加载配置'))
+  await screen.findByText('尚未配置个人模型')
+  await fillProviderSettings()
+  fireEvent.click(button('保存模型设置'))
+  login(2)
+  await screen.findByText('尚未配置个人模型')
+  await act(async () => { complete(publicSettings) })
+  expect(screen.getByLabelText('模型名')).toHaveValue('')
+  expect(screen.getByLabelText('模型 API Key')).toHaveValue('')
+  expect(screen.queryByText('个人模型设置已保存。')).toBeNull()
+})
+
+test('已保存连接测试遇到版本冲突，清空旧配置并等待重新读取', async () => {
+  login()
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => publicSettings,
+    'POST /case-intake-assist/model-test': () => Promise.reject(conflict),
+  })
+  render(managedPage(api))
+  await screen.findByText('当前模型 · model-test')
+  fireEvent.click(button('测试连接'))
+  await screen.findByText(/模型配置已变更/)
+  expect(screen.queryByText(/private upstream detail/)).toBeNull()
+  expect(bodies(api, 'POST', '/case-intake-assist/model-test')).toEqual([{ saved_model_version: 'v1' }])
+  expect(button('重新加载配置')).toBeEnabled()
+})
+
+test('旧账号的建会话响应迟到时不向新账号发送律师原话', async () => {
+  login()
+  let finish!: (value: object) => void
+  const api = modelApi({
+    [`GET ${settingsPath}`]: () => useAppStore.getState().user?.id === 1 ? publicSettings : { configured: false },
+    'POST /case-intake-assist/contexts': () => new Promise(resolve => { finish = resolve }),
+  })
+  render(managedPage(api, false))
+  await screen.findByText('当前模型 · model-test')
+  fireEvent.change(screen.getByLabelText('摘要对话输入'), { target: { value: '旧账号的保密原话' } })
+  fireEvent.click(button('发送原话并生成候选'))
+  login(2)
+  await screen.findByText('尚未配置个人模型')
+  await act(async () => { finish({ id: 'old-context', context_version: 1 }) })
+  expect(screen.getByLabelText('摘要对话输入')).toHaveValue('')
+  expect(JSON.stringify((api as jest.Mock).mock.calls)).not.toContain('旧账号的保密原话')
+  expect((api as jest.Mock).mock.calls.some(([path]) => path.endsWith('/turns'))).toBe(false)
 })

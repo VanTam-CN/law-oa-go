@@ -10226,7 +10226,7 @@ export function TrialModelSettings() {
   const navigate = useNavigate()
   return (
     <div className='batch-page'>
-      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='配置当前账号在本标签页使用的接案模型。' />
+      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='配置当前账号的接案模型，保存后可在下次登录时继续使用。' />
       <NarrowPilotAssistant settingsOnly initialMode='provider' intakeId='' revision='' description=''
         apiRequest={apiRequest} onApply={() => {}} />
       <Button onClick={() => navigate('/case/create?mode=assistant')}>进入接案助手</Button>
