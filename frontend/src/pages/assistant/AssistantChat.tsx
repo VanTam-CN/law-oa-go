@@ -106,6 +106,8 @@ function replyError(error: unknown) {
     return '模型服务地址不可用，请在模型设置中核对地址并测试连接。'
   if (code === 'LLM_SENSITIVE_CONTENT_REJECTED')
     return '本轮内容触发凭据保护，请移除陈述中的凭据信息后重试。'
+  if (code === 'LLM_OUTPUT_TRUNCATED') return '模型在生成完整字段前已达到输出上限。可缩短陈述重试，或用原文摘要打开新表单。'
+  if (code === 'LLM_EMPTY_REPLY') return '模型返回了空回复。陈述已保留，可重试或用原文摘要打开新表单。'
   if (code === 'LLM_RESPONSE_INVALID')
     return '模型未返回有效的字段预览。请重试，或用原文摘要打开新表单。'
   return '未能生成接案预览，请检查网络和模型连接后重试。'
