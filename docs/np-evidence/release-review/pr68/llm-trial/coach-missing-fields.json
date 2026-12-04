@@ -1,0 +1,109 @@
+{
+  "application_commit": "48d7b34d4b23ea613766dca64027152444cd2d45",
+  "trial_web_index_sha256": "38a9129111e4c7b470c64ef3f2b2dc1f42c1eaff9ec5cd1e66a218bc2e60722e",
+  "environment": "CE520F2 isolated trial, synthetic lawyer and client",
+  "real_browser": {
+    "verdict": "PASS",
+    "login_requests": 1,
+    "business_write_requests": 0,
+    "forbidden_requests_attempted": [],
+    "observed": [
+      {
+        "phase": "空表只读询问",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "client",
+          "lawyer",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea",
+          "title"
+        ]
+      },
+      {
+        "phase": "空表查利冲缺项",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "client",
+          "lawyer",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea",
+          "title"
+        ]
+      },
+      {
+        "phase": "收起和展开清单",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "client",
+          "lawyer",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea",
+          "title"
+        ]
+      },
+      {
+        "phase": "客户定位与返回",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "lawyer",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea",
+          "title"
+        ]
+      },
+      {
+        "phase": "填写合成案名",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "lawyer",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea"
+        ]
+      },
+      {
+        "phase": "跨步骤定位负责律师",
+        "missing": [
+          "businessArea",
+          "caseType",
+          "opponentIdentityNumber",
+          "opponentName",
+          "subArea"
+        ]
+      }
+    ],
+    "draft_inputs_retained": [
+      "client",
+      "title",
+      "lawyer"
+    ],
+    "return_focus_and_unsent_text_preserved": true,
+    "clarified_without_execution": [
+      "不要查利冲",
+      "帮我查一下利冲？",
+      "对方说：查利冲"
+    ],
+    "first_probe": "First run waited for a check-start notice on an incomplete form. Corrected the probe to assert native missing-field validation and reran the complete walkthrough."
+  },
+  "local_verification": {
+    "jest_passed": 87,
+    "browser_passed": 7,
+    "typecheck": "PASS",
+    "trial_build": "PASS",
+    "independent_focused_tests_passed": 48
+  },
+  "limits": "Read-only browser walkthrough, no fresh server save or official conflict check in this run. No database comparison or model latency measurement.",
+  "screenshot_sha256": {
+    "01-empty-list.png": "d86f69b58e61e52e7cba27af775caad9628100264098cab4d33ba59febdff4aa",
+    "06-remaining.png": "d6d18c412b238ba2fceeb26f0160bede863c2ccbdd251c9283071d4f53e7254e"
+  }
+}
