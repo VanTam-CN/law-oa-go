@@ -179,3 +179,33 @@
     font-size: 1rem;
   }
 }
+.ip-history {
+  margin-bottom: 1rem;
+  color: #415671;
+}
+.ip-history summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.ip-history ol {
+  padding-left: 1.5rem;
+}
+.ip-history p {
+  margin: 0.15rem 0 0.65rem;
+  white-space: pre-wrap;
+}
+.ip-field label small {
+  font-weight: 400;
+  color: #285e44;
+}
+.ip-conflict {
+  margin: 0.65rem 0 0.4rem 1.6rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #e9c58b;
+  border-radius: 0.5rem;
+  background: #fffaf0;
+}
+.ip-conflict .ip-actions {
+  justify-content: flex-start;
+  margin-top: 0.65rem;
+}

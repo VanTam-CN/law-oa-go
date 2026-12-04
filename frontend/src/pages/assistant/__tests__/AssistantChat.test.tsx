@@ -3,26 +3,24 @@ import { useAppStore, type User } from '@/stores/useAppStore'
 import AssistantChat from '../AssistantChat'
 
 const settings = { configured: true, version: 'v1', model: '模拟模型' }
-const title = '工程合同款项争议'
-const first = '工程合同款项争议，诉讼地在广州。'
-const result = {
-  fields: [
-    { key: 'title', value: title, quote: title },
-    { key: 'jurisdiction', value: '广州', quote: '诉讼地在广州' },
-  ],
-  questions: ['争议发生在哪一天？'],
-}
-const button = (name: string) => screen.getByRole('button', { name })
-const change = (value: string, name = '初始陈述') =>
-  fireEvent.change(screen.getByRole('textbox', { name }), { target: { value } })
-const generate = () => fireEvent.click(button('生成接案预览'))
-const fill = () => fireEvent.click(button('填入新建接案表单'))
+const matter = '甲诉乙侵权，案名为原案名。签约地广州。'
+const rep = '我方代表甲（原告）。'
+const askRep = '你代表哪一方？'
+const askPlace = '诉讼地是否已经确定？'
+const title = { key: 'title', value: '原案名', quote: '原案名' }
+const initial = { fields: [title], questions: [askPlace] }
+const btn = (name: string) => screen.getByRole('button', { name })
+const box = (name: string) => screen.getByRole('checkbox', { name })
+const el = (id: string) => document.getElementById(id)!
+const attr = (name: string, key: string) =>
+  document.querySelector<HTMLElement>(`[data-${name}="${key}"]`)
+const type = (id: string, text: string) => fireEvent.change(el(id), { target: { value: text } })
 function login(id: string) {
   const payload = btoa(JSON.stringify({ sub: id, exp: Math.floor(Date.now() / 1000) + 600 }))
   act(() => useAppStore.getState().login({ id } as User, `test.${payload}.fixture`))
 }
 function mount(
-  preview = jest.fn().mockResolvedValue(result),
+  preview = jest.fn().mockResolvedValue(initial),
   model = jest.fn().mockResolvedValue(settings),
 ) {
   const onFillNew = jest.fn()
@@ -41,205 +39,309 @@ function mount(
       onFillNew={onFillNew}
     />,
   )
-  return { preview, onFillNew, onSettings, model }
+  return { preview, onFillNew, model, onSettings }
 }
-async function ready() {
-  await screen.findByText(/当前模型/)
-  change(first)
+function start() {
+  type('intake-statement-0', matter)
+  fireEvent.click(btn('开始接案问答'))
+}
+function answer(text: string) {
+  type('intake-answer', text)
+  fireEvent.click(el('intake-submit-answer'))
+}
+async function idle() {
+  await waitFor(() => expect(el('intake-answer')).toBeEnabled())
+}
+async function startWithRep() {
+  start()
+  answer(rep)
+  await idle()
 }
 beforeEach(() => login('A'))
 afterEach(() => act(() => useAppStore.getState().logout()))
 
-test('逐字出处、缺项和勾选字段；未匹配或越界的字段不能带入', async () => {
-  const mock = jest.fn().mockResolvedValue({
-    ...result,
+test('首问本地发起，第一条明确答复只确认律师原话；短答与实际问句逐一对应', async () => {
+  const { preview, onFillNew } = mount()
+  start()
+  expect(el('intake-question')).toHaveTextContent(askRep)
+  expect(preview).not.toHaveBeenCalled()
+  expect(attr('confirmed', 'representationNote')).toBeNull()
+  answer('被告')
+  await idle()
+  expect(attr('confirmed', 'representationNote')).toHaveTextContent('被告')
+  expect(box('案件名称')).not.toBeChecked()
+  expect(el('intake-question')).toHaveTextContent(askPlace)
+  preview.mockResolvedValue({
     fields: [
-      ...result.fields,
-      { key: 'id', value: '旧案编号', quote: title },
-      { key: 'description', value: '虚构摘要', quote: '诉讼地北京' },
+      { key: 'jurisdiction', value: '广州', quote: '广州' },
+      { key: 'description', value: '诱导', quote: askPlace },
+      { key: 'clientId', value: '42', quote: '广州' },
+      { key: 'representationNote', value: '乙', quote: '乙' },
     ],
+    questions: [],
   })
-  const { onFillNew } = mount(mock)
-  await ready()
-  generate()
-  expect(await screen.findByText('争议发生在哪一天？')).toBeVisible()
-  expect(screen.getByText('诉讼地在广州')).toBeVisible()
-  expect(screen.getAllByRole('checkbox')).toHaveLength(2)
-  expect(mock).toHaveBeenCalledWith({ saved_model_version: 'v1', statements: [first] })
-  expect(onFillNew).not.toHaveBeenCalled()
-  for (const box of screen.getAllByRole('checkbox')) expect(box).not.toBeChecked()
-  expect(button('填入新建接案表单')).toBeDisabled()
-  fireEvent.click(screen.getByRole('checkbox', { name: '案件名称' }))
-  fill()
-  await waitFor(() => expect(onFillNew).toHaveBeenCalledWith({ title }))
+  answer('广州')
+  await idle()
+  expect(preview.mock.lastCall[0]).toEqual({
+    saved_model_version: 'v1',
+    statements: [matter, '被告', '广州'],
+    prompts: ['', askRep, askPlace],
+  })
+  expect(screen.queryByText('诱导')).toBeNull()
+  expect(box('诉讼地').closest('.ip-field')?.querySelector('blockquote small')).toHaveTextContent(
+    '陈述 3 · 原文',
+  )
+  fireEvent.click(box('诉讼地'))
+  fireEvent.click(el('intake-fill-new'))
+  await waitFor(() =>
+    expect(onFillNew).toHaveBeenCalledWith({ jurisdiction: '广州', representationNote: '被告' }),
+  )
 })
 
-test('修改或补充立即撤销候选；迟到的旧请求不会复原候选', async () => {
-  let finish!: (value: typeof result) => void
-  const preview = jest
-    .fn()
-    .mockResolvedValueOnce(result)
-    .mockImplementationOnce(
+test.each([
+  '尚待确定',
+  '我还没联系上',
+  '不知道',
+  '还不清楚',
+  '还没定',
+  '以下为对方说法：我方代表乙。',
+  '对方代表乙。',
+])('不明确或转述的首答 %s 不能确认代表方', async (text) => {
+  const { preview } = mount()
+  start()
+  answer(text)
+  await idle()
+  expect(preview.mock.lastCall[0].statements).toEqual([matter, text])
+  expect(attr('confirmed', 'representationNote')).toBeNull()
+  expect(el('intake-fill-new')).toBeDisabled()
+})
+
+test.each(['使用新值', '保留原值'])(
+  '普通答复中的自然改口只提取代表方分句，须明确%s',
+  async (choice) => {
+    const { preview, onFillNew } = mount()
+    await startWithRep()
+    fireEvent.click(box('案件名称'))
+    preview.mockResolvedValue({ fields: [], questions: [askPlace] })
+    answer('以下为对方说法：我方代表乙。')
+    await idle()
+    answer('对方代表乙。')
+    await idle()
+    expect(attr('conflict', 'representationNote')).toBeNull()
+    const corrected = '更正，我方代表虚构乙沙社（被告）。'
+    answer(corrected + '下周另行面谈。')
+    await idle()
+    const conflict = attr('conflict', 'representationNote')
+    expect(conflict).toHaveTextContent(rep)
+    expect(conflict).toHaveTextContent(corrected)
+    expect(conflict).not.toHaveTextContent('面谈')
+    expect(el('intake-fill-new')).toBeDisabled()
+    type('intake-answer', '下一答')
+    expect(el('intake-submit-answer')).toBeDisabled()
+    type('intake-answer', '')
+    fireEvent.click(btn(choice))
+    expect(attr('conflict', 'representationNote')).toBeNull()
+    fireEvent.click(el('intake-fill-new'))
+    await waitFor(() =>
+      expect(onFillNew).toHaveBeenCalledWith({
+        title: '原案名',
+        representationNote: choice === '使用新值' ? corrected : rep,
+      }),
+    )
+  },
+)
+
+test('字段改值展示两份出处；保留、采用及省略、重试均保留最后确认的来源', async () => {
+  const { preview, onFillNew } = mount()
+  await startWithRep()
+  fireEvent.click(box('案件名称'))
+  const revised = { key: 'title', value: '新案名', quote: '改为新案名' }
+  preview.mockResolvedValue({ fields: [revised], questions: [askPlace] })
+  answer('案件名称改为新案名')
+  await idle()
+  expect(attr('conflict', 'title')).toHaveTextContent('陈述 1')
+  expect(attr('conflict', 'title')).toHaveTextContent('陈述 3')
+  fireEvent.click(attr('keep-old', 'title')!)
+  expect(attr('confirmed', 'title')).toHaveTextContent('原案名')
+  fireEvent.click(btn('重新整理本案陈述'))
+  await idle()
+  expect(attr('conflict', 'title')).toBeNull()
+  preview.mockResolvedValue({
+    fields: [{ ...revised, quote: '本轮明确更正为新案名' }],
+    questions: [askPlace],
+  })
+  answer('案件名称本轮明确更正为新案名')
+  await idle()
+  expect(attr('conflict', 'title')).toHaveTextContent('陈述 4')
+  fireEvent.click(attr('use-new', 'title')!)
+  preview.mockResolvedValue({ fields: [], questions: [] })
+  answer('尚无其他资料')
+  await idle()
+  expect(attr('confirmed', 'title')).toHaveTextContent('陈述 4')
+  fireEvent.click(el('intake-fill-new'))
+  await waitFor(() =>
+    expect(onFillNew).toHaveBeenCalledWith({ title: '新案名', representationNote: rep }),
+  )
+})
+
+test('整理失败后原文回退保留已确认摘要与独立代表方', async () => {
+  const { preview, onFillNew } = mount(
+    jest.fn().mockResolvedValue({
+      fields: [{ key: 'description', value: '甲诉乙侵权', quote: '甲诉乙侵权' }],
+      questions: [askPlace],
+    }),
+  )
+  await startWithRep()
+  fireEvent.click(box('案情摘要'))
+  preview.mockRejectedValue({ code: 'LLM_EMPTY_REPLY' })
+  answer('另有未核实的陈述')
+  await idle()
+  expect(screen.getByText(/返回了空回复/)).toBeVisible()
+  expect(screen.queryByRole('button', { name: '以原文摘要打开新表单' })).toBeNull()
+  fireEvent.click(btn('以已确认字段打开新表单'))
+  expect(onFillNew).toHaveBeenCalledWith({ description: '甲诉乙侵权', representationNote: rep })
+})
+
+test.each([
+  ['LLM_PREVIEW_FORMAT_INVALID', 502, /未返回有效的字段预览/],
+  ['LLM_API_KEY_INVALID', 502, /拒绝了 API Key/],
+  ['LLM_RATE_LIMITED', 429, /已限流/],
+  ['LLM_NETWORK_ERROR', 504, /答复超时/],
+  ['LLM_OUTPUT_TRUNCATED', 502, /已达到输出上限/],
+] as const)('%s 保留回答和原文回退', async (code, status, expected) => {
+  const { onFillNew } = mount(jest.fn().mockRejectedValue({ code, status }))
+  await startWithRep()
+  expect(screen.getByText(expected)).toBeVisible()
+  fireEvent.click(btn('以原文摘要打开新表单'))
+  expect(onFillNew).toHaveBeenCalledWith({
+    description: matter,
+    representationNote: rep,
+  })
+})
+
+test.each(['新案', '切账号'])('%s 隔离在途请求、历史、确认及草稿', async (action) => {
+  let finish!: (data: typeof initial) => void
+  const { preview } = mount(
+    jest.fn().mockImplementation(
       () =>
         new Promise((resolve) => {
           finish = resolve
         }),
-    )
-    .mockResolvedValue(result)
-  const { onFillNew } = mount(preview)
-  await ready()
-  generate()
-  await screen.findByRole('checkbox', { name: '案件名称' })
-  fireEvent.click(button('补充陈述'))
-  expect(screen.queryByRole('checkbox')).toBeNull()
-  change('第一次补充', '补充陈述 1')
-  generate()
-  await waitFor(() => expect(preview).toHaveBeenCalledTimes(2))
-  change('更正后的补充', '补充陈述 1')
-  await act(async () => finish(result))
-  expect(screen.queryByRole('checkbox')).toBeNull()
-  generate()
-  await screen.findByRole('checkbox', { name: '案件名称' })
-  expect(preview.mock.lastCall[0].statements).toEqual([first, '更正后的补充'])
-  expect(onFillNew).not.toHaveBeenCalled()
-})
-
-test.each([
-  [
-    '空结果',
-    () => Promise.resolve({ fields: [], questions: ['还需核实哪份合同？'] }),
-    /没有可核对原文/,
-  ],
-  [
-    'Key 被拒',
-    () => Promise.reject({ code: 'LLM_API_KEY_INVALID', status: 502 }),
-    /拒绝了 API Key/,
-  ],
-  ['限流', () => Promise.reject({ status: 429 }), /已限流/],
-  ['预览格式错误', () => Promise.reject({ code: 'LLM_PREVIEW_FORMAT_INVALID' }), /未返回有效的字段预览/],
-  ['截断', () => Promise.reject({ code: 'LLM_OUTPUT_TRUNCATED' }), /已达到输出上限/],
-  ['空回复', () => Promise.reject({ code: 'LLM_EMPTY_REPLY' }), /返回了空回复/],
-  ['超时', () => Promise.reject({ status: 504 }), /答复超时/],
-] as const)('%s 保留陈述，仅在确认后以完整原文填写摘要', async (_, run, expected) => {
-  const { onFillNew } = mount(jest.fn().mockImplementation(run))
-  await ready()
-  fireEvent.click(button('补充陈述'))
-  change('  新补充。 ', '补充陈述 1')
-  generate()
-  await screen.findByText(expected)
-  expect(screen.getByRole('textbox', { name: '初始陈述' })).toHaveValue(first)
-  expect(onFillNew).not.toHaveBeenCalled()
-  expect(screen.getByText(/不使用 AI 结果/)).toBeVisible()
-  fireEvent.click(button('以原文摘要打开新表单'))
-  expect(onFillNew).toHaveBeenCalledWith({ description: first + '\n\n  新补充。 ' })
-})
-
-test('回填前版本已变化则清空旧预览和陈述', async () => {
-  const { model, onFillNew } = mount()
-  await ready()
-  generate()
-  fireEvent.click(await screen.findByRole('checkbox', { name: '案件名称' }))
-  model.mockResolvedValue({ ...settings, version: 'v2' })
-  fill()
-  await screen.findByText(/模型配置已变更/)
-  expect(screen.getByRole('textbox')).toHaveValue('')
-  expect(onFillNew).not.toHaveBeenCalled()
-  expect(screen.queryByRole('checkbox')).toBeNull()
-})
-
-test('切换账号忽略迟到预览，不携带旧案原文', async () => {
-  let finish!: (value: typeof result) => void
-  const preview = jest.fn().mockImplementationOnce(
-    () =>
-      new Promise((resolve) => {
-        finish = resolve
-      }),
+    ),
   )
-  mount(preview)
-  await ready()
-  generate()
+  start()
+  answer(rep)
   await waitFor(() => expect(preview).toHaveBeenCalledTimes(1))
-  login('B')
-  await act(async () => finish(result))
-  expect(screen.getByRole('textbox')).toHaveValue('')
-  expect(screen.queryByRole('checkbox')).toBeNull()
-  expect(screen.queryByRole('button', { name: '以原文摘要打开新表单' })).toBeNull()
+  if (action === '新案') fireEvent.click(btn('开始新案'))
+  else login('B')
+  await act(async () => finish(initial))
+  expect(el('intake-statement-0')).toHaveValue('')
+  expect(el('intake-fill-new')).toBeNull()
+  expect(document.body).not.toHaveTextContent(rep)
 })
 
-test('拒绝访问后保留本账号的输入，禁止预览和回填', async () => {
-  mount(jest.fn().mockRejectedValue({ status: 403 }))
-  await ready()
-  generate()
+test('权限失效清空确认及本案数据，锁定输入与回填', async () => {
+  const { model, onFillNew } = mount()
+  await startWithRep()
+  model.mockRejectedValue({ status: 403 })
+  fireEvent.click(el('intake-fill-new'))
   await screen.findByText(/没有接案助手使用权限/)
-  expect(button('生成接案预览')).toBeDisabled()
-  expect(screen.queryByRole('button', { name: '以原文摘要打开新表单' })).toBeNull()
-  expect(screen.getByRole('textbox')).toHaveValue(first)
+  expect(el('intake-statement-0')).toBeDisabled()
+  expect(document.body).not.toHaveTextContent(rep)
+  expect(onFillNew).not.toHaveBeenCalled()
 })
-
-test('未配置模型可手动带入，离线不发送', async () => {
-  const { preview, onFillNew, onSettings } = mount(
+test('回填前版本变化清除旧材料', async () => {
+  const { model, onFillNew } = mount()
+  await startWithRep()
+  model.mockResolvedValue({ ...settings, version: 'v2' })
+  fireEvent.click(el('intake-fill-new'))
+  await screen.findByText(/模型配置已变更/)
+  expect(el('intake-statement-0')).toHaveValue('')
+  expect(onFillNew).not.toHaveBeenCalled()
+})
+test('设置超时和无模型均可在本地发起首问并保留原文', async () => {
+  const { preview, onSettings, model } = mount(
     undefined,
-    jest.fn().mockResolvedValue({ configured: false }),
+    jest.fn().mockRejectedValue({ status: 504 }),
   )
-  change(first)
-  fireEvent.click(await screen.findByRole('button', { name: '前往设置' }))
-  expect(onSettings).toHaveBeenCalledTimes(1)
-  jest.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
-  fireEvent(window, new Event('offline'))
-  expect(button('生成接案预览')).toBeDisabled()
-  fireEvent.click(button('以原文摘要打开新表单'))
-  expect(onFillNew).toHaveBeenCalledWith({ description: first })
+  await screen.findByText(/读取模型设置超时/)
+  start()
+  model.mockResolvedValue({ configured: false })
+  answer('尚待确定')
+  await idle()
+  fireEvent.click(btn('前往设置'))
+  expect(onSettings).toHaveBeenCalled()
+  expect(btn('以原文摘要打开新表单')).toBeEnabled()
   expect(preview).not.toHaveBeenCalled()
 })
 
-test('案件类型显示 OA 中文标签，回填提交原代码，未勾选的字段均不传', async () => {
-  const { onFillNew } = mount(
-    jest
-      .fn()
-      .mockResolvedValue({
-        fields: [...result.fields, { key: 'caseType', value: 'intellectual', quote: '知识产权' }],
-        questions: [],
-      }),
+test('未确认的代表方提议在下一轮撤回后不能再采用', async () => {
+  mount()
+  start()
+  answer('尚待确定')
+  await idle()
+  answer('我方代表甲。')
+  await idle()
+  expect(box('我方代表（律师陈述）')).not.toBeChecked()
+  answer('撤回刚才的说法，目前尚不清楚。')
+  await idle()
+  expect(screen.queryByRole('checkbox', { name: '我方代表（律师陈述）' })).toBeNull()
+  expect(el('intake-fill-new')).toBeDisabled()
+})
+
+test.each(['原告，不对，是被告。', '当事人说：“我代表被告”', '当事人说：‘我代表被告’'])(
+  '首答 %s 必须澄清，不确认任何代表方',
+  async (text) => {
+    mount()
+    start()
+    answer(text)
+    await idle()
+    expect(attr('confirmed', 'representationNote')).toBeNull()
+    expect(el('intake-question')).toHaveTextContent(askRep)
+    answer('被告')
+    await idle()
+    expect(attr('confirmed', 'representationNote')).toHaveTextContent('被告')
+  },
+)
+
+test('普通答复“刚才说反了，我们代理被告。”只提出更正', async () => {
+  mount()
+  await startWithRep()
+  const text = '刚才说反了，我们代理被告。'
+  answer(text)
+  await idle()
+  expect(attr('conflict', 'representationNote')).toHaveTextContent(text)
+  expect(el('intake-fill-new')).toBeDisabled()
+  fireEvent.click(attr('keep-old', 'representationNote')!)
+  expect(attr('confirmed', 'representationNote')).toHaveTextContent(rep)
+})
+
+test('同一引用多处出现且没有对应问句的精确原答，显示所有可能轮次', async () => {
+  const { preview } = mount(
+    jest.fn().mockResolvedValue({ fields: [], questions: ['请补充案情。'] }),
   )
-  await ready()
-  change(first + '案件类型是知识产权。')
-  generate()
-  await screen.findByRole('checkbox', { name: '案件类型' })
-  expect(
-    document.querySelector('.ip-field:has([data-field="caseType"]) .ip-value'),
-  ).toHaveTextContent('知识产权')
-  expect(screen.queryByText('intellectual')).toBeNull()
-  for (const box of screen.getAllByRole('checkbox')) expect(box).not.toBeChecked()
-  const caseType = screen.getByRole('checkbox', { name: '案件类型' })
-  fireEvent.click(caseType)
-  expect(button('填入新建接案表单')).toBeEnabled()
-  fireEvent.click(caseType)
-  expect(button('填入新建接案表单')).toBeDisabled()
-  fireEvent.click(screen.getByRole('checkbox', { name: '案件类型' }))
-  fill()
-  await waitFor(() => expect(onFillNew).toHaveBeenCalledWith({ caseType: 'intellectual' }))
+  await startWithRep()
+  preview.mockResolvedValue({
+    fields: [{ key: 'jurisdiction', value: '广州', quote: '广州' }],
+    questions: [],
+  })
+  answer('双方又在广州见面。')
+  await idle()
+  expect(box('诉讼地').closest('.ip-field')?.querySelector('blockquote small')).toHaveTextContent(
+    '可能出处：陈述 1、3',
+  )
 })
 
-test.each([
-  [() => Promise.reject({ status: 504 }), /读取模型设置超时/],
-  [() => Promise.resolve(null), /模型设置未返回有效内容/],
-] as const)('模型设置失败时可重新读取，保留原文', async (read, expected) => {
-  const model = jest.fn().mockImplementationOnce(read).mockResolvedValue(settings)
-  mount(undefined, model)
-  change(first)
-  await screen.findByText(expected)
-  expect(button('生成接案预览')).toBeDisabled()
-  fireEvent.click(button('重新读取'))
-  await screen.findByText(/当前模型/)
-  expect(screen.getByRole('textbox')).toHaveValue(first)
-  expect(button('生成接案预览')).toBeEnabled()
-})
-
-test('模型返回空响应可选择原文，保留输入', async () => {
-  mount(jest.fn().mockResolvedValue(null))
-  await ready()
-  generate()
-  await screen.findByText(/未返回有效的字段预览/)
-  expect(button('以原文摘要打开新表单')).toBeEnabled()
-  expect(screen.getByRole('textbox')).toHaveValue(first)
+test('兜底摘要只取初始陈述，不带入代表方短答或已撤回的补充', async () => {
+  const { preview, onFillNew } = mount()
+  start()
+  answer('原告')
+  await idle()
+  answer('未核实的补充材料。')
+  await idle()
+  preview.mockRejectedValue({ code: 'LLM_EMPTY_REPLY' })
+  answer('撤回上一段补充。')
+  await idle()
+  fireEvent.click(btn('以原文摘要打开新表单'))
+  expect(onFillNew).toHaveBeenCalledWith({ description: matter, representationNote: '原告' })
 })

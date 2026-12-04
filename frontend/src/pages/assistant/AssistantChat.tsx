@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/stores/useAppStore'
 import { getToken, getUserInfo } from '@/utils/storage'
 import './AssistantChat.css'
@@ -18,6 +18,7 @@ const labels = {
   jurisdiction: '诉讼地',
   disputeDate: '争议发生日',
   sourceChannel: '案源渠道',
+  representationNote: '我方代表（律师陈述）',
 } as const
 // Match the native intake select labels; keep its stored code for the handoff.
 const caseTypes = new Map(
@@ -36,30 +37,167 @@ const caseTypes = new Map(
 )
 type FieldKey = keyof typeof labels
 type Field = { key: FieldKey; value: string; quote: string }
+type SourceField = Field & { sources: number[] }
+type Entry = { question: string; text: string }
 type Preview = { fields: Field[]; questions: string[] }
 type Settings = { configured: false } | { configured: true; version: string; model: string }
 
-function verifiedPreview(data: Preview, statements: string[]): Preview {
+const fieldQuestions: Partial<Record<FieldKey, string>> = {
+  title: '这件事希望用什么案件名称？',
+  description: '能简要说明事情经过吗？',
+  caseType: '案件类型是什么？',
+  businessArea: '属于哪个业务领域？',
+  subArea: '具体是哪个子领域？',
+  jurisdiction: '诉讼地是否已经确定？',
+  disputeDate: '争议发生在哪一天？',
+  sourceChannel: '这次咨询是通过什么渠道来的？',
+}
+
+function verifiedPreview(data: Preview, history: Entry[]) {
   if (!Array.isArray(data?.fields) || !Array.isArray(data.questions))
     throw Object.assign(new Error('invalid preview'), { code: 'LLM_RESPONSE_INVALID' })
-  const fields: Field[] = []
+  const fields: SourceField[] = []
   for (const field of data.fields) {
     if (
       !field ||
       typeof field.key !== 'string' ||
+      field.key === 'representationNote' ||
       !Object.prototype.hasOwnProperty.call(labels, field.key) ||
       typeof field.value !== 'string' ||
       !field.value.trim() ||
       (field.key === 'caseType' && !caseTypes.has(field.value)) ||
       typeof field.quote !== 'string' ||
       !field.quote.trim() ||
-      !statements.some((text) => text.includes(field.quote)) ||
       fields.some((existing) => existing.key === field.key)
     )
       continue
-    fields.push({ key: field.key, value: field.value, quote: field.quote })
+    const matches = history.flatMap((entry, i) => (entry.text.includes(field.quote) ? [i + 1] : []))
+    if (!matches.length) continue
+    const exact = matches.filter(
+      (n) =>
+        history[n - 1].question === fieldQuestions[field.key] &&
+        history[n - 1].text.trim() === field.quote.trim(),
+    )
+    fields.push({
+      key: field.key,
+      value: field.value,
+      quote: field.quote,
+      sources: exact.length ? exact : matches,
+    })
   }
   return { fields, questions: data.questions.filter((q) => typeof q === 'string' && q.trim()) }
+}
+
+const representationQuestion = '你代表哪一方？'
+const supplementQuestion = '还有哪些事实需要补充或更正？'
+const pendingRole =
+  /尚待|待确定|待确认|未定|未确定|未确认|不确定|不知道|不清楚|不明确|没定|没确定|没确认|没联系|未联系|联系不上|不详|暂不|还没|未明确/
+function representationQuote(text: string, directAnswer: boolean) {
+  const raw = text.trim()
+  const declaration =
+    /^(?:(?:刚才说反了|刚才说错了|更正|改口|补充|纠正|修正)[，,：:\s]*)?(?:我方|我们|我)(?:现在|实际)?(?:代表|代理)/.exec(
+      raw,
+    )
+  if (!directAnswer && !declaration) return ''
+  const prefix = declaration?.[0] ?? ''
+  const rest = raw.slice(prefix.length)
+  const clause = /^[^，,。！？!?；;\n]+[。！？!?；;]?/.exec(rest)?.[0]
+  if (!clause || pendingRole.test(clause) || /[?？]/.test(clause)) return ''
+  // A bare name or party is accepted only as a single, unquoted answer.
+  if (
+    !declaration &&
+    (raw !== clause || /^(?:以下|转述|引用|据称|对方(?:说|称|表示|代表))/.test(raw))
+  )
+    return ''
+  if (/[：“‘「"'<>]|(?:当事人|对方|客户)(?:原话|说|称|表示)/.test(clause)) return ''
+  if (/不对|说错|说反|口误|其实是|应当是|应该是/.test(rest)) return ''
+  return prefix + clause
+}
+
+const emptyReview = {
+  confirmed: [] as SourceField[],
+  candidates: [] as SourceField[],
+  dismissed: [] as SourceField[],
+}
+type Review = typeof emptyReview
+type Decision =
+  | { type: 'clear' | 'start' }
+  | { type: 'preview'; fields: SourceField[] }
+  | { type: 'representative'; field: SourceField; explicit: boolean }
+  | { type: 'confirm' | 'unconfirm' | 'keep'; field: SourceField }
+
+function reviewFields(state: Review, decision: Decision): Review {
+  const { confirmed, candidates, dismissed } = state
+  switch (decision.type) {
+    case 'clear':
+      return emptyReview
+    case 'start':
+      return { ...state, candidates: [] }
+    case 'preview': {
+      // Only the lawyer's reply can supply a representation note.
+      const additions = decision.fields.filter(
+        (f) =>
+          !confirmed.some((c) => c.key === f.key && c.value === f.value) &&
+          !dismissed.some(
+            (d) =>
+              d.key === f.key &&
+              d.value === f.value &&
+              f.sources.every((n) => d.sources.includes(n)),
+          ),
+      )
+      return {
+        ...state,
+        candidates: [...candidates.filter((f) => f.key === 'representationNote'), ...additions],
+      }
+    }
+    case 'representative': {
+      const field = decision.field
+      const prior = confirmed.find((f) => f.key === field.key)
+      if (prior?.value === field.value) return state
+      const others = candidates.filter((f) => f.key !== field.key)
+      return !prior && decision.explicit
+        ? { ...state, confirmed: [...confirmed, field], candidates: others }
+        : { ...state, candidates: [...others, field] }
+    }
+    case 'confirm':
+      return {
+        dismissed: dismissed.filter((f) => f.key !== decision.field.key),
+        confirmed: [...confirmed.filter((f) => f.key !== decision.field.key), decision.field],
+        candidates: candidates.filter((f) => f.key !== decision.field.key),
+      }
+    case 'unconfirm':
+      return {
+        dismissed: dismissed.filter((f) => f.key !== decision.field.key),
+        confirmed: confirmed.filter((f) => f.key !== decision.field.key),
+        candidates: [...candidates.filter((f) => f.key !== decision.field.key), decision.field],
+      }
+    case 'keep':
+      return {
+        confirmed,
+        dismissed: [...dismissed, decision.field],
+        candidates: candidates.filter((f) => f.key !== decision.field.key),
+      }
+  }
+}
+
+function fieldValue(field: Field) {
+  return field.key === 'caseType' ? caseTypes.get(field.value) : field.value
+}
+
+function Source({ field }: { field: SourceField }) {
+  return (
+    <>
+      <div className='ip-value'>{fieldValue(field)}</div>
+      <blockquote>
+        <small>
+          {field.sources.length === 1
+            ? `陈述 ${field.sources[0]} · 原文`
+            : `可能出处：陈述 ${field.sources.join('、')}，请核对上下文`}
+        </small>
+        <span>{field.quote}</span>
+      </blockquote>
+    </>
+  )
 }
 
 function sessionKey() {
@@ -106,9 +244,14 @@ function replyError(error: unknown) {
     return '模型服务地址不可用，请在模型设置中核对地址并测试连接。'
   if (code === 'LLM_SENSITIVE_CONTENT_REJECTED')
     return '本轮内容触发凭据保护，请移除陈述中的凭据信息后重试。'
-  if (code === 'LLM_OUTPUT_TRUNCATED') return '模型在生成完整字段前已达到输出上限。可缩短陈述重试，或用原文摘要打开新表单。'
-  if (code === 'LLM_EMPTY_REPLY') return '模型返回了空回复。陈述已保留，可重试或用原文摘要打开新表单。'
-  if (code === 'LLM_RESPONSE_INVALID' || (typeof code === 'string' && code.startsWith('LLM_PREVIEW_')))
+  if (code === 'LLM_OUTPUT_TRUNCATED')
+    return '模型在生成完整字段前已达到输出上限。可缩短陈述重试，或用原文摘要打开新表单。'
+  if (code === 'LLM_EMPTY_REPLY')
+    return '模型返回了空回复。陈述已保留，可重试或用原文摘要打开新表单。'
+  if (
+    code === 'LLM_RESPONSE_INVALID' ||
+    (typeof code === 'string' && code.startsWith('LLM_PREVIEW_'))
+  )
     return '模型未返回有效的字段预览。请重试，或用原文摘要打开新表单。'
   return '未能生成接案预览，请检查网络和模型连接后重试。'
 }
@@ -128,9 +271,11 @@ function IntakePreparation({
   const [settings, setSettings] = useState<Settings | null>(null)
   const [settingsError, setSettingsError] = useState('')
   const [notice, setNotice] = useState('')
-  const [statements, setStatements] = useState([''])
-  const [preview, setPreview] = useState<Preview | null>(null)
-  const [selected, setSelected] = useState<FieldKey[]>([])
+  const [entries, setEntries] = useState<Entry[]>([])
+  const [input, setInput] = useState('')
+  const [question, setQuestion] = useState('')
+  const [review, dispatch] = useReducer(reviewFields, emptyReview)
+  const [failed, setFailed] = useState(false)
   const [busy, setBusy] = useState<'preview' | 'fill' | null>(null)
   const [denied, setDenied] = useState(false)
   const online = useSyncExternalStore(subscribeNetwork, () => navigator.onLine)
@@ -145,15 +290,22 @@ function IntakePreparation({
     turn.current?.abort()
     turn.current = null
     setBusy(null)
-    setPreview(null)
-    setSelected([])
   }, [])
 
-  const resetVersion = useCallback(() => {
+  const clearMatter = useCallback(() => {
     invalidate()
-    setStatements([''])
-    setNotice('模型配置已变更，请重新输入本次接案陈述。')
+    setEntries([])
+    setInput('')
+    setQuestion('')
+    setFailed(false)
+    setNotice('')
+    dispatch({ type: 'clear' })
   }, [invalidate])
+
+  const resetVersion = useCallback(() => {
+    clearMatter()
+    setNotice('模型配置已变更，请重新输入本次接案陈述。')
+  }, [clearMatter])
 
   const readSettings = useCallback(() => {
     const signal = lifetime.current?.signal
@@ -189,7 +341,10 @@ function IntakePreparation({
       .catch((error) => {
         if (current()) {
           invalidate()
-          if (accessError(error)) setDenied(true)
+          if (accessError(error)) {
+            clearMatter()
+            setDenied(true)
+          }
           setSettings(null)
           const { code, status } = (error ?? {}) as { code?: string; status?: number }
           const timedOut = read.signal.aborted || status === 408 || status === 504
@@ -210,7 +365,7 @@ function IntakePreparation({
         if (!signal.aborted) reading.current = null
       })
     return reading.current
-  }, [invalidate, resetVersion, session])
+  }, [clearMatter, invalidate, resetVersion, session])
 
   useEffect(() => {
     lifetime.current = new AbortController()
@@ -226,55 +381,81 @@ function IntakePreparation({
     }
   }, [readSettings])
 
-  const original = statements.filter((text) => text.trim())
-  const lengths = original.map((text) => Array.from(text).length)
-  const limit = lengths.some((length) => length > 4000)
-    ? '单段陈述最多 4000 字，请缩短后生成。'
-    : lengths.reduce((a, b) => a + b, 0) > 16000
-      ? '陈述合计最多 16000 字，请缩短后生成。'
-      : ''
-  const validSession = Boolean(session && !denied)
-  const canGenerate =
-    validSession && online && settings?.configured && statements[0].trim() && !limit && !busy
-  const fallback =
-    original.length > 0 && !preview?.fields.length && !busy && Boolean(settings || settingsError)
+  const started = entries.length > 0
+  const validSession = Boolean(session && session === sessionKey() && !denied)
+  const repQuestion = question === representationQuestion
+  const confirmed = review.confirmed
+  const fields = [
+    ...confirmed,
+    ...review.candidates.filter((f) => !confirmed.some((c) => c.key === f.key)),
+  ]
+  const conflicts = review.candidates.filter((f) =>
+    confirmed.some((c) => c.key === f.key && c.value !== f.value),
+  )
+  const total = [...entries.map((e) => e.text), input].reduce(
+    (n, text) => n + Array.from(text).length,
+    0,
+  )
+  const limit =
+    entries.length >= 8
+      ? '本案已达 8 段陈述上限，可核对后带入表单。'
+      : Array.from(input).length > 4000 || total > 16000
+        ? '每段最多 4000 字，合计最多 16000 字。请缩短本次输入。'
+        : ''
+  const canSubmit = validSession && !busy && input.trim() && !limit
+  const fallback = !busy && (failed || !!settingsError || settings?.configured === false || !online)
+  const canFill = validSession && !!onFillNew && !busy && !conflicts.length && !input.trim()
+  const raw = started ? entries[0].text : input
+  const hasDescription = confirmed.some((f) => f.key === 'description')
 
-  function edit(next: string[]) {
+  async function run(action: 'preview' | 'fill', history: Entry[]) {
+    if (!validSession || !online || conflicts.length || session !== sessionKey()) return
     invalidate()
-    setNotice(preview || busy ? '陈述已更新，请重新生成预览。' : '')
-    setStatements(next)
-  }
-
-  async function run(action: 'preview' | 'fill') {
-    if (!canGenerate || turn.current || session !== sessionKey() || !settings?.configured) return
     const request = new AbortController()
     turn.current = request
     setBusy(action)
     setNotice('')
     if (action === 'preview') {
-      setPreview(null)
-      setSelected([])
+      dispatch({ type: 'start' })
+      setFailed(false)
     }
     const current = () => !request.signal.aborted && session === sessionKey()
     try {
       const latest = await readSettings()
-      if (!current() || !latest?.configured || latest.version !== settings.version) return
+      if (!current() || !latest) return
       if (action === 'fill') {
-        const fields = preview?.fields.filter((field) => selected.includes(field.key))
-        if (fields?.length)
-          onFillNew?.(Object.fromEntries(fields.map((field) => [field.key, field.value])))
+        if (confirmed.length && !conflicts.length)
+          onFillNew?.(Object.fromEntries(confirmed.map((f) => [f.key, f.value])))
         return
       }
+      if (!latest.configured) return
+      const statements = history.map((e) => e.text)
       const data = await apiRequest<Preview>('/case-intake-assist/intake-preview', {
         method: 'POST',
         signal: request.signal,
-        body: JSON.stringify({ saved_model_version: latest.version, statements: original }),
+        body: JSON.stringify({
+          saved_model_version: latest.version,
+          statements,
+          prompts: history.map((e) => e.question),
+        }),
       })
       if (!current()) return
-      const result = verifiedPreview(data, original)
-      setPreview(result)
-      if (!result.fields.length)
-        setNotice('没有可核对原文的候选字段。可补充陈述后再生成，或直接使用原文。')
+      const result = verifiedPreview(data, history)
+      dispatch({ type: 'preview', fields: result.fields })
+      const last = history[history.length - 1]
+      const clarifyRole =
+        last.question === representationQuestion &&
+        !pendingRole.test(last.text) &&
+        !representationQuote(last.text, true)
+      setQuestion(
+        clarifyRole
+          ? representationQuestion
+          : result.questions.find((q) => q !== representationQuestion) || supplementQuestion,
+      )
+      if (!result.fields.length) {
+        setFailed(true)
+        setNotice('本轮没有可核对原文的新候选，已确认内容仍保留。')
+      }
     } catch (error) {
       if (!current()) return
       if ((error as { code?: string } | null)?.code === 'MODEL_SETTINGS_CHANGED') {
@@ -283,11 +464,12 @@ function IntakePreparation({
         setSettings(null)
         void readSettings()
       } else if (accessError(error)) {
-        invalidate()
+        clearMatter()
         setDenied(true)
         setSettings(null)
         setSettingsError(accessError(error))
       } else {
+        setFailed(true)
         setNotice(replyError(error))
       }
     } finally {
@@ -298,62 +480,128 @@ function IntakePreparation({
     }
   }
 
+  function submit() {
+    if (!canSubmit || conflicts.length || session !== sessionKey()) return
+    const text = input
+    const history = [...entries, { question, text }]
+    setEntries(history)
+    setInput('')
+    setNotice('')
+    if (!started) {
+      setQuestion(representationQuestion)
+      return
+    }
+    setQuestion(supplementQuestion)
+    if (online) void run('preview', history)
+    else {
+      invalidate()
+      dispatch({ type: 'start' })
+      setFailed(true)
+    }
+    const note = representationQuote(text, repQuestion)
+    if (note) {
+      dispatch({
+        type: 'representative',
+        explicit: repQuestion,
+        field: { key: 'representationNote', value: note, quote: note, sources: [history.length] },
+      })
+    }
+  }
+
   return (
     <section className='intake-prep' aria-labelledby='prep-title'>
       <header className='ip-heading'>
         <div>
           <h1 id='prep-title'>接案助手</h1>
-          <p>将当事人陈述整理为新建接案表单，逐项核对后带入。</p>
+          <p>从当事人的陈述开始，逐项确认要带入新表单的事实。</p>
         </div>
         <nav aria-label='接案工具'>
+          {started && (
+            <button id='intake-new-matter' onClick={clearMatter}>
+              开始新案
+            </button>
+          )}
           <button onClick={onDrafts}>接案草稿</button>
           <button onClick={onSettings}>模型设置</button>
         </nav>
       </header>
-      <section className='ip-sheet' aria-labelledby='statement-title'>
-        <h2 id='statement-title'>接案陈述</h2>
+
+      <section className='ip-sheet' aria-labelledby='intake-question'>
+        {started && (
+          <details className='ip-history'>
+            <summary>查看本案陈述（{entries.length}）</summary>
+            <ol>
+              {entries.map((e, i) => (
+                <li key={i}>
+                  <strong>{e.question || '初始陈述'}</strong>
+                  <p>{e.text}</p>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+        <h2 id='intake-question' aria-live='polite'>
+          {started ? question : '请先说说这件案子'}
+        </h2>
+        {repQuestion && (
+          <p>
+            可写当事人名称、原告或被告，也可答“尚待确定”。代表方只记为律师原话，客户档案需在表单中另选。
+          </p>
+        )}
         <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            void run('preview')
+          onSubmit={(e) => {
+            e.preventDefault()
+            submit()
           }}
         >
-          {statements.map((text, index) => (
-            <div className='ip-statement' key={index}>
-              <label htmlFor={'intake-statement-' + index}>
-                {index ? '补充陈述 ' + index : '初始陈述'}
-              </label>
-              <textarea
-                id={'intake-statement-' + index}
-                value={text}
-                rows={index ? 3 : 4}
-                autoFocus={index > 0}
-                placeholder={
-                  index
-                    ? '补充事实、更正原话，或回答下方待确认问题…'
-                    : '请写下当事人的原话，例如争议经过、时间地点和委托诉求…'
-                }
-                onChange={(event) =>
-                  edit(
-                    statements.map((existing, i) => (i === index ? event.target.value : existing)),
-                  )
-                }
-              />
-            </div>
-          ))}
+          <div className='ip-statement'>
+            <label htmlFor={started ? 'intake-answer' : 'intake-statement-0'}>
+              {started ? '本轮答复' : '初始陈述'}
+            </label>
+            <textarea
+              id={started ? 'intake-answer' : 'intake-statement-0'}
+              rows={started ? 2 : 4}
+              value={input}
+              disabled={!validSession || !!busy}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={
+                started ? '输入答复、补充事实或更正先前的陈述…' : '写下案情，例如甲诉乙侵权…'
+              }
+            />
+          </div>
           <div className='ip-actions'>
+            {started &&
+              (repQuestion ? (
+                <button
+                  type='button'
+                  disabled={!validSession || busy === 'fill'}
+                  onClick={() => setInput('尚待确定')}
+                >
+                  尚待确定
+                </button>
+              ) : (
+                <button
+                  type='button'
+                  disabled={!validSession || !!busy}
+                  onClick={() => setQuestion(representationQuestion)}
+                >
+                  更正代表方
+                </button>
+              ))}
             <button
-              type='button'
-              disabled={statements.length >= 8 || !statements[statements.length - 1].trim()}
-              onClick={() => edit([...statements, ''])}
+              id={started ? 'intake-submit-answer' : 'intake-start'}
+              className='ip-primary'
+              type='submit'
+              disabled={!canSubmit || !!conflicts.length}
             >
-              补充陈述
-            </button>
-            <button type='submit' className='ip-primary' disabled={!canGenerate}>
-              {busy === 'preview' ? '正在生成预览…' : '生成接案预览'}
+              {started ? (repQuestion ? '确认本答复并整理' : '提交答复并整理') : '开始接案问答'}
             </button>
           </div>
         </form>
+        <p className='ip-note'>
+          {repQuestion ? '提交明确的代表方答复即确认这段原话。' : ''}
+          首次提问在本页完成。提交答复后，历次陈述将发送给已配置的模型服务。
+        </p>
         <div role='status' className='ip-status'>
           {!session ? (
             '请先登录。'
@@ -372,84 +620,108 @@ function IntakePreparation({
               尚未配置个人模型。 <button onClick={onSettings}>前往设置</button>
             </>
           )}
+          {busy && <p>{busy === 'preview' ? '正在整理本轮陈述…' : '正在核对当前设置…'}</p>}
           {notice && <p>{notice}</p>}
           {limit && <p>{limit}</p>}
+          {conflicts.length > 0 && <p>请先处理下方新旧值，再提交下一条答复。</p>}
+          {entries.length > 1 && (
+            <button
+              type='button'
+              disabled={!!busy || !!input.trim() || !online || denied || !!conflicts.length}
+              onClick={() => void run('preview', entries)}
+            >
+              重新整理本案陈述
+            </button>
+          )}
         </div>
-        <p className='ip-note'>生成预览会将以上陈述发送给已配置的模型服务。预览仅在本页保留。</p>
       </section>
-      {preview && (
+      {fields.length > 0 && (
         <section className='ip-sheet' aria-labelledby='preview-title'>
-          <h2 id='preview-title'>接案字段预览</h2>
-          {preview.fields.length > 0 && (
-            <>
-              <p className='ip-subtitle'>勾选已核对的字段。请结合上下文和后续更正，确认原文支持候选值。</p>
-              {preview.fields.map((field) => (
-                <div className='ip-field' key={field.key}>
-                  <label>
-                    <input
-                      type='checkbox'
-                      data-field={field.key}
-                      aria-label={labels[field.key]}
-                      checked={selected.includes(field.key)}
-                      disabled={!!busy}
-                      onChange={(event) =>
-                        setSelected(
-                          event.target.checked
-                            ? [...selected, field.key]
-                            : selected.filter((key) => key !== field.key),
-                        )
-                      }
-                    />
-                    <span>{labels[field.key]}</span>
-                  </label>
-                  <div className='ip-value'>
-                    {field.key === 'caseType' ? caseTypes.get(field.value) : field.value}
-                  </div>
-                  <blockquote>
-                    <small>
-                      陈述 {statements.findIndex((text) => text.includes(field.quote)) + 1} · 原文
-                    </small>
-                    <span>{field.quote}</span>
-                  </blockquote>
-                </div>
-              ))}
-            </>
-          )}
-          {preview.questions.length > 0 && (
-            <div className='ip-questions'>
-              <h3>待确认问题</h3>
-              <ul>
-                {preview.questions.map((q, i) => (
-                  <li key={i}>{q}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {preview.fields.length > 0 && (
-            <>
-              <button
-                className='ip-primary'
-                disabled={!onFillNew || !selected.length || !canGenerate}
-                onClick={() => void run('fill')}
+          <h2 id='preview-title'>接案字段核对</h2>
+          <p className='ip-subtitle'>勾选即明确确认这个值及引用原文。后续整理保留已确认内容。</p>
+          {fields.map((field) => {
+            const accepted = confirmed.some((f) => f.key === field.key)
+            const change = conflicts.find((f) => f.key === field.key)
+            return (
+              <div
+                className='ip-field'
+                key={field.key}
+                data-confirmed={accepted ? field.key : undefined}
+                data-conflict={change ? field.key : undefined}
               >
-                填入新建接案表单
-              </button>
-              <p className='ip-note'>仅带入已选字段，保存由你在新表单中确认。</p>
-            </>
-          )}
+                <label>
+                  <input
+                    type='checkbox'
+                    data-field={field.key}
+                    aria-label={labels[field.key]}
+                    checked={accepted}
+                    disabled={!!busy || !!change}
+                    onChange={(e) =>
+                      dispatch({ type: e.target.checked ? 'confirm' : 'unconfirm', field })
+                    }
+                  />
+                  {labels[field.key]}
+                  {accepted && <small>已确认</small>}
+                </label>
+                <Source field={field} />
+                {change && (
+                  <div className='ip-conflict'>
+                    <strong>新的陈述与已确认值不同</strong>
+                    <Source field={change} />
+                    <div className='ip-actions'>
+                      <button
+                        data-use-new={field.key}
+                        disabled={!!busy}
+                        onClick={() => dispatch({ type: 'confirm', field: change })}
+                      >
+                        使用新值
+                      </button>
+                      <button
+                        data-keep-old={field.key}
+                        disabled={!!busy}
+                        onClick={() => dispatch({ type: 'keep', field: change })}
+                      >
+                        保留原值
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )
+          })}
+          <button
+            className='ip-primary'
+            id='intake-fill-new'
+            disabled={!canFill || !confirmed.length || !online}
+            onClick={() => void run('fill', entries)}
+          >
+            填入新建接案表单
+          </button>
+          <p className='ip-note'>
+            {conflicts.length
+              ? '请先逐项处理新旧值。'
+              : '只带入已确认内容，保存由你在新表单中确认。'}
+          </p>
         </section>
       )}
-      {fallback && validSession && (
+      {fallback && validSession && raw.trim() && (
         <section className='ip-fallback' aria-label='手动建表'>
-          <p>不使用 AI 结果，仅将你的陈述原文作为案情摘要。</p>
+          <p>
+            {hasDescription
+              ? '保留已确认摘要及其他确认字段。'
+              : '保留已确认字段，仅以初始陈述原文作为案情摘要。'}
+          </p>
           <button
-            disabled={!onFillNew}
+            disabled={!onFillNew || !!conflicts.length || (started && !!input.trim())}
             onClick={() => {
-              if (session !== sessionKey() || denied) return
-              onFillNew?.({ description: original.join('\n\n') })
+              if (session !== sessionKey() || denied || conflicts.length) return
+              onFillNew?.({
+                description: raw,
+                ...Object.fromEntries(confirmed.map((f) => [f.key, f.value])),
+              })
             }}
           >
-            以原文摘要打开新表单
+            {hasDescription ? '以已确认字段打开新表单' : '以原文摘要打开新表单'}
           </button>
         </section>
       )}
