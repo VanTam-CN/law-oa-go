@@ -1,0 +1,87 @@
+{
+  "environment": "CE520F2 isolated Ubuntu trial, synthetic data only",
+  "build": {
+    "source": "a7e64e1fee6513006ab6bdf033a930ef8c10a6e8",
+    "running_server_sha256": "7520ce5396c963db25a0da4c64697f8205dfb0c28a7d2c86a7079d73efe360fb",
+    "browser_index_sha256": "725155a616255b86353c2082d3205145db799a7ce4d7414af7f255d3f0748992"
+  },
+  "native_create_and_reopen": {
+    "source": "38667597e82e830ccdbc49453594073c6effb269",
+    "original_model": true,
+    "first_prompt": "你代表哪一方？",
+    "fields_after_answer": [
+      "description",
+      "title"
+    ],
+    "next_prompt": "案件类型是什么？",
+    "fields_after_correction": [
+      "description"
+    ],
+    "blocked_pending_correction": true,
+    "real_model_replies": 2,
+    "no_automatic_client": true,
+    "preserved_confirmed_summary": true,
+    "native_save": 201,
+    "reopened": true,
+    "page_errors": 0,
+    "verdict": "PASS"
+  },
+  "post_review_same_draft_reopen": {
+    "source": "a7e64e1fee6513006ab6bdf033a930ef8c10a6e8",
+    "original_model": true,
+    "first_prompt": "你代表哪一方？",
+    "fields_after_answer": [
+      "description",
+      "title"
+    ],
+    "next_prompt": "这件事希望用什么案件名称？",
+    "fields_after_correction": [
+      "description",
+      "title"
+    ],
+    "blocked_pending_correction": true,
+    "real_model_replies": 2,
+    "no_automatic_client": true,
+    "preserved_confirmed_summary": true,
+    "no_second_draft": true,
+    "reopened": true,
+    "page_errors": 0,
+    "verdict": "PASS"
+  },
+  "preliminary_failure": "Initial and post-review trial attempts observed intermittent HTTP 504 LLM_NETWORK_ERROR while previewing. No draft was silently written. The recorded successful final walk-through received two real model responses.",
+  "persisted": {
+    "new_drafts": 1,
+    "native_title_manually_set_for_lookup": true,
+    "description_equal_to_confirmed": true,
+    "representation_equal_to_confirmed": true,
+    "business_writes_before_native_save": 0,
+    "manual_client_selected": true,
+    "original_intakes_and_existing_client_fingerprints_match": true,
+    "prior_party_total_unchanged": true,
+    "source_and_receipt_counts_unchanged": true,
+    "model_configuration_hash_matches": true
+  },
+  "regressions": {
+    "frontend_jest_passed": 132,
+    "typescript_and_trial_build": "PASS",
+    "go_race_passed_top_level_tests": 36
+  },
+  "browser_png_sha256": {
+    "question": "39650d8c045ba3f714e0a619f39e67431f38b60119de903d7d55ce18e5efc3d7",
+    "correction": "d31ed253bbecc451706ea5a6b30cbeb5e7c6e9534e9bf3cf0089313974e9e22f",
+    "reopened-note": "dba0b4b7dadc4e6704b9c9b7dcb0378d4c7a2b0c2009fb5432036e1fbf14ce4e"
+  },
+  "scope": "The live browser exercised keep-original. Replacement and ambiguity are covered by isolated regression tests. The representation note is a lawyer statement, not an identity link. No persistent transcript.",
+  "independent_offline_review": {
+    "source": "a7e64e1",
+    "frontend_targeted_checks": 8,
+    "backend_cross_field_scenarios": 6,
+    "verdict": "PASS",
+    "reviewed": [
+      "uncertain or internally corrected representation triggers clarification",
+      "explicit corrections outside the active question are recognized",
+      "superseded evidence does not reappear after adopting new value",
+      "keep original representation through native handoff"
+    ]
+  }
+}
