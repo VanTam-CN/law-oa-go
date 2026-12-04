@@ -1,0 +1,96 @@
+{
+  "scope": "CE520F2 synthetic intake, original configured model",
+  "source": "a7e64e1fee6513006ab6bdf033a930ef8c10a6e8",
+  "decision": "使用新值",
+  "before": {
+    "representationNote": {
+      "value": "我方代表虚构青桐社（原告）。",
+      "source": "陈述 2 · 原文\n我方代表虚构青桐社（原告）。"
+    },
+    "description": {
+      "value": "虚构青桐社诉虚构甲杉社游戏侵权",
+      "source": "陈述 1 · 原文\n案情摘要为虚构青桐社诉虚构甲杉社游戏侵权"
+    },
+    "disputeDate": {
+      "value": "2026-11-20",
+      "source": "陈述 1 · 原文\n争议发生于2026年11月20日"
+    },
+    "jurisdiction": {
+      "value": "虚构星湾市",
+      "source": "陈述 1 · 原文\n诉讼地为虚构星湾市"
+    }
+  },
+  "after": {
+    "description": {
+      "value": "虚构青桐社诉虚构甲杉社游戏侵权",
+      "source": "陈述 1 · 原文\n案情摘要为虚构青桐社诉虚构甲杉社游戏侵权"
+    },
+    "disputeDate": {
+      "value": "2026-11-20",
+      "source": "陈述 1 · 原文\n争议发生于2026年11月20日"
+    },
+    "jurisdiction": {
+      "value": "虚构星湾市",
+      "source": "陈述 1 · 原文\n诉讼地为虚构星湾市"
+    },
+    "representationNote": {
+      "value": "刚才说反了，我们代理被告",
+      "source": "陈述 3 · 原文\n刚才说反了，我们代理被告"
+    }
+  },
+  "changed_confirmed_fields": [
+    "representationNote"
+  ],
+  "preserved_confirmed_fields_and_quotes": [
+    "description",
+    "jurisdiction",
+    "disputeDate"
+  ],
+  "synthetic_native_title": "合成游戏素材代理方更正验收",
+  "title_entered_manually": true,
+  "model_calls": [
+    {
+      "http_status": 200,
+      "elapsed_s": 16.05
+    },
+    {
+      "http_status": 200,
+      "elapsed_s": 22.83
+    }
+  ],
+  "native_result": {
+    "draft_create_status": 201,
+    "business_creates_before_save": 0,
+    "drafts_created": 1,
+    "reopened_by_get_and_visible_fields_verified": true,
+    "pg_matches_four_confirmed_values": true,
+    "pg_title_and_selected_defendant_client_match": true,
+    "previous_draft_and_client_fingerprints_match": true,
+    "source_and_receipt_counts_match_baseline": true
+  },
+  "setup_observation": "Two preparatory runs stopped before any save because the probe required a model-suggested title, including a run in which the model supplied the summary, date and venue. The final browser run verified every field confirmed in the assistant and exercised manual entry of the native title.",
+  "timeout_diagnosis": {
+    "historical_app_504_elapsed_s": [
+      38.019051196,
+      38.006339558,
+      38.00818191
+    ],
+    "browser_error_code": "LLM_NETWORK_ERROR",
+    "go_model_budget_s": 38,
+    "assistant_route_budget_s": 45,
+    "live_reverse_proxy": "Caddy via Tailscale Serve",
+    "app_restart_count": 0,
+    "outbound_tcp_observation": "During the two successful save-flow previews, sampling showed an established outbound TLS-port connection with stationary byte counters for approximately 14.7 s and 22.1 s. This is not an HTTP phase trace.",
+    "additional_read_only_probe_s": [
+      10.36,
+      26.3
+    ],
+    "known": "Application received and returned the failures at the outbound model call time budget. Ordinary preview calls also sometimes approached that limit.",
+    "unresolved": "Cannot distinguish a local deadline from an HTTP 408/504 returned by the upstream at the same time, nor provider queueing from inference. No timeout or model configuration change."
+  },
+  "synthetic_browser_screenshots": {
+    "before": "bb454b6839e1c63a499c82a9e85cd5544176bb30b15963067c3e1ab6193cceba",
+    "after": "256e250c908d99bbeab8904576f64456479587c5f0d2bab5f895a34bf43813a0",
+    "reopened-all": "50c30e06c7b32a959abb9e4bef301df93227422b3930cf590b8250d4a2805b80"
+  }
+}
