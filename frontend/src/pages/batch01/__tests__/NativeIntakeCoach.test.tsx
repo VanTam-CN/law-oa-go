@@ -168,3 +168,18 @@ it.each(['save', 'facts-confirmation', 'conflict-check'])(
     expect(status.getByRole('status')).toHaveTextContent('尚未完成冲突检测')
   },
 )
+
+it('keeps the native validation notice in sync while the lawyer fills missing fields', async () => {
+  const { container } = enter('lawyer')
+  const region = within(screen.getByRole('region', { name: '当前草稿利冲检查' }))
+  fireEvent.change(container.querySelector('#intake-coach-command')!, { target: { value: '查利冲' } })
+  fireEvent.click(container.querySelector('#intake-coach-send')!)
+  expect(await region.findByRole('alert')).toHaveTextContent('案件名称')
+  const title = container.querySelector('#intake-title')!
+  fireEvent.change(title, { target: { value: '虚构案名' } })
+  expect(region.getByRole('alert')).not.toHaveTextContent('案件名称')
+  expect(region.getByRole('alert')).toHaveTextContent('负责律师')
+  fireEvent.change(title, { target: { value: '' } })
+  expect(region.getByRole('alert')).toHaveTextContent('案件名称')
+  expect((global.fetch as jest.Mock).mock.calls.every(([, init]) => !init?.method || init.method === 'GET')).toBe(true)
+})
