@@ -5425,6 +5425,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         subtitle={
           assistantMode ? `当前草稿 · ${form.title || form.intakeCode}` : isSupplementMode
             ? `当前案件：${textValue(sourceCase?.case_number, contextCaseID)} ${textValue(sourceCase?.title, '')}`
+            : form.intakeId ? `当前接案草稿 · ${form.intakeCode || form.title}`
             : prepared ? '已填入你选定的字段。请核对内容、选择客户和负责律师，再保存草稿。' : '新建案件默认使用空白表单，未完成草稿需要手动恢复。'
         }
         actions={
