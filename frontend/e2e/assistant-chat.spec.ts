@@ -9,8 +9,8 @@ for (const viewport of [
     await page.setViewportSize(viewport)
     await seedAuthenticatedUser(page)
     const title = '工程款争议'
-    const initial = '工程款争议，已交付验收。'
-    const extra = '更正：仍在验收中。'
+    const initial = '原拟名工程款争议，已交付验收。诉讼地不是广州。'
+    const extra = '更正：旧案名作废，仍在验收中。'
     const requests: unknown[] = []
     const writes: string[] = []
     page.on('request', (request) => {
@@ -36,6 +36,7 @@ for (const viewport of [
             fields: [
               { key: 'title', value: title, quote: title },
               { key: 'description', value: excerpt, quote: excerpt },
+              { key: 'jurisdiction', value: '广州', quote: '诉讼地不是广州' },
             ],
             questions: ['争议发生在哪一天？'],
           },
@@ -52,6 +53,13 @@ for (const viewport of [
     await input.fill(initial)
     await generate.click()
     await expect(page.getByRole('heading', { name: '待确认问题' })).toBeVisible()
+    const fillNew = page.getByRole('button', { name: '填入新建接案表单' })
+    const description = page.getByRole('checkbox', { name: '案情摘要' })
+    await expect(page.getByText(/勾选已核对的字段/)).toBeVisible()
+    await expect(page.locator('input[data-field]:checked')).toHaveCount(0)
+    await expect(fillNew).toBeDisabled()
+    await description.check()
+    await expect(fillNew).toBeEnabled()
     await page.getByRole('button', { name: '补充陈述' }).click()
     await expect(page.getByRole('checkbox')).toHaveCount(0)
     await page.getByRole('textbox', { name: '补充陈述 1' }).fill(extra)
@@ -59,11 +67,14 @@ for (const viewport of [
     await expect(page.locator('blockquote').filter({ hasText: '仍在验收中' })).toContainText(
       '陈述 2',
     )
-    await page.getByRole('checkbox', { name: '案件名称' }).uncheck()
-    await page.getByRole('button', { name: '填入新建接案表单' }).click()
+    await expect(page.locator('input[data-field]:checked')).toHaveCount(0)
+    await expect(fillNew).toBeDisabled()
+    await description.check()
+    await fillNew.click()
     await expect(page).toHaveURL(/\/case\/create$/)
     await expect(page.locator('#intake-description')).toHaveValue('仍在验收中')
     await expect(page.locator('#intake-title')).toHaveValue('')
+    await expect(page.locator('#intake-jurisdiction')).toHaveValue('')
     expect(requests).toEqual([
       { saved_model_version: 'v1', statements: [initial] },
       { saved_model_version: 'v1', statements: [initial, extra] },

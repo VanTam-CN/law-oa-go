@@ -67,7 +67,9 @@ test('逐字出处、缺项和勾选字段；未匹配或越界的字段不能�
   expect(screen.getAllByRole('checkbox')).toHaveLength(2)
   expect(mock).toHaveBeenCalledWith({ saved_model_version: 'v1', statements: [first] })
   expect(onFillNew).not.toHaveBeenCalled()
-  fireEvent.click(screen.getByRole('checkbox', { name: '诉讼地' }))
+  for (const box of screen.getAllByRole('checkbox')) expect(box).not.toBeChecked()
+  expect(button('填入新建接案表单')).toBeDisabled()
+  fireEvent.click(screen.getByRole('checkbox', { name: '案件名称' }))
   fill()
   await waitFor(() => expect(onFillNew).toHaveBeenCalledWith({ title }))
 })
@@ -114,6 +116,9 @@ test.each([
     /拒绝了 API Key/,
   ],
   ['限流', () => Promise.reject({ status: 429 }), /已限流/],
+  ['预览格式错误', () => Promise.reject({ code: 'LLM_PREVIEW_FORMAT_INVALID' }), /未返回有效的字段预览/],
+  ['截断', () => Promise.reject({ code: 'LLM_OUTPUT_TRUNCATED' }), /已达到输出上限/],
+  ['空回复', () => Promise.reject({ code: 'LLM_EMPTY_REPLY' }), /返回了空回复/],
   ['超时', () => Promise.reject({ status: 504 }), /答复超时/],
 ] as const)('%s 保留陈述，仅在确认后以完整原文填写摘要', async (_, run, expected) => {
   const { onFillNew } = mount(jest.fn().mockImplementation(run))
@@ -133,7 +138,7 @@ test('回填前版本已变化则清空旧预览和陈述', async () => {
   const { model, onFillNew } = mount()
   await ready()
   generate()
-  await screen.findByRole('checkbox', { name: '案件名称' })
+  fireEvent.click(await screen.findByRole('checkbox', { name: '案件名称' }))
   model.mockResolvedValue({ ...settings, version: 'v2' })
   fill()
   await screen.findByText(/模型配置已变更/)
@@ -204,7 +209,11 @@ test('案件类型显示 OA 中文标签，回填提交原代码，未勾选的�
     document.querySelector('.ip-field:has([data-field="caseType"]) .ip-value'),
   ).toHaveTextContent('知识产权')
   expect(screen.queryByText('intellectual')).toBeNull()
-  for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
+  for (const box of screen.getAllByRole('checkbox')) expect(box).not.toBeChecked()
+  const caseType = screen.getByRole('checkbox', { name: '案件类型' })
+  fireEvent.click(caseType)
+  expect(button('填入新建接案表单')).toBeEnabled()
+  fireEvent.click(caseType)
   expect(button('填入新建接案表单')).toBeDisabled()
   fireEvent.click(screen.getByRole('checkbox', { name: '案件类型' }))
   fill()

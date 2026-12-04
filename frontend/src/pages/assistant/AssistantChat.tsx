@@ -108,7 +108,7 @@ function replyError(error: unknown) {
     return '本轮内容触发凭据保护，请移除陈述中的凭据信息后重试。'
   if (code === 'LLM_OUTPUT_TRUNCATED') return '模型在生成完整字段前已达到输出上限。可缩短陈述重试，或用原文摘要打开新表单。'
   if (code === 'LLM_EMPTY_REPLY') return '模型返回了空回复。陈述已保留，可重试或用原文摘要打开新表单。'
-  if (code === 'LLM_RESPONSE_INVALID')
+  if (code === 'LLM_RESPONSE_INVALID' || (typeof code === 'string' && code.startsWith('LLM_PREVIEW_')))
     return '模型未返回有效的字段预览。请重试，或用原文摘要打开新表单。'
   return '未能生成接案预览，请检查网络和模型连接后重试。'
 }
@@ -273,7 +273,6 @@ function IntakePreparation({
       if (!current()) return
       const result = verifiedPreview(data, original)
       setPreview(result)
-      setSelected(result.fields.map((field) => field.key))
       if (!result.fields.length)
         setNotice('没有可核对原文的候选字段。可补充陈述后再生成，或直接使用原文。')
     } catch (error) {
@@ -383,7 +382,7 @@ function IntakePreparation({
           <h2 id='preview-title'>接案字段预览</h2>
           {preview.fields.length > 0 && (
             <>
-              <p className='ip-subtitle'>勾选要带入新表单的字段，并核对引用原文。</p>
+              <p className='ip-subtitle'>勾选已核对的字段。请结合上下文和后续更正，确认原文支持候选值。</p>
               {preview.fields.map((field) => (
                 <div className='ip-field' key={field.key}>
                   <label>
