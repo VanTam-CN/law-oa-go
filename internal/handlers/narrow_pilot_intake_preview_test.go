@@ -455,3 +455,32 @@ func TestNPIntakePreviewRejectsInvalidPrompts(t *testing.T) {
 		npRequireSettingsError(t, status, out, 400, "INVALID_REQUEST")
 	}
 }
+
+func TestNPIntakePreviewGuidedCrossFieldReply(t *testing.T) {
+	const original = "案件名称为旧案名，诉讼地为原港。"
+	oldTitle := npPreviewField{"title", "旧案名", "案件名称为旧案名"}
+	oldPlace := npPreviewField{"jurisdiction", "原港", "诉讼地为原港"}
+	newTitle := npPreviewField{"title", "新案名", "案件名称改为新案名"}
+	for _, tc := range []struct {
+		name, reply      string
+		candidates, want []npPreviewField
+	}{
+		{"explicit correction", "案件名称改为新案名", []npPreviewField{oldTitle, oldPlace, {"jurisdiction", "新案名", "案件名称改为新案名"}, newTitle}, []npPreviewField{oldPlace, newTitle}},
+		{"explicit statement", "业务领域：争议解决。", []npPreviewField{oldPlace, {"jurisdiction", "业务领域：争议解决。", "业务领域：争议解决。"}, {"businessArea", "争议解决", "业务领域：争议解决。"}}, []npPreviewField{oldPlace, {"businessArea", "争议解决", "业务领域：争议解决。"}}},
+		{"bare answer", "虚构案名港", []npPreviewField{{"title", "虚构案名港", "虚构案名港"}, oldTitle, oldPlace, {"jurisdiction", "虚构案名港", "虚构案名港"}}, []npPreviewField{oldTitle, {"jurisdiction", "虚构案名港", "虚构案名港"}}},
+		{"mixed reply", "虚构星港；案件名称改为新案名。", []npPreviewField{oldTitle, oldPlace, {"jurisdiction", "虚构星港", "虚构星港"}, newTitle}, []npPreviewField{{"jurisdiction", "虚构星港", "虚构星港"}, newTitle}},
+		{"dated statement", "争议发生日为2026年5月1日", []npPreviewField{oldPlace, {"disputeDate", "2026-05-01", "争议发生日为2026年5月1日"}}, []npPreviewField{oldPlace, {"disputeDate", "2026-05-01", "争议发生日为2026年5月1日"}}},
+		{"withdraw title", "案件名称待定", []npPreviewField{oldTitle, oldPlace, {"jurisdiction", "案件名称待定", "案件名称待定"}}, []npPreviewField{oldPlace}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			raw, err := json.Marshal(npIntakePreview{Fields: tc.candidates, Questions: []string{}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			result, e, _ := readNPIntakePreview(string(raw), []string{original, tc.reply}, npSyntheticAPIKey, "", npIntakeQuestions["jurisdiction"])
+			if e != nil || !reflect.DeepEqual(result.Fields, tc.want) {
+				t.Fatalf("fields=%v error=%v", result.Fields, e)
+			}
+		})
+	}
+}
