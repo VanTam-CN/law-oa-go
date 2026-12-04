@@ -316,14 +316,12 @@ func npSafeHTTPClient(host string, ips []netip.Addr, timeout time.Duration) *htt
 }
 
 type npChatRequest struct {
-	Model          string          `json:"model"`
-	Messages       []npChatMessage `json:"messages"`
-	Temperature    float64         `json:"temperature"`
-	MaxTokens      int             `json:"max_tokens"`
-	Stream         bool            `json:"stream"`
-	ResponseFormat struct {
-		Type string `json:"type"`
-	} `json:"response_format"`
+	Model          string            `json:"model"`
+	Messages       []npChatMessage   `json:"messages"`
+	Temperature    float64           `json:"temperature"`
+	MaxTokens      int               `json:"max_tokens"`
+	Stream         bool              `json:"stream"`
+	ResponseFormat map[string]string `json:"response_format,omitempty"`
 }
 
 type npChatMessage struct {
@@ -361,11 +359,7 @@ func validateNPModel(cfg npLLMConfig) (npPreparedURL, *npError) {
 }
 
 func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals []string, current, previousQuestion, expectedOrigin string, modelTest bool) (npLLMResult, *npError) {
-	prepared, configErr := validateNPModel(cfg)
-	if configErr != nil {
-		return npLLMResult{}, configErr
-	}
-	if !modelTest {
+	if !modelTest && cfg.APIKey != "" {
 		for _, original := range originals {
 			if strings.Contains(original, cfg.APIKey) {
 				return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
@@ -374,13 +368,6 @@ func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals [
 		if strings.Contains(current, cfg.APIKey) {
 			return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
 		}
-	}
-	if expectedOrigin != "" && prepared.origin != expectedOrigin {
-		return npLLMResult{}, &npError{"LLM_ORIGIN_MISMATCH", http.StatusConflict}
-	}
-	ips, resolveErr := c.providerIPs(ctx, prepared.host)
-	if resolveErr != nil {
-		return npLLMResult{}, resolveErr
 	}
 	var userContent string
 	if modelTest {
@@ -401,18 +388,51 @@ func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals [
 		messages = append(messages, npChatMessage{Role: "assistant", Content: "上一轮向用户展示的追问（仅用于理解本轮简短回答，不是事实来源）：" + previousQuestion})
 	}
 	messages = append(messages, npChatMessage{Role: "user", Content: userContent})
-	requestBody := npChatRequest{Model: cfg.Model, Messages: messages, Temperature: 0.1, MaxTokens: 500, Stream: false}
-	requestBody.ResponseFormat.Type = "json_object"
+	content, e := c.completion(ctx, cfg, messages, expectedOrigin, true)
+	if e != nil {
+		return npLLMResult{}, e
+	}
+	parsed, err := parseNPLLMOutput(content)
+	if err != nil {
+		return npLLMResult{}, &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
+	}
+	if strings.Contains(parsed.Description, cfg.APIKey) || parsed.FollowUp != nil && strings.Contains(*parsed.FollowUp, cfg.APIKey) {
+		return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
+	}
+	return parsed, nil
+}
+
+func (c *npLLMClient) completion(ctx context.Context, cfg npLLMConfig, messages []npChatMessage, expectedOrigin string, jsonObject bool) (string, *npError) {
+	prepared, configErr := validateNPModel(cfg)
+	if configErr != nil {
+		return "", configErr
+	}
+	if expectedOrigin != "" && prepared.origin != expectedOrigin {
+		return "", &npError{"LLM_ORIGIN_MISMATCH", http.StatusConflict}
+	}
+	for _, message := range messages {
+		if strings.Contains(message.Content, cfg.APIKey) {
+			return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
+		}
+	}
+	ips, resolveErr := c.providerIPs(ctx, prepared.host)
+	if resolveErr != nil {
+		return "", resolveErr
+	}
+	requestBody := npChatRequest{Model: cfg.Model, Messages: messages, Temperature: 0.1, MaxTokens: 500}
+	if jsonObject {
+		requestBody.ResponseFormat = map[string]string{"type": "json_object"}
+	}
 	body, err := json.Marshal(requestBody)
 	if err != nil {
-		return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+		return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 	}
 	if strings.Contains(string(body), cfg.APIKey) {
-		return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
+		return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadRequest}
 	}
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, prepared.endpoint, bytes.NewReader(body))
 	if err != nil {
-		return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+		return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Accept", "application/json")
@@ -434,47 +454,44 @@ func (c *npLLMClient) complete(ctx context.Context, cfg npLLMConfig, originals [
 	}
 	if err != nil || response == nil {
 		if errors.Is(err, context.DeadlineExceeded) || ctx.Err() == context.DeadlineExceeded {
-			return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusGatewayTimeout}
+			return "", &npError{"LLM_NETWORK_ERROR", http.StatusGatewayTimeout}
 		}
-		return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+		return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 	}
 	defer response.Body.Close()
 	if response.StatusCode < 200 || response.StatusCode >= 300 {
 		switch response.StatusCode {
 		case http.StatusUnauthorized, http.StatusForbidden:
-			return npLLMResult{}, &npError{"LLM_API_KEY_INVALID", http.StatusBadGateway}
+			return "", &npError{"LLM_API_KEY_INVALID", http.StatusBadGateway}
 		case http.StatusNotFound, http.StatusBadRequest:
-			return npLLMResult{}, &npError{"LLM_MODEL_UNAVAILABLE", http.StatusBadGateway}
+			return "", &npError{"LLM_MODEL_UNAVAILABLE", http.StatusBadGateway}
 		case http.StatusTooManyRequests:
-			return npLLMResult{}, &npError{"LLM_RATE_LIMITED", http.StatusTooManyRequests}
+			return "", &npError{"LLM_RATE_LIMITED", http.StatusTooManyRequests}
 		case http.StatusRequestTimeout, http.StatusGatewayTimeout:
-			return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusGatewayTimeout}
+			return "", &npError{"LLM_NETWORK_ERROR", http.StatusGatewayTimeout}
 		default:
-			return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+			return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 		}
 	}
 	providerBody, err := io.ReadAll(io.LimitReader(response.Body, npLLMMaxBody+1))
 	if err != nil {
-		return npLLMResult{}, &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
+		return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 	}
 	if len(providerBody) > npLLMMaxBody {
-		return npLLMResult{}, &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
+		return "", &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
 	}
 	if bytes.Contains(providerBody, []byte(cfg.APIKey)) {
-		return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
+		return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
 	}
 	var envelope npChatResponse
 	if json.Unmarshal(providerBody, &envelope) != nil || len(envelope.Choices) != 1 || envelope.Choices[0].FinishReason != "stop" {
-		return npLLMResult{}, &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
+		return "", &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
 	}
-	parsed, err := parseNPLLMOutput(envelope.Choices[0].Message.Content)
-	if err != nil {
-		return npLLMResult{}, &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
+	content := envelope.Choices[0].Message.Content
+	if strings.Contains(content, cfg.APIKey) {
+		return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
 	}
-	if strings.Contains(parsed.Description, cfg.APIKey) || parsed.FollowUp != nil && strings.Contains(*parsed.FollowUp, cfg.APIKey) {
-		return npLLMResult{}, &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
-	}
-	return parsed, nil
+	return content, nil
 }
 
 func parseNPLLMOutput(content string) (npLLMResult, error) {

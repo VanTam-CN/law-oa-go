@@ -1018,6 +1018,7 @@ func registerIntakeRoutes(protected *gin.RouterGroup, demoAggregateHandler *hand
 	intakeAssist.PUT("/model-settings", narrowPilotHandler.PutModelSettings)
 	intakeAssist.DELETE("/model-settings", narrowPilotHandler.DeleteModelSettings)
 	intakeAssist.POST("/model-test", narrowPilotHandler.ModelTest)
+	intakeAssist.POST("/chat", narrowPilotHandler.Chat)
 	intakeAssist.POST("/contexts", narrowPilotHandler.CreateContext)
 	intakeAssist.GET("/contexts/:id", narrowPilotHandler.GetContext)
 	intakeAssist.POST("/contexts/:id/turns", narrowPilotHandler.Turn)
