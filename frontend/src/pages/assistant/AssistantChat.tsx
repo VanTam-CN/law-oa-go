@@ -92,7 +92,7 @@ const representationQuestion = '你代表哪一方？'
 const supplementQuestion = '还有哪些事实需要补充或更正？'
 const pendingRole =
   /尚待|待确定|待确认|未定|未确定|未确认|不确定|不知道|不清楚|不明确|没定|没确定|没确认|没联系|未联系|联系不上|不详|暂不|还没|未明确/
-function representationQuote(text: string, directAnswer: boolean) {
+function representationQuote(text: string, directAnswer: boolean, matter: string) {
   const raw = text.trim()
   const declaration =
     /^(?:(?:刚才说反了|刚才说错了|更正|改口|补充|纠正|修正)[，,：:\s]*)?(?:我方|我们|我)(?:现在|实际)?(?:代表|代理)/.exec(
@@ -101,17 +101,28 @@ function representationQuote(text: string, directAnswer: boolean) {
   if (!directAnswer && !declaration) return ''
   const prefix = declaration?.[0] ?? ''
   const rest = raw.slice(prefix.length)
-  const clause = /^[^，,。！？!?；;\n]+[。！？!?；;]?/.exec(rest)?.[0]
-  if (!clause || pendingRole.test(clause) || /[?？]/.test(clause)) return ''
-  // A bare name or party is accepted only as a single, unquoted answer.
+  // Direct confirmation requires the whole answer. Follow-ups may include another sentence after the declaration.
+  const sentence = directAnswer ? rest : rest.split(/(?<=[。！!])/u)[0]
+  const party = /^([\p{L}\p{N}·]+)(?:（(?:原告|被告)）|\((?:原告|被告)\))?[。！!.]?$/u.exec(
+    sentence,
+  )?.[1]
   if (
-    !declaration &&
-    (raw !== clause || /^(?:以下|转述|引用|据称|对方(?:说|称|表示|代表))/.test(raw))
+    !party ||
+    pendingRole.test(party) ||
+    /可能|也许|大概|似乎|应该|或|也说不准|好像|不一定|估计|猜|暂时|未必|不是|并非|说是|据说/.test(
+      party,
+    )
   )
     return ''
-  if (/[：“‘「"'<>]|(?:当事人|对方|客户)(?:原话|说|称|表示)/.test(clause)) return ''
-  if (/不对|说错|说反|口误|其实是|应当是|应该是/.test(rest)) return ''
-  return prefix + clause
+  if (/不对|说错|说反|口误|其实是|应当是|应该是|更正|改为|改成|改回/.test(rest)) return ''
+  if (
+    !declaration &&
+    !/^(?:原告|被告|申请人|被申请人|上诉人|被上诉人|甲方|乙方)$/.test(party) &&
+    !matter.includes(party) &&
+    !/(?:公司|事务所|合作社|中心|协会)$/.test(party)
+  )
+    return ''
+  return prefix + sentence
 }
 
 const emptyReview = {
@@ -161,13 +172,19 @@ function reviewFields(state: Review, decision: Decision): Review {
     }
     case 'confirm':
       return {
-        dismissed: dismissed.filter((f) => f.key !== decision.field.key),
+        // Replacing a confirmed value retires its evidence, not future statements about that value.
+        dismissed: [
+          ...dismissed,
+          ...confirmed.filter(
+            (f) => f.key === decision.field.key && f.value !== decision.field.value,
+          ),
+        ],
         confirmed: [...confirmed.filter((f) => f.key !== decision.field.key), decision.field],
         candidates: candidates.filter((f) => f.key !== decision.field.key),
       }
     case 'unconfirm':
       return {
-        dismissed: dismissed.filter((f) => f.key !== decision.field.key),
+        dismissed,
         confirmed: confirmed.filter((f) => f.key !== decision.field.key),
         candidates: [...candidates.filter((f) => f.key !== decision.field.key), decision.field],
       }
@@ -446,7 +463,7 @@ function IntakePreparation({
       const clarifyRole =
         last.question === representationQuestion &&
         !pendingRole.test(last.text) &&
-        !representationQuote(last.text, true)
+        !representationQuote(last.text, true, history[0].text)
       setQuestion(
         clarifyRole
           ? representationQuestion
@@ -498,7 +515,7 @@ function IntakePreparation({
       dispatch({ type: 'start' })
       setFailed(true)
     }
-    const note = representationQuote(text, repQuestion)
+    const note = representationQuote(text, repQuestion, history[0].text)
     if (note) {
       dispatch({
         type: 'representative',
@@ -545,7 +562,7 @@ function IntakePreparation({
         </h2>
         {repQuestion && (
           <p>
-            可写当事人名称、原告或被告，也可答“尚待确定”。代表方只记为律师原话，客户档案需在表单中另选。
+            请用一句话回答，例如“我代表张三”“原告”或“被告”，也可答“尚待确定”。客户档案需在表单中另选。
           </p>
         )}
         <form

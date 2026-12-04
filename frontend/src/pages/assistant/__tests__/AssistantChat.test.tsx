@@ -345,3 +345,49 @@ test('兜底摘要只取初始陈述，不带入代表方短答或已撤回的�
   fireEvent.click(btn('以原文摘要打开新表单'))
   expect(onFillNew).toHaveBeenCalledWith({ description: matter, representationNote: '原告' })
 })
+
+test.each(['我代表原告，更正为被告。', '可能是原告', '我可能代表原告', '我代表原告或被告。'])(
+  '含改口或模糊措辞的答复“%s”不确认，须重新明确',
+  async (text) => {
+    mount()
+    start()
+    answer(text)
+    await idle()
+    expect(attr('confirmed', 'representationNote')).toBeNull()
+    expect(el('intake-question')).toHaveTextContent(askRep)
+    answer('我代表被告。')
+    await idle()
+    expect(attr('confirmed', 'representationNote')).toHaveTextContent('我代表被告。')
+  },
+)
+
+test('采用深圳后忽略广州的旧出处；新一轮明确回答广州仍须逐项确认', async () => {
+  const { preview, onFillNew } = mount()
+  await startWithRep()
+  const location = (city: string) => ({
+    fields: [{ key: 'jurisdiction', value: city, quote: city }],
+    questions: [askPlace],
+  })
+  preview.mockResolvedValue(location('广州'))
+  answer('广州')
+  await idle()
+  fireEvent.click(box('诉讼地'))
+  preview.mockResolvedValue(location('深圳'))
+  answer('深圳')
+  await idle()
+  fireEvent.click(attr('use-new', 'jurisdiction')!)
+  preview.mockResolvedValue(location('广州'))
+  fireEvent.click(btn('重新整理本案陈述'))
+  await idle()
+  expect(attr('conflict', 'jurisdiction')).toBeNull()
+  expect(attr('confirmed', 'jurisdiction')).toHaveTextContent('深圳')
+  answer('广州')
+  await idle()
+  expect(attr('conflict', 'jurisdiction')).toHaveTextContent('广州')
+  expect(el('intake-fill-new')).toBeDisabled()
+  fireEvent.click(attr('use-new', 'jurisdiction')!)
+  fireEvent.click(el('intake-fill-new'))
+  await waitFor(() =>
+    expect(onFillNew).toHaveBeenCalledWith({ jurisdiction: '广州', representationNote: rep }),
+  )
+})
