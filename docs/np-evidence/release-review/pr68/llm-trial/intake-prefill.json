@@ -1,0 +1,69 @@
+{
+  "source": "a98a20075c8804c3f29fc64ac560ad4359e06b6d",
+  "server_sha256": "80567936ebccc4bda85463f82f44f669b2c7701e4ad5e4a80557a6c412ce3852",
+  "index_sha256": "1dccef1190a741309527a53fd82ecd66757387dfed60539b5416c9ad15f8316d",
+  "baseline": {
+    "status": 502,
+    "code": "LLM_RESPONSE_INVALID",
+    "has_reply": false,
+    "has_native_form_action": false
+  },
+  "actual_saved_model_and_native_form": {
+    "source": "a98a20075c8804c3f29fc64ac560ad4359e06b6d",
+    "original_model": true,
+    "navcolor": "rgba(0, 0, 0, 0) linear-gradient(rgb(0, 44, 140), rgb(0, 29, 102)) repeat scroll 0% 0% / auto padding-box border-box / rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box / rgba(255, 255, 255, 0.05) none repeat scroll 0% 0% / auto padding-box border-box",
+    "mobile_controls": true,
+    "first_candidates": [
+      "description",
+      "title"
+    ],
+    "second_candidates": [
+      "title",
+      "description",
+      "caseType",
+      "disputeDate",
+      "jurisdiction"
+    ],
+    "unchecked": "jurisdiction",
+    "no_writes_before_save": true,
+    "native_save": 201,
+    "reopened": true,
+    "page_errors": 0,
+    "verdict": "PASS"
+  },
+  "pg_checks": "PASS: synthetic draft title and summary match native UI; original intake fingerprints, source/receipt counts and encrypted model records unchanged",
+  "component_tests_passed": 115,
+  "backend_race_top_level_passed": 28,
+  "mocked_browser": {
+    "normal_360_1440": 2,
+    "pilot_360_1440": 2
+  },
+  "limits": [
+    "Synthetic trial only. Source excerpts in the prefill preview are not signed records of fact confirmation."
+  ],
+  "intermediate_checks": [
+    {
+      "verdict": "FAIL",
+      "phase": "second round",
+      "error": "LLM_RESPONSE_INVALID",
+      "source": "e3fabcb7789b0fc821d4cd5f0dc70d3fc3c9554c"
+    },
+    {
+      "source": "42e9b7f",
+      "phase": "supplement",
+      "status": 502,
+      "category": "shape"
+    },
+    {
+      "source": "469f2d1",
+      "phase": "native save with original incomplete synthetic client",
+      "status": 409,
+      "original_rows_modified": false
+    }
+  ],
+  "trial_fixtures": {
+    "one_new_synthetic_client": "registered via native clients API, existing master preserved",
+    "one_new_synthetic_intake": "draft only, lawyer-selected synthetic client and lawyer",
+    "original_opponent": "left empty; no opposing identity suggested or bound"
+  }
+}
