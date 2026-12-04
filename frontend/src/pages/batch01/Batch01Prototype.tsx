@@ -1,3 +1,4 @@
+import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
 import AssistantChat from '@/pages/assistant/AssistantChat'
 import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill } from '@/pages/assistant/intakeHandoff'
 import React from 'react'
@@ -1168,7 +1169,10 @@ interface IntakeRelatedParty {
   identityNumber: string
 }
 
+const revisionConflictNotice = '草稿版本已变化，原检测回执已失效。请重新打开服务端草稿核对，当前输入已保留。'
+
 interface IntakeRuntimeState {
+  reopenRequired?: boolean
   registeredOpponentScope?: string
   intake?: any
   conflict?: any
@@ -4258,12 +4262,25 @@ export function CaseDetailCenter() {
   )
 }
 
+const coachFieldLabels: Record<keyof IntakePrefill, string> = {
+  title: '案件名称', description: '案情摘要', caseType: '案件类型', businessArea: '业务领域',
+  subArea: '子领域', jurisdiction: '诉讼地', disputeDate: '争议发生日', sourceChannel: '案源渠道',
+  representationNote: '我方代表（律师陈述）',
+}
+
+function intakeCoachMode(search: URLSearchParams): IntakeCoachMode | undefined {
+  if (search.has('mode') || search.has('case_id')) return undefined
+  const mode = search.get('coach')
+  if (mode === 'talk') return 'assist'
+  if (mode === 'guide' || mode === 'manual') return mode
+}
+
 export function CaseIntakeWorkbench() {
   const location = useLocation()
   const ticket = location.search === '' ? location.state?.intakeTicket : undefined
   const [prepared] = React.useState(() => readIntakeHandoff(ticket, String(getUserInfo()?.id ?? ''), getToken() || ''))
   React.useEffect(() => { releaseIntakeHandoff(ticket) }, [ticket])
-  const memoryOnly = intakeMemoryOnly || Boolean(prepared)
+  const memoryOnly = intakeMemoryOnly || Boolean(prepared) || Boolean(intakeCoachMode(new URLSearchParams(location.search)))
   const editor = <IntakeEditor prepared={prepared} memoryOnly={memoryOnly} />
   return memoryOnly ? <IntakeSessionBoundary>{editor}</IntakeSessionBoundary> : editor
 }
@@ -4280,6 +4297,18 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const contextCaseID = searchParams.get('case_id') || ''
   const requestedClientID = numberValue(searchParams.get('client_id'), 0)
   const isSupplementMode = searchParams.get('mode') === 'supplement' && Boolean(contextCaseID)
+  const coachMode = intakeCoachMode(searchParams)
+  const switchingCoachMode = React.useRef(false)
+  const changeCoachMode = (mode: IntakeCoachMode) => {
+    const params = new URLSearchParams(searchParams)
+    params.set('coach', mode === 'assist' ? 'talk' : mode)
+    switchingCoachMode.current = true
+    try {
+      navigate({ search: params.toString() }, { replace: true, preventScrollReset: true })
+    } finally {
+      switchingCoachMode.current = false
+    }
+  }
   const assistantMode = !isAssistant && searchParams.get('mode') === 'assistant'
   const currentUserID = textValue(getUserInfo()?.id, 'anonymous')
   const newIntakeIdempotencyKey = React.useRef(
@@ -4290,10 +4319,12 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     [contextCaseID, currentUserID, isSupplementMode],
   )
   const [storedDraft, setStoredDraft] = React.useState<IntakeFormState | null>(() =>
-    prepared ? null : loadCaseIntakeDraft(draftKey),
+    memoryOnly ? null : loadCaseIntakeDraft(draftKey),
   )
   const [draftActive, setDraftActive] = React.useState(Boolean(prepared))
   const narrowPilotAssistantInputRef = React.useRef('')
+  const coachPending = React.useRef(false)
+  const preparationPending = React.useRef(false)
   const unappliedContext = React.useRef(false)
   const [restoreGeneration, setRestoreGeneration] = React.useState(0)
   const discardApproved = React.useRef(false)
@@ -4341,6 +4372,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const [sourceCase, setSourceCase] = React.useState<Record<string, any> | null>(null)
   const [runtime, setRuntime] = React.useState<IntakeRuntimeState>({ apiTimings: [] })
   const [submitting, setSubmitting] = React.useState(false)
+  const [savingDraft, setSavingDraft] = React.useState(false)
   const [checkingConflict, setCheckingConflict] = React.useState(false)
   const [submissionNotice, setSubmissionNotice] = React.useState('')
   const [conflictCheckMissingFields, setConflictCheckMissingFields] = React.useState<
@@ -4371,7 +4403,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const intakeDirty = draftActive && currentProjection !== lastServerSavedProjection
   const auxiliaryInput = Boolean(relatedPartyDraft || tagDraft || relatedPartyIdentityNumber) ||
     relatedPartyEntityType !== 'LEGAL_PERSON' || relatedPartyIdentityType !== 'SOCIAL_CREDIT_CODE'
-  const hasPendingInput = () => intakeDirty || auxiliaryInput || Boolean(narrowPilotAssistantInputRef.current) || unappliedContext.current
+  const hasPendingInput = () => preparationPending.current || coachPending.current || intakeDirty || auxiliaryInput || Boolean(narrowPilotAssistantInputRef.current) || unappliedContext.current
   const editVersion = React.useRef(0)
   const editState = JSON.stringify([currentProjection, relatedPartyDraft, tagDraft, relatedPartyIdentityNumber, relatedPartyEntityType, relatedPartyIdentityType])
   const previousEdit = React.useRef(editState)
@@ -4379,6 +4411,14 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     previousEdit.current = editState
     editVersion.current++
   }
+  const handleCoachPending = React.useCallback((pending: boolean) => {
+    if (coachPending.current !== pending) editVersion.current++
+    coachPending.current = pending
+  }, [])
+  const handlePreparationPending = React.useCallback((pending: boolean) => {
+    if (preparationPending.current !== pending) editVersion.current++
+    preparationPending.current = pending
+  }, [])
   const handleAssistantUnsentInput = React.useCallback((text: string, hasContext: boolean) => {
     if (narrowPilotAssistantInputRef.current !== text || unappliedContext.current !== hasContext) editVersion.current++
     narrowPilotAssistantInputRef.current = text
@@ -4391,6 +4431,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     partyInputs({ ...draft, opponentIdentityType: '', opponentIdentityNumber: '', opponentAliases: '' }, related)
   const changeEditor = () => {
     editorEpoch.current++
+    setSavingDraft(false)
     setCheckingConflict(false)
     setSubmitting(false)
     setSubmissionNotice('')
@@ -4404,7 +4445,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     [form, relatedParties],
   )
   const isConflictResultStale = Boolean(
-    runtime.conflict && runtime.conflictInputFingerprint !== conflictInputFingerprint,
+    runtime.reopenRequired || (runtime.conflict && runtime.conflictInputFingerprint !== conflictInputFingerprint),
   )
   const conflictCheckMissingSet = React.useMemo(
     () => new Set(conflictCheckMissingFields),
@@ -4620,6 +4661,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       setRelatedPartyEntityType('LEGAL_PERSON')
       setRelatedPartyIdentityType('SOCIAL_CREDIT_CODE')
       setTagDraft('')
+      coachPending.current = false
+      preparationPending.current = false
       setRestoreGeneration(n => n + 1)
     }
     setForm(restored)
@@ -4657,6 +4700,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         status: payload.intake?.status,
         created_by: payload.intake?.created_by,
       },
+      reopenRequired: false,
       registeredOpponentScope: registeredOpponentScope(payload, restored),
       conflict: undefined,
       conflictTask: undefined,
@@ -4827,6 +4871,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
 
   const activeLawyer = activeUser?.id === currentUserID && activeUser?.isActive === true &&
     activeUser.role === 'lawyer' && !isAssistant
+  const coachCanConfirm = !isAssistant && activeUser?.id === currentUserID && activeUser.isActive &&
+    (activeUser.role || getUserInfo()?.role || (activeUser.roles.length === 1 && activeUser.roles[0])) === 'lawyer'
   const savedIntake = runtime.intake
   const registeredOpponentIdentity = Boolean(form.intakeId && form.revision &&
     textValue(savedIntake?.id, '') === form.intakeId && savedIntake?.revision === form.revision &&
@@ -4838,7 +4884,24 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     ['draft', 'lawyer_facts_confirmed', 'conflict_ready'].includes(savedIntake?.status) &&
     !narrowPilot.pending && !narrowPilot.busy && !narrowPilot.confirmManual && !narrowPilot.selection
 
+  const withDraftRevision = async <T,>(request: Promise<T>): Promise<T> => {
+    const current = editorGuard()
+    try {
+      return await request
+    } catch (error) {
+      if (current() && error instanceof ApiRequestError && error.status === 409 &&
+          ['INTAKE_DRAFT_REVISION_CONFLICT', 'INTAKE_DRAFT_REVISION_REQUIRED'].includes(error.code || '')) {
+        savedFactsEpoch.current++
+        setRuntime(previous => ({ ...previous, reopenRequired: true, conflict: undefined,
+          conflictTask: undefined, conflictInputFingerprint: undefined, approval: undefined, integrationStatus: undefined }))
+        setSubmissionNotice(revisionConflictNotice)
+      }
+      throw error
+    }
+  }
+
   const createIntake = async (reuseSaved = false) => {
+    if (runtime.reopenRequired) throw new Error(revisionConflictNotice)
     // 恢复标识不可读取/核对时，混合修改也不允许走全量 PUT 兼容路径。
     if (narrowPilot.storageBlocked) {
       throw new Error('恢复标识无法核对；严格保存已阻止，请先处置异常恢复标识。')
@@ -4887,14 +4950,14 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     if (decision.mode === 'blocked') throw new Error(decision.reason)
     if (narrowPilot.pending && !descriptionOnly) throw new Error('原摘要保存尚待核实，请先回查或明确结束原保存')
     if (narrowPilot.selection && !descriptionOnly) throw new Error('首切片只支持摘要整理；请先核对其他人工改动，不能混入全量保存')
-    const saved = descriptionOnly && existingIntakeID ? await narrowPilot.save() : await apiRequest<any>(
+    const saved = await withDraftRevision(descriptionOnly && existingIntakeID ? narrowPilot.save() : apiRequest<any>(
       existingIntakeID ? `/case-intakes/${existingIntakeID}` : '/case-intakes',
       {
         method: existingIntakeID ? 'PUT' : 'POST',
         headers: existingIntakeID ? undefined : { 'Idempotency-Key': idempotencyKey },
         body: JSON.stringify(buildIntakePayload(Boolean(existingIntakeID))),
       },
-    )
+    ))
     if (!current()) return
     if (!saved?.id || !saved?.revision || (existingIntakeID && textValue(saved.id, '') !== existingIntakeID)) {
       throw new Error('保存回执缺少草稿编号或版本，请从服务端草稿列表核对。')
@@ -4970,11 +5033,11 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     const savedRevision = intake?.revision
     if (typeof savedRevision !== 'string' || !savedRevision.trim()) throw new Error('请先重新打开草稿核对版本')
     const revisionHeaders = { 'X-Intake-Revision': savedRevision }
-    const confirmed = await apiRequest<any>(`/case-intakes/${intakeID}/facts-confirmation`, {
+    const confirmed = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/facts-confirmation`, {
       method: 'POST',
       body: '{}',
       headers: revisionHeaders,
-    })
+    }))
     if (!current()) return
     const confirmedRevision = confirmed?.revision
     if (typeof confirmedRevision !== 'string' || !confirmedRevision.trim() || (confirmed?.id != null && String(confirmed.id) !== intakeID)) {
@@ -4984,11 +5047,11 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     setForm((current) => ({ ...current, revision: confirmedRevision }))
     setRuntime((current) => ({ ...current, intake: confirmedIntake, conflict: undefined, conflictTask: undefined }))
     if (currentProjectionRef.current !== currentProjection) return
-    const task = await apiRequest<any>(`/case-intakes/${intakeID}/conflict-check`, {
+    const task = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/conflict-check`, {
       method: 'POST',
       body: '{}',
       headers: { 'X-Intake-Revision': confirmedRevision },
-    })
+    }))
     // A completed check returns the post-check revision. Adopt it here so the
     // next write from this page sends exactly the server's current token.
     if (!current()) return
@@ -5173,7 +5236,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const conflictDecisionView = deriveConflictDecisionViewModel(runtime.conflict, {
     stale: isConflictResultStale,
   })
-  const conflictRiskText = runtime.conflict
+  const conflictRiskText = runtime.reopenRequired ? '需重开草稿' : runtime.conflict
     ? conflictDecisionStatusLabel(conflictDecisionView)
     : '未检测'
   const conflictStatusClass = conflictDecisionView.canSubmit ? 'success-text' : 'danger-text'
@@ -5194,7 +5257,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   if (form.title) conflictReviewParams.set('case_title', form.title)
   const conflictReviewPath = `/conflict?${conflictReviewParams.toString()}`
   const submitDisabled =
-    submitting || checkingConflict || missingSubmitFields.length > 0 || !conflictDecisionView.canSubmit
+    submitting || savingDraft || checkingConflict || missingSubmitFields.length > 0 || !conflictDecisionView.canSubmit
   const submitTooltip =
     missingSubmitFields.length > 0
       ? `请先完成：${missingSubmitFields.join('、')}`
@@ -5304,26 +5367,32 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
 
   const handleCreateIntake = async () => {
     const current = editorGuard()
+    if (savingDraft || checkingConflict || submitting) return
+    setSavingDraft(true)
+    setSubmissionNotice('')
     try {
       await createIntake()
     } catch (error) {
       if (!current()) return
-      message.error(
-        error instanceof Error
-          ? `${error.message}。${firstRunGuidance.saveFailure}`
-          : firstRunGuidance.saveFailure,
-      )
+      const notice = error instanceof Error ? `${error.message}。${firstRunGuidance.saveFailure}` : firstRunGuidance.saveFailure
+      setSubmissionNotice(notice)
+      message.error(notice)
+    } finally {
+      if (current()) setSavingDraft(false)
     }
   }
 
   const handleRunConflictCheck = async () => {
-    if (isAssistant) {
-      message.error('助理不能运行利益冲突检查，请由负责律师确认当事人信息后操作')
+    if (isAssistant || (coachMode && !coachCanConfirm)) {
+      const notice = '仅在职执业律师可以确认当事人事实并运行利益冲突检查。'
+      setSubmissionNotice(notice)
+      message.error(notice)
       return
     }
-    if (checkingConflict) return
+    if (checkingConflict || savingDraft || submitting) return
     const missing = missingCheckFields
     if (missing.length > 0) {
+      if (coachMode) setActiveStep(1)
       setConflictCheckMissingFields(missing)
       const labels = missing.map((field) => conflictCheckRequiredFieldLabels[field])
       const notice = `以下必填项未完成：${labels.join('、')}，请补充后再运行冲突检查`
@@ -5343,7 +5412,11 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       setActiveStep(1)
       message.success('利益冲突检查已完成，当前草稿：' + (form.title || '未命名案件'))
     } catch (error) {
-      if (current()) message.error(error instanceof Error ? error.message : '冲突检查失败，请检查网络后重试')
+      if (current()) {
+        const notice = error instanceof Error ? error.message : '冲突检查失败，请检查网络后重试'
+        setSubmissionNotice(notice)
+        message.error(notice)
+      }
     } finally {
       if (current()) setCheckingConflict(false)
     }
@@ -5366,21 +5439,35 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   }
 
   const handleSaveDraftAndExit = async () => {
+    if (savingDraft || checkingConflict || submitting) return
     const current = editorGuard()
     const edits = editVersion.current
+    const exitSavedDraft = () => {
+      if (!current() || edits !== editVersion.current) return
+      discardApproved.current = true
+      navigate('/case')
+    }
+    setSavingDraft(true)
     try {
       const saved = await createIntake(true)
       if (!saved || !current() || currentProjectionRef.current !== currentProjection) return
       if (memoryOnly && (edits !== editVersion.current || auxiliaryInput || narrowPilotAssistantInputRef.current || unappliedContext.current)) return
-      discardApproved.current = true
-      navigate('/case')
+      if (coachPending.current || preparationPending.current) {
+        Modal.confirm({
+          title: '表单已保存，仍有对话内容留在本页',
+          content: '退出后将丢弃本页的对话与待核对候选。',
+          cancelText: '继续核对', okText: '丢弃对话并退出', onOk: exitSavedDraft,
+        })
+        return
+      }
+      exitSavedDraft()
     } catch (error) {
       if (!current()) return
-      message.error(
-        error instanceof Error
-          ? `${error.message}。${firstRunGuidance.saveFailure}`
-          : firstRunGuidance.saveFailure,
-      )
+      const notice = error instanceof Error ? `${error.message}。${firstRunGuidance.saveFailure}` : firstRunGuidance.saveFailure
+      setSubmissionNotice(notice)
+      message.error(notice)
+    } finally {
+      if (current()) setSavingDraft(false)
     }
   }
 
@@ -5393,7 +5480,31 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     })
   }
 
-  const assistantPanel = !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
+  // A model review may finish after manual edits or a draft restore.
+  const sameCoachDraft = editorGuard()
+  const applyCoachFields = (fields: IntakePrefill, fromPreparation = false) => {
+    if (!sameCoachDraft()) return
+    const before = fromPreparation ? liveEditor.current.form : form
+    const allowed = Object.keys(coachFieldLabels) as (keyof IntakePrefill)[]
+    const changed = allowed.filter(key => typeof fields[key] === 'string' && fields[key]?.trim() && fields[key] !== before[key])
+    if (!changed.length) return
+    const apply = () => {
+      if (!sameCoachDraft()) return
+      if (changed.some(key => liveEditor.current.form[key] !== before[key])) {
+        message.warning('当前表单已有更新，请重新核对候选。')
+        return
+      }
+      for (const key of changed) updateForm(key, fields[key]!)
+    }
+    if (fromPreparation) {
+      Modal.confirm({
+        title: '核对当前表单和整理候选',
+        content: <ul>{changed.map(key => <li key={key}>{coachFieldLabels[key]}：{before[key] || '尚未填写'} → {fields[key]}</li>)}</ul>,
+        okText: '确认替换并填入', cancelText: '保留当前表单', onOk: apply,
+      })
+    } else apply()
+  }
+  const assistantPanel = !coachMode && !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
     <NarrowPilotAssistant
       key={memoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
       onOpenModelSettings={() => navigate('/settings')}
@@ -5455,10 +5566,42 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         }
       />
 
+      {coachMode && !coachCanConfirm && <section className='batch-advice' aria-label='接案办理权限'>
+        <strong>{isAssistant ? '请先保存助理协作草稿' : '接案教练仅向在职执业律师开放'}</strong>
+        <p>{isAssistant ? '在下方填写案件名称和案情摘要，点击“保存草稿”。将草稿编号交给负责律师，由律师核对客户、对方与关联方后办理正式利冲检查。'
+          : '可按当前权限使用下方原生表单。确认当事人事实和正式利冲检查须由在职执业律师办理。'}</p>
+        {submissionNotice && <p role='alert'>{submissionNotice}</p>}
+      </section>}
+      {coachMode && coachCanConfirm && <>
+        <div onChangeCapture={() => { editVersion.current++ }}>
+          <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
+            form={form} missing={missingCheckFields} onRevealStep={setActiveStep}
+            conflictState={isConflictResultStale ? 'stale' : !runtime.conflict ? 'unchecked'
+              : conflictDecisionView.coverageLimited ? 'limited' : conflictDecisionView.canSubmit ? 'checked' : 'review'}
+            onApply={applyCoachFields} onSave={handleCreateIntake} onCheck={handleRunConflictCheck}
+            onPendingChange={handleCoachPending} busy={savingDraft || checkingConflict || submitting}>
+            <AssistantChat apiRequest={apiRequest} onPendingChange={handlePreparationPending} onSettings={() => navigate('/settings')}
+              onDrafts={() => { setServerDraftsExpanded(true); loadServerDrafts(1, false) }}
+              onFillNew={fields => applyCoachFields(fields, true)} />
+          </IntakeCoach>
+        </div>
+        <section className='batch-advice' aria-label='当前草稿利冲检查'>
+          <strong>当前草稿 · {form.intakeCode || form.intakeId || '尚未保存'}</strong>
+          <p>客户：{form.clientName || '未选择'}　对方：{form.opponentName || '未填写'}　关联方：{relatedParties.map(p => p.name).join('、') || '未登记'}</p>
+          <p>检测前需确认当事人事实。{missingCheckFields.length
+            ? '待补：' + missingCheckFields.map(key => conflictCheckRequiredFieldLabels[key]).join('、')
+            : '必填项已齐备。'}</p>
+          {runtime.reopenRequired && <p role='alert'>{revisionConflictNotice}</p>}
+          <p>检查范围：{isConflictResultStale || !runtime.conflict ? '检索本所已登记的当事人和企业关联关系，实际覆盖以检测回执为准。'
+            : conflictDecisionView.coverageLimited ? '覆盖受限，需人工核实未覆盖的档案。' : '本次登记范围覆盖完整。'}</p>
+          <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>
+          {submissionNotice && <p role='alert'>{submissionNotice}</p>}
+        </section>
+      </>}
       {assistantMode && assistantPanel}
 
       {memoryOnly && <IntakeLeaveGuard dirty={() =>
-        !discardApproved.current && hasPendingInput()
+        !switchingCoachMode.current && !discardApproved.current && hasPendingInput()
       } />}
 
       {!isSupplementMode && !isAssistant && (
@@ -6001,7 +6144,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
                           .join('、')}
                         。
                       </p>
-                      <p>未创建接案草稿，也未发起冲突检查。</p>
+                      <p>{form.intakeId ? '已保留当前草稿，未发起本次冲突检查。' : '未创建接案草稿，也未发起冲突检查。'}</p>
                     </>
                   }
                 />
@@ -6396,10 +6539,12 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
           </Button>
         )}
         <Space>
-          <Button onClick={handleCreateIntake}>保存草稿</Button>
-          <Button onClick={handleSaveDraftAndExit}>保存并退出</Button>
+          <Button id='intake-native-save' loading={savingDraft} disabled={checkingConflict || submitting} onClick={handleCreateIntake}>保存草稿</Button>
+          <Button disabled={savingDraft || checkingConflict || submitting} onClick={handleSaveDraftAndExit}>保存并退出</Button>
           {!isAssistant && (
             <Button
+              id='intake-native-conflict'
+              disabled={savingDraft || submitting}
               aria-label='保存并进行利益冲突检查'
               icon={<SafetyCertificateOutlined />}
               loading={checkingConflict}
