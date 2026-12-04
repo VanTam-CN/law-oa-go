@@ -29,6 +29,11 @@ type npError struct {
 	Status int
 }
 
+var (
+	npCompletionTruncated = &npError{"LLM_OUTPUT_TRUNCATED", 502}
+	npCompletionEmpty     = &npError{"LLM_EMPTY_REPLY", 502}
+)
+
 func (e *npError) Error() string { return e.Code }
 func npFail(c *gin.Context, e *npError) {
 	message := map[string]string{
@@ -38,6 +43,8 @@ func npFail(c *gin.Context, e *npError) {
 		"LLM_MODEL_UNAVAILABLE":          "模型服务未找到该模型或当前账号无权使用。",
 		"LLM_RATE_LIMITED":               "模型服务请求过于频繁，请稍后重试。",
 		"LLM_NETWORK_ERROR":              "暂时无法连接模型服务，请稍后重试。",
+		"LLM_OUTPUT_TRUNCATED":           "模型已达到输出上限，本次答复不完整。请缩短输入或更换模型后重试。",
+		"LLM_EMPTY_REPLY":                "模型没有返回答复正文，请重试或更换模型。",
 		"LLM_RESPONSE_INVALID":           "模型服务返回内容无法安全解析，本轮未接受。",
 		"LLM_BASE_URL_INVALID":           "模型服务地址不受允许或无法安全连接。",
 		"LLM_SENSITIVE_CONTENT_REJECTED": "输入或模型回复含有当前 Key，本轮已拒绝且未发送或接受。",

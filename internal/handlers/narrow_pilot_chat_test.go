@@ -139,9 +139,9 @@ func TestNPChatProviderErrors(t *testing.T) {
 		wantStatus int
 		code       string
 	}{
-		{200, npCompletion(" \n "), 502, "LLM_RESPONSE_INVALID"},
+		{200, npCompletion(" \n "), 502, "LLM_EMPTY_REPLY"},
 		{200, npCompletion(strings.Repeat("中", 4001)), 502, "LLM_RESPONSE_INVALID"},
-		{200, strings.Replace(npCompletion("半句"), "stop", "length", 1), 502, "LLM_RESPONSE_INVALID"},
+		{200, strings.Replace(npCompletion("半句"), "stop", "length", 1), 502, "LLM_OUTPUT_TRUNCATED"},
 		{200, strings.Replace(npCompletion(npSyntheticAPIKey), "synthetic", `\u0073ynthetic`, 1), 502, "LLM_SENSITIVE_CONTENT_REJECTED"},
 		{401, "private upstream detail " + npSyntheticAPIKey, 502, "LLM_API_KEY_INVALID"},
 	} {

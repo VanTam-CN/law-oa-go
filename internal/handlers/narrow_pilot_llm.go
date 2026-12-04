@@ -25,7 +25,7 @@ import (
 )
 
 const (
-	npLLMTimeout    = 18 * time.Second
+	npLLMTimeout    = 38 * time.Second
 	npLLMMaxBody    = 64 << 10
 	npLLMMaxReply   = 12 << 10
 	npLLMRateWindow = time.Minute
@@ -280,7 +280,7 @@ func npPinnedTransport(host string, ips []netip.Addr) *http.Transport {
 		Proxy:                 nil,
 		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12},
 		TLSHandshakeTimeout:   5 * time.Second,
-		ResponseHeaderTimeout: 12 * time.Second,
+		ResponseHeaderTimeout: npLLMTimeout,
 		DisableKeepAlives:     true,
 		DialContext:           npPinnedDialContext(host, ips, dialer.DialContext),
 	}
@@ -419,7 +419,7 @@ func (c *npLLMClient) completion(ctx context.Context, cfg npLLMConfig, messages 
 	if resolveErr != nil {
 		return "", resolveErr
 	}
-	requestBody := npChatRequest{Model: cfg.Model, Messages: messages, Temperature: 0.1, MaxTokens: 500}
+	requestBody := npChatRequest{Model: cfg.Model, Messages: messages, Temperature: 0.1, MaxTokens: 4096}
 	if jsonObject {
 		requestBody.ResponseFormat = map[string]string{"type": "json_object"}
 	}
@@ -475,6 +475,9 @@ func (c *npLLMClient) completion(ctx context.Context, cfg npLLMConfig, messages 
 	}
 	providerBody, err := io.ReadAll(io.LimitReader(response.Body, npLLMMaxBody+1))
 	if err != nil {
+		if errors.Is(err, context.DeadlineExceeded) || callCtx.Err() == context.DeadlineExceeded {
+			return "", &npError{"LLM_NETWORK_ERROR", http.StatusGatewayTimeout}
+		}
 		return "", &npError{"LLM_NETWORK_ERROR", http.StatusBadGateway}
 	}
 	if len(providerBody) > npLLMMaxBody {
@@ -484,10 +487,20 @@ func (c *npLLMClient) completion(ctx context.Context, cfg npLLMConfig, messages 
 		return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
 	}
 	var envelope npChatResponse
-	if json.Unmarshal(providerBody, &envelope) != nil || len(envelope.Choices) != 1 || envelope.Choices[0].FinishReason != "stop" {
+	if json.Unmarshal(providerBody, &envelope) != nil || len(envelope.Choices) != 1 {
 		return "", &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
 	}
-	content := envelope.Choices[0].Message.Content
+	choice := envelope.Choices[0]
+	if choice.FinishReason == "length" {
+		return "", npCompletionTruncated
+	}
+	if choice.FinishReason != "stop" {
+		return "", &npError{"LLM_RESPONSE_INVALID", http.StatusBadGateway}
+	}
+	content := choice.Message.Content
+	if strings.TrimSpace(content) == "" {
+		return "", npCompletionEmpty
+	}
 	if strings.Contains(content, cfg.APIKey) {
 		return "", &npError{"LLM_SENSITIVE_CONTENT_REJECTED", http.StatusBadGateway}
 	}
