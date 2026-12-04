@@ -1,4 +1,5 @@
 import React from 'react'
+import { setToken } from '@/utils/storage'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { NarrowPilotAssistant } from '../NarrowPilotAssistant'
 import { useAppStore } from '@/stores/useAppStore'
@@ -299,4 +300,27 @@ test('HTTPS 校验失败时不请求连接测试；旧版默认按钮 aria 名�
   />)
   await screen.findByRole('button', { name: '开始摘要整理' })
   expect(screen.getByRole('radio', { name: '旧版内置整理模式' })).toBeChecked()
+})
+
+test('系统设置无需选择草稿，保存的个人连接可在助手使用，退出后会清除', async () => {
+  setToken(`test.${btoa(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 600 }))}.fixture`)
+  useAppStore.setState({ user: { id: 1 } as any, isAuthenticated: true })
+  const api = modelApi()
+  const shared = { apiRequest: api, onApply: jest.fn(), initialMode: 'provider' as const, description: '' }
+  const settings = <NarrowPilotAssistant {...shared} settingsOnly intakeId='' revision='' />
+  const view = render(settings)
+  await screen.findByLabelText('模型 API Key')
+  await fillProviderSettings()
+  fireEvent.click(screen.getByRole('button', { name: '保存模型设置' }))
+  expect(await screen.findByText(/已保存到本次登录/)).toBeInTheDocument()
+  expect((api as jest.Mock).mock.calls.every(([path]) => path.endsWith('/capabilities'))).toBe(true)
+  view.unmount()
+  const draft = render(<NarrowPilotAssistant {...shared} intakeId='intake-1' revision='revision-1' onOpenModelSettings={jest.fn()} />)
+  expect(await screen.findByText('当前模型 · model-test')).toBeInTheDocument()
+  expect(screen.queryByLabelText('模型 API Key')).toBeNull()
+  draft.unmount()
+  act(() => useAppStore.setState({ user: null, isAuthenticated: false }))
+  act(() => useAppStore.setState({ user: { id: 1 } as any, isAuthenticated: true }))
+  render(settings)
+  expect(await screen.findByLabelText('模型 API Key')).toHaveValue('')
 })

@@ -253,7 +253,6 @@ const Sidebar: React.FC<SidebarProps> = ({ collapsed, setCollapsed, onWidthChang
       icon: <SettingOutlined />,
       onClick: () => navigate('/settings'),
       color: 'var(--color-text-secondary)',
-      permission: 'system:manage',
     },
   ]
 

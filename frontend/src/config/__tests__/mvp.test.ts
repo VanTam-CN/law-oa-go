@@ -17,6 +17,7 @@ describe('mvp route configuration', () => {
       'approval',
       'inbox',
       'trust',
+      'settings',
     ])
   })
 
@@ -26,7 +27,7 @@ describe('mvp route configuration', () => {
   })
 
   it('marks unfinished modules as unavailable pages', () => {
-    expect(MVP_UNAVAILABLE_PATHS).toEqual(['/file', '/finance', '/settings'])
+    expect(MVP_UNAVAILABLE_PATHS).toEqual(['/file', '/finance'])
     expect(isMvpUnavailablePath('/finance')).toBe(true)
     expect(isMvpUnavailablePath('/finance/contracts/1')).toBe(true)
     expect(isMvpUnavailablePath('/dashboard')).toBe(false)
@@ -36,7 +37,7 @@ describe('mvp route configuration', () => {
     expect(getMvpUnavailableModuleName('/file')).toBe('文档中心')
     expect(getMvpUnavailableModuleName('/finance/contracts/1')).toBe('财务中心')
     expect(getMvpUnavailableModuleName('/inbox')).toBeNull()
-    expect(getMvpUnavailableModuleName('/settings')).toBe('系统设置')
+    expect(getMvpUnavailableModuleName('/settings')).toBeNull()
     expect(getMvpUnavailableModuleName('/conflict')).toBeNull()
   })
 })

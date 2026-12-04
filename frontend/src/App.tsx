@@ -42,7 +42,7 @@ import {
   DashboardCommandCenter,
   LawyerProfileCenter,
   LawyerResourceCenter,
-  SystemSettingsCenter,
+  TrialModelSettings,
   UserAccessCenter,
 } from './pages/batch01/Batch01Prototype'
 
@@ -293,7 +293,7 @@ const AppContent: React.FC = () => {
           <Route path='profile' element={<Profile />} />
           <Route
             path='settings'
-            element={withAccess(<MvpUnavailable moduleName='系统设置' />, 'system:manage')}
+            element={<TrialModelSettings />}
           />
 
           {/* 收件箱模块 */}

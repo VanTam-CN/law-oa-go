@@ -1971,9 +1971,12 @@ export function DashboardCommandCenter() {
       {assistantEnabled && (
         <section className='intake-assistant-entry' aria-label='接案助手'>
           <div><h2>接案助手</h2><p>打开草稿，和模型一起整理案情、核对出处。</p></div>
-          <Button type='primary' aria-label='开始接案整理' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/case/create?mode=assistant')}>
-            开始接案整理
-          </Button>
+          <Space wrap>
+            <Button onClick={() => navigate('/settings')}>配置模型</Button>
+            <Button type='primary' aria-label='开始接案整理' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/case/create?mode=assistant')}>
+              开始接案整理
+            </Button>
+          </Space>
         </section>
       )}
 
@@ -5381,6 +5384,7 @@ function IntakeEditor() {
   const assistantPanel = !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
     <NarrowPilotAssistant
       key={intakeMemoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
+      onOpenModelSettings={() => navigate('/settings')}
       initialMode={assistantMode ? 'provider' : 'legacy'}
       intakeId={form.intakeId} revision={form.revision} description={form.description}
       apiRequest={apiRequest} onInvalidate={narrowPilot.invalidate}
@@ -5392,7 +5396,7 @@ function IntakeEditor() {
   if (assistantMode && !form.intakeId) {
     return (
       <div className='batch-page intake-page'>
-        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择一份本人草稿，配置模型后开始对话。' />
+        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择本人草稿开始对话。' actions={<Button onClick={() => navigate('/settings')}>配置模型</Button>} />
         <SectionCard title='我的接案草稿'>
           <Space wrap>
             {serverDrafts.map(draft => <Button key={draft.intakeId} onClick={() => restoreServerDraft(draft)}>{draft.title || draft.intakeCode}</Button>)}
@@ -10214,6 +10218,18 @@ export function UserAccessCenter() {
           }))}
         />
       </Modal>
+    </div>
+  )
+}
+
+export function TrialModelSettings() {
+  const navigate = useNavigate()
+  return (
+    <div className='batch-page'>
+      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='配置当前账号在本标签页使用的接案模型。' />
+      <NarrowPilotAssistant settingsOnly initialMode='provider' intakeId='' revision='' description=''
+        apiRequest={apiRequest} onApply={() => {}} />
+      <Button onClick={() => navigate('/case/create?mode=assistant')}>进入接案助手</Button>
     </div>
   )
 }

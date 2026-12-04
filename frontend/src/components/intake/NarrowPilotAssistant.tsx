@@ -2,6 +2,7 @@ import React from 'react'
 import { intakeMemoryOnly } from '@/config/intakePilot'
 import { Alert, Button, Checkbox, Input, Radio, Select, Tag } from 'antd'
 import { useAppStore } from '@/stores/useAppStore'
+import { getToken } from '@/utils/storage'
 import './NarrowPilotAssistant.less'
 
 export interface NarrowPilotSource {
@@ -21,6 +22,15 @@ export interface NarrowPilotLLMConfig {
   base_url: string
   model: string
   api_key: string
+}
+// This trial keeps a personal connection for this signed-in tab only.
+let sessionModel: { token: string; actor: number | string; config: NarrowPilotLLMConfig } | null = null
+useAppStore.subscribe((state, previous) => {
+  if (!state.isAuthenticated || state.user?.id !== previous.user?.id) sessionModel = null
+})
+function currentModel(actor: number | string | null) {
+  if (sessionModel && (sessionModel.token !== getToken() || sessionModel.actor !== actor)) sessionModel = null
+  return sessionModel?.config
 }
 type NarrowPilotMode = 'provider' | 'legacy'
 type ProviderPreset = 'custom' | 'openai' | 'deepseek'
@@ -73,6 +83,8 @@ interface NarrowPilotSnapshot {
   source?: NarrowPilotSavedSource | null
 }
 export interface NarrowPilotAssistantProps {
+  settingsOnly?: boolean
+  onOpenModelSettings?: () => void
   initialMode?: 'provider' | 'legacy'
   intakeId: string
   revision: string
@@ -198,6 +210,8 @@ function SourceList({ items }: { items: NarrowPilotSource[] }) {
 }
 
 export function NarrowPilotAssistant({
+  settingsOnly = false,
+  onOpenModelSettings,
   initialMode = 'legacy',
   intakeId,
   revision,
@@ -328,9 +342,11 @@ export function NarrowPilotAssistant({
     unsentChangeRef.current?.('', false)
   }
 
+  const [settingsNotice, setSettingsNotice] = React.useState('')
   React.useEffect(() => {
     let cancelled = false
     clearSensitiveSession()
+    setSettingsNotice('')
     setBusy(false)
     setSnapshot(null)
     setEnabled(false)
@@ -341,18 +357,23 @@ export function NarrowPilotAssistant({
     setAppliedHint('')
     setStalePair(null)
     baselineRef.current = null
-    if (!intakeId || !revision) {
-      setEnabled(false)
-      setSnapshot(null)
-      return
-    }
+    if ((!intakeId || !revision) && !settingsOnly) return
     apiRequest<{ enabled: boolean }>('/case-intake-assist/capabilities')
       .then((data) => {
-        if (!cancelled) setEnabled(data?.enabled === true)
+        if (cancelled) return
+        setEnabled(data?.enabled === true)
+        if (!data?.enabled) {
+          sessionModel = null
+          clearSensitiveSession()
+        } else if (settingsOnly || onOpenModelSettings) {
+          const config = currentModel(currentUserId)
+          if (config) { llmRef.current = config; setLlm(config) }
+        }
       })
       .catch(() => {
-        if (!cancelled) setEnabled(false)
+        if (!cancelled) { setEnabled(false); clearSensitiveSession() }
       })
+    if (!intakeId || !revision) return () => { cancelled = true }
     apiRequest<NarrowPilotSnapshot>(`/case-intakes/${intakeId}/source-snapshots/${revision}`)
       .then((data) => {
         if (!cancelled) setSnapshot(data ?? null)
@@ -377,6 +398,7 @@ export function NarrowPilotAssistant({
   }
   const clearDeniedContent = (error: unknown) => {
     if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
+      sessionModel = null
       setSnapshot(null)
       setEnabled(false)
       const code = errorCodeOf(error)
@@ -387,6 +409,7 @@ export function NarrowPilotAssistant({
   }
 
   const updateLlm = (next: Partial<NarrowPilotLLMConfig>) => {
+    setSettingsNotice('')
     const current = llmRef.current
     const baseUrlChanged = next.base_url !== undefined && next.base_url !== current.base_url
     const keyChanged = next.api_key !== undefined && next.api_key !== current.api_key
@@ -419,6 +442,7 @@ export function NarrowPilotAssistant({
   }
 
   const selectProviderPreset = (preset: ProviderPreset) => {
+    setSettingsNotice('')
     if (preset === providerPreset) return
     const hadPreviousState = Boolean(llmRef.current.base_url || llmRef.current.model || llmRef.current.api_key ||
       modelTestState !== 'idle' || conversation.length || ctxRef.current || input || retryTurnRef.current)
@@ -477,6 +501,7 @@ export function NarrowPilotAssistant({
     } catch (error) {
       if (aliveRef.current && modelTestEpochRef.current === epoch) {
         if (SESSION_CLEAR_CODES.has(errorCodeOf(error))) {
+          sessionModel = null
           setSnapshot(null)
           setEnabled(false)
           clearSensitiveSession('当前会话已失权或过期；模型 Key、对话和未发送内容已清除。')
@@ -685,6 +710,97 @@ export function NarrowPilotAssistant({
   const llmReady = Boolean(llm.base_url.trim() && llm.model.trim() && llm.api_key &&
     !providerBaseUrlError(llm.base_url) && !misplacedApiKey(llm))
 
+  const modelSettings = (
+    <section className='np-assistant__model' aria-label='模型设置'>
+      <div className='np-assistant__model-heading'>
+        <div>
+          <strong>模型连接设置</strong>
+          <p>保存后可在本标签页的接案助手使用。刷新、退出账号或关闭标签页会清除 Key。</p>
+        </div>
+        <Tag>OpenAI 兼容接口</Tag>
+      </div>
+      <div className='np-assistant__preset'>
+        <label htmlFor='np-assist-preset'>提供方预设</label>
+        <Select
+          id='np-assist-preset'
+          aria-label='选择兼容提供方'
+          value={providerPreset}
+          disabled={busy || modelTestBusy}
+          onChange={(value: ProviderPreset) => selectProviderPreset(value)}
+          options={[
+            { value: 'custom', label: '自定义 OpenAI 兼容服务（HTTPS）' },
+            { value: 'openai', label: 'OpenAI' },
+            { value: 'deepseek', label: 'DeepSeek' },
+          ]}
+        />
+      </div>
+      <div className='np-assistant__model-fields'>
+        <div>
+          <label htmlFor='np-assist-base-url'>Base URL</label>
+          <Input
+            id='np-assist-base-url'
+            aria-label='模型 Base URL'
+            value={llm.base_url}
+            autoComplete='url'
+            placeholder='https://api.example.com/v1'
+            disabled={busy || modelTestBusy}
+            onChange={(event) => updateLlm({ base_url: event.target.value })}
+          />
+        </div>
+        <div>
+          <label htmlFor='np-assist-model'>模型名</label>
+          <Input
+            id='np-assist-model'
+            aria-label='模型名'
+            value={llm.model}
+            autoComplete='off'
+            placeholder='例如：模型提供方给出的名称'
+            disabled={busy || modelTestBusy}
+            onChange={(event) => updateLlm({ model: event.target.value })}
+          />
+        </div>
+        <div className='np-assistant__api-key'>
+          <label htmlFor='np-assist-api-key'>API Key</label>
+          <Input.Password
+            id='np-assist-api-key'
+            aria-label='模型 API Key'
+            value={llm.api_key}
+            autoComplete='new-password'
+            visibilityToggle={false}
+            disabled={busy || modelTestBusy}
+            onChange={(event) => updateLlm({ api_key: event.target.value })}
+          />
+        </div>
+      </div>
+      <div className='np-assistant__model-actions'>
+        <Button onClick={() => void testModelConnection()} loading={modelTestBusy} disabled={!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm) || busy}>
+          测试连接
+        </Button>
+        {modelTestState === 'success' && <span role='status' className='np-assistant__success'>连接测试通过；Key 仍只保存在当前页面内存。</span>}
+        {modelTestState === 'failure' && <span role='alert' className='np-assistant__failure'>{modelTestFailure || '连接测试失败。请核对 URL、模型名和 Key 后重试。'}</span>}
+      </div>
+      <p className='np-assistant__privacy'>连接测试只发送模型设置，不发送案情内容。对话时，本次会话历轮原话和上轮追问会由后端发送到当前目标提供方；事实来源仍只认律师原话，模型回应与追问不作为事实来源。</p>
+      <p className='np-assistant__privacy'>只接受 HTTPS Base URL。通义、智谱、OpenAI 和 DeepSeek 已支持；其他网关域名需先加入服务端允许名单。更换地址会清除 Key 和测试状态；跨 origin 或切换预设会清空本次对话、轮次、候选与未发送原话。已应用到表单的摘要保留。</p>
+      {misplacedApiKey(llm) && <Alert type='warning' showIcon message='疑似 API Key 被粘贴到了 Base URL 或模型名；已阻止出站。请将 Key 移至密码框。' />}
+    </section>
+  )
+
+  if (settingsOnly) {
+    return enabled ? <section className='np-assistant'>{modelSettings}
+      <div><Button type='primary' disabled={!llmReady} onClick={() => {
+        const token = getToken()
+        if (!token || currentUserId == null) { setSettingsNotice('登录已过期，请重新登录后保存。'); return }
+        sessionModel = { token, actor: currentUserId, config: { ...llm } }
+        setSettingsNotice('已保存到本次登录，可进入接案助手。')
+      }}>保存模型设置</Button> <Button onClick={() => {
+        sessionModel = null
+        clearSensitiveSession()
+        setSettingsNotice('本标签页的模型配置已清除。')
+      }}>清除配置</Button></div>
+      {settingsNotice && <p role='status'>{settingsNotice}</p>}
+    </section> : <p role='status'>模型设置仅向已开通接案助手的账号显示。</p>
+  }
+
   return (
     <section className='np-assistant' aria-label='窄版摘要助手'>
       <header className='np-assistant__header'>
@@ -722,6 +838,10 @@ export function NarrowPilotAssistant({
                 if (nextMode !== mode) {
                   clearSensitiveSession('整理方式已切换；本次对话、Key、重试和未发送原话已清除，已应用到表单的摘要保留。')
                 }
+                if (nextMode === 'provider' && onOpenModelSettings && enabled) {
+                  const config = currentModel(currentUserId)
+                  if (config) { llmRef.current = config; setLlm(config) }
+                }
                 setMode(nextMode)
               }}
               disabled={busy || modelTestBusy}
@@ -731,80 +851,7 @@ export function NarrowPilotAssistant({
             </Radio.Group>
           </div>
 
-          {mode === 'provider' ? (
-            <section className='np-assistant__model' aria-label='模型设置'>
-              <div className='np-assistant__model-heading'>
-                <div>
-                  <strong>模型连接设置</strong>
-                  <p>仅保存在当前页面内存；关闭、切换草稿或账号后清除，不写入浏览器存储。</p>
-                </div>
-                <Tag>OpenAI 兼容接口</Tag>
-              </div>
-              <div className='np-assistant__preset'>
-                <label htmlFor='np-assist-preset'>提供方预设</label>
-                <Select
-                  id='np-assist-preset'
-                  aria-label='选择兼容提供方'
-                  value={providerPreset}
-                  disabled={busy || modelTestBusy}
-                  onChange={(value: ProviderPreset) => selectProviderPreset(value)}
-                  options={[
-                    { value: 'custom', label: '自定义 OpenAI 兼容服务（HTTPS）' },
-                    { value: 'openai', label: 'OpenAI' },
-                    { value: 'deepseek', label: 'DeepSeek' },
-                  ]}
-                />
-              </div>
-              <div className='np-assistant__model-fields'>
-                <div>
-                  <label htmlFor='np-assist-base-url'>Base URL</label>
-                  <Input
-                    id='np-assist-base-url'
-                    aria-label='模型 Base URL'
-                    value={llm.base_url}
-                    autoComplete='url'
-                    placeholder='https://api.example.com/v1'
-                    disabled={busy || modelTestBusy}
-                    onChange={(event) => updateLlm({ base_url: event.target.value })}
-                  />
-                </div>
-                <div>
-                  <label htmlFor='np-assist-model'>模型名</label>
-                  <Input
-                    id='np-assist-model'
-                    aria-label='模型名'
-                    value={llm.model}
-                    autoComplete='off'
-                    placeholder='例如：模型提供方给出的名称'
-                    disabled={busy || modelTestBusy}
-                    onChange={(event) => updateLlm({ model: event.target.value })}
-                  />
-                </div>
-                <div className='np-assistant__api-key'>
-                  <label htmlFor='np-assist-api-key'>API Key</label>
-                  <Input.Password
-                    id='np-assist-api-key'
-                    aria-label='模型 API Key'
-                    value={llm.api_key}
-                    autoComplete='new-password'
-                    visibilityToggle={false}
-                    disabled={busy || modelTestBusy}
-                    onChange={(event) => updateLlm({ api_key: event.target.value })}
-                  />
-                </div>
-              </div>
-              <div className='np-assistant__model-actions'>
-                <Button onClick={() => void testModelConnection()} loading={modelTestBusy} disabled={!llmReady || providerBaseUrlError(llm.base_url) || misplacedApiKey(llm) || busy}>
-                  测试连接
-                </Button>
-                {modelTestState === 'success' && <span role='status' className='np-assistant__success'>连接测试通过；Key 仍只保存在当前页面内存。</span>}
-                {modelTestState === 'failure' && <span role='alert' className='np-assistant__failure'>{modelTestFailure || '连接测试失败。请核对 URL、模型名和 Key 后重试。'}</span>}
-              </div>
-              <p className='np-assistant__privacy'>连接测试只发送模型设置，不发送案情内容。对话时，本次会话历轮原话和上轮追问会由后端发送到当前目标提供方；事实来源仍只认律师原话，模型回应与追问不作为事实来源。</p>
-              <p className='np-assistant__privacy'>只接受 HTTPS Base URL。通义、智谱、OpenAI 和 DeepSeek 已支持；其他网关域名需先加入服务端允许名单。更换地址会清除 Key 和测试状态；跨 origin 或切换预设会清空本次对话、轮次、候选与未发送原话。已应用到表单的摘要保留。</p>
-              {misplacedApiKey(llm) && <Alert type='warning' showIcon message='疑似 API Key 被粘贴到了 Base URL 或模型名；已阻止出站。请将 Key 移至密码框。' />}
-            </section>
-          ) : (
+          {mode === 'provider' ? (onOpenModelSettings ? <div className='np-assistant__model-actions'><span>{llmReady ? `当前模型 · ${llm.model}` : '尚未配置本次登录的模型'}</span><Button onClick={onOpenModelSettings}>前往系统设置</Button></div> : modelSettings) : (
             <Alert
               className='np-assistant__legacy-note'
               type='info'

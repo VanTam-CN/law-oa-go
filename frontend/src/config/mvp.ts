@@ -7,14 +7,14 @@ export const MVP_MENU_KEYS = [
   'approval',
   'inbox',
   'trust',
+  'settings',
 ] as const
 
-export const MVP_UNAVAILABLE_PATHS = ['/file', '/finance', '/settings'] as const
+export const MVP_UNAVAILABLE_PATHS = ['/file', '/finance'] as const
 
 export const MVP_UNAVAILABLE_MODULES = {
   '/file': '文档中心',
   '/finance': '财务中心',
-  '/settings': '系统设置',
 } as const
 
 type MvpMenuKey = (typeof MVP_MENU_KEYS)[number]
