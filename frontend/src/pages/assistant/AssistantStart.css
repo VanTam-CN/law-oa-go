@@ -1,0 +1,36 @@
+.intake-start {
+  max-width: 54rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 3rem) 1rem;
+  color: #172b48;
+}
+.intake-start header, .intake-start nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.intake-start header { justify-content: space-between; }
+.intake-start h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.intake-start-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.intake-start-options a {
+  position: relative;
+  padding: 1.4rem 2.3rem 1.4rem 1.4rem;
+  display: grid;
+  gap: .65rem;
+  border: 1px solid #cfdae9;
+  border-radius: .75rem;
+  color: inherit;
+  background: white;
+}
+.intake-start-options strong { font-size: 1.2rem; }
+.intake-start-options span { line-height: 1.6; }
+.intake-start-options a:hover { border-color: #3279ce; background: #f6faff; }
+.intake-start a:focus-visible { outline: 3px solid #246ecc; outline-offset: 2px; }
+.intake-start-icon { justify-self: start; font-size: 1.6rem; color: #1869c8; }
+.intake-start-next { position: absolute; right: 1rem; top: 50%; color: #466284; }

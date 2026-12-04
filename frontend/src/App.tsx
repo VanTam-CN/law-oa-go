@@ -30,6 +30,7 @@ import MainLayout from './layouts/MainLayout'
 
 // 页面
 import LoginPage from './pages/auth/Login'
+import AssistantStart from './pages/assistant/AssistantStart'
 import {
   ApprovalDecisionFlow,
   ApprovalWorkbench,
@@ -198,7 +199,10 @@ const AppContent: React.FC = () => {
           path='/'
           element={isAuthenticated ? <MainLayout /> : <Navigate to={location.pathname === '/assistant' ? '/login?next=assistant' : '/login'} replace />}
         >
-          <Route path='assistant' element={<TrialAssistantChat />} />
+          <Route path='assistant' element={
+            new URLSearchParams(location.search).get('mode') === 'prepare'
+              ? <TrialAssistantChat /> : withAccess(<AssistantStart />, 'case:manage', 'assistant')
+          } />
           <Route index element={<Navigate to='/dashboard' replace />} />
           <Route
             path='dashboard'
