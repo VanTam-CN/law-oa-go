@@ -1,0 +1,18 @@
+{
+  "remote_index": "649c4a8cf1a1bb8d2e165e256b4e1b2c49cc6c7ab2be5ce5589da1a43f505fcc",
+  "sidebar_settings": true,
+  "configure_before_draft": true,
+  "synthetic_provider_error": "LLM_API_KEY_INVALID",
+  "model_reused_in_draft": true,
+  "return_to_settings": true,
+  "key_absent_from_web_storage": true,
+  "refresh_clears_key": true,
+  "application_commit": "1ae173d02c42acf764812e4b20f82390b813a8f5",
+  "environment": "isolated Ubuntu synthetic trial",
+  "type_check_and_build": "PASS",
+  "jest_tests_passed": 88,
+  "containers_changed": [
+    "trial-web"
+  ],
+  "source": "Browser login via HTTPS, real capability check and synthetic invalid credential. No successful paid model call."
+}
