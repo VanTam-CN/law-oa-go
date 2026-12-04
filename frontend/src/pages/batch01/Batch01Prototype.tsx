@@ -1,4 +1,5 @@
 import AssistantChat from '@/pages/assistant/AssistantChat'
+import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill } from '@/pages/assistant/intakeHandoff'
 import React from 'react'
 import {
   Avatar,
@@ -53,7 +54,7 @@ import {
   TeamOutlined,
   UserOutlined,
 } from '@ant-design/icons'
-import { useNavigate, useParams, useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { assignUserRoles, getAllRoles, getUserRoles } from '@/services/role'
 import type { Role } from '@/services/role'
 import { getRoles, getToken, getUserInfo } from '@/utils/storage'
@@ -1971,11 +1972,11 @@ export function DashboardCommandCenter() {
 
       {assistantEnabled && (
         <section className='intake-assistant-entry' aria-label='接案助手'>
-          <div><h2>接案助手</h2><p>直接提问、补充案情，或打开已有草稿核对摘要。</p></div>
+          <div><h2>接案助手</h2><p>描述案情，核对字段后填入新接案表；已有草稿可单独整理摘要。</p></div>
           <Space wrap>
             <Button onClick={() => navigate('/case/create?mode=assistant')}>整理已有草稿</Button>
             <Button type='primary' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/assistant')}>
-              开始对话
+              整理新接案
             </Button>
           </Space>
         </section>
@@ -4254,12 +4255,16 @@ export function CaseDetailCenter() {
 }
 
 export function CaseIntakeWorkbench() {
-  return intakeMemoryOnly
-    ? <IntakeSessionBoundary><IntakeEditor /></IntakeSessionBoundary>
-    : <IntakeEditor />
+  const location = useLocation()
+  const ticket = location.search === '' ? location.state?.intakeTicket : undefined
+  const [prepared] = React.useState(() => readIntakeHandoff(ticket, String(getUserInfo()?.id ?? ''), getToken() || ''))
+  React.useEffect(() => { releaseIntakeHandoff(ticket) }, [ticket])
+  const memoryOnly = intakeMemoryOnly || Boolean(prepared)
+  const editor = <IntakeEditor prepared={prepared} memoryOnly={memoryOnly} />
+  return memoryOnly ? <IntakeSessionBoundary>{editor}</IntakeSessionBoundary> : editor
 }
 
-function IntakeEditor() {
+function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memoryOnly: boolean }) {
   const navigate = useNavigate()
   const { user: activeUser } = useAppStore()
   const isAssistant =
@@ -4281,9 +4286,9 @@ function IntakeEditor() {
     [contextCaseID, currentUserID, isSupplementMode],
   )
   const [storedDraft, setStoredDraft] = React.useState<IntakeFormState | null>(() =>
-    loadCaseIntakeDraft(draftKey),
+    prepared ? null : loadCaseIntakeDraft(draftKey),
   )
-  const [draftActive, setDraftActive] = React.useState(false)
+  const [draftActive, setDraftActive] = React.useState(Boolean(prepared))
   const narrowPilotAssistantInputRef = React.useRef('')
   const unappliedContext = React.useRef(false)
   const [restoreGeneration, setRestoreGeneration] = React.useState(0)
@@ -4320,7 +4325,7 @@ function IntakeEditor() {
     editorEpoch.current++
     serverRestoreEpochRef.current++
   }, [draftKey])
-  const [form, setForm] = React.useState<IntakeFormState>({ ...defaultIntakeForm })
+  const [form, setForm] = React.useState<IntakeFormState>(() => ({ ...defaultIntakeForm, ...prepared }))
   // The last payload the server accepted for this draft. It anchors the
   // narrow-pilot dirty check: only the description diverging from here is
   // eligible for a description-only save.
@@ -4405,13 +4410,13 @@ function IntakeEditor() {
     conflictCheckMissingSet.has(field) ? '运行利益冲突检查前必须填写' : undefined
 
   React.useEffect(() => {
-    if (intakeMemoryOnly) return
+    if (memoryOnly) return
     window.localStorage.removeItem(legacyCaseIntakeDraftKey)
   }, [])
 
   React.useEffect(() => {
     // 试用构建：编辑正文只留在页面内存，不写入浏览器存储。
-    if (!draftActive || intakeMemoryOnly) return
+    if (!draftActive || memoryOnly) return
     window.localStorage.setItem(draftKey, JSON.stringify(persistableCaseIntakeDraft(form)))
   }, [draftActive, draftKey, form])
 
@@ -4604,7 +4609,7 @@ function IntakeEditor() {
   const applyServerDraftPayload = (payload: Record<string, any>) => {
     changeEditor()
     const restored = intakeDraftFromServer(payload)
-    if (intakeMemoryOnly) {
+    if (memoryOnly) {
       setRelatedPartyDraft('')
       setRelatedPartyIdentityNumber('')
       setRelatedPartyEntityType('LEGAL_PERSON')
@@ -4670,7 +4675,7 @@ function IntakeEditor() {
       atRequest.caseTags === liveEditor.current.caseTags
     apiRequest<any>(`/case-intakes/${draft.intakeId}`)
       .then((payload) => {
-        if (intakeMemoryOnly && restoreEpoch === serverRestoreEpochRef.current && editsAtRequest !== editVersion.current) {
+        if (memoryOnly && restoreEpoch === serverRestoreEpochRef.current && editsAtRequest !== editVersion.current) {
           message.warning('加载期间有新编辑。当前输入已保留，请重新核对后再加载。')
           return
         }
@@ -4688,7 +4693,7 @@ function IntakeEditor() {
 
   const restoreServerDraft = (draft: IntakeFormState) => {
     if (!draft.intakeId) return
-    if (intakeMemoryOnly ? hasPendingInput() : draftActive) {
+    if (memoryOnly ? hasPendingInput() : draftActive) {
       Modal.confirm({
         title: '切换到服务端草稿',
         content: '当前页面有未保存内容，切换后会用所选服务端草稿替换表单。确定切换吗？',
@@ -4932,7 +4937,7 @@ function IntakeEditor() {
       intakeCode: textValue(intake.intake_code, current.intakeCode),
       revision: saved.revision,
     }))
-    if (intakeMemoryOnly && submittedEdits !== editVersion.current) {
+    if (memoryOnly && submittedEdits !== editVersion.current) {
       message.info('原请求已保存，当前还有未保存修改。')
     } else message.success(
       existingIntakeID
@@ -5125,8 +5130,8 @@ function IntakeEditor() {
       recordTiming('提交审批', startedAt)
       setRuntime((current) => ({ ...current, approval }))
       setSubmissionNotice('')
-      if (intakeMemoryOnly) setDraftActive(false)
-      if (!intakeMemoryOnly) window.localStorage.removeItem(draftKey)
+      if (memoryOnly) setDraftActive(false)
+      if (!memoryOnly) window.localStorage.removeItem(draftKey)
       message.success('已提交真实审批')
       navigate(`/approval/${approval.approval_id}`)
     } catch (error) {
@@ -5282,7 +5287,7 @@ function IntakeEditor() {
     changeEditor()
     setRuntime({ apiTimings: [] })
     newIntakeIdempotencyKey.current = `case-intake-${currentUserID}-${Date.now()}-${Math.random().toString(36).slice(2)}`
-    if (!intakeMemoryOnly) window.localStorage.removeItem(draftKey)
+    if (!memoryOnly) window.localStorage.removeItem(draftKey)
     setStoredDraft(null)
     if (!isSupplementMode) {
       setForm({ ...defaultIntakeForm })
@@ -5340,14 +5345,14 @@ function IntakeEditor() {
 
   const handleCancelIntake = () => {
     Modal.confirm({
-      title: intakeMemoryOnly ? '明确丢弃并返回' : '取消立案',
-      content: intakeMemoryOnly
+      title: memoryOnly ? '明确丢弃并返回' : '取消立案',
+      content: memoryOnly
         ? '试用构建不写本机存储；离开后未提交内容将从内存丢弃，不会进入正式案件流程。'
         : '放弃后将清除当前账号在本案件下的本地草稿，未提交信息不会进入正式案件流程。',
-      okText: intakeMemoryOnly ? '明确丢弃并返回' : '放弃草稿并返回',
+      okText: memoryOnly ? '明确丢弃并返回' : '放弃草稿并返回',
       cancelText: '继续编辑',
       onOk: () => {
-        if (!intakeMemoryOnly) window.localStorage.removeItem(draftKey)
+        if (!memoryOnly) window.localStorage.removeItem(draftKey)
         discardApproved.current = true
         navigate('/case')
       },
@@ -5360,7 +5365,7 @@ function IntakeEditor() {
     try {
       const saved = await createIntake(true)
       if (!saved || !current() || currentProjectionRef.current !== currentProjection) return
-      if (intakeMemoryOnly && (edits !== editVersion.current || auxiliaryInput || narrowPilotAssistantInputRef.current || unappliedContext.current)) return
+      if (memoryOnly && (edits !== editVersion.current || auxiliaryInput || narrowPilotAssistantInputRef.current || unappliedContext.current)) return
       discardApproved.current = true
       navigate('/case')
     } catch (error) {
@@ -5384,7 +5389,7 @@ function IntakeEditor() {
 
   const assistantPanel = !isAssistant && !isSupplementMode && form.intakeId && form.revision && (
     <NarrowPilotAssistant
-      key={intakeMemoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
+      key={memoryOnly ? `${currentUserID}:${form.intakeId}:${restoreGeneration}` : `${currentUserID}:${form.intakeId}:${form.revision}`}
       onOpenModelSettings={() => navigate('/settings')}
       initialMode={assistantMode ? 'provider' : 'legacy'}
       intakeId={form.intakeId} revision={form.revision} description={form.description}
@@ -5397,7 +5402,7 @@ function IntakeEditor() {
   if (assistantMode && !form.intakeId) {
     return (
       <div className='batch-page intake-page'>
-        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择一份草稿整理摘要。也可以直接和助手交谈。' actions={<Button type='primary' onClick={() => navigate('/assistant')}>直接对话</Button>} />
+        <PageHeader eyebrow='工作台 / 接案' title='接案助手' subtitle='选择已有草稿整理摘要，或从一段陈述准备新接案。' actions={<Button type='primary' onClick={() => navigate('/assistant')}>整理新接案</Button>} />
         <SectionCard title='我的接案草稿'>
           <Space wrap>
             {serverDrafts.map(draft => <Button key={draft.intakeId} onClick={() => restoreServerDraft(draft)}>{draft.title || draft.intakeCode}</Button>)}
@@ -5420,7 +5425,7 @@ function IntakeEditor() {
         subtitle={
           assistantMode ? `当前草稿 · ${form.title || form.intakeCode}` : isSupplementMode
             ? `当前案件：${textValue(sourceCase?.case_number, contextCaseID)} ${textValue(sourceCase?.title, '')}`
-            : '新建案件默认使用空白表单，未完成草稿需要手动恢复。'
+            : prepared ? '已填入你选定的字段。请核对内容、选择客户和负责律师，再保存草稿。' : '新建案件默认使用空白表单，未完成草稿需要手动恢复。'
         }
         actions={
           <Button
@@ -5445,7 +5450,7 @@ function IntakeEditor() {
 
       {assistantMode && assistantPanel}
 
-      {intakeMemoryOnly && <IntakeLeaveGuard dirty={() =>
+      {memoryOnly && <IntakeLeaveGuard dirty={() =>
         !discardApproved.current && hasPendingInput()
       } />}
 
@@ -5518,7 +5523,7 @@ function IntakeEditor() {
 
       <div className='batch-intake-layout'>
         <main>
-          {(activeStep === 0 || intakeMemoryOnly) && (
+          {(activeStep === 0 || memoryOnly) && (
             <div style={{ display: activeStep === 0 ? 'contents' : 'none' }}>
               <SectionCard title='案件基本信息'>
                 <div className='batch-tabs compact'>
@@ -6326,7 +6331,7 @@ function IntakeEditor() {
             )}
           </SectionCard>
           <SectionCard title='保存状态'>
-            {intakeMemoryOnly ? (
+            {memoryOnly ? (
               <>
                 <p>试用构建：编辑内容只留在当前页面内存，不写浏览器存储。</p>
                 <p>离开页面前请用“保存草稿”提交到服务端；未保存内容离开即丢失，页面会先要求确认。</p>
@@ -6341,7 +6346,7 @@ function IntakeEditor() {
         </aside>
       </div>
 
-      {intakeMemoryOnly && (narrowPilot.pending || narrowPilot.busy) && intakeDirty && (
+      {memoryOnly && (narrowPilot.pending || narrowPilot.busy) && intakeDirty && (
         <div className='batch-advice' role='status'>
           <strong>原保存仍在途中；页面内容已更新</strong>
           <p>
@@ -6352,7 +6357,7 @@ function IntakeEditor() {
       )}
 
       <div className='batch-bottom-bar'>
-        <Button onClick={handleCancelIntake}>{intakeMemoryOnly ? '明确丢弃并返回' : '取消立案'}</Button>
+        <Button onClick={handleCancelIntake}>{memoryOnly ? '明确丢弃并返回' : '取消立案'}</Button>
         {isAssistant ? (
           <span>协作草稿：等待负责律师补充当事人信息并确认</span>
         ) : (
@@ -10226,15 +10231,24 @@ export function UserAccessCenter() {
 export function TrialAssistantChat() {
   const navigate = useNavigate()
   const userId = useAppStore(state => state.user?.id)
-  return <AssistantChat key={userId} apiRequest={apiRequest} onSettings={() => navigate('/settings')} onDrafts={() => navigate('/case/create?mode=assistant')} />
+  return <AssistantChat key={userId} apiRequest={apiRequest} onSettings={() => navigate('/settings')} onDrafts={() => navigate('/case/create?mode=assistant')}
+    onFillNew={fields => {
+      const token = getToken()
+      if (!token || !userId || getUserInfo()?.id !== userId) {
+        message.error('登录状态已变更，请重新进入助手。')
+        return
+      }
+      const intakeTicket = prepareIntakeHandoff(String(userId), token, fields)
+      navigate('/case/create', { state: { intakeTicket } })
+    }} />
 }
 
 export function TrialModelSettings() {
   const navigate = useNavigate()
   return (
     <div className='batch-page'>
-      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='保存后即可与助手对话，下次登录仍可使用。'
-        actions={<Button type='primary' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/assistant')}>开始对话</Button>} />
+      <PageHeader eyebrow='系统设置' title='模型服务' subtitle='保存模型后，可从案情陈述整理接案字段。'
+        actions={<Button type='primary' icon={<CommentOutlined aria-hidden />} onClick={() => navigate('/assistant')}>整理新接案</Button>} />
       <NarrowPilotAssistant settingsOnly initialMode='provider' intakeId='' revision='' description=''
         apiRequest={apiRequest} onApply={() => {}} />
       <Button type='link' onClick={() => navigate('/assistant')}>进入对话 →</Button>

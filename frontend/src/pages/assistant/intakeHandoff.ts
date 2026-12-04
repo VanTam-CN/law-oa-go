@@ -1,0 +1,29 @@
+// Keep case text out of the URL, browser history and persistent browser storage.
+const allowed = [
+  'title', 'description', 'caseType', 'businessArea', 'subArea', 'jurisdiction', 'disputeDate', 'sourceChannel',
+] as const
+export type IntakePrefill = Partial<Record<(typeof allowed)[number], string>>
+
+let pending: { ticket: string; token: string; actor: string; fields: IntakePrefill } | undefined
+
+export function prepareIntakeHandoff(actor: string, token: string, fields: IntakePrefill) {
+  if (!actor || !token) throw new Error('请重新登录后填写接案表。')
+  const selected: IntakePrefill = {}
+  for (const key of allowed) {
+    const value = fields[key]
+    if (typeof value === 'string' && value.trim()) selected[key] = value.trim()
+  }
+  if (!Object.keys(selected).length) throw new Error('请选择要填入的字段。')
+  const ticket = Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, '0')).join('')
+  pending = { ticket, actor, token, fields: selected }
+  return ticket
+}
+
+export function readIntakeHandoff(ticket: unknown, actor: string, token: string) {
+  if (pending && pending.ticket === ticket && pending.actor === actor && pending.token === token) return pending.fields
+  return undefined
+}
+
+export function releaseIntakeHandoff(ticket: unknown) {
+  if (pending?.ticket === ticket) pending = undefined
+}
