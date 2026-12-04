@@ -1,0 +1,103 @@
+.intake-coach {
+  margin-block: 1rem;
+  border: 1px solid #d4dfec;
+  border-radius: 0.75rem;
+  background: white;
+  color: #193652;
+}
+.intake-coach > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.5rem;
+  background: #f3f7fc;
+  border-radius: 0.75rem;
+}
+.intake-coach button:not(.ic-advanced > div *) {
+  cursor: pointer;
+  background: white;
+  color: #235997;
+  font: inherit;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #b6cce5;
+  border-radius: 0.45rem;
+}
+.intake-coach > nav button {
+  background: transparent;
+  border-color: transparent;
+}
+.intake-coach > nav button[aria-pressed='true'],
+.ic-body > form button[type='submit'] {
+  background: #1767bd;
+  color: white;
+}
+.intake-coach button:disabled:not(.ic-advanced > div *) {
+  opacity: 0.55;
+  cursor: default;
+}
+.ic-body,
+.intake-coach > [role='status'] {
+  padding: 0.8rem 1rem;
+}
+.ic-body > h2,
+.ic-review > h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+.ic-body > p,
+.ic-review p {
+  margin: 0.35rem 0 0.65rem;
+}
+.ic-body > form label,
+.ic-review label {
+  font-weight: 600;
+}
+#intake-coach-command {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.5rem 0;
+  padding: 0.65rem;
+  resize: vertical;
+  border: 1px solid #99b5d3;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+.ic-body > form blockquote,
+.ic-review blockquote {
+  margin: 0.4rem 0;
+  padding: 0.35rem 0.75rem;
+  border-left: 0.2rem solid #a9c6e7;
+  background: #f4f8fd;
+}
+.ic-review,
+.ic-advanced {
+  margin-top: 0.85rem;
+}
+.ic-review > div {
+  padding: 0.6rem 0;
+  border-top: 1px solid #dce5ef;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ic-review input {
+  margin-right: 0.45rem;
+}
+.ic-review button + button,
+.ic-body > form button + button {
+  margin-left: 0.5rem;
+}
+.intake-coach-highlight {
+  outline: 3px solid #236eca !important;
+  outline-offset: 3px;
+  scroll-margin-block: 5rem;
+}
+.intake-coach .ic-next {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: max(5rem, env(safe-area-inset-bottom));
+  z-index: 8;
+  color: white;
+  background: #175b9d;
+  box-shadow: 0 2px 8px #13294233;
+}

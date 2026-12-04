@@ -1,0 +1,474 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { ConflictCheckRequiredField, IntakeFormState } from '../batch01/Batch01Prototype'
+import type { IntakePrefill } from './intakeHandoff'
+import { representationQuote } from './AssistantChat'
+import './IntakeCoach.css'
+
+export type IntakeCoachMode = 'guide' | 'assist' | 'manual'
+export type IntakeCoachProps = {
+  mode: IntakeCoachMode
+  onModeChange: (mode: IntakeCoachMode) => void
+  form: Pick<IntakeFormState, 'title' | 'description' | 'disputeDate' | 'representationNote'>
+  missing: readonly ConflictCheckRequiredField[]
+  conflictState: 'unchecked' | 'stale' | 'checked' | 'review' | 'limited'
+  onRevealStep: (step: number) => void
+  onApply: (fields: IntakePrefill) => void
+  onSave: () => unknown
+  onCheck: () => unknown
+  onPendingChange?: (pending: boolean) => void
+  busy?: boolean
+  children?: ReactNode
+}
+
+type Target = { step: number; id: string; label: string; instruction: string }
+const targets: Record<ConflictCheckRequiredField | 'description', Target> = {
+  title: {
+    step: 0,
+    id: 'intake-title',
+    label: '案件名称',
+    instruction: '在“案件名称”输入便于辨认的短名称，例如当事人名称和争议事项。',
+  },
+  description: {
+    step: 0,
+    id: 'intake-description',
+    label: '案情摘要',
+    instruction: '在“案情摘要”写明谁与谁发生什么争议，以及当事人的诉求。',
+  },
+  client: {
+    step: 0,
+    id: 'intake-client',
+    label: '我方当事人（客户）',
+    instruction: '在“我方当事人（客户）”搜索名称，核对身份后选择对应的客户档案。',
+  },
+  opponentName: {
+    step: 0,
+    id: 'intake-opponent',
+    label: '对方当事人',
+    instruction: '在“对方当事人”的法定名称或证件姓名栏输入经核实的全称。',
+  },
+  opponentIdentityNumber: {
+    step: 0,
+    id: 'intake-opponent-identity-number',
+    label: '对方身份标识',
+    instruction: '在对方身份标识栏选择标识类型，并按证件填写对应号码。',
+  },
+  caseType: {
+    step: 0,
+    id: 'intake-case-type',
+    label: '案件类型',
+    instruction: '打开“案件类型”下拉框，选择本案实际类型。',
+  },
+  businessArea: {
+    step: 0,
+    id: 'intake-business-area',
+    label: '业务领域',
+    instruction: '打开“业务领域”下拉框，选择本案所属领域。',
+  },
+  subArea: {
+    step: 0,
+    id: 'intake-sub-area',
+    label: '子领域',
+    instruction: '在“子领域”中选择与本案事项相符的分类。',
+  },
+  lawyer: {
+    step: 2,
+    id: 'intake-lawyer',
+    label: '负责律师',
+    instruction: '在“团队与费用”的负责律师栏搜索姓名并选择承办律师。',
+  },
+}
+
+function nextTarget({ missing, conflictState }: IntakeCoachProps): Target {
+  if (missing.includes('client')) return targets.client
+  if (missing.includes('title')) return targets.title
+  if (missing.length) return targets[missing[0]]
+  if (conflictState === 'checked')
+    return {
+      step: 1,
+      id: 'intake-native-save',
+      label: '保存草稿',
+      instruction: '核对原生表单中的检测结果和当前填写内容，需要保存时点击“保存草稿”。',
+    }
+  return {
+    step: 1,
+    id: 'intake-native-conflict',
+    label: '利益冲突检查',
+    instruction:
+      conflictState === 'limited'
+        ? '本次检查覆盖受限。请核对原生结果中的检索范围，补齐资料并处理未覆盖事项。'
+        : conflictState === 'review'
+          ? '在“利益冲突检查”查看命中明细及复核要求，按页面提示进入复核。'
+          : conflictState === 'stale'
+            ? '当前输入已变化。核对当事人后，点击“保存最新输入并检测”。'
+            : '在“利益冲突检查”核对当事人，点击原生检测按钮，并查看返回结果。',
+  }
+}
+
+const fieldNames = {
+  title: '案件名称',
+  description: '案情摘要',
+  disputeDate: '争议发生日',
+  representationNote: '我方代表（律师陈述）',
+} as const
+type Key = keyof typeof fieldNames
+type Candidate = { key: Key; value: string; source: string; previous: string }
+const fieldCommands: Record<string, Key> = {
+  案名: 'title',
+  案件名称: 'title',
+  摘要: 'description',
+  案情摘要: 'description',
+  争议日期: 'disputeDate',
+  争议发生日: 'disputeDate',
+  争议发生日期: 'disputeDate',
+}
+
+function nativeDate(raw: string) {
+  const m =
+    /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw) ?? /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(raw)
+  if (!m || m[1] === '0000') return ''
+  const iso = m[1] + '-' + m[2].padStart(2, '0') + '-' + m[3].padStart(2, '0')
+  const date = new Date(iso + 'T00:00:00Z')
+  return !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === iso ? iso : ''
+}
+
+export default function IntakeCoach(props: IntakeCoachProps) {
+  const { mode, onModeChange, form, busy, children } = props
+  const target = nextTarget(props)
+  const [input, setInput] = useState('')
+  const [matter, setMatter] = useState('')
+  const [candidates, setCandidates] = useState<Candidate[]>([])
+  const [checked, setChecked] = useState<Key[]>([])
+  const [notice, setNotice] = useState('')
+  const [advanced, setAdvanced] = useState(false)
+  const [opened, setOpened] = useState(false)
+  const [located, setLocated] = useState(false)
+  const [acting, setActing] = useState(false)
+  const running = useRef(false)
+  const mounted = useRef(true)
+  const highlighted = useRef<HTMLElement | null>(null)
+  const frame = useRef(0)
+  const timer = useRef(0)
+  const blocked = !!busy || acting
+  const pending = Boolean(input.trim() || matter || candidates.length)
+  const pendingChange = useRef(props.onPendingChange)
+  pendingChange.current = props.onPendingChange
+  useEffect(() => {
+    pendingChange.current?.(pending)
+  }, [pending])
+  useEffect(() => () => pendingChange.current?.(false), [])
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      window.cancelAnimationFrame(frame.current)
+      window.clearTimeout(timer.current)
+      highlighted.current?.classList.remove('intake-coach-highlight')
+    }
+  }, [])
+
+  function locate(item = target) {
+    props.onRevealStep(item.step)
+    window.cancelAnimationFrame(frame.current)
+    window.clearTimeout(timer.current)
+    highlighted.current?.classList.remove('intake-coach-highlight')
+    frame.current = window.requestAnimationFrame(() => {
+      const control = document.getElementById(item.id)
+      if (!control) {
+        setNotice('请在原生表单中打开相应步骤，找到“' + item.label + '”。')
+        return
+      }
+      setLocated(true)
+      const visible = control.closest<HTMLElement>('.ant-select') ?? control
+      highlighted.current = visible
+      visible.classList.add('intake-coach-highlight')
+      visible.scrollIntoView?.({ block: 'center', behavior: 'auto' })
+      control.focus({ preventScroll: true })
+      timer.current = window.setTimeout(
+        () => visible.classList.remove('intake-coach-highlight'),
+        3000,
+      )
+    })
+  }
+
+  function candidate(key: Key, value: string, source: string): Candidate {
+    return { key, value, source, previous: form[key] ?? '' }
+  }
+  function propose(items: Candidate[]) {
+    setCandidates(items)
+    setChecked([])
+    setMatter('')
+    setInput('')
+    setNotice('')
+  }
+  function apply(keys: Key[]) {
+    if (blocked || !keys.length) return
+    if (candidates.some((c) => (form[c.key] ?? '') !== c.previous)) {
+      setCandidates(candidates.map((c) => candidate(c.key, c.value, c.source)))
+      setChecked([])
+      setNotice('原生表单的值已变化，请重新核对当前值与候选。')
+      return
+    }
+    const chosen = candidates.filter((c) => keys.includes(c.key))
+    if (!chosen.length) return
+    props.onApply(Object.fromEntries(chosen.map((c) => [c.key, c.value])))
+    setCandidates([])
+    setChecked([])
+    setNotice('已填入当前表单，请核对。')
+  }
+
+  async function execute(kind: 'save' | 'check') {
+    if (blocked || running.current) return
+    running.current = true
+    setActing(true)
+    try {
+      if (kind === 'check') await props.onCheck()
+      else await props.onSave()
+      if (mounted.current) {
+        setInput('')
+        setNotice(
+          kind === 'check'
+            ? '已请求原生利益冲突检查，请查看表单中的结果或缺项提示。'
+            : '已请求原生保存，请查看表单中的保存结果。',
+        )
+      }
+    } catch {
+      if (mounted.current) setNotice('操作未完成，请核对原生表单提示后重试。')
+    } finally {
+      running.current = false
+      if (mounted.current) setActing(false)
+    }
+  }
+
+  function send() {
+    const raw = input.trim()
+    if (!raw || blocked || running.current || candidates.length) return
+    const command = raw.replace(/[。！!]$/u, '')
+    if (matter) {
+      const note = representationQuote(raw, true, matter)
+      if (!note && command !== '尚待确定') {
+        setNotice('请用一句话明确回答，例如“我代表被告”，或回答“尚待确定”。')
+        return
+      }
+      const items = [candidate('description', matter, matter)]
+      if (matter.length <= 60 && !/[，,。！？；;\n]/.test(matter))
+        items.unshift(candidate('title', matter, matter))
+      if (note) items.push(candidate('representationNote', note, raw))
+      propose(items)
+      return
+    }
+    if (
+      /^(?:请|帮我|请帮我)?(?:查(?:一下)?(?:利冲|冲突|利益冲突)|运行利益冲突检查|进行利益冲突检查|检查利益冲突)$/.test(
+        command,
+      )
+    ) {
+      void execute('check')
+      return
+    }
+    if (/^(?:请|帮我|请帮我)?(?:保存(?:草稿)?|先(?:存|保存)草稿)$/.test(command)) {
+      void execute('save')
+      return
+    }
+    if (representationQuote(raw, false, '') === raw) {
+      propose([candidate('representationNote', raw, raw)])
+      return
+    }
+    const edit =
+      /^(?:请|帮我|请帮我)?(?:把|将)?(案件名称|案名|案情摘要|摘要|争议发生日期|争议发生日|争议日期)\s*(?:更正为|更新为|改为|改成|设为|定为|填为|是|[：:])\s*(.+)$/s.exec(
+        command,
+      )
+    if (edit) {
+      const key = fieldCommands[edit[1]]
+      const value = key === 'disputeDate' ? nativeDate(edit[2].trim()) : edit[2].trim()
+      if (!value) {
+        setNotice('请填写有效的争议发生日，例如“争议发生日：2026-12-04”。')
+        return
+      }
+      propose([candidate(key, value, raw)])
+      return
+    }
+    if (
+      /(?:诉|争议|纠纷|侵权|合同|委托)/.test(raw) &&
+      !/[“”「」"'？?]|不要|不用|不能|别(?:查|存)|(?:说|称|表示)[：:]/.test(raw)
+    ) {
+      setMatter(raw)
+      setInput('')
+      setNotice('')
+      return
+    }
+    setNotice(
+      children
+        ? '请明确要执行的动作，或使用“复杂案情整理”逐项核对。'
+        : '请明确要执行的动作，例如“帮我查一下利冲”或“先存草稿”。',
+    )
+  }
+
+  return (
+    <section id='intake-coach' className='intake-coach' aria-label='接案办理助手'>
+      <nav aria-label='办理方式'>
+        {(
+          [
+            ['guide', '教我办'],
+            ['assist', '帮我办'],
+            ['manual', '手工填写'],
+          ] as const
+        ).map(([value, label]) => (
+          <button
+            type='button'
+            key={value}
+            id={'intake-coach-' + value}
+            aria-pressed={mode === value}
+            onClick={() => {
+              onModeChange(value)
+              setNotice('')
+            }}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      {mode === 'guide' && (
+        <div className='ic-body'>
+          <h2>{target.label}</h2>
+          <p>{target.instruction}</p>
+          <button type='button' id='intake-coach-locate' onClick={() => locate()}>
+            定位到{target.label}
+          </button>
+          {!props.missing.includes('client') &&
+            !props.missing.includes('title') &&
+            !form.description.trim() && (
+              <button type='button' onClick={() => locate(targets.description)}>
+                可选：补充案情摘要
+              </button>
+            )}
+          {located && (
+            <button
+              type='button'
+              id='intake-coach-next'
+              className='ic-next'
+              onClick={() => locate()}
+            >
+              已完成当前项，找下一步
+            </button>
+          )}
+        </div>
+      )}
+      <div className='ic-body' hidden={mode !== 'assist'}>
+        {!advanced && (
+          <>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                send()
+              }}
+            >
+              <label htmlFor='intake-coach-command'>
+                {matter ? '你代表哪一方？' : '你希望我帮你办什么？'}
+              </label>
+              {matter && <blockquote>{matter}</blockquote>}
+              <textarea
+                id='intake-coach-command'
+                rows={2}
+                value={input}
+                disabled={blocked || !!candidates.length}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={
+                  matter
+                    ? '写明当事人名称、原告或被告，或答“尚待确定”。'
+                    : '可输入案情、“案名改为…”、“查利冲”或“保存草稿”。'
+                }
+              />
+              <button
+                type='submit'
+                id='intake-coach-send'
+                disabled={blocked || !input.trim() || !!candidates.length}
+              >
+                {matter ? '提交代表方答复' : '办理'}
+              </button>
+              {matter && (
+                <button
+                  type='button'
+                  onClick={() => {
+                    setMatter('')
+                    setInput('')
+                    setNotice('')
+                  }}
+                >
+                  取消本次问答
+                </button>
+              )}
+            </form>
+            {candidates.length > 0 && (
+              <section className='ic-review' aria-label='核对原值和候选'>
+                <h3>{candidates.length === 1 ? '核对本次修改' : '勾选已核对的字段'}</h3>
+                {candidates.map((c) => (
+                  <div key={c.key} data-coach-field={c.key}>
+                    <label>
+                      {candidates.length > 1 && (
+                        <input
+                          type='checkbox'
+                          checked={checked.includes(c.key)}
+                          disabled={blocked}
+                          onChange={(e) =>
+                            setChecked(
+                              e.target.checked
+                                ? [...checked, c.key]
+                                : checked.filter((k) => k !== c.key),
+                            )
+                          }
+                        />
+                      )}
+                      {fieldNames[c.key]}
+                    </label>
+                    <p>原值　{c.previous || '尚未填写'}</p>
+                    <p>新值　{c.value}</p>
+                    <blockquote>原文　{c.source}</blockquote>
+                  </div>
+                ))}
+                <button
+                  type='button'
+                  id='intake-coach-apply'
+                  disabled={blocked || (candidates.length > 1 && !checked.length)}
+                  onClick={() => apply(candidates.length === 1 ? [candidates[0].key] : checked)}
+                >
+                  {candidates.length === 1 ? '使用新值' : '填入已核对字段'}
+                </button>
+                <button
+                  type='button'
+                  id='intake-coach-keep'
+                  onClick={() => {
+                    setCandidates([])
+                    setChecked([])
+                    setNotice('已保留原生表单中的值。')
+                  }}
+                >
+                  保留原值
+                </button>
+              </section>
+            )}
+          </>
+        )}
+        {children && (
+          <div className='ic-advanced'>
+            <button
+              type='button'
+              disabled={blocked || !!candidates.length}
+              aria-expanded={advanced}
+              onClick={() => {
+                setOpened(true)
+                setAdvanced((v) => !v)
+              }}
+            >
+              {advanced ? '返回简短指令' : '复杂案情整理'}
+            </button>
+            {opened && <div hidden={!advanced}>{children}</div>}
+          </div>
+        )}
+      </div>
+      {mode !== 'manual' && notice && (
+        <p id='intake-coach-status' role='status'>
+          {notice}
+        </p>
+      )}
+    </section>
+  )
+}

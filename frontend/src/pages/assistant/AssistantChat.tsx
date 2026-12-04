@@ -92,7 +92,7 @@ const representationQuestion = '你代表哪一方？'
 const supplementQuestion = '还有哪些事实需要补充或更正？'
 const pendingRole =
   /尚待|待确定|待确认|未定|未确定|未确认|不确定|不知道|不清楚|不明确|没定|没确定|没确认|没联系|未联系|联系不上|不详|暂不|还没|未明确/
-function representationQuote(text: string, directAnswer: boolean, matter: string) {
+export function representationQuote(text: string, directAnswer: boolean, matter: string) {
   const raw = text.trim()
   const declaration =
     /^(?:(?:刚才说反了|刚才说错了|更正|改口|补充|纠正|修正)[，,：:\s]*)?(?:我方|我们|我)(?:现在|实际)?(?:代表|代理)/.exec(

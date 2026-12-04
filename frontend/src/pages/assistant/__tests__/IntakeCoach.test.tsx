@@ -1,0 +1,218 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import IntakeCoach, { type IntakeCoachProps } from '../IntakeCoach'
+
+function setup(overrides: Partial<IntakeCoachProps> = {}) {
+  const props: IntakeCoachProps = {
+    mode: 'assist',
+    form: { title: '', description: '', disputeDate: '' },
+    missing: [],
+    conflictState: 'unchecked',
+    onModeChange: jest.fn(),
+    onRevealStep: jest.fn(),
+    onApply: jest.fn(),
+    onSave: jest.fn(),
+    onCheck: jest.fn(),
+    onPendingChange: jest.fn(),
+    ...overrides,
+  }
+  function page(updated: Partial<IntakeCoachProps>) {
+    return (
+      <>
+        <IntakeCoach {...props} {...updated} />
+        {['client', 'title', 'lawyer'].map((field) => (
+          <input key={field} id={'intake-' + field} />
+        ))}
+        <button id='intake-native-conflict'>正式检测</button>
+      </>
+    )
+  }
+  const { rerender } = render(page({}))
+  return { props, update: (changes: Partial<IntakeCoachProps>) => rerender(page(changes)) }
+}
+
+const button = (name: string) => screen.getByRole('button', { name, exact: true })
+const command = () => document.getElementById('intake-coach-command')!
+function send(text: string) {
+  fireEvent.change(command(), { target: { value: text } })
+  fireEvent.click(document.getElementById('intake-coach-send')!)
+}
+
+test.each([
+  ['帮我查一下利冲', 'onCheck'],
+  ['请帮我查一下利益冲突。', 'onCheck'],
+  ['查利冲', 'onCheck'],
+  ['先存草稿', 'onSave'],
+  ['帮我先保存草稿！', 'onSave'],
+  ['保存草稿', 'onSave'],
+] as const)('明确指令“%s”只交给对应的原生操作一次', async (text, action) => {
+  const { props } = setup()
+  send(text)
+  await waitFor(() => expect(command()).toHaveValue(''))
+  expect(props[action]).toHaveBeenCalledTimes(1)
+  expect(props[action === 'onCheck' ? 'onSave' : 'onCheck']).not.toHaveBeenCalled()
+  expect(props.onApply).not.toHaveBeenCalled()
+})
+
+test.each([
+  '先别存草稿',
+  '不要帮我查一下利冲',
+  '不用先存草稿',
+  '帮我查一下利冲吗',
+  '可以先存草稿吗？',
+  '帮我查一下利冲？',
+  '先存草稿?',
+  '对方说：“先存草稿”',
+  '律师让我帮我查一下利冲',
+  '先存草稿，然后查利冲',
+  '先存草稿。不要保存。',
+])('保留待澄清的原话“%s”，零操作', (text) => {
+  const { props } = setup()
+  send(text)
+  expect(command()).toHaveValue(text)
+  expect(screen.getByRole('status')).toHaveTextContent('请明确要执行的动作')
+  expect(props.onSave).not.toHaveBeenCalled()
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onApply).not.toHaveBeenCalled()
+})
+
+test('操作中防重复发送，失败保留指令供重试', async () => {
+  let fail!: () => void
+  const onCheck = jest.fn().mockImplementationOnce(
+    () =>
+      new Promise((_, reject) => {
+        fail = reject
+      }),
+  )
+  setup({ onCheck })
+  send('帮我查一下利冲')
+  expect(button('办理')).toBeDisabled()
+  fireEvent.click(button('办理'))
+  expect(onCheck).toHaveBeenCalledTimes(1)
+  fail()
+  await waitFor(() => expect(button('办理')).toBeEnabled())
+  expect(command()).toHaveValue('帮我查一下利冲')
+  expect(screen.getByRole('status')).toHaveTextContent('重试')
+  fireEvent.click(button('办理'))
+  await waitFor(() => expect(command()).toHaveValue(''))
+  expect(onCheck).toHaveBeenCalledTimes(2)
+})
+
+test('空表先定位客户，后续按钮定位案名和律师，摘要可跳过', async () => {
+  const { props, update } = setup({ mode: 'guide', missing: ['title', 'client', 'lawyer'] })
+  fireEvent.click(button('定位到我方当事人（客户）'))
+  const client = document.getElementById('intake-client')
+  await waitFor(() => expect(client).toHaveFocus())
+  expect(client).toHaveClass('intake-coach-highlight')
+  const next = button('已完成当前项，找下一步')
+  update({ missing: ['title', 'lawyer'] })
+  fireEvent.click(next)
+  await waitFor(() => expect(document.getElementById('intake-title')).toHaveFocus())
+  update({ missing: ['lawyer'] })
+  fireEvent.click(next)
+  await waitFor(() => expect(document.getElementById('intake-lawyer')).toHaveFocus())
+  expect(props.onRevealStep).toHaveBeenLastCalledWith(2)
+  update({ missing: [] })
+  expect(button('可选：补充案情摘要')).toBeVisible()
+  fireEvent.click(next)
+  await waitFor(() => expect(document.getElementById('intake-native-conflict')).toHaveFocus())
+  expect(props.onCheck).not.toHaveBeenCalled()
+})
+
+test.each([
+  ['stale', '当前输入已变化'],
+  ['limited', '本次检查覆盖受限'],
+  ['review', '复核要求'],
+] as const)('检查状态 %s 提示处理并保留核对入口', (state, expected) => {
+  setup({ mode: 'guide', conflictState: state })
+  expect(screen.getByText(new RegExp(expected))).toBeVisible()
+  expect(button('定位到利益冲突检查')).toBeVisible()
+  expect(screen.queryByText('定位到保存草稿')).toBeNull()
+})
+
+test('简短案情先问代表方，转述需澄清，只填已勾选且能追溯原话的字段', () => {
+  const { props } = setup()
+  const matter = '甲诉乙游戏侵权'
+  send(matter)
+  expect(screen.getByRole('textbox', { name: '你代表哪一方？' })).toBeVisible()
+  expect(props.onPendingChange).toHaveBeenLastCalledWith(true)
+  send('当事人说：“我代表被告”')
+  expect(props.onApply).not.toHaveBeenCalled()
+  expect(screen.getByRole('status')).toHaveTextContent('明确回答')
+  send('我代表原告')
+  expect(button('填入已核对字段')).toBeDisabled()
+  expect(screen.getAllByRole('checkbox')).toHaveLength(3)
+  expect(screen.getByText('原文 我代表原告')).toBeVisible()
+  expect(screen.getAllByText('原文 ' + matter)).toHaveLength(2)
+  fireEvent.click(screen.getByRole('checkbox', { name: '案情摘要' }))
+  fireEvent.click(button('填入已核对字段'))
+  expect(props.onApply).toHaveBeenCalledWith({ description: matter })
+  expect(props.onPendingChange).toHaveBeenLastCalledWith(false)
+})
+
+test('尚待确定不产生代表方候选', () => {
+  setup()
+  send('甲诉乙游戏侵权')
+  send('尚待确定')
+  expect(screen.getAllByRole('checkbox')).toHaveLength(2)
+  expect(screen.queryByRole('checkbox', { name: /我方代表/ })).toBeNull()
+})
+
+test('自然改口即时比较原新值，可以保留；手工填写变化后须再次核对', () => {
+  const { props, update } = setup({
+    form: { title: '', disputeDate: '', description: '', representationNote: '我代表原告' },
+  })
+  const correction = '刚才说反了，我们代理被告。'
+  send(correction)
+  expect(screen.getByText('原值 我代表原告')).toBeVisible()
+  expect(screen.getByText('新值 ' + correction)).toBeVisible()
+  fireEvent.click(button('保留原值'))
+  expect(props.onApply).not.toHaveBeenCalled()
+  send(correction)
+  update({ form: { ...props.form, representationNote: '手工核对的值' } })
+  fireEvent.click(button('使用新值'))
+  expect(props.onApply).not.toHaveBeenCalled()
+  expect(screen.getByText('原值 手工核对的值')).toBeVisible()
+  fireEvent.click(button('使用新值'))
+  expect(props.onApply).toHaveBeenCalledWith({ representationNote: correction })
+})
+
+test.each([
+  ['案名改为游戏侵权争议', 'title', '游戏侵权争议'],
+  ['摘要：当事人反映游戏素材被使用', 'description', '当事人反映游戏素材被使用'],
+  ['争议发生日：2024年2月29日', 'disputeDate', '2024-02-29'],
+])('字段命令核对后才回填：%s', (text, key, value) => {
+  const { props } = setup()
+  send(text)
+  expect(props.onApply).not.toHaveBeenCalled()
+  expect(screen.getByText('原文 ' + text)).toBeVisible()
+  fireEvent.click(button('使用新值'))
+  expect(props.onApply).toHaveBeenCalledWith({ [key]: value })
+})
+
+test('无效日期保留原话且不可应用', () => {
+  setup()
+  send('争议日期：2025年2月29日')
+  expect(command()).toHaveValue('争议日期：2025年2月29日')
+  expect(screen.queryByRole('button', { name: '使用新值' })).toBeNull()
+})
+
+test('切换手工、教练与复杂整理保留已有输入', () => {
+  const { props, update } = setup({ children: <textarea aria-label='复杂案情原文' /> })
+  fireEvent.change(command(), { target: { value: '未提交' } })
+  expect(props.onPendingChange).toHaveBeenLastCalledWith(true)
+  fireEvent.click(button('复杂案情整理'))
+  const note = screen.getByRole('textbox', { name: '复杂案情原文' })
+  fireEvent.change(note, { target: { value: '复杂案情片段' } })
+  for (const mode of ['guide', 'manual'] as const) {
+    update({ mode })
+    expect(note).not.toBeVisible()
+    expect(props.onPendingChange).toHaveBeenLastCalledWith(true)
+  }
+  update({ mode: 'assist' })
+  expect(note).toBeVisible()
+  expect(note).toHaveValue('复杂案情片段')
+  fireEvent.click(button('返回简短指令'))
+  expect(command()).toHaveValue('未提交')
+  fireEvent.change(command(), { target: { value: '' } })
+  expect(props.onPendingChange).toHaveBeenLastCalledWith(false)
+})
