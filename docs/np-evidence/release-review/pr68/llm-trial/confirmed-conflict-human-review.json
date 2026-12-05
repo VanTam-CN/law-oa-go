@@ -1,0 +1,109 @@
+{
+  "environment": "CE520F2 / synthetic trial",
+  "draft": "f436b796-3c05-4fda-b672-6e56f49e0557",
+  "draftRevision": "4b7fd31f-7eef-47fa-a5fd-c4cc48fef5e8",
+  "command": "帮我处理这次利冲复核",
+  "receipts": [
+    {
+      "task": "CCT_39b8e0df-29be-4317-8d7d-602ff9667eb9",
+      "intakeInputRevision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6",
+      "coverage": "COVERAGE_LIMITED",
+      "coverageNotice": "本次检索覆盖系统中已导入的内部案件、客户关系和结构化主体信息；权威档案来源、未导入历史档案及关联信息完整性尚未由律所配置确认。",
+      "manual": [
+        "由独立核查人确认档案来源、主体身份标识和关联方信息"
+      ],
+      "rowSHA256BeforeAndAfter": "a235027e0ae98d657348f29232429e1246f1752e07d180030600183b94e44f06",
+      "machineSHA256BeforeAndAfter": "541d1a0f884e560070e9d29031a274fe168faf1e7d7f01399d45f93f3eb1a026",
+      "opinionsBefore": 0,
+      "opinionsAfter": 1
+    },
+    {
+      "task": "CCT_731a7492-0160-4c71-84ec-e70d19f33b16",
+      "intakeInputRevision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+      "coverage": "COVERAGE_LIMITED",
+      "coverageNotice": "本次检索覆盖系统中已导入的内部案件、客户关系和结构化主体信息；权威档案来源、未导入历史档案及关联信息完整性尚未由律所配置确认。",
+      "manual": [
+        "由独立核查人确认档案来源、主体身份标识和关联方信息"
+      ],
+      "rowSHA256BeforeAndAfter": "0372b82597d76134e38464e5af4781abea9817aaad31e6a6704ddd1a302f2908",
+      "machineSHA256BeforeAndAfter": "e0d148b7c25c07ac1639b79032dc0ba62bc79f770a5b24312e777302ad065a40",
+      "opinionsBefore": 0,
+      "opinionsAfter": 0
+    }
+  ],
+  "humanReview": {
+    "reviewerRole": "conflict_officer",
+    "applicantRole": "lawyer",
+    "assignedToCurrentReceiptOnly": true,
+    "decision": "insufficient_information",
+    "notesSHA256": "e67d7393a6d70f2ce9018b52bfcac3dd00569079c2ea9155251e990fbfa9162c",
+    "reviewRowSHA256": "da7e4c82800589075215dc87bb5b449a5d09bf26683aa2dcb04513b2fc5f7b42"
+  },
+  "unchanged": {
+    "draftRowSHA256": "c25ca537c2d7a415ced32cda45d7c4e9514dd2600c7fd720b21d1fec8a966c4e",
+    "partiesSHA256": "ed18978485ab62719e48b49e053cb1d0a1fd1c810b8304cd6dbc2ba3573c2228",
+    "fields": {
+      "description": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+      "disputeDate": "2026-11-22",
+      "representationNote": "我方代表虚构甲杉社（被告）。"
+    },
+    "sourceStatements": {
+      "description": [
+        1
+      ],
+      "disputeDate": [
+        3
+      ],
+      "representationNote": [
+        2
+      ]
+    },
+    "sourceRecordSHA256": "2f15464128cec4451e12b53d64d1c2beb464b2fc5bea9108b98446d4a7e763b2"
+  },
+  "writeTrial": "dba567a83023c23f5f077496e5beca2fa7a78425",
+  "reopenTrial": "86ec8e02cf6aac6c53fe7d8a9f7a60895bf4628b",
+  "controlledDatabaseRegression": "Separate isolated PostgreSQL fixture; applicant denied, unassigned reviewer denied, duplicate review denied, downstream creation refused on limited coverage.",
+  "writeReceipt": [
+    {
+      "at": "2026-12-05T13:48:28.419172907Z",
+      "method": "POST",
+      "operation": "reviewer-assignment",
+      "http": "200"
+    },
+    {
+      "at": "2026-12-05T13:48:36.720943003Z",
+      "method": "POST",
+      "operation": "review",
+      "http": "200"
+    }
+  ],
+  "regressions": {
+    "uiTests": 85,
+    "browserTests": 31,
+    "independentlyReproducedBrowserCases": 5,
+    "independentlyReproducedComponentCases": 4,
+    "frontendTypeCheck": "PASS",
+    "frontendBuild": "PASS"
+  },
+  "scope": {
+    "draftOnly": true,
+    "linkedCaseWaiver": "Separate candidate; Hermes t_683eca6a; outside this synthetic trial."
+  },
+  "readOnlyReopen": {
+    "verdict": "PASS",
+    "roleResults": {
+      "律师": "PASS",
+      "核查人": "PASS"
+    },
+    "businessWrites": 0,
+    "identicalDatabaseSnapshotBeforeAndAfter": true,
+    "source": "86ec8e02cf6aac6c53fe7d8a9f7a60895bf4628b",
+    "evidenceCapturedAt": "2026-12-05T13:54:03.643Z",
+    "screenshotDigest": {
+      "助手说明": "127c527c9e553668fed199be45824e6b4c00b9af8b275f701703f617163b9475",
+      "本次回执": "2663ccb4da87d3b43e91160d83ad544b4c2f86bc6f3905c66253476c8f98d5a5",
+      "上次回执": "7de83ece62b5e948582c656dd2056f87ed12166b601b87730f3d987e28f3c71a",
+      "草稿出处": "5517aef9960e5c6c834777ba4f63f7cf904b9f7262d1cfa676bbcb50fa7601d7"
+    }
+  }
+}
