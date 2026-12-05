@@ -6,9 +6,15 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"github.com/jackc/pgx/v5/pgconn"
+	"gorm.io/gorm"
+	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -173,5 +179,180 @@ func TestM3ConflictCompletionAfterSourceSave(t *testing.T) {
 				t.Fatal("late check changed the intake, linked case, source or receipt")
 			}
 		})
+	}
+}
+
+// Exercise the production HTTP routes and detector, including SQL errors from a
+// degraded optional coverage source, with deterministic overlap at the detector.
+func TestConflictPGNativeReadyRecheck(t *testing.T) {
+	db := isolatedDB(t)
+	f := seedConflictPGFixture(t, db, true, "")
+	router, token := nativePartyRouter(t, db, f)
+	registerIntakeTestSession(t, db, f.userID, token)
+	path := "/api/v1/case-intakes/" + f.intakeID
+	exec := func(query string, args ...any) {
+		t.Helper()
+		if err := db.Exec(query, args...).Error; err != nil {
+			t.Fatal(err)
+		}
+	}
+	cipher, digest, err := security.ProtectIdentityNumber("SYNTHETIC-" + f.intakeID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	exec("UPDATE clients SET identity_type='SOCIAL_CREDIT_CODE',identity_number_ciphertext=?,identity_number_digest=? WHERE id=?", cipher, digest, f.clientID)
+	exec("INSERT INTO case_intake_parties(intake_id,party_role,entity_type,entity_name,identity_type,identity_number_ciphertext,identity_number_digest) VALUES (?,'opposing_party','LEGAL_PERSON','Synthetic recheck opponent','SOCIAL_CREDIT_CODE',?,?)", f.intakeID, cipher, digest)
+	exec("UPDATE case_intakes SET metadata=jsonb_set(metadata,'{subject_case_id}',to_jsonb(?::text)) WHERE id=?", f.caseID, f.intakeID)
+
+	// Route only this fixture's optional scope reads to an absent table.
+	var missingScope atomic.Int32
+	if err := db.Callback().Query().Before("gorm:query").Register("fixture:missing_scope", func(tx *gorm.DB) {
+		if tx.Statement.Table == "conflict_search_scopes" {
+			tx.Statement.Table = "fixture_missing_conflict_scopes"
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := db.Callback().Query().After("gorm:query").Register("fixture:observe_missing_scope", func(tx *gorm.DB) {
+		var pgErr *pgconn.PgError
+		if tx.Statement.Table == "fixture_missing_conflict_scopes" && errors.As(tx.Error, &pgErr) && pgErr.Code == "42P01" {
+			missingScope.Add(1)
+		}
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	send := func(r http.Handler, method, url, rev, prev, body, auth string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(method, url, strings.NewReader(body))
+		req.Header.Set("Authorization", "Bearer "+auth)
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("X-Intake-Revision", rev)
+		req.Header.Set("X-Previous-Check-Id", prev)
+		w := httptest.NewRecorder()
+		r.ServeHTTP(w, req)
+		return w
+	}
+	data := func(w *httptest.ResponseRecorder, status int) map[string]any {
+		t.Helper()
+		var reply struct {
+			Data  map[string]any
+			Error struct{ Code string }
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &reply); err != nil || w.Code != status {
+			t.Fatalf("HTTP %d want %d, error=%s, decode=%v", w.Code, status, reply.Error.Code, err)
+		}
+		return reply.Data
+	}
+	history := func() []any {
+		t.Helper()
+		return data(send(router, "GET", path+"/conflict-history", "", "", "", token), 200)["records"].([]any)
+	}
+	if len(history()) != 0 {
+		t.Fatal("history must start empty")
+	}
+	first := data(send(router, "POST", path+"/conflict-check", "", "", "{}", token), 200) // legacy first call without version headers
+	firstID := first["taskId"].(string)
+	ready := first["revision"].(string)
+	checkRow := func(id string) string {
+		t.Helper()
+		var raw string
+		if err := db.Raw("SELECT to_jsonb(r)::text FROM conflict_check_records r WHERE check_id=?", id).Scan(&raw).Error; err != nil || raw == "" {
+			t.Fatal("missing receipt", err)
+		}
+		return raw
+	}
+	original := checkRow(firstID)
+	count := func() int64 {
+		t.Helper()
+		var n int64
+		if err := db.Table("conflict_check_records").Where("search_parameters->>'intakeId'=?", f.intakeID).Count(&n).Error; err != nil {
+			t.Fatal(err)
+		}
+		return n
+	}
+	if count() != 1 || missingScope.Load() == 0 {
+		t.Fatal("first legacy run did not survive a real missing-table error")
+	}
+	for _, bad := range [][2]string{{ready, ""}, {ready, "wrong"}, {"", firstID}, {f.revision, firstID}} {
+		data(send(router, "POST", path+"/conflict-check", bad[0], bad[1], "{}", token), 409)
+	}
+	data(send(router, "POST", path+"/facts-confirmation", ready, "", "{}", token), 409)
+	if count() != 1 {
+		t.Fatal("invalid recheck ran detector")
+	}
+	foreign := seedConflictPGFixture(t, db, false, "")
+	foreignToken, _, err := middleware.GenerateToken(foreign.userID, "other", "lawyer")
+	if err != nil {
+		t.Fatal(err)
+	}
+	registerIntakeTestSession(t, db, foreign.userID, foreignToken)
+	data(send(router, "GET", path+"/conflict-history", "", "", "", foreignToken), 403)
+	data(send(router, "POST", path+"/conflict-check", ready, firstID, "{}", foreignToken), 403)
+
+	runPaused := func(rev, prev string, during func(), want int) map[string]any {
+		t.Helper()
+		gate := gatedRiskAssessor{RiskAssessor: services.NewRiskAssessor(nil, nil), started: make(chan struct{}), resume: make(chan struct{})}
+		h := handlers.NewDemoAggregateHandler(db)
+		h.SetAuthorizationService(services.NewAuthorizationService(repositories.NewCaseRepository(db), repositories.NewClientRepository(db), repositories.NewUserRepository(db), repositories.NewDocumentRepository(db)))
+		h.SetConflictDetectionService(services.NewConflictDetectionService(repositories.NewConflictRepository(db, nil), gate, repositories.NewUserRepository(db), repositories.NewClientRepository(db), repositories.NewCaseRepository(db)))
+		g := gin.New()
+		g.POST("/api/v1/case-intakes/:id/conflict-check", middleware.AuthMiddleware(), h.StartIntakeConflictCheck)
+		done := make(chan *httptest.ResponseRecorder, 1)
+		go func() { done <- send(g, "POST", path+"/conflict-check", rev, prev, "{}", token) }()
+		var release sync.Once
+		resume := func() { release.Do(func() { close(gate.resume) }) }
+		defer resume()
+		select {
+		case <-gate.started:
+		case w := <-done:
+			t.Fatalf("detector returned early: HTTP %d", w.Code)
+		case <-time.After(12 * time.Second):
+			t.Fatal("detector did not reach gate")
+		}
+		during()
+		resume()
+		select {
+		case w := <-done:
+			return data(w, want)
+		case <-time.After(12 * time.Second):
+			t.Fatal("detector did not finish")
+		}
+		return nil
+	}
+	errorsBefore := missingScope.Load()
+	second := runPaused(ready, firstID, func() {
+		data(send(router, "POST", path+"/conflict-check", ready, firstID, "{}", token), 409)
+		if count() != 1 || len(history()) != 1 {
+			t.Fatal("duplicate or in-flight receipt visible")
+		}
+	}, 200)
+	secondID := second["taskId"].(string)
+	next := second["revision"].(string)
+	if secondID == firstID || next == ready || count() != 2 || checkRow(firstID) != original || missingScope.Load() <= errorsBefore {
+		t.Fatal("recheck failed to create exactly one independent receipt under degraded coverage")
+	}
+	if rev, state, id, _ := conflictPGIntakeState(t, db, f.intakeID); rev != next || state != "conflict_ready" || id != secondID || conflictPGCaseCheckID(t, db, f.caseID) != secondID {
+		t.Fatal("wrong committed revision or pointer")
+	}
+	rows := history()
+	if len(rows) != 2 {
+		t.Fatalf("want two linked receipts, got %d", len(rows))
+	}
+	for i, expected := range [][2]string{{secondID, ready}, {firstID, f.revision}} {
+		row := rows[i].(map[string]any)
+		if row["check_id"] != expected[0] || row["intake_revision"] != expected[1] || row["status"] != "COMPLETED" || row["is_current"] != (i == 0) || row["decision"] != "REVIEW_REQUIRED" || row["coverage_status"] != "COVERAGE_LIMITED" || len(row) != 7 {
+			t.Fatalf("wrong history projection at %d", i)
+		}
+		result := data(send(router, "GET", "/api/v1/conflict/tasks/"+expected[0]+"/result", "", "", "", token), 200)
+		if result["task"].(map[string]any)["checkId"] != expected[0] || result["result"].(map[string]any)["checkId"] != expected[0] {
+			t.Fatal("receipt resolved to a different run")
+		}
+	}
+	data(send(router, "POST", path+"/conflict-check", ready, firstID, "{}", token), 409)
+	runPaused(next, secondID, func() {
+		data(send(router, "PUT", path, "", "", fmt.Sprintf(`{"expected_revision":%q,"title":"Changed synthetic facts"}`, next), token), 200)
+	}, 409)
+	if count() != 2 || len(history()) != 2 || checkRow(firstID) != original || conflictPGCaseCheckID(t, db, f.caseID) != secondID {
+		t.Fatal("late result escaped rollback")
 	}
 }

@@ -63,6 +63,7 @@ type BasicConflictRepository interface {
 // only accepted with an explicit case ID; title-only matching is deliberately
 // unsupported.
 type ConflictSubjectAssociation struct {
+	PreviousCheckID    string // Set only by the native conflict_ready recheck.
 	IntakeRevision     string
 	CompletionRevision string
 	CheckID            string
@@ -327,17 +328,42 @@ func linkConflictCheckInTx(tx *gorm.DB, association ConflictSubjectAssociation) 
 			if !ok || revision == "" {
 				revision = "legacy-" + association.IntakeID
 			}
-			if association.IntakeRevision == "" || association.IntakeRevision != context.IntakeRevision || association.IntakeRevision != revision || intake.Status != "lawyer_facts_confirmed" {
+			if association.IntakeRevision == "" || association.IntakeRevision != context.IntakeRevision || association.IntakeRevision != revision {
 				return ErrIntakeRevisionConflict
+			}
+			existing := firstAssociationValue(associationMapValue(metadata, "conflict_check_id"), associationMapValue(metadata, "conflictCheckId"))
+			if association.PreviousCheckID != "" {
+				if intake.Status != "conflict_ready" || existing != association.PreviousCheckID || existing == association.CheckID {
+					return ErrIntakeRevisionConflict
+				}
+			} else if intake.Status != "lawyer_facts_confirmed" || (existing != "" && existing != association.CheckID) {
+				return ErrIntakeRevisionConflict
+			}
+			if existing != "" && existing != association.CheckID {
+				allowed, err := mayReplaceIntakeCheck(tx, existing, association)
+				if err != nil {
+					return err
+				}
+				if !allowed {
+					return ErrIntakeRevisionConflict
+				}
 			}
 			next := association.CompletionRevision
 			if next == "" {
 				next = uuid.NewString()
 			}
 			metadata["draft_revision"] = next
-			if existingCheckID := firstAssociationValue(associationMapValue(metadata, "conflict_check_id"), associationMapValue(metadata, "conflictCheckId")); existingCheckID != "" && existingCheckID != association.CheckID {
-				return fmt.Errorf("接案关联失败：接案记录已绑定其他冲突检测记录")
+			// Only IDs actually linked by this transaction belong in receipt history.
+			receipts, _ := metadata[IntakeConflictReceiptsKey].(map[string]interface{})
+			if receipts == nil {
+				receipts = make(map[string]interface{})
 			}
+			if existing != "" {
+				receipts[existing] = true
+			}
+			receipts[association.CheckID] = true
+			metadata[IntakeConflictReceiptsKey] = receipts
+			delete(metadata, "conflictCheckId")
 			metadata["conflict_check_id"] = association.CheckID
 			if coverageStatus := strings.TrimSpace(association.CoverageStatus); coverageStatus != "" {
 				metadata["conflict_coverage_status"] = coverageStatus
@@ -423,8 +449,45 @@ type recordedAssociation struct {
 	IntakeIDSnake      string `json:"intake_id"`
 }
 
-// A case pointer can be superseded only by a fresh check for the same intake.
-// The caller holds the case and intake locks and has validated the new input revision.
+const IntakeConflictReceiptsKey = "conflict_linked_receipts"
+
+// CheckIntakeRecheckInput admits one native recheck per intake before starting the detector.
+// The advisory lock excludes duplicate runs without locking out legitimate edits.
+func CheckIntakeRecheckInput(tx *gorm.DB, a ConflictSubjectAssociation) error {
+	if tx.Dialector.Name() == "postgres" {
+		var acquired bool
+		if err := tx.Raw("SELECT pg_try_advisory_xact_lock(hashtextextended(?, 0))", "native-conflict-recheck:"+a.IntakeID).Scan(&acquired).Error; err != nil {
+			return err
+		}
+		if !acquired {
+			return ErrIntakeRevisionConflict
+		}
+	}
+	var intake struct {
+		Status   string
+		Metadata []byte
+	}
+	if err := tx.Table("case_intakes").Select("status, metadata").Where("id = ? AND client_id = ?", a.IntakeID, a.ClientID).Take(&intake).Error; err != nil {
+		return err
+	}
+	var metadata map[string]any
+	if err := json.Unmarshal(intake.Metadata, &metadata); err != nil {
+		return err
+	}
+	rev := firstAssociationValue(associationMapValue(metadata, "draft_revision"), "legacy-"+a.IntakeID)
+	prior := firstAssociationValue(associationMapValue(metadata, "conflict_check_id"), associationMapValue(metadata, "conflictCheckId"))
+	if intake.Status != "conflict_ready" || rev != a.IntakeRevision || prior == "" || prior != a.PreviousCheckID {
+		return ErrIntakeRevisionConflict
+	}
+	allowed, err := mayReplaceIntakeCheck(tx, prior, a)
+	if err == nil && !allowed {
+		return ErrIntakeRevisionConflict
+	}
+	return err
+}
+
+// Only a fresh check for the same intake and case may supersede a bound receipt.
+// The caller holds the pointer owner's lock and has validated the new input revision.
 func mayReplaceIntakeCheck(tx *gorm.DB, previousID string, current ConflictSubjectAssociation) (bool, error) {
 	if current.IntakeID == "" || current.IntakeRevision == "" {
 		return false, nil

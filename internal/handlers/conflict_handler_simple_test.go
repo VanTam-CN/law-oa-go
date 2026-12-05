@@ -353,7 +353,7 @@ func TestLegacyConflictHistoryFiltersSharedClientByMatterContext(t *testing.T) {
 		{CheckID: "check-legacy", ClientID: "1", UserID: 7, SearchParameters: models.JSON{}},
 	}
 
-	visible := handler.filterConflictHistoryByContext(ctx, history)
+	visible := filterConflictHistoryByContext(ctx, handler.db, handler.authz, history)
 	if len(visible) != 1 || visible[0].CheckID != "check-a" {
 		t.Fatalf("expected only actor-visible matter history, got %#v", visible)
 	}

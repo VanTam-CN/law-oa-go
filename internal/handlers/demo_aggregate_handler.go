@@ -304,21 +304,21 @@ func (h *DemoAggregateHandler) IntakeWorkbench(c *gin.Context) {
 	h.intakeWorkbench(c, false)
 }
 
-func (h *DemoAggregateHandler) intakeWorkbench(c *gin.Context, detail bool) {
+func (h *DemoAggregateHandler) readableIntake(c *gin.Context) (map[string]interface{}, bool) {
 	id := c.Param("id")
 	var intake map[string]interface{}
 	if h.first("case_intakes", id, &intake) != nil {
 		common.APINotFound(c, "接案记录不存在", "指定接案记录不存在")
-		return
+		return nil, false
 	}
 	if !canViewAllMatterData(c) {
 		actorID, ok := currentUserIDString(c)
 		if !ok {
-			return
+			return nil, false
 		}
 		if strings.TrimSpace(fmt.Sprint(intake["created_by"])) != actorID {
 			forbidObjectAccess(c)
-			return
+			return nil, false
 		}
 	}
 	if clientID := intakeClientID(intake["client_id"]); clientID > 0 && !isAssistantRole(c) {
@@ -327,8 +327,68 @@ func (h *DemoAggregateHandler) intakeWorkbench(c *gin.Context, detail bool) {
 		// the client and conflict APIs. This prevents a guessed intake ID from
 		// becoming a back door into a walled client context.
 		if !h.authorizeIntakeClient(c, clientID) {
-			return
+			return nil, false
 		}
+	}
+	return intake, true
+}
+
+// IntakeConflictHistory lists checks by their recorded input, including superseded revisions.
+func (h *DemoAggregateHandler) IntakeConflictHistory(c *gin.Context) {
+	intake, ok := h.readableIntake(c)
+	if !ok {
+		return
+	}
+	metadata := objectValue(intake["metadata"])
+	current := firstNonEmpty(valueString(metadata, "conflict_check_id"), valueString(metadata, "conflictCheckId"))
+	linked := objectValue(metadata[repositories.IntakeConflictReceiptsKey])
+	ids := make([]string, 0, len(linked)+1)
+	if current != "" {
+		ids = append(ids, current)
+	}
+	for id, committed := range linked {
+		if committed == true && id != current {
+			ids = append(ids, id)
+		}
+	}
+	if len(ids) == 0 {
+		common.APISuccess(c, gin.H{"records": []gin.H{}})
+		return
+	}
+	// PostgreSQL uses object keys here. SQLite and MySQL both accept JSON paths.
+	intakeExpr := "COALESCE(NULLIF(search_parameters ->> 'intakeId', ''), search_parameters ->> 'intake_id')"
+	if h.db.Dialector.Name() != "postgres" {
+		intakeExpr = "COALESCE(NULLIF(search_parameters ->> '$.intakeId', ''), search_parameters ->> '$.intake_id')"
+	}
+	var history []*models.ConflictCheckRecord
+	err := h.db.WithContext(c.Request.Context()).Select("check_id, check_time, check_status, client_id, user_id, search_parameters, check_result").
+		Where("check_id IN ? AND client_id = ? AND "+intakeExpr+" = ?", ids, valueString(intake, "client_id"), c.Param("id")).
+		Order("check_time DESC, check_id DESC").Find(&history).Error
+	if err != nil {
+		common.APIInternalServerError(c, "获取接案冲突检测历史失败", "读取检测记录失败")
+		return
+	}
+	records := make([]gin.H, 0, len(history))
+	for _, record := range filterConflictHistoryByContext(c, h.db, h.authz, history) {
+		decision := objectValue(record.CheckResult["decision"])
+		status := valueString(decision, "status")
+		if record.CheckStatus == "COMPLETED" && !canReviewConflict(c) {
+			status = "REVIEW_REQUIRED"
+		}
+		records = append(records, gin.H{
+			"check_id": record.CheckID, "intake_revision": valueString(record.SearchParameters, "intakeRevision"),
+			"status": record.CheckStatus, "decision": status, "coverage_status": valueString(decision, "coverageStatus"),
+			"check_time": record.CheckTime, "is_current": record.CheckID == current,
+		})
+	}
+	common.APISuccess(c, gin.H{"records": records})
+}
+
+func (h *DemoAggregateHandler) intakeWorkbench(c *gin.Context, detail bool) {
+	id := c.Param("id")
+	intake, ok := h.readableIntake(c)
+	if !ok {
+		return
 	}
 	// A failed lookup must not look like an empty editable party list.
 	var parties []map[string]interface{}
@@ -1997,6 +2057,9 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 		return
 	}
 	delete(metadata, npDescriptionSourceRevisionKey)
+	delete(metadata, repositories.IntakeConflictReceiptsKey)
+	delete(metadata, "conflict_check_id")
+	delete(metadata, "conflictCheckId")
 	delete(metadata, lawyerFactsVersionKey)
 	nextRevision := uuid.NewString()
 	metadata[intakeDraftRevisionKey] = nextRevision
@@ -2249,7 +2312,7 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 				return gorm.ErrInvalidTransaction
 			}
 			for k, v := range patch {
-				if k != intakeDraftRevisionKey && k != npDescriptionSourceRevisionKey && !strings.HasPrefix(k, "lawyer_facts_") && !strings.HasPrefix(k, "conflict_") {
+				if k != "conflictCheckId" && k != intakeDraftRevisionKey && k != npDescriptionSourceRevisionKey && !strings.HasPrefix(k, "lawyer_facts_") && !strings.HasPrefix(k, "conflict_") {
 					restored, err := preserveBrowserNumbers(metadata[k], v)
 					if err != nil {
 						return err
@@ -2476,6 +2539,10 @@ func (h *DemoAggregateHandler) ConfirmIntakeFacts(c *gin.Context) {
 			common.APIErrorWithContext(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "草稿已更新，请重新核对", map[string]interface{}{"current_revision": current})
 			return gorm.ErrInvalidTransaction
 		}
+		if valueString(intake, "status") == "conflict_ready" {
+			common.NewAPIError(c, http.StatusConflict, "INTAKE_ALREADY_CHECKED", "请核对上次回执并使用当前版本复检")
+			return gorm.ErrInvalidTransaction
+		}
 		if valueString(intake, "title") == "" || valueString(intake, "case_type") == "" {
 			common.APIBadRequest(c, "冲突检查前置资料不完整", "请先填写客户、案件名称和案件类型")
 			return gorm.ErrInvalidTransaction
@@ -2537,11 +2604,36 @@ func (h *DemoAggregateHandler) StartIntakeConflictCheck(c *gin.Context) {
 		return
 	}
 	revision := intakeDraftRevisionFor(intakeID, intake["metadata"])
-	if expected := strings.TrimSpace(c.GetHeader("X-Intake-Revision")); expected != "" && expected != revision {
+	expected := strings.TrimSpace(c.GetHeader("X-Intake-Revision"))
+	if expected != "" && expected != revision {
 		common.APIErrorWithContext(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "草稿已更新，请重新核对后检测", map[string]interface{}{"current_revision": revision})
 		return
 	}
-	if strings.TrimSpace(fmt.Sprint(intake["status"])) != "lawyer_facts_confirmed" {
+	state := valueString(intake, "status")
+	previous := strings.TrimSpace(c.GetHeader("X-Previous-Check-Id"))
+	if state == "conflict_ready" {
+		metadata := objectValue(intake["metadata"])
+		bound := firstNonEmpty(valueString(metadata, "conflict_check_id"), valueString(metadata, "conflictCheckId"))
+		if expected == "" || previous == "" || previous != bound {
+			common.NewAPIError(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "请重新核对当前草稿版本及上次检测回执")
+			return
+		}
+		var prior models.ConflictCheckRecord
+		err := h.db.WithContext(c.Request.Context()).Select("check_id, user_id, client_id, search_parameters").
+			Where("check_id = ? AND client_id = ? AND check_status = ?", previous, valueString(intake, "client_id"), "COMPLETED").Take(&prior).Error
+		if errors.Is(err, gorm.ErrRecordNotFound) || (err == nil && services.SubjectIntakeIDFromSearchParameters(prior.SearchParameters) != intakeID) {
+			common.NewAPIError(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "上次回执与当前接案不符")
+			return
+		}
+		if err != nil {
+			common.APIInternalServerError(c, "读取上次回执失败", "无法核对检测上下文")
+			return
+		}
+		if len(filterConflictHistoryByContext(c, h.db, h.authz, []*models.ConflictCheckRecord{&prior})) == 0 {
+			forbidObjectAccess(c)
+			return
+		}
+	} else if state != "lawyer_facts_confirmed" || previous != "" {
 		common.NewAPIError(c, http.StatusConflict, "INTAKE_FACTS_NOT_CONFIRMED", "请由负责律师先确认当事人事实，再运行利益冲突检查")
 		return
 	}
@@ -2707,43 +2799,60 @@ func (h *DemoAggregateHandler) StartIntakeConflictCheck(c *gin.Context) {
 		common.APIBadRequest(c, "冲突检查前置资料不完整", "案件名称和案件类型不能为空")
 		return
 	}
-	result, err := h.conflictService.PerformConflictCheck(c.Request.Context(), request)
-	if err != nil {
-		common.APIInternalServerError(c, "执行冲突检查失败", err.Error())
-		return
-	}
-	if result == nil || strings.TrimSpace(result.CheckID) == "" {
-		common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_RESULT_UNAVAILABLE", "冲突检测未返回可追溯的检测记录，已阻止继续办理")
-		return
-	}
-	// This is the primary intake workflow, so it must apply the same
-	// least-disclosure projection as the standalone conflict endpoint before
-	// serializing the result to the requesting lawyer. The persisted evidence
-	// remains available to the independently authorized reviewer workflow.
-	projectConflictResponseForViewer(c, result)
-	coverageStatus := ""
-	if result.Decision != nil {
-		coverageStatus = result.Decision.CoverageStatus
-	}
 	nextRevision := uuid.NewString()
-	if err := repositories.LinkConflictCheckToCase(c.Request.Context(), h.db, repositories.ConflictSubjectAssociation{
-		CheckID:            result.CheckID,
-		SubjectCaseID:      firstNonEmpty(valueString(metadata, "subject_case_id"), valueString(metadata, "subjectCaseId")),
-		SubjectCaseNumber:  firstNonEmpty(valueString(metadata, "subject_case_number"), valueString(metadata, "subjectCaseNumber")),
-		IntakeID:           intakeID,
-		IntakeRevision:     revision,
-		CompletionRevision: nextRevision,
-		ClientID:           fmt.Sprint(intake["client_id"]),
-		CoverageStatus:     coverageStatus,
-		CheckedAt:          result.CheckTime,
-	}); err != nil {
+	association := repositories.ConflictSubjectAssociation{
+		PreviousCheckID: previous, IntakeID: intakeID, IntakeRevision: revision, CompletionRevision: nextRevision,
+		SubjectCaseID: request.SubjectCaseID, SubjectCaseNumber: request.SubjectCaseNumber, ClientID: request.ClientID,
+	}
+	var result *models.ConflictCheckResponse
+	run := func(db *gorm.DB, engine services.ConflictDetectionService) error {
+		if previous != "" {
+			admission := db
+			if db.Dialector.Name() == "sqlite" {
+				// Let optional index maintenance write through its own connection before the receipt transaction starts reading.
+				admission = h.db.WithContext(c.Request.Context())
+			}
+			if err := repositories.CheckIntakeRecheckInput(admission, association); err != nil {
+				return err
+			}
+		}
+		var err error
+		result, err = engine.PerformConflictCheck(c.Request.Context(), request)
+		if err != nil {
+			return err
+		}
+		if result == nil || strings.TrimSpace(result.CheckID) == "" {
+			return errors.New("缺少可追溯的检测编号")
+		}
+		association.CheckID = result.CheckID
+		association.CheckedAt = result.CheckTime
+		if result.Decision != nil {
+			association.CoverageStatus = result.Decision.CoverageStatus
+		}
+		return repositories.LinkConflictCheckToCase(c.Request.Context(), db, association)
+	}
+	var err error
+	if engine, ok := h.conflictService.(interface {
+		WithIntakeTransaction(*gorm.DB) services.ConflictDetectionService
+	}); ok {
+		err = h.db.WithContext(c.Request.Context()).Transaction(func(tx *gorm.DB) error {
+			return run(tx, engine.WithIntakeTransaction(tx))
+		})
+	} else if previous == "" {
+		err = run(h.db, h.conflictService)
+	} else {
+		common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_SERVICE_UNAVAILABLE", "检测服务缺少事务支持")
+		return
+	}
+	if err != nil {
 		if errors.Is(err, repositories.ErrIntakeRevisionConflict) {
-			common.NewAPIError(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "检测所用事实已变化，请重新确认")
+			common.NewAPIError(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "检测版本或上次回执已变化，请重新核对")
 			return
 		}
-		common.APIInternalServerError(c, "保存冲突检测结果失败", err.Error())
+		common.APIInternalServerError(c, "执行冲突检查失败", "检测结果未写回")
 		return
 	}
+	projectConflictResponseForViewer(c, result)
 	common.APISuccess(c, gin.H{
 		"revision":                   nextRevision,
 		"taskId":                     result.CheckID,

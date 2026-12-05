@@ -770,7 +770,7 @@ func (h *ConflictHandlerSimple) GetCheckHistory(c *gin.Context) {
 		common.APIInternalServerError(c, "获取历史记录失败", err.Error())
 		return
 	}
-	history = h.filterConflictHistoryByContext(c, history)
+	history = filterConflictHistoryByContext(c, h.db, h.authz, history)
 
 	projectConflictHistoryForViewer(c, history)
 	common.APISuccess(c, history)
@@ -780,8 +780,8 @@ func (h *ConflictHandlerSimple) GetCheckHistory(c *gin.Context) {
 // endpoint from returning records from another matter that happens to share
 // the same client_id. The modern task endpoints carry an explicit case or
 // intake context; legacy rows without one are excluded rather than guessed.
-func (h *ConflictHandlerSimple) filterConflictHistoryByContext(c *gin.Context, history []*models.ConflictCheckRecord) []*models.ConflictCheckRecord {
-	if h == nil || h.db == nil || h.authz == nil {
+func filterConflictHistoryByContext(c *gin.Context, db *gorm.DB, authz *services.AuthorizationService, history []*models.ConflictCheckRecord) []*models.ConflictCheckRecord {
+	if db == nil || authz == nil {
 		return nil
 	}
 	actor, ok := currentAuthActor(c)
@@ -793,15 +793,15 @@ func (h *ConflictHandlerSimple) filterConflictHistoryByContext(c *gin.Context, h
 		if record == nil {
 			continue
 		}
-		contextValue, err := services.ResolveConflictSubjectContext(c.Request.Context(), h.db, record)
+		contextValue, err := services.ResolveConflictSubjectContext(c.Request.Context(), db, record)
 		if err != nil {
 			continue
 		}
 		allowed := false
 		if contextValue.CaseID > 0 {
-			allowed, err = h.authz.CanReadConflictContext(c.Request.Context(), actor, contextValue.CaseID)
+			allowed, err = authz.CanReadConflictContext(c.Request.Context(), actor, contextValue.CaseID)
 		} else if contextValue.IntakeID != "" {
-			allowed, err = h.authz.CanReadConflictIntakeContext(c.Request.Context(), actor, contextValue.IntakeID, record.UserID, record.ClientID)
+			allowed, err = authz.CanReadConflictIntakeContext(c.Request.Context(), actor, contextValue.IntakeID, record.UserID, record.ClientID)
 		}
 		if err == nil && allowed {
 			visible = append(visible, record)

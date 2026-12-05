@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"law-oa-go/internal/repositories"
 	"strconv"
 	"strings"
 	"time"
@@ -603,7 +604,7 @@ func sanitizeClientAggregateRow(row map[string]interface{}) map[string]interface
 }
 
 func isAggregateSecretKey(key string) bool {
-	if key == intakeReviewedSourcesKey || key == "reviewed_sources" {
+	if key == repositories.IntakeConflictReceiptsKey || key == intakeReviewedSourcesKey || key == "reviewed_sources" {
 		return true
 	}
 	normalized := strings.ToLower(strings.NewReplacer("_", "", "-", "", " ", "").Replace(strings.TrimSpace(key)))

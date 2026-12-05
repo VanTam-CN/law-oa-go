@@ -9,6 +9,8 @@ import (
 	"strings"
 	"time"
 
+	"gorm.io/gorm"
+
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 	"law-oa-go/internal/security"
@@ -26,6 +28,7 @@ type ConflictDetectionService interface {
 
 // conflictDetectionService 冲突检测服务实现
 type conflictDetectionService struct {
+	auditRepo    repositories.BasicConflictRepository
 	conflictRepo repositories.BasicConflictRepository
 	riskAssessor RiskAssessor
 	userRepo     repositories.UserRepository
@@ -83,6 +86,21 @@ func NewConflictDetectionService(
 		clientRepo:   clientRepo,
 		caseRepo:     caseRepo,
 	}
+}
+
+// WithIntakeTransaction binds only receipt/evidence writes. Optional coverage reads
+// may fail and degrade gracefully without aborting the PostgreSQL write transaction.
+func (s *conflictDetectionService) WithIntakeTransaction(tx *gorm.DB) ConflictDetectionService {
+	bound := *s
+	bound.auditRepo = repositories.NewConflictRepository(tx, nil)
+	return &bound
+}
+
+func (s *conflictDetectionService) auditRepository() repositories.BasicConflictRepository {
+	if s.auditRepo != nil {
+		return s.auditRepo
+	}
+	return s.conflictRepo
 }
 
 // PerformConflictCheck 执行冲突检测
@@ -1581,7 +1599,7 @@ func (s *conflictDetectionService) saveCheckRecord(ctx context.Context, request 
 		UpdatedAt:        now,
 	}
 
-	return s.conflictRepo.SaveCheckRecord(ctx, record)
+	return s.auditRepository().SaveCheckRecord(ctx, record)
 }
 
 func (s *conflictDetectionService) saveCheckEvidence(ctx context.Context, caseType string, response *models.ConflictCheckResponse) error {
@@ -1610,7 +1628,7 @@ func (s *conflictDetectionService) saveCheckEvidence(ctx context.Context, caseTy
 		}
 	}
 
-	if err := s.conflictRepo.SaveConflictCases(ctx, response.ConflictCases); err != nil {
+	if err := s.auditRepository().SaveConflictCases(ctx, response.ConflictCases); err != nil {
 		return err
 	}
 	return s.saveP0EvidenceIfAvailable(ctx, response.CheckID, response.NormalizedSubjects, response)
@@ -1621,7 +1639,7 @@ func (s *conflictDetectionService) saveCheckEvidence(ctx context.Context, caseTy
 // database without these tables, so silently skipping is limited to legacy
 // non-production repositories that cannot provide the optional writer.
 func (s *conflictDetectionService) saveP0EvidenceIfAvailable(ctx context.Context, checkID string, subjects []models.ConflictNormalizedSubject, response *models.ConflictCheckResponse) error {
-	writer, ok := s.conflictRepo.(repositories.ConflictP0EvidenceWriter)
+	writer, ok := s.auditRepository().(repositories.ConflictP0EvidenceWriter)
 	if !ok || s.caseRepo == nil || s.caseRepo.GetDB() == nil {
 		return nil
 	}
