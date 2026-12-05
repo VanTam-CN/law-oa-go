@@ -1,0 +1,136 @@
+{
+  "scope": "CE520F2 isolated trial; single existing synthetic use-new draft, fresh signed-in browser used to reopen receipt",
+  "application": {
+    "source": "55813b571bfd8665c6ff13c75523091dae5a3756",
+    "index": "0feb1b96e0fd8af292b1aa79cd09858693799bee8e699e62c4eefb633438a314",
+    "server": "1a0ce44350d31508c75fb921fb6e45a84bc81c7771c65b7b64e7a98defc494ad",
+    "dir": "releases/confirm-55813b571bfd",
+    "trial_caddy_sha256": "860701c4df60a4296fdf7575ad086d2806405ac30be3fd129a0cc64d67ef2811"
+  },
+  "prior_draft_code": "INT-20261205074126070-ee22f5ed038134e7",
+  "prior_version": "e29e93fd-e2cd-4b92-9855-de448cb8f7cb",
+  "required_fields": [
+    "对方当事人",
+    "对方身份标识",
+    "案件类型",
+    "业务领域",
+    "子领域"
+  ],
+  "fixture_inputs": {
+    "opponent": "虚构青桐社",
+    "opponent_id": "synthetic OTHER identifier entered only in the native form",
+    "case_type": "intellectual",
+    "business_area": "争议解决",
+    "sub_area": "商事诉讼"
+  },
+  "business_writes_before_confirmation": 0,
+  "business_writes_after_confirmation": [
+    {
+      "stage": "save",
+      "http": 200,
+      "utc": "2026-12-05T08:34:51.139Z"
+    },
+    {
+      "stage": "facts",
+      "http": 200,
+      "utc": "2026-12-05T08:34:54.887Z"
+    },
+    {
+      "stage": "check",
+      "http": 200,
+      "utc": "2026-12-05T08:34:57.538Z"
+    }
+  ],
+  "version_chain": {
+    "initialRevision": "e29e93fd-e2cd-4b92-9855-de448cb8f7cb",
+    "savedRevision": "5484a717-c9e3-41a4-b40c-54055c56832f",
+    "factsRevision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+    "checkHeaderRevision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+    "pgBeforeCheckRevision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+    "resultResponseRevision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6",
+    "pgSearchParametersIntakeRevision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+    "pgResultRevision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6"
+  },
+  "checks_before": 0,
+  "checks_after": 1,
+  "pg_completed": {
+    "inputRevisionSHA256": "85040bb9133a0fb22e06b3c90961fbf22933cea230de2eefcd3e68b74cedd614",
+    "receiptSHA256": "1e971073e5e699177f64844aa52e15292b4bcd93ed1b0cf1218ed14d034954a6",
+    "status": "COMPLETED",
+    "decision": "REVIEW_REQUIRED",
+    "coverage": "COVERAGE_LIMITED"
+  },
+  "receipt": {
+    "id": "CCT_731a7492-0160-4c71-84ec-e70d19f33b16",
+    "decision": "REVIEW_REQUIRED",
+    "coverage": "COVERAGE_LIMITED",
+    "review": true
+  },
+  "historical_reopen": {
+    "sameID": true,
+    "sameRevision": true,
+    "sameTask": true,
+    "detail": 200,
+    "history": 200,
+    "visible": "查看上次检测回执\n\n历史决策：待独立人工复核\n\n历史覆盖情况：覆盖受限，未覆盖的档案需人工核实\n\n请由独立冲突核查人核实主体身份和档案范围。如主体资料已变更，请按最新资料重新检测。"
+  },
+  "customer_and_lawyer_preserved": true,
+  "preserved_reviewed_sources": {
+    "description": {
+      "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+      "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+      "sources": [
+        1
+      ]
+    },
+    "disputeDate": {
+      "quote": "争议日期从 11 月 20 日改为 11 月 22 日",
+      "value": "2026-11-22",
+      "sources": [
+        3
+      ]
+    },
+    "representationNote": {
+      "quote": "我方代表虚构甲杉社（被告）。",
+      "value": "我方代表虚构甲杉社（被告）。",
+      "sources": [
+        2
+      ]
+    }
+  },
+  "source_comparison": "all three values, quotes and statement numbers equal before the turn, after saving, at facts confirmation, and after the check; loaded again from server detail",
+  "model_preview_requests": 0,
+  "linked_approvals": 0,
+  "formal_cases_linked": 0,
+  "actual_screenshot_sha256": {
+    "助手追问对方当事人": "fbb7e0a4e4bbc3cfe8172599c902e0c830b40972c676ed566d34fe2da0517c83",
+    "检测前确认双方和日期": "187e0ca2607b7cf7dea160e2fd59e45c79585f6259d67923d31f3130f6ca58d5",
+    "改期草稿重开后的检测回执": "07651bad6af7f03a6e982ed13c3ef1bf5643940e6ec41e72cc9039d46d253008"
+  },
+  "first_attempt": {
+    "utc": "2026-12-05T08:34:08.865Z",
+    "firstRun": "run-GfED4T",
+    "writeError": {
+      "type": "Error",
+      "stage": "显式确认",
+      "message": "route.fetch: getaddrinfo ENOTFOUND van-ce520f2.tail7f2489.ts.net"
+    },
+    "serverLog": {
+      "start": "2026-12-05T08:29:40Z",
+      "end": "2026-12-05T08:34:04.224Z",
+      "controlReads": 1,
+      "writes": []
+    },
+    "sameId": true,
+    "sameRevision": true,
+    "exactPGBeforeAfter": true,
+    "noFactsIntent": true,
+    "noCheckIntent": true
+  },
+  "local_checks": {
+    "component_tests": 125,
+    "browser_scenarios": 8,
+    "typecheck": "PASS",
+    "pilot_build": "PASS"
+  }
+}
