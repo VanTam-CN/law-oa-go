@@ -1125,7 +1125,7 @@ func (s *SubjectRecheckService) ReviewAndApply(ctx context.Context, caseID uint,
 		}
 
 		var record models.ConflictCheckRecord
-		if err := tx.Where("check_id = ?", revision.ConflictCheckID).First(&record).Error; err != nil {
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Where("check_id = ?", revision.ConflictCheckID).First(&record).Error; err != nil {
 			return NewSubjectWorkflowError("REVIEW_REQUIRED", "关联的冲突检测记录不存在")
 		}
 		if record.UserID == reviewerID {
