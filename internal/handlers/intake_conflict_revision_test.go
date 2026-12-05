@@ -25,16 +25,20 @@ import (
 )
 
 type intakeRevisionStubService struct {
-	lastParties  []models.ConflictPartyInfo
-	beforeReturn func()
-	mu           sync.Mutex
-	inserts      int
-	db           *gorm.DB
+	lastParties    []models.ConflictPartyInfo
+	beforeReturn   func()
+	resultOverride func() *models.ConflictCheckResponse
+	mu             sync.Mutex
+	inserts        int
+	db             *gorm.DB
 }
 
 func (s *intakeRevisionStubService) PerformConflictCheck(ctx context.Context, request *models.ConflictCheckRequest) (*models.ConflictCheckResponse, error) {
 	if request == nil {
 		return nil, fmt.Errorf("请求为空")
+	}
+	if s.resultOverride != nil {
+		return s.resultOverride(), nil
 	}
 	s.mu.Lock()
 	s.lastParties = request.Parties
@@ -229,6 +233,37 @@ func intakeRevisionData(t *testing.T, payload map[string]interface{}) map[string
 		t.Fatalf("missing data object: %v", payload)
 	}
 	return data
+}
+
+func TestStartIntakeConflictCheckUnavailableResult(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		result *models.ConflictCheckResponse
+	}{
+		{"nil result", nil},
+		{"empty ID", &models.ConflictCheckResponse{}},
+		{"whitespace ID", &models.ConflictCheckResponse{CheckID: "  "}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			router, db, stub := newIntakeRevisionWorld(t)
+			const path = "/api/v1/case-intakes/intake-revision"
+			code, payload := intakeRevisionRequest(t, router, http.MethodPost, path+"/facts-confirmation", "{}", "legacy-intake-revision")
+			if code != http.StatusOK {
+				t.Fatalf("confirm: HTTP %d", code)
+			}
+			revision := intakeRevisionData(t, payload)["revision"].(string)
+			stub.resultOverride = func() *models.ConflictCheckResponse { return tc.result }
+			code, payload = intakeRevisionRequest(t, router, http.MethodPost, path+"/conflict-check", "{}", revision)
+			apiError, _ := payload["error"].(map[string]any)
+			if code != http.StatusServiceUnavailable || apiError["code"] != "CONFLICT_RESULT_UNAVAILABLE" {
+				t.Fatalf("HTTP %d, error %v", code, apiError["code"])
+			}
+			state, stored, check := readIntakeRevisionState(t, db)
+			if state != "lawyer_facts_confirmed" || stored != revision || check != "" {
+				t.Fatal("unavailable result changed intake state, revision, or receipt")
+			}
+		})
+	}
 }
 
 func TestStartIntakeConflictCheckFreshRevisionLinksOnce(t *testing.T) {

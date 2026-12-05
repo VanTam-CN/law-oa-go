@@ -2579,6 +2579,8 @@ func (h *DemoAggregateHandler) ConfirmIntakeFacts(c *gin.Context) {
 	common.APISuccess(c, gin.H{"id": intakeID, "status": "lawyer_facts_confirmed", "revision": confirmed})
 }
 
+var errConflictResultUnavailable = errors.New("缺少可追溯的检测编号")
+
 func (h *DemoAggregateHandler) StartIntakeConflictCheck(c *gin.Context) {
 	if !canRunConflictCheck(c) {
 		common.NewAPIError(c, http.StatusForbidden, "CONFLICT_CHECK_FORBIDDEN", "仅执业律师或独立冲突核查人可以运行利益冲突检查")
@@ -2822,7 +2824,7 @@ func (h *DemoAggregateHandler) StartIntakeConflictCheck(c *gin.Context) {
 			return err
 		}
 		if result == nil || strings.TrimSpace(result.CheckID) == "" {
-			return errors.New("缺少可追溯的检测编号")
+			return errConflictResultUnavailable
 		}
 		association.CheckID = result.CheckID
 		association.CheckedAt = result.CheckTime
@@ -2845,6 +2847,10 @@ func (h *DemoAggregateHandler) StartIntakeConflictCheck(c *gin.Context) {
 		return
 	}
 	if err != nil {
+		if errors.Is(err, errConflictResultUnavailable) {
+			common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_RESULT_UNAVAILABLE", "冲突检测未返回可追溯的检测记录，已阻止继续办理")
+			return
+		}
 		if errors.Is(err, repositories.ErrIntakeRevisionConflict) {
 			common.NewAPIError(c, http.StatusConflict, "INTAKE_DRAFT_REVISION_CONFLICT", "检测版本或上次回执已变化，请重新核对")
 			return
