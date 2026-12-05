@@ -1,0 +1,81 @@
+{
+  "scope": "CE520F2 isolated trial, one previously saved synthetic intake",
+  "previous_build": {
+    "source": "48d7b34d4b23ea613766dca64027152444cd2d45",
+    "failed_assertions": [
+      "questionLocatesReceipt",
+      "historyButton",
+      "resultGETExactlyOnce"
+    ]
+  },
+  "build": "84b1549460134f26774a8eb079adf976d70c53e8",
+  "served_index_sha256": "ab37871d41277cdf8fea1ae402b6c57c8947b4139a4557d4f4d3864dbcc76bd3",
+  "local": {
+    "tests": 110,
+    "browser_tests": 7,
+    "independent_focused_tests": 71,
+    "typecheck": "PASS",
+    "trial_build": "PASS"
+  },
+  "actual_browser": {
+    "loginRequests": 1,
+    "businessWritesSent": 0,
+    "modelCallsSent": 0,
+    "resultGET": 1,
+    "detailHTTP": 200,
+    "receiptHTTP": 200,
+    "history": {
+      "status": "COMPLETED",
+      "decision": "REVIEW_REQUIRED",
+      "coverage": "COVERAGE_LIMITED"
+    },
+    "checks": {
+      "draftList200": true,
+      "draftDetail200": true,
+      "sameSavedCode": true,
+      "sameCheckedRevision": true,
+      "conflictReady": true,
+      "form.title": true,
+      "form.opponent": true,
+      "form.description": true,
+      "form.dispute-date": true,
+      "form.representation-note": true,
+      "form.opponent-identity-number": true,
+      "form.client": true,
+      "form.case-type": true,
+      "form.business-area": true,
+      "form.sub-area": true,
+      "form.opponent-entity-type": true,
+      "form.opponent-identity-type": true,
+      "form.protectedOpponent": true,
+      "form.lawyer": true,
+      "questionLocatesReceipt": true,
+      "questionWithoutResultGET": true,
+      "historyButton": true,
+      "historyHTTP200": true,
+      "receipt.sameIntake": true,
+      "receipt.sameTask": true,
+      "receipt.completed": true,
+      "receipt.decision": true,
+      "receipt.coverage": true,
+      "receipt.manual": true,
+      "historyDecisionAndCoverage": true,
+      "editVisible": true,
+      "editedShowsHistoryOnly": true,
+      "editedNotCurrentResult": true,
+      "resultGETExactlyOnce": true,
+      "pgUnchanged": true
+    },
+    "pgCounts": {
+      "intakes": 1,
+      "checks": 1,
+      "approvals": 0,
+      "formalCases": 0
+    },
+    "pgBefore": "c11fda7afc15e06f2da25c41f02a12acee695e675a9f9bb0d38dec860b0e3373",
+    "pgAfter": "c11fda7afc15e06f2da25c41f02a12acee695e675a9f9bb0d38dec860b0e3373",
+    "verdict": "PASS"
+  },
+  "screenshot_sha256": "130f273800386f3621c2035e14da1b9c6f893c8f5cd3236fc590cb8c68a4606f",
+  "limits": "One existing synthetic draft and its historical role-projected check. No fresh writes, approval or model timing in this walkthrough."
+}
