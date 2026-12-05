@@ -1,4 +1,4 @@
-import SavedConflictReceipt from '@/pages/assistant/SavedConflictReceipt'
+import SavedConflictReceipt, { ConflictHistory } from '@/pages/assistant/SavedConflictReceipt'
 import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
 import AssistantChat from '@/pages/assistant/AssistantChat'
 import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill, type PreparedIntake, matchingFieldSources, reviewedFieldKeys, type ReviewedFieldKey, type IntakeFieldSources } from '@/pages/assistant/intakeHandoff'
@@ -5039,7 +5039,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
     return intake
   }
 
-  const runConflictCheck = async (intake = runtime.intake) => {
+  const runConflictCheck = async (intake = runtime.intake, previousCheckId?: string) => {
     const current = factsGuard()
     if (isAssistant) {
       throw new Error('助理不能运行利益冲突检查，请由负责律师确认当事人信息后操作')
@@ -5055,25 +5055,31 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
     // another tab's save cannot re-confirm over it.
     const savedRevision = intake?.revision
     if (typeof savedRevision !== 'string' || !savedRevision.trim()) throw new Error('请先重新打开草稿核对版本')
-    const revisionHeaders = { 'X-Intake-Revision': savedRevision }
-    const confirmed = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/facts-confirmation`, {
-      method: 'POST',
-      body: '{}',
-      headers: revisionHeaders,
-    }))
-    if (!current()) return
-    const confirmedRevision = confirmed?.revision
-    if (typeof confirmedRevision !== 'string' || !confirmedRevision.trim() || (confirmed?.id != null && String(confirmed.id) !== intakeID)) {
-      throw new Error('确认回执缺少有效版本或草稿编号不符，请重新打开草稿')
+    let confirmedIntake = intake
+    if (!previousCheckId) {
+      const revisionHeaders = { 'X-Intake-Revision': savedRevision }
+      const confirmed = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/facts-confirmation`, {
+        method: 'POST',
+        body: '{}',
+        headers: revisionHeaders,
+      }))
+      if (!current()) return
+      const confirmedRevision = confirmed?.revision
+      if (typeof confirmedRevision !== 'string' || !confirmedRevision.trim() || (confirmed?.id != null && String(confirmed.id) !== intakeID)) {
+        throw new Error('确认回执缺少有效版本或草稿编号不符，请重新打开草稿')
+      }
+      confirmedIntake = { ...intake, status: 'lawyer_facts_confirmed', revision: confirmedRevision }
+      setForm((current) => ({ ...current, revision: confirmedRevision }))
+      setRuntime((current) => ({ ...current, intake: confirmedIntake, restoredCheckID: undefined, conflict: undefined, conflictTask: undefined }))
     }
-    const confirmedIntake = { ...intake, status: 'lawyer_facts_confirmed', revision: confirmedRevision }
-    setForm((current) => ({ ...current, revision: confirmedRevision }))
-    setRuntime((current) => ({ ...current, intake: confirmedIntake, restoredCheckID: undefined, conflict: undefined, conflictTask: undefined }))
     if (currentProjectionRef.current !== currentProjection) return
     const task = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/conflict-check`, {
       method: 'POST',
       body: '{}',
-      headers: { 'X-Intake-Revision': confirmedRevision },
+      headers: {
+        'X-Intake-Revision': confirmedIntake.revision,
+        ...(previousCheckId ? { 'X-Previous-Check-Id': previousCheckId } : {}),
+      },
     }))
     // A completed check returns the post-check revision. Adopt it here so the
     // next write from this page sends exactly the server's current token.
@@ -5276,6 +5282,13 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
       runtime.conflictTask?.taskId,
     '',
   )
+  const lastRecheck = React.useRef('')
+  const recheckVersion = JSON.stringify([form.intakeId, form.revision])
+  const recheckTaskID = canReuseSavedIntake && !isConflictResultStale && !auxiliaryInput &&
+    !narrowPilot.storageBlocked && !missingCheckFields.length && savedIntake?.status === 'conflict_ready' &&
+    lastRecheck.current !== recheckVersion
+    ? savedReceiptID || (runtime.conflictTask?.revision === form.revision
+      ? textValue(runtime.conflictTask?.taskId, '') : '') : ''
   const conflictEvidence = primaryConflictEvidence(runtime.conflict)
   const conflictReviewParams = new URLSearchParams()
   if (conflictTaskID) conflictReviewParams.set('task_id', conflictTaskID)
@@ -5412,7 +5425,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
     }
   }
 
-  const handleRunConflictCheck = async () => {
+  const handleRunConflictCheck = () => performConflictCheck()
+  const performConflictCheck = async (previousCheckId?: string) => {
     if (isAssistant || (coachMode && !coachCanConfirm)) {
       const notice = '仅在职执业律师可以确认当事人事实并运行利益冲突检查。'
       setSubmissionNotice(notice)
@@ -5428,14 +5442,18 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
       message.error(missingCheckNotice)
       return
     }
+    if (previousCheckId) {
+      if (previousCheckId !== recheckTaskID || lastRecheck.current === recheckVersion || currentProjectionRef.current !== currentProjection) return
+      lastRecheck.current = recheckVersion
+    }
     setConflictCheckMissingFields([])
     setSubmissionNotice('')
     const current = editorGuard()
     setCheckingConflict(true)
     try {
-      const intake = await createIntake(true)
+      const intake = previousCheckId ? savedIntake : await createIntake(true)
       if (!current() || !intake || currentProjectionRef.current !== currentProjection) return
-      const result = await runConflictCheck(intake)
+      const result = await runConflictCheck(intake, previousCheckId)
       if (!current() || !result) return
       setActiveStep(1)
       message.success('利益冲突检查已完成，当前草稿：' + (form.title || '未命名案件'))
@@ -5623,6 +5641,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
             relatedNames={relatedParties.map(p => p.name)} reviewVersion={editVersion.current}
             isCurrentDraft={sameCoachDraft} reuseSaved={canReuseSavedIntake}
+            recheck={recheckTaskID ? { taskId: recheckTaskID, apiRequest, run: () => performConflictCheck(recheckTaskID) } : undefined}
             onAnswerText={(key, value) => {
               if (sameCoachDraft() && missingCheckFields.includes(key)) updateForm(key, value)
             }}
@@ -5650,6 +5669,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
             : conflictDecisionView.coverageLimited ? '覆盖受限，需人工核实未覆盖的档案。' : '本次登记范围覆盖完整。'}</p>
           {savedReceiptID && form.intakeId && <SavedConflictReceipt key={JSON.stringify([currentUserID, form.intakeId, savedReceiptID, restoreGeneration])}
             intakeId={form.intakeId} taskId={savedReceiptID} apiRequest={apiRequest} />}
+          {form.intakeId && <ConflictHistory key={JSON.stringify([form.intakeId, form.revision, restoreGeneration])}
+            intakeId={form.intakeId} apiRequest={apiRequest} />}
           {!savedReceiptID && <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>}
           {currentNotice && <p role='alert'>{currentNotice}</p>}
         </section>

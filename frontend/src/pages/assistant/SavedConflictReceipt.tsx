@@ -1,9 +1,11 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 
 type Props = {
   intakeId: string
   taskId: string
   apiRequest: (path: string) => Promise<any>
+  autoOpen?: boolean
+  children?: ReactNode
 }
 
 type Receipt = { decision: string; coverage: string }
@@ -48,10 +50,10 @@ function readReceipt({ task, result, error }: any, intakeId: string, taskId: str
   }
 }
 
-function ReceiptSection({ intakeId, taskId, apiRequest }: Props) {
+function ReceiptSection({ intakeId, taskId, apiRequest, autoOpen, children }: Props) {
   const [view, setView] = useState<'idle' | 'loading' | 'error' | Receipt>('idle')
 
-  async function load() {
+  const load = useCallback(async () => {
     setView('loading')
     try {
       const response = await apiRequest(`/conflict/tasks/${encodeURIComponent(taskId)}/result`)
@@ -59,18 +61,20 @@ function ReceiptSection({ intakeId, taskId, apiRequest }: Props) {
     } catch {
       setView('error')
     }
-  }
+  }, [apiRequest, intakeId, taskId])
+  useEffect(() => { if (autoOpen) void load() }, [autoOpen, load])
 
   return (
     <section aria-label='历史检测回执'>
-      <button
-        id='intake-coach-saved-receipt'
+      {autoOpen && <p>检测编号：{taskId}</p>}
+      {(!autoOpen || view === 'error') && <button
+        id={autoOpen ? undefined : 'intake-coach-saved-receipt'}
         type='button'
         onClick={load}
         disabled={view === 'loading'}
       >
         {view === 'error' ? '重试查看上次检测回执' : '查看上次检测回执'}
-      </button>
+      </button>}
       <div role='status'>
         {view === 'loading' && '正在读取上次检测回执…'}
         {view === 'error' && '暂时无法取得可核验的历史回执，请重试。'}
@@ -82,8 +86,41 @@ function ReceiptSection({ intakeId, taskId, apiRequest }: Props) {
           </>
         )}
       </div>
+      {typeof view === 'object' && children}
     </section>
   )
+}
+
+type HistoryRecord = { check_id: string; intake_revision: string }
+
+export function ConflictHistory({ intakeId, apiRequest }: Pick<Props, 'intakeId' | 'apiRequest'>) {
+  const [records, setRecords] = useState<HistoryRecord[]>()
+  const [selected, setSelected] = useState('')
+  const [state, setState] = useState<'idle' | 'loading' | 'error'>('idle')
+  async function open() {
+    setRecords(undefined)
+    setSelected('')
+    setState('loading')
+    try {
+      const data = await apiRequest(`/case-intakes/${encodeURIComponent(intakeId)}/conflict-history`)
+      if (!Array.isArray(data?.records) || !data.records.every((r: HistoryRecord) =>
+        typeof r?.check_id === 'string' && r.check_id.trim() && typeof r.intake_revision === 'string'
+      )) throw new Error('invalid history')
+      setRecords(data.records)
+      setState('idle')
+    } catch { setState('error') }
+  }
+  return <section aria-label='历次检测回执'>
+    <button type='button' onClick={open} disabled={state === 'loading'}>查看历次检测回执</button>
+    {state === 'loading' && <p role='status'>正在读取回执列表…</p>}
+    {state === 'error' && <p role='alert'>回执列表读取失败，请重试。</p>}
+    {records?.length === 0 && <p>这个草稿还没有检测回执。</p>}
+    {records?.map(row => <p key={row.check_id}>
+      <button type='button' aria-pressed={selected === row.check_id} onClick={() => setSelected(row.check_id)}>查看回执 {row.check_id}</button>
+      {'　草稿版本：' + row.intake_revision}
+    </p>)}
+    {selected && <SavedConflictReceipt intakeId={intakeId} taskId={selected} apiRequest={apiRequest} autoOpen />}
+  </section>
 }
 
 export default function SavedConflictReceipt(props: Props) {

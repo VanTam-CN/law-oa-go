@@ -175,6 +175,7 @@ test('补齐资料自动核对当前对象，显式确认后才保存、确认�
   const { data: draftReceipt } = await created.json()
   expect(draftReceipt.id).toBeTruthy()
   expect(receipt.ok()).toBe(true)
+  expect(receipt.request().headers()['x-previous-check-id']).toBeUndefined()
   const { data } = await receipt.json()
   expect(data.checkId).toBeTruthy()
   await expect(page).toHaveURL(url => url.pathname === '/case/create')
@@ -213,4 +214,74 @@ test('确认后保存期间真正修改案名，保留编辑并停止当事人�
   await expect(page.getByRole('button', { name: '保存并退出' })).toBeEnabled()
   await expect(page.locator('#intake-title')).toHaveValue('保存后新案名')
   expect(writes).toEqual(['POST ' + intake])
+})
+
+test('同案复查先核对回执，单次检测后重开逐张查看两个历史版本', async ({ page }) => {
+  const writes = await enterCoach(page, 'talk')
+  const draft = intake + '/801'
+  const first = 'CCT_FIRST', second = 'CCT_SECOND'
+  const firstRevision = '11111111-1111-4111-8111-111111111111'
+  const secondRevision = '22222222-2222-4222-8222-222222222222'
+  let latest = first
+  const headers: Record<string, string>[] = []
+  await page.route('**/api/v1/case-intakes**', async route => {
+    const path = new URL(route.request().url()).pathname
+    const ok = (data: unknown) => route.fulfill({ json: { success: true, data } })
+    if (path === intake && route.request().method() === 'GET') return ok({ items: [{ id: 801, title }], total: 1 })
+    if (path === draft && route.request().method() === 'GET') return ok({
+      intake: { id: 801, title, intake_code: 'IN-801', created_by: 2, client_id: 1, case_type: 'civil', status: 'conflict_ready',
+        metadata: { business_area: '公司与并购', sub_area: '投资与融资', conflict_check_id: latest } },
+      revision: latest === first ? firstRevision : secondRevision, has_source_history: false, client: { name: client },
+      opponent_party: { party_role: 'opposing_party', entity_name: '合成对方', identity_status: '已登记（受保护）' },
+    })
+    if (path === draft + '/conflict-check' && route.request().method() === 'POST') {
+      headers.push(route.request().headers())
+      latest = second
+      return ok({ intake_id: '801', revision: secondRevision, taskId: second,
+        result: { checkId: second, decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COMPLETE' } } })
+    }
+    if (path === draft + '/conflict-history') return ok({ records: [
+      { check_id: second, intake_revision: firstRevision, status: 'COMPLETED' },
+      { check_id: first, intake_revision: 'legacy-801', status: 'COMPLETED' },
+    ] })
+    return route.abort()
+  })
+  await page.route('**/api/v1/conflict/tasks/*/result', route => {
+    const id = new URL(route.request().url()).pathname.split('/').at(-2)
+    return route.fulfill({ json: { data: { task: { intakeId: '801', taskId: id, checkId: id, status: 'COMPLETED' },
+      result: { checkId: id, decision: { status: id === first ? 'CLEAR' : 'REVIEW_REQUIRED', coverageStatus: 'COMPLETE' } } } } })
+  })
+  const open = async () => {
+    await page.getByRole('button', { name: '打开服务端草稿' }).click()
+    await page.getByRole('button', { name: title, exact: true }).click()
+    await expect(page.getByText('当前草稿 · IN-801', { exact: true })).toBeVisible()
+  }
+  await open()
+  const confirm = page.getByRole('button', { name: '确认并再次查利冲' })
+  await send(page, '帮我再查一次利冲')
+  await expect(confirm).toBeVisible()
+  await page.getByRole('button', { name: '取消本次利冲检查' }).click()
+  await page.locator('#intake-title').fill('修改过的案名')
+  await send(page, '帮我再查一次利冲')
+  await expect(confirm).toHaveCount(0)
+  await page.locator('#intake-title').fill(title)
+  await send(page, '帮我再查一次利冲')
+  await expect(page.getByText('历史决策：上次检测未发现可识别冲突')).toBeVisible()
+  expect(writes).toEqual([])
+  await confirm.click()
+  await expect(page.getByRole('button', { name: '保存并退出' })).toBeEnabled()
+  expect(headers).toEqual([expect.objectContaining({ 'x-intake-revision': firstRevision, 'x-previous-check-id': first })])
+  // The new receipt is also the previous receipt for a later request in this same editor.
+  await send(page, '帮我再查一次利冲')
+  await expect(page.getByText('历史决策：待独立人工复核')).toBeVisible()
+  await page.getByRole('button', { name: '取消本次利冲检查' }).click()
+  await page.reload()
+  await open()
+  await page.getByRole('button', { name: '查看历次检测回执' }).click()
+  const history = page.getByRole('region', { name: '历次检测回执' })
+  await history.getByRole('button', { name: '查看回执 ' + second }).click()
+  await expect(history).toContainText('历史决策：待独立人工复核')
+  await history.getByRole('button', { name: '查看回执 ' + first }).click()
+  await expect(history).toContainText('历史决策：上次检测未发现可识别冲突')
+  expect(writes).toEqual(['POST ' + draft + '/conflict-check'])
 })

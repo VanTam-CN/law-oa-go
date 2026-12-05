@@ -262,3 +262,59 @@ it('applying only a later date correction leaves manual summary edits in the nat
   expect(description).toHaveValue('律师后续手填的摘要')
   expect(container.querySelector('[data-intake-source=description]')).toBeNull()
 })
+
+it('核对上次回执后只用当前版本复查一次，重开后分别查看新旧任务', async () => {
+  const { container } = enter('lawyer')
+  const first = 'CCT_first', second = 'CCT_second'
+  const revision = '11111111-1111-4111-8111-111111111111'
+  const nextRevision = '22222222-2222-4222-8222-222222222222'
+  let completed = false
+  const writes: Array<[string, string, string, string]> = []
+  const request = global.fetch as jest.Mock
+  request.mockImplementation(async (path: string, init: RequestInit) => {
+    if (init.method && init.method !== 'GET') {
+      const headers = new Headers(init.headers)
+      writes.push([init.method, path, headers.get('X-Intake-Revision')!, headers.get('X-Previous-Check-Id')!])
+      completed = true
+      return ok({ intake_id: intake.id, revision: nextRevision, taskId: second,
+        result: { checkId: second, decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COMPLETE' } } })
+    }
+    if (path.endsWith('/conflict-history')) return ok({ records: [
+      { check_id: second, intake_revision: revision, status: 'COMPLETED' },
+      { check_id: first, intake_revision: 'legacy-101', status: 'COMPLETED' },
+    ] })
+    if (path.endsWith('/result')) {
+      const id = path.split('/').at(-2)
+      return ok({ task: { intakeId: intake.id, taskId: id, checkId: id, status: 'COMPLETED' },
+        result: { checkId: id, decision: { status: id === first ? 'CLEAR' : 'REVIEW_REQUIRED', coverageStatus: 'COMPLETE' } } })
+    }
+    if (path.endsWith('/case-intakes/101')) return ok({ ...detail, intake: { ...intake, status: 'conflict_ready',
+      metadata: { ...intake.metadata, conflict_check_id: completed ? second : first } }, revision: completed ? nextRevision : revision })
+    return ok(serverDrafts(path))
+  })
+  fireEvent.click(screen.getByText('打开服务端草稿'))
+  const openDraft = await screen.findByRole('button', { name: '合成草稿' })
+  fireEvent.click(openDraft)
+  await screen.findByText(/当前草稿 · TEST-101/)
+  fireEvent.change(container.querySelector('#intake-coach-command')!, { target: { value: '帮我再查一次利冲' } })
+  fireEvent.click(container.querySelector('#intake-coach-send')!)
+  expect(await screen.findByText('历史决策：上次检测未发现可识别冲突')).toBeVisible()
+  expect(writes).toEqual([])
+  const confirm = screen.getByRole('button', { name: '确认并再次查利冲' })
+  fireEvent.click(confirm)
+  fireEvent.click(confirm)
+  await waitFor(() => expect(writes).toEqual([['POST', '/api/v1/case-intakes/101/conflict-check', revision, first]]))
+  await waitFor(() => expect(screen.getByRole('button', { name: '保存并退出' })).toBeEnabled())
+  fireEvent.click(openDraft)
+  await screen.findByRole('button', { name: '查看上次检测回执' })
+  fireEvent.click(screen.getByRole('button', { name: '查看历次检测回执' }))
+  const history = within(await screen.findByRole('region', { name: '历次检测回执' }))
+  const buttons = await history.findAllByRole('button', { name: /^查看回执 / })
+  expect(buttons.map(b => b.textContent)).toEqual(['查看回执 ' + second, '查看回执 ' + first])
+  fireEvent.click(buttons[0])
+  expect(await history.findByText('历史决策：待独立人工复核')).toBeVisible()
+  fireEvent.click(buttons[1])
+  expect(await history.findByText('历史决策：上次检测未发现可识别冲突')).toBeVisible()
+  expect(history.queryByText('历史决策：待独立人工复核')).toBeNull()
+  expect(writes).toHaveLength(1)
+})

@@ -95,6 +95,20 @@ test('读取失败后可用同一个原生按钮重试', async () => {
   expect(apiRequest).toHaveBeenCalledTimes(2)
 })
 
+test('上次回执与所选编号不符时不能确认复查，重新核验成功才提供确认', async () => {
+  const apiRequest = jest.fn<RequestReceipt>()
+    .mockResolvedValueOnce({ task, result: { ...result, checkId: 'other' } })
+    .mockResolvedValueOnce(receipt)
+  render(<SavedConflictReceipt {...props} apiRequest={apiRequest} autoOpen>
+    <button>确认并再次查利冲</button>
+  </SavedConflictReceipt>)
+  const retry = await screen.findByRole('button', { name: /重试/ })
+  expect(screen.queryByRole('button', { name: '确认并再次查利冲' })).toBeNull()
+  fireEvent.click(retry)
+  expect(await screen.findByRole('button', { name: '确认并再次查利冲' })).toBeVisible()
+  expect(apiRequest.mock.calls).toEqual([['/conflict/tasks/CCT_1/result'], ['/conflict/tasks/CCT_1/result']])
+})
+
 test.each([
   ['换草稿后晚到成功', { ...props, intakeId: 'INT-2' }, false],
   ['换任务后晚到失败', { ...props, taskId: 'CCT_2' }, true],

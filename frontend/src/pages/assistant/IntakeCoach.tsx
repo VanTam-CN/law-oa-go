@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { ConflictCheckRequiredField, IntakeFormState } from '../batch01/Batch01Prototype'
 import type { IntakePrefill } from './intakeHandoff'
 import { representationQuote } from './AssistantChat'
+import SavedConflictReceipt from './SavedConflictReceipt'
 import './IntakeCoach.css'
 
 export type IntakeCoachMode = 'guide' | 'assist' | 'manual'
@@ -23,6 +24,7 @@ export type IntakeCoachProps = {
   onApply: (fields: IntakePrefill) => void
   onSave: () => unknown
   onCheck: () => unknown
+  recheck?: { taskId: string; apiRequest: (path: string) => Promise<any>; run: () => unknown }
   onPendingChange?: (pending: boolean) => void
   busy?: boolean
   children?: ReactNode
@@ -172,7 +174,7 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const [opened, setOpened] = useState(false)
   const [located, setLocated] = useState<IntakeCoachMode | null>(null)
   const [showChecklist, setShowChecklist] = useState(false)
-  const [checking, setChecking] = useState(false)
+  const [checking, setChecking] = useState<false | 'check' | 'recheck'>(false)
   const checkDraft = useRef(props.isCurrentDraft)
   const checkHeading = useRef<HTMLHeadingElement>(null)
   const field = props.missing[0]
@@ -189,7 +191,11 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const timer = useRef(0)
   const blocked = !!busy || acting
   const commandPending = Boolean(input.trim() || matter || candidates.length)
-  const pending = commandPending || checking
+  const pending = commandPending || !!checking
+  const repeatAvailable = !!props.recheck
+  useEffect(() => {
+    if (checking === 'recheck' && !repeatAvailable) setChecking(false)
+  }, [checking, repeatAvailable])
   useEffect(() => {
     setChecking(false)
   }, [mode, busy, props.reopenRequired, form.intakeId, form.revision])
@@ -268,12 +274,13 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     )
   }
 
-  async function execute(kind: 'save' | 'check') {
+  async function execute(kind: 'save' | 'check' | 'recheck') {
     if (blocked || running.current) return
     running.current = true
     setActing(true)
     try {
-      if (kind === 'check') await props.onCheck()
+      if (kind === 'recheck') await props.recheck?.run()
+      else if (kind === 'check') await props.onCheck()
       else await props.onSave()
       if (mounted.current) {
         setInput('')
@@ -289,6 +296,14 @@ export default function IntakeCoach(props: IntakeCoachProps) {
       running.current = false
       if (mounted.current) setActing(false)
     }
+  }
+
+  function confirmCheck() {
+    if (!checking || blocked || running.current || props.reopenRequired || props.missing.length) return
+    if (checkDraft.current?.() === false || (checking === 'recheck' && !props.recheck)) return setChecking(false)
+    pendingChange.current?.(commandPending)
+    setChecking(false)
+    void execute(checking)
   }
 
   function send() {
@@ -329,7 +344,8 @@ export default function IntakeCoach(props: IntakeCoachProps) {
       propose(items)
       return
     }
-    if (
+    const repeat = /^(?:请|帮我|请帮我)?再查(?:一次|一下)?(?:利冲|冲突|利益冲突)$/.test(command)
+    if (repeat ||
       /^(?:请|帮我|请帮我)?(?:查(?:一下)?(?:利冲|冲突|利益冲突)|运行利益冲突检查|进行利益冲突检查|检查利益冲突)$/.test(
         command,
       )
@@ -339,7 +355,9 @@ export default function IntakeCoach(props: IntakeCoachProps) {
       setLocated(null)
       setShowChecklist(!!props.reopenRequired)
       checkDraft.current = props.isCurrentDraft
-      setChecking(!props.reopenRequired)
+      if (repeat && !props.recheck) {
+        setNotice('请打开已检测且未修改的草稿后再查。资料有改动时，请用“查利冲”重新核对。')
+      } else if (!props.reopenRequired) setChecking(repeat ? 'recheck' : 'check')
       return
     }
     if (/^(?:请|帮我|请帮我)?(?:保存(?:草稿)?|先(?:存|保存)草稿)$/.test(command)) {
@@ -458,15 +476,18 @@ export default function IntakeCoach(props: IntakeCoachProps) {
                 {form.opponentAliases && <p>对方别名：{form.opponentAliases}</p>}
                 <p>关联方：{props.relatedNames?.join('、') || '未登记'}</p>
                 <p>争议发生日：{form.disputeDate || '未填写'}　我方代表：{form.representationNote || '未填写'}</p>
-                <p>{props.reuseSaved ? '使用已保存的当前草稿' : '将先保存当前表单'}，再确认当事人事实并运行利益冲突检查。</p>
-                <button type='button' disabled={blocked} onClick={() => {
-                  if (blocked || running.current || props.reopenRequired || props.missing.length) return
-                  if (checkDraft.current?.() === false) return setChecking(false)
-                  // Release this confirmation before the native save snapshots the edit version.
-                  pendingChange.current?.(commandPending)
-                  setChecking(false)
-                  void execute('check')
-                }}>确认并查利冲</button>
+                {checking === 'recheck' ? props.recheck && form.intakeId && (
+                  <>
+                    <p>请核对上次检测回执。再次检测使用当前草稿版本：{form.revision}</p>
+                    <SavedConflictReceipt intakeId={form.intakeId} taskId={props.recheck.taskId}
+                      apiRequest={props.recheck.apiRequest} autoOpen>
+                      <button type='button' disabled={blocked} onClick={confirmCheck}>确认并再次查利冲</button>
+                    </SavedConflictReceipt>
+                  </>
+                ) : <>
+                  <p>{props.reuseSaved ? '使用已保存的当前草稿' : '将先保存当前表单'}，再确认当事人事实并运行利益冲突检查。</p>
+                  <button type='button' disabled={blocked} onClick={confirmCheck}>确认并查利冲</button>
+                </>}
               </div>
             )}
             {located === 'assist' && <button type='button' className='ic-next' onClick={() => {
@@ -653,7 +674,7 @@ export default function IntakeCoach(props: IntakeCoachProps) {
           </>
         )}
         {children && (
-          <div className='ic-advanced' hidden={checking}>
+          <div className='ic-advanced' hidden={!!checking}>
             <button
               type='button'
               disabled={blocked || !!candidates.length}
