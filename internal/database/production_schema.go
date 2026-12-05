@@ -479,6 +479,15 @@ func ValidateProductionSchemaContract(db *gorm.DB) error {
 // separately reviewed migration and are never performed during startup.
 func ensureProductionSchemaAdditiveColumns(db *gorm.DB) error {
 	statements := []string{
+		// Older ORM bootstraps used UUID length; native receipt IDs also include "CCT_".
+		`DO $$ BEGIN
+			IF EXISTS (SELECT 1 FROM information_schema.columns
+				WHERE table_schema = current_schema() AND table_name = 'waiver_applications'
+				  AND column_name = 'conflict_check_id' AND data_type = 'character varying'
+				  AND character_maximum_length < 64) THEN
+				ALTER TABLE waiver_applications ALTER COLUMN conflict_check_id TYPE varchar(64);
+			END IF;
+		END $$`,
 		`ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS department_id BIGINT`,
 		`ALTER TABLE IF EXISTS users ADD COLUMN IF NOT EXISTS manager_id BIGINT`,
 	}

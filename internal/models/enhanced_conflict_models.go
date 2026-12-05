@@ -386,7 +386,7 @@ type WaiverApplication struct {
 	ApplicationNumber string `gorm:"type:varchar(50);uniqueIndex;comment:申请编号" json:"application_number"`
 
 	// 关联信息
-	ConflictCheckID string  `gorm:"type:varchar(36);index;comment:关联的冲突检查ID" json:"conflict_check_id"`
+	ConflictCheckID string  `gorm:"type:varchar(64);index;comment:关联的冲突检查ID" json:"conflict_check_id"`
 	CaseID          *string `gorm:"type:varchar(36);index;comment:关联的案件ID" json:"case_id,omitempty"`
 	ClientID        string  `gorm:"type:varchar(36);index;comment:客户ID" json:"client_id"`
 	LawyerID        string  `gorm:"type:varchar(36);index;comment:律师ID" json:"lawyer_id"`
