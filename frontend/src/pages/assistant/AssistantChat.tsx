@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore } from 'react'
 import { useAppStore } from '@/stores/useAppStore'
 import { getToken, getUserInfo } from '@/utils/storage'
+import { disputeDateCorrection } from './disputeDateCorrection'
+import { matchingFieldSources, type IntakeFieldSources, type IntakePrefill } from './intakeHandoff'
 import './AssistantChat.css'
 
 type Props = {
   apiRequest: <T>(path: string, init?: RequestInit) => Promise<T>
   onSettings: () => void
   onDrafts: () => void
-  onFillNew?: (fields: Partial<Record<FieldKey, string>>) => void
+  onFillNew?: (fields: IntakePrefill) => void
+  onFillReviewed?: (fields: IntakePrefill, sources: IntakeFieldSources) => void
   onPendingChange?: (pending: boolean) => void
 }
 const labels = {
@@ -39,7 +42,7 @@ const caseTypes = new Map(
 type FieldKey = keyof typeof labels
 type Field = { key: FieldKey; value: string; quote: string }
 type SourceField = Field & { sources: number[] }
-type Entry = { question: string; text: string }
+type Entry = { question: string; text: string; localDateCorrection?: boolean }
 type Preview = { fields: Field[]; questions: string[] }
 type Settings = { configured: false } | { configured: true; version: string; model: string }
 
@@ -72,7 +75,10 @@ function verifiedPreview(data: Preview, history: Entry[]) {
       fields.some((existing) => existing.key === field.key)
     )
       continue
-    const matches = history.flatMap((entry, i) => (entry.text.includes(field.quote) ? [i + 1] : []))
+    // A local correction already has a review decision; its old date is not fresh evidence.
+    const matches = history.flatMap((entry, i) =>
+      !entry.localDateCorrection && entry.text.includes(field.quote) ? [i + 1] : [],
+    )
     if (!matches.length) continue
     const exact = matches.filter(
       (n) =>
@@ -135,6 +141,7 @@ type Review = typeof emptyReview
 type Decision =
   | { type: 'clear' | 'start' }
   | { type: 'preview'; fields: SourceField[] }
+  | { type: 'dateCorrection'; field: SourceField }
   | { type: 'representative'; field: SourceField; explicit: boolean }
   | { type: 'confirm' | 'unconfirm' | 'keep'; field: SourceField }
 
@@ -145,6 +152,8 @@ function reviewFields(state: Review, decision: Decision): Review {
       return emptyReview
     case 'start':
       return { ...state, candidates: [] }
+    case 'dateCorrection':
+      return { confirmed, candidates: [decision.field], dismissed: [...dismissed, ...candidates] }
     case 'preview': {
       // Only the lawyer's reply can supply a representation note.
       const additions = decision.fields.filter(
@@ -284,6 +293,7 @@ function IntakePreparation({
   onSettings,
   onDrafts,
   onFillNew,
+  onFillReviewed,
   onPendingChange,
   session,
 }: Props & { session: string }) {
@@ -430,9 +440,19 @@ function IntakePreparation({
         : ''
   const canSubmit = validSession && !busy && input.trim() && !limit
   const fallback = !busy && (failed || !!settingsError || settings?.configured === false || !online)
-  const canFill = validSession && !!onFillNew && !busy && !conflicts.length && !input.trim()
+  const hasFill = !!(onFillReviewed || onFillNew)
+  const canFill = validSession && hasFill && !busy && !conflicts.length && !input.trim()
   const raw = started ? entries[0].text : input
   const hasDescription = confirmed.some((f) => f.key === 'description')
+
+  function fill(fields: IntakePrefill = {}) {
+    const reviewed = Object.fromEntries(confirmed.map((f) => [f.key, f.value]))
+    const prefill = { ...fields, ...reviewed }
+    if (onFillReviewed) {
+      const evidence = Object.fromEntries(confirmed.map((f) => [f.key, f]))
+      onFillReviewed(prefill, matchingFieldSources(reviewed, evidence) ?? {})
+    } else onFillNew?.(prefill)
+  }
 
   async function run(action: 'preview' | 'fill', history: Entry[]) {
     if (!validSession || !online || conflicts.length || session !== sessionKey()) return
@@ -450,8 +470,7 @@ function IntakePreparation({
       const latest = await readSettings()
       if (!current() || !latest) return
       if (action === 'fill') {
-        if (confirmed.length && !conflicts.length)
-          onFillNew?.(Object.fromEntries(confirmed.map((f) => [f.key, f.value])))
+        if (confirmed.length && !conflicts.length) fill()
         return
       }
       if (!latest.configured) return
@@ -509,7 +528,9 @@ function IntakePreparation({
   function submit() {
     if (!canSubmit || conflicts.length || session !== sessionKey()) return
     const text = input
-    const history = [...entries, { question, text }]
+    const date = confirmed.find((f) => f.key === 'disputeDate')
+    const correction = date && disputeDateCorrection(text, date.value)
+    const history = [...entries, { question, text, localDateCorrection: !!correction }]
     setEntries(history)
     setInput('')
     setNotice('')
@@ -518,6 +539,21 @@ function IntakePreparation({
       return
     }
     setQuestion(supplementQuestion)
+    if (correction) {
+      setNotice(correction.notice)
+      if (correction.value) {
+        dispatch({
+          type: 'dateCorrection',
+          field: {
+            key: 'disputeDate',
+            value: correction.value,
+            quote: text.trim(),
+            sources: [history.length],
+          },
+        })
+      }
+      return
+    }
     if (online) void run('preview', history)
     else {
       invalidate()
@@ -626,7 +662,7 @@ function IntakePreparation({
         </form>
         <p className='ip-note'>
           {repQuestion ? '提交明确的代表方答复即确认这段原话。' : ''}
-          首次提问在本页完成。提交答复后，历次陈述将发送给已配置的模型服务。
+          首次提问和明确的争议日期更正在本页完成。使用模型整理时，历次陈述将发送给已配置的模型服务。
         </p>
         <div role='status' className='ip-status'>
           {!session ? (
@@ -738,13 +774,10 @@ function IntakePreparation({
               : '保留已确认字段，仅以初始陈述原文作为案情摘要。'}
           </p>
           <button
-            disabled={!onFillNew || !!conflicts.length || (started && !!input.trim())}
+            disabled={!hasFill || !!conflicts.length || (started && !!input.trim())}
             onClick={() => {
               if (session !== sessionKey() || denied || conflicts.length) return
-              onFillNew?.({
-                description: raw,
-                ...Object.fromEntries(confirmed.map((f) => [f.key, f.value])),
-              })
+              fill({ description: raw })
             }}
           >
             {hasDescription ? '以已确认字段打开新表单' : '以原文摘要打开新表单'}

@@ -13,12 +13,18 @@ jest.mock('@/utils/storage', () => ({
 jest.mock('@/pages/assistant/AssistantChat', () => ({
   __esModule: true,
   ...jest.requireActual('@/pages/assistant/AssistantChat'),
-  default: ({ onFillNew, onSettings, onPendingChange }: {
+  default: ({ onFillNew, onFillReviewed, onSettings, onPendingChange }: {
+    onFillReviewed: (fields: Record<string, string>, sources: Record<string, unknown>) => void
     onFillNew: (fields: Record<string, string>) => void
     onSettings: () => void
     onPendingChange: (pending: boolean) => void
   }) => (<> <input aria-label='合成复杂整理输入' onChange={e => onPendingChange(Boolean(e.target.value))} />
     <button onClick={onSettings}>测试前往设置</button>
+    {['2026-11-20', '2026-11-22'].map((date, i) => <button key={date} onClick={() =>
+      onFillReviewed({ description: '已核对的摘要', disputeDate: date }, {
+        description: { value: '已核对的摘要', quote: '原陈述中的摘要', sources: [1] },
+        disputeDate: { value: date, quote: '争议日期' + date, sources: [i + 1] },
+      })}>带入{date}</button>)}
     <button onClick={() => onFillNew({ title: '合成候选', description: '合成陈述', clientId: '999' })}>确认复杂整理</button></>
   ),
 }))
@@ -204,4 +210,56 @@ it.each(['conflict_ready', 'draft'])('keeps a restored %s receipt separate from 
   }
   expect(screen.getByRole('button', { name: '提交审批并等待成案' })).toBeDisabled()
   expect(fetch.mock.calls.every(([path, init]) => !path.includes('/result') && (!init?.method || init.method === 'GET'))).toBe(true)
+})
+
+it('restores confirmed quotes, drops only the manually edited source and sends a field-level removal', async () => {
+  const { container } = enter('lawyer')
+  const reviewed = {
+    description: { value: intake.description, quote: '最初陈述中的案情', sources: [1] },
+    disputeDate: { value: '2026-11-20', quote: '争议发生于11月20日', sources: [1] },
+    representationNote: { value: '代理被告', quote: '我方代理被告', sources: [2] },
+  }
+  const writes: Record<string, unknown>[] = []
+  const fetch = global.fetch as jest.Mock
+  fetch.mockImplementation(async (path: string, init: RequestInit) => {
+    if (init.method === 'PUT') {
+      writes.push(JSON.parse(String(init.body)))
+      return ok({ ...intake, revision: 'changed-revision' })
+    }
+    return ok(path.endsWith('/case-intakes/101')
+      ? { ...detail, intake: { ...intake, metadata: { ...intake.metadata,
+        dispute_date: reviewed.disputeDate.value, representation_note: reviewed.representationNote.value } }, reviewed_sources: reviewed }
+      : serverDrafts(path))
+  })
+  fireEvent.click(screen.getByText('打开服务端草稿'))
+  fireEvent.click(await screen.findByRole('button', { name: '合成草稿' }))
+  const sources = await screen.findByRole('region', { name: '已核对字段出处' })
+  expect(sources).toHaveTextContent(reviewed.disputeDate.quote)
+  const date = container.querySelector('#intake-dispute-date')!
+  fireEvent.change(date, { target: { value: '2026-11-22' } })
+  fireEvent.change(date, { target: { value: '2026-11-20' } })
+  expect(sources).not.toHaveTextContent(reviewed.disputeDate.quote)
+  expect(sources).toHaveTextContent(reviewed.description.quote)
+  expect(sources).toHaveTextContent(reviewed.representationNote.quote)
+  fireEvent.click(screen.getByRole('button', { name: '保存草稿', exact: true }))
+  await waitFor(() => expect(writes).toHaveLength(1))
+  expect(writes[0].reviewed_sources).toEqual({ disputeDate: null })
+})
+
+it('applying only a later date correction leaves manual summary edits in the native form', async () => {
+  const { container } = enter('lawyer')
+  fireEvent.click(screen.getByText('复杂案情整理'))
+  fireEvent.click(screen.getByText('带入2026-11-20'))
+  const first = await screen.findByRole('dialog')
+  fireEvent.click(within(first).getByText('确认替换并填入'))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  const description = container.querySelector('#intake-description')!
+  fireEvent.change(description, { target: { value: '律师后续手填的摘要' } })
+  fireEvent.click(screen.getByText('带入2026-11-22'))
+  const next = await screen.findByRole('dialog')
+  expect(next).not.toHaveTextContent('案情摘要')
+  fireEvent.click(within(next).getByText('确认替换并填入'))
+  await waitFor(() => expect(container.querySelector('#intake-dispute-date')).toHaveValue('2026-11-22'))
+  expect(description).toHaveValue('律师后续手填的摘要')
+  expect(container.querySelector('[data-intake-source=description]')).toBeNull()
 })

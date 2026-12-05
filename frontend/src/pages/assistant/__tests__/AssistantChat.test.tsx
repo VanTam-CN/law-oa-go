@@ -25,6 +25,7 @@ function mount(
   preview = jest.fn().mockResolvedValue(initial),
   model = jest.fn().mockResolvedValue(settings),
   wrapper?: React.ComponentType<PropsWithChildren>,
+  onFillReviewed?: jest.Mock,
 ) {
   const onFillNew = jest.fn()
   const onPendingChange = jest.fn()
@@ -41,6 +42,7 @@ function mount(
       onSettings={onSettings}
       onDrafts={jest.fn()}
       onFillNew={onFillNew}
+      onFillReviewed={onFillReviewed}
       onPendingChange={onPendingChange}
     />,
     { wrapper },
@@ -467,4 +469,135 @@ test('采用深圳后忽略广州的旧出处；新一轮明确回答广州仍�
   await waitFor(() =>
     expect(onFillNew).toHaveBeenCalledWith({ jurisdiction: '广州', representationNote: rep }),
   )
+})
+
+const originalDate = '2024-11-20'
+const dateMatter = '甲诉乙侵权，争议发生于2024年11月20日，签约地广州。'
+const dateSummary = { key: 'description', value: '甲诉乙侵权', quote: '甲诉乙侵权' }
+const dateField = { key: 'disputeDate', value: originalDate, quote: '2024年11月20日' }
+
+async function reviewDatedMatter() {
+  const onFillReviewed = jest.fn()
+  const calls = mount(jest.fn().mockResolvedValue({
+    fields: [dateSummary, dateField, { key: 'jurisdiction', value: '广州', quote: '广州' }],
+    questions: [],
+  }), undefined, undefined, onFillReviewed)
+  type('intake-statement-0', dateMatter)
+  fireEvent.click(btn('开始接案问答'))
+  answer(rep)
+  await idle()
+  fireEvent.click(box('争议发生日'))
+  fireEvent.click(box('案情摘要'))
+  calls.model.mockClear()
+  calls.preview.mockClear()
+  return { ...calls, onFillReviewed }
+}
+
+test.each([
+  ['使用新值', '争议日期从 11 月 20 日改为 11 月 22 日', '2024-11-22'],
+  ['保留原值', '争议日期从 11 月 20 日改为 11 月 22 日', originalDate],
+  ['使用新值', '争议发生日从2024年11月20日改为2028年2月29日。', '2028-02-29'],
+  ['使用新值', '请把争议日期从2024-11-20改为2月29日。', '2024-02-29'],
+])('本地日期更正：%s，%s', async (choice, correction, expectedDate) => {
+  const { preview, model, onFillNew, onFillReviewed } = await reviewDatedMatter()
+  answer(correction)
+  const conflict = attr('conflict', 'disputeDate')
+  expect(conflict).toHaveTextContent(originalDate)
+  expect(conflict).toHaveTextContent(correction)
+  expect(conflict).toHaveTextContent('陈述 3')
+  expect(document.querySelectorAll('[data-conflict]')).toHaveLength(1)
+  expect(screen.queryByRole('checkbox', { name: '诉讼地' })).toBeNull()
+  expect(el('intake-fill-new')).toBeDisabled()
+  expect(model).not.toHaveBeenCalled()
+  expect(preview).not.toHaveBeenCalled()
+  fireEvent.click(btn(choice))
+  fireEvent.click(el('intake-fill-new'))
+  const replacement = choice === '使用新值'
+  await waitFor(() => expect(onFillReviewed).toHaveBeenCalledWith({
+    description: dateSummary.value, disputeDate: expectedDate, representationNote: rep,
+  }, {
+    description: { value: dateSummary.value, quote: dateSummary.quote, sources: [1] },
+    disputeDate: {
+      value: expectedDate, quote: replacement ? correction : dateField.quote,
+      sources: replacement ? [3] : [1],
+    },
+    representationNote: { value: rep, quote: rep, sources: [2] },
+  }))
+  expect(onFillNew).not.toHaveBeenCalled()
+})
+
+test.each([
+  ['争议日期从11月19日改为11月22日', /不符/],
+  ['争议日期从2023年11月20日改为11月22日', /不符/],
+  ['争议日期从11月20日改为2025年2月29日', /无效/],
+  ['争议日期从11月20日改为4月31日', /无效/],
+  ['争议日期从11月20日改为11月20日', /相同/],
+] as const)('本地指出无法采用的日期更正 %s', async (correction, reason) => {
+  const { model, preview } = await reviewDatedMatter()
+  answer(correction)
+  expect(screen.getByRole('status')).toHaveTextContent(reason)
+  expect(attr('conflict', 'disputeDate')).toBeNull()
+  expect(attr('confirmed', 'disputeDate')).toHaveTextContent(dateField.quote)
+  expect(model).not.toHaveBeenCalled()
+  expect(preview).not.toHaveBeenCalled()
+})
+
+test.each(['争议日期从11月20日改为11月22日？', '对方说：“争议日期从11月20日改为11月22日”。'])(
+  '疑问、转述 %s 不构成本地更正', async (text) => {
+    const { preview } = await reviewDatedMatter()
+    preview.mockResolvedValue({ fields: [], questions: [] })
+    answer(text)
+    await idle()
+    expect(attr('conflict', 'disputeDate')).toBeNull()
+    expect(attr('confirmed', 'disputeDate')).toHaveTextContent(originalDate)
+    expect(attr('confirmed', 'disputeDate')).toHaveTextContent('陈述 1')
+  },
+)
+
+test('只有待核对日期时不能借用候选年份', async () => {
+  const { preview } = mount(jest.fn().mockResolvedValue({ fields: [dateField], questions: [] }))
+  type('intake-statement-0', dateMatter)
+  fireEvent.click(btn('开始接案问答'))
+  answer(rep)
+  await idle()
+  expect(box('争议发生日')).not.toBeChecked()
+  preview.mockResolvedValue({ fields: [], questions: [] })
+  answer('争议日期从11月20日改为11月22日')
+  await idle()
+  expect(preview).toHaveBeenCalledTimes(2)
+  expect(attr('confirmed', 'disputeDate')).toBeNull()
+  expect(attr('conflict', 'disputeDate')).toBeNull()
+})
+
+test('以原文摘要交接时只传实际确认过的代表方出处', async () => {
+  const onFillReviewed = jest.fn()
+  const { onFillNew } = mount(jest.fn().mockRejectedValue({ code: 'LLM_EMPTY_REPLY' }),
+    undefined, undefined, onFillReviewed)
+  await startWithRep()
+  fireEvent.click(btn('以原文摘要打开新表单'))
+  expect(onFillReviewed).toHaveBeenCalledWith({ description: matter, representationNote: rep }, {
+    representationNote: { value: rep, quote: rep, sources: [2] },
+  })
+  expect(onFillNew).not.toHaveBeenCalled()
+})
+
+test('重整时更正句里的旧日期不算再次主张旧值的新出处', async () => {
+  const oldQuote = '11月20日'
+  const { preview } = mount(jest.fn().mockResolvedValue({
+    fields: [{ ...dateField, quote: oldQuote }],
+    questions: [],
+  }))
+  type('intake-statement-0', dateMatter)
+  fireEvent.click(btn('开始接案问答'))
+  answer(rep)
+  await idle()
+  fireEvent.click(box('争议发生日'))
+  answer('争议日期从11月20日改为11月22日')
+  fireEvent.click(btn('使用新值'))
+  fireEvent.click(btn('重新整理本案陈述'))
+  await idle()
+  expect(preview).toHaveBeenCalledTimes(2)
+  expect(attr('conflict', 'disputeDate')).toBeNull()
+  expect(attr('confirmed', 'disputeDate')).toHaveTextContent('2024-11-22')
+  expect(attr('confirmed', 'disputeDate')).toHaveTextContent('陈述 3')
 })

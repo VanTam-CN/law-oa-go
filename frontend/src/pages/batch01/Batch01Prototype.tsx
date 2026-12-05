@@ -1,7 +1,7 @@
 import SavedConflictReceipt from '@/pages/assistant/SavedConflictReceipt'
 import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
 import AssistantChat from '@/pages/assistant/AssistantChat'
-import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill } from '@/pages/assistant/intakeHandoff'
+import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill, type PreparedIntake, matchingFieldSources, reviewedFieldKeys, type ReviewedFieldKey, type IntakeFieldSources } from '@/pages/assistant/intakeHandoff'
 import React from 'react'
 import {
   Avatar,
@@ -1066,6 +1066,7 @@ export interface IntakeFormState {
   opponentIdentityNumber: string
   opponentAliases: string
   representationNote?: string
+  reviewedSources?: IntakeFieldSources
   description: string
   billingMethod: string
   feeBase: string
@@ -1295,6 +1296,7 @@ function loadCaseIntakeDraft(draftKey: string): IntakeFormState | null {
     return {
       ...defaultIntakeForm,
       ...parsed,
+      reviewedSources: undefined,
       // Identity values are deliberately never restored from browser storage.
       opponentIdentityNumber: '',
       clientId: Number(parsed.clientId || 0),
@@ -1306,7 +1308,7 @@ function loadCaseIntakeDraft(draftKey: string): IntakeFormState | null {
 }
 
 export function persistableCaseIntakeDraft(form: IntakeFormState) {
-  const { representationNote: _representationNote, ...cacheable } = form
+  const { representationNote: _representationNote, reviewedSources: _reviewedSources, ...cacheable } = form
   return {
     ...cacheable,
     // A shared workstation must not retain a client's or opponent's identity
@@ -4287,7 +4289,7 @@ export function CaseIntakeWorkbench() {
   return memoryOnly ? <IntakeSessionBoundary>{editor}</IntakeSessionBoundary> : editor
 }
 
-function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memoryOnly: boolean }) {
+function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; memoryOnly: boolean }) {
   const navigate = useNavigate()
   const { user: activeUser } = useAppStore()
   const isAssistant =
@@ -4327,6 +4329,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const narrowPilotAssistantInputRef = React.useRef('')
   const coachPending = React.useRef(false)
   const preparationPending = React.useRef(false)
+  const previouslyAppliedSources = React.useRef<IntakeFieldSources>({})
   const unappliedContext = React.useRef(false)
   const [restoreGeneration, setRestoreGeneration] = React.useState(0)
   const discardApproved = React.useRef(false)
@@ -4432,6 +4435,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const partyStructure = (draft: IntakeFormState, related: IntakeRelatedParty[]) =>
     partyInputs({ ...draft, opponentIdentityType: '', opponentIdentityNumber: '', opponentAliases: '' }, related)
   const changeEditor = () => {
+    previouslyAppliedSources.current = {}
     editorEpoch.current++
     setSavingDraft(false)
     setCheckingConflict(false)
@@ -4614,7 +4618,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     const opponentParty = restoredOpponent(payload)
     const opponentMetadata = recordValue(opponentParty?.metadata)
     const aliasColumn = opponentParty?.aliases ?? opponentParty?.entityAliases
-    return {
+    const restored = {
       ...form,
       representationNote: typeof metadata.representation_note === 'string' ? metadata.representation_note : undefined,
       businessArea: textValue(metadata.business_area, ''),
@@ -4635,6 +4639,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       opponentAliases: aliasColumn != null ? aliasesTextFromServer(aliasColumn)
         : [opponentMetadata.aliases, opponentMetadata.client_aliases, opponentMetadata.clientAliases].map(aliasesTextFromServer).find(Boolean) || '',
     }
+    return { ...restored, reviewedSources: matchingFieldSources(restored, payload.reviewed_sources) }
   }
 
   const relatedFromServer = (payload: Record<string, any>): IntakeRelatedParty[] => {
@@ -4768,7 +4773,13 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         current.filter((field) => field !== validationField),
       )
     }
-    setForm((current) => ({ ...current, [key]: value }))
+    setForm((current) => {
+      const next = { ...current, [key]: value }
+      if (current.reviewedSources && key in current.reviewedSources && value !== current[key]) {
+        next.reviewedSources = matchingFieldSources(next, current.reviewedSources)
+      }
+      return next
+    })
   }
 
   const updateClient = (clientId: number) => {
@@ -4825,6 +4836,13 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         ...(!existing || savedTags.current !== JSON.stringify(caseTags) ? { case_tags: caseTags } : {}),
       },
     }
+    const previousSources: IntakeFieldSources | undefined = existing && lastServerSavedProjection
+      ? JSON.parse(lastServerSavedProjection).form.reviewedSources : undefined
+    const sourcePatch = Object.fromEntries(reviewedFieldKeys.flatMap(key => {
+      const next = form.reviewedSources?.[key]
+      return JSON.stringify(previousSources?.[key]) === JSON.stringify(next) ? [] : [[key, next ?? null]]
+    }))
+    if (Object.keys(sourcePatch).length) payload.reviewed_sources = sourcePatch
     // Restore + edit persistence: an unedited save must not wipe stored
     // parties with an empty array, and a truncated restore (the aggregate
     // caps party rows at 20) must never replace stored rows with partial
@@ -5354,7 +5372,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     savedPartyStructure.current = baseline ? partyStructure(baseline, restoredRelated) : ''
     savedPartyInputs.current = baseline ? partyInputs(baseline, restoredRelated) : ''
     localRestore.current = Boolean(storedDraft.intakeId)
-    setForm(storedDraft)
+    const local = { ...storedDraft, representationNote: storedDraft.representationNote ?? baseline?.representationNote }
+    setForm({ ...local, reviewedSources: matchingFieldSources(local, baseline?.reviewedSources) })
     setDraftActive(true)
     setStoredDraft(null)
     if (baseline) {
@@ -5492,24 +5511,42 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
 
   // A model review may finish after manual edits or a draft restore.
   const sameCoachDraft = editorGuard()
-  const applyCoachFields = (fields: IntakePrefill, fromPreparation = false) => {
+  const applyCoachFields = (fields: IntakePrefill, fromPreparation = false, sources?: IntakeFieldSources) => {
     if (!sameCoachDraft()) return
     const before = fromPreparation ? liveEditor.current.form : form
-    const allowed = Object.keys(coachFieldLabels) as (keyof IntakePrefill)[]
+    const reviewed = matchingFieldSources(fields, sources)
+    // Applying a later correction must not replay previously applied values over the lawyer's manual edits.
+    const unchangedReviews = reviewedFieldKeys.filter(key => reviewed?.[key] &&
+      JSON.stringify(previouslyAppliedSources.current[key]) === JSON.stringify(reviewed[key]))
+    const allowed = (Object.keys(coachFieldLabels) as (keyof IntakePrefill)[])
+      .filter(key => !unchangedReviews.some(unchanged => unchanged === key))
     const changed = allowed.filter(key => typeof fields[key] === 'string' && fields[key]?.trim() && fields[key] !== before[key])
-    if (!changed.length) return
+    const sourceChanges = reviewedFieldKeys.filter(key => reviewed?.[key] && allowed.includes(key) &&
+      JSON.stringify(reviewed[key]) !== JSON.stringify(before.reviewedSources?.[key]))
+    const affected = [...new Set([...changed, ...sourceChanges])]
+    if (!affected.length) return
     const apply = () => {
       if (!sameCoachDraft()) return
-      if (changed.some(key => liveEditor.current.form[key] !== before[key])) {
+      const live = liveEditor.current.form
+      if (affected.some(key => live[key] !== before[key]) ||
+          sourceChanges.some(key => JSON.stringify(live.reviewedSources?.[key]) !== JSON.stringify(before.reviewedSources?.[key]))) {
         message.warning('当前表单已有更新，请重新核对候选。')
         return
       }
+      if (reviewed) previouslyAppliedSources.current = { ...previouslyAppliedSources.current, ...reviewed }
       for (const key of changed) updateForm(key, fields[key]!)
+      if (sourceChanges.length) {
+        setDraftActive(true)
+        setForm(current => ({ ...current, reviewedSources: matchingFieldSources(current,
+          { ...current.reviewedSources, ...Object.fromEntries(sourceChanges.map(key => [key, reviewed![key]])) }) }))
+      }
     }
     if (fromPreparation) {
       Modal.confirm({
         title: '核对当前表单和整理候选',
-        content: <ul>{changed.map(key => <li key={key}>{coachFieldLabels[key]}：{before[key] || '尚未填写'} → {fields[key]}</li>)}</ul>,
+        content: <ul>{affected.map(key => <li key={key}>{coachFieldLabels[key]}：{changed.includes(key)
+          ? (before[key] || '尚未填写') + ' → ' + fields[key] : '保留现值，更新出处'}
+          {reviewed?.[key as ReviewedFieldKey] && <blockquote>{reviewed[key as ReviewedFieldKey]!.quote}</blockquote>}</li>)}</ul>,
         okText: '确认替换并填入', cancelText: '保留当前表单', onOk: apply,
       })
     } else apply()
@@ -5592,6 +5629,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
             onPendingChange={handleCoachPending} busy={savingDraft || checkingConflict || submitting}>
             <AssistantChat apiRequest={apiRequest} onPendingChange={handlePreparationPending} onSettings={() => navigate('/settings')}
               onDrafts={() => { setServerDraftsExpanded(true); loadServerDrafts(1, false) }}
+              onFillReviewed={(fields, sources) => applyCoachFields(fields, true, sources)}
               onFillNew={fields => applyCoachFields(fields, true)} />
           </IntakeCoach>
         </div>
@@ -5837,6 +5875,16 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
                     <small>请在当事人信息中另行核对并选择客户档案。</small>
                   </div>
                 )}
+              {form.reviewedSources && <section className='batch-advice' aria-label='已核对字段出处'>
+                <strong>已核对字段出处</strong>
+                {reviewedFieldKeys.map(key => {
+                  const item = form.reviewedSources?.[key]
+                  return item && item.value === form[key] && <p key={key} data-intake-source={key}>
+                    {coachFieldLabels[key]} · {item.sources.length > 1 ? '可能出处：' : ''}陈述 {item.sources.join('、')}
+                    <br />{item.quote}
+                  </p>
+                })}
+              </section>}
               {!assistantMode && assistantPanel}
               {(narrowPilot.notice || narrowPilot.pending) && (
                 <Alert type='warning' showIcon message={narrowPilot.notice || '原保存结果待核实'} description={(
@@ -10406,16 +10454,17 @@ export function UserAccessCenter() {
 export function TrialAssistantChat() {
   const navigate = useNavigate()
   const userId = useAppStore(state => state.user?.id)
-  return <AssistantChat key={userId} apiRequest={apiRequest} onSettings={() => navigate('/settings')} onDrafts={() => navigate('/case/create?mode=assistant')}
-    onFillNew={fields => {
-      const token = getToken()
-      if (!token || !userId || getUserInfo()?.id !== userId) {
-        message.error('登录状态已变更，请重新进入助手。')
-        return
-      }
-      const intakeTicket = prepareIntakeHandoff(String(userId), token, fields)
-      navigate('/case/create', { state: { intakeTicket } })
-    }} />
+  const openPrepared = (fields: IntakePrefill, sources?: IntakeFieldSources) => {
+    const token = getToken()
+    if (!token || !userId || getUserInfo()?.id !== userId) {
+      message.error('登录状态已变更，请重新进入助手。')
+      return
+    }
+    const intakeTicket = prepareIntakeHandoff(String(userId), token, fields, sources)
+    navigate('/case/create', { state: { intakeTicket } })
+  }
+  return <AssistantChat key={userId} apiRequest={apiRequest} onSettings={() => navigate('/settings')}
+    onDrafts={() => navigate('/case/create?mode=assistant')} onFillNew={openPrepared} onFillReviewed={openPrepared} />
 }
 
 export function TrialModelSettings() {
