@@ -95,6 +95,29 @@ func (h *WaiverHandler) CreateWaiverRequest(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", err.Error())
 		return
 	}
+	if h.db == nil {
+		common.NewAPIError(c, http.StatusServiceUnavailable, "APPROVAL_AUTHZ_UNAVAILABLE", "审批记录暂时不可核验")
+		return
+	}
+	approval, err := services.NewApprovalService(h.db.WithContext(c.Request.Context())).GetApprovalForAuthorization(contextUserID(c), approvalID)
+	if err != nil {
+		if strings.Contains(err.Error(), "无权") {
+			forbidObjectAccess(c)
+		} else {
+			common.APIInternalServerError(c, "读取审批记录失败")
+		}
+		return
+	}
+	if approval == nil {
+		common.APINotFound(c, "审批记录不存在")
+		return
+	}
+	boundCheckID := approvalConflictCheckID(approval)
+	if boundCheckID == "" || (req.ConflictCheckID != "" && strings.TrimSpace(req.ConflictCheckID) != boundCheckID) {
+		common.NewAPIError(c, http.StatusConflict, "WAIVER_APPROVAL_CHECK_MISMATCH", "审批关联的检测回执缺失或与申请不一致")
+		return
+	}
+	req.ConflictCheckID = boundCheckID
 	if !h.authorizeConflictTask(c, req.ConflictCheckID) {
 		return
 	}
@@ -103,6 +126,9 @@ func (h *WaiverHandler) CreateWaiverRequest(c *gin.Context) {
 	userName := contextUserName(c)
 	application, err := h.waiverService.CreateWaiver(c.Request.Context(), approvalID, userID, userName, contextUserRole(c), &req)
 	if err != nil {
+		if writeWaiverGateError(c, err) {
+			return
+		}
 		if errors.Is(err, services.ErrWaiverForbidden) {
 			common.NewAPIError(c, http.StatusForbidden, "WAIVER_FORBIDDEN", "无权创建或自批该豁免申请")
 			return
@@ -131,6 +157,9 @@ func (h *WaiverHandler) CreateConflictWaiverRequest(c *gin.Context) {
 	}
 	application, err := h.waiverService.CreateWaiver(c.Request.Context(), "", contextUserID(c), contextUserName(c), contextUserRole(c), &req)
 	if err != nil {
+		if writeWaiverGateError(c, err) {
+			return
+		}
 		if errors.Is(err, services.ErrWaiverForbidden) {
 			common.NewAPIError(c, http.StatusForbidden, "WAIVER_FORBIDDEN", "无权创建或自批该豁免申请")
 			return
@@ -228,6 +257,9 @@ func (h *WaiverHandler) DecideWaiverRequest(c *gin.Context) {
 
 	application, err := h.waiverService.DecideWaiver(c.Request.Context(), waiverID, contextUserID(c), contextUserName(c), contextUserRole(c), &req)
 	if err != nil {
+		if writeWaiverGateError(c, err) {
+			return
+		}
 		if errors.Is(err, services.ErrWaiverForbidden) {
 			common.NewAPIError(c, http.StatusForbidden, "WAIVER_FORBIDDEN", "申请人不得自批，且只有指定复核人或管理人员可以处理豁免")
 			return
@@ -241,6 +273,15 @@ func (h *WaiverHandler) DecideWaiverRequest(c *gin.Context) {
 	}
 
 	common.APISuccess(c, application)
+}
+
+func writeWaiverGateError(c *gin.Context, err error) bool {
+	var gate *services.ApprovalConflictGateError
+	if !errors.As(err, &gate) {
+		return false
+	}
+	common.NewAPIError(c, http.StatusConflict, gate.Code, gate.Message)
+	return true
 }
 
 func contextUserRole(c *gin.Context) string {
