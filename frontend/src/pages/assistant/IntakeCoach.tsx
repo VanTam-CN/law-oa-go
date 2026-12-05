@@ -24,6 +24,7 @@ export type IntakeCoachProps = {
   onApply: (fields: IntakePrefill) => void
   onSave: () => unknown
   onCheck: () => unknown
+  reviewReceipt?: { taskId: string; apiRequest: (path: string) => Promise<any> }
   recheck?: { taskId: string; apiRequest: (path: string) => Promise<any>; run: () => unknown }
   onPendingChange?: (pending: boolean) => void
   busy?: boolean
@@ -175,6 +176,9 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const [located, setLocated] = useState<IntakeCoachMode | null>(null)
   const [showChecklist, setShowChecklist] = useState(false)
   const [checking, setChecking] = useState<false | 'check' | 'recheck'>(false)
+  const [reviewTask, setReviewTask] = useState('')
+  const currentReviewTask = props.reviewReceipt?.taskId
+  useEffect(() => { setReviewTask('') }, [currentReviewTask, mode, form.revision, busy])
   const checkDraft = useRef(props.isCurrentDraft)
   const checkHeading = useRef<HTMLHeadingElement>(null)
   const field = props.missing[0]
@@ -310,6 +314,16 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     const raw = input.trim()
     if (!raw || blocked || running.current || candidates.length) return
     const command = raw.replace(/[。！!]$/u, '')
+    setReviewTask('')
+    if (/^(?:请帮我|帮我|请)?处理这次利冲复核$/.test(command) && !matter) {
+      setInput('')
+      setShowChecklist(false)
+      if (currentReviewTask && !props.reopenRequired) {
+        setReviewTask(currentReviewTask)
+        setNotice('')
+      } else setNotice('请打开当前已检测且未修改的草稿，再处理这次复核。')
+      return
+    }
     if (/^(?:还[差缺]什么|下一步(?:怎么做)?)[？?]?$/.test(command)) {
       setShowChecklist(true)
       setInput('')
@@ -449,6 +463,15 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         </div>
       )}
       <div className='ic-body' hidden={mode !== 'assist'}>
+        {reviewTask && reviewTask === currentReviewTask && props.reviewReceipt && form.intakeId &&
+          !busy && !props.reopenRequired && !advanced && !commandPending && (
+          <SavedConflictReceipt intakeId={form.intakeId} taskId={reviewTask}
+            apiRequest={props.reviewReceipt.apiRequest} autoOpen forReview>
+            <a href={'/conflict?' + new URLSearchParams({ task_id: reviewTask, intake_id: form.intakeId, focus: 'review' })}>
+              进入本次原生复核
+            </a>
+          </SavedConflictReceipt>
+        )}
         {checking && !busy && !props.reopenRequired && (
           <section className='ic-review' aria-label={field ? '补充利冲资料' : '核对本次利冲检查'}>
             <h3 ref={checkHeading} tabIndex={-1} aria-live='polite'>{field ? questions[field] : '核对本次利冲检查'}</h3>

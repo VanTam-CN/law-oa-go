@@ -249,8 +249,15 @@ test('同案复查先核对回执，单次检测后重开逐张查看两个历�
   await page.route('**/api/v1/conflict/tasks/*/result', route => {
     const id = new URL(route.request().url()).pathname.split('/').at(-2)
     return route.fulfill({ json: { data: { task: { intakeId: '801', taskId: id, checkId: id, status: 'COMPLETED' },
-      result: { checkId: id, decision: { status: id === first ? 'CLEAR' : 'REVIEW_REQUIRED', coverageStatus: 'COMPLETE' } } } } })
+      result: { checkId: id, decision: { status: id === first ? 'CLEAR' : 'REVIEW_REQUIRED', coverageStatus: id === first ? 'COMPLETE' : 'COVERAGE_LIMITED',
+        coverageNotice: '本次已覆盖律所登记的数据源', recommendation: '请核准相关主体角色' } } } } })
   })
+  const projectedNotes = '复核结论已形成；涉及历史事项的依据仅向获授权核查人披露。'
+  let reviewedId = first
+  await page.route('**/api/v1/conflict/tasks/CCT_SECOND/review', route => route.fulfill({
+    json: { success: true, data: { id: 19, checkId: reviewedId, decision: 'insufficient_information',
+      reviewerName: '独立核查人', createdAt: '2026-12-05T09:00:00Z', notes: projectedNotes } },
+  }))
   const open = async () => {
     await page.getByRole('button', { name: '打开服务端草稿' }).click()
     await page.getByRole('button', { name: title, exact: true }).click()
@@ -283,5 +290,29 @@ test('同案复查先核对回执，单次检测后重开逐张查看两个历�
   await expect(history).toContainText('历史决策：待独立人工复核')
   await history.getByRole('button', { name: '查看回执 ' + first }).click()
   await expect(history).toContainText('历史决策：上次检测未发现可识别冲突')
+  await send(page, '帮我处理这次利冲复核')
+  const review = page.getByRole('region', { name: '本次利冲复核' })
+  await expect(review).toContainText(second)
+  await expect(review).toContainText('本次已覆盖律所登记的数据源')
+  await expect(review).toContainText('请核准相关主体角色')
+  await expect(review.getByRole('list', { name: '建议人工核对' })).toContainText('调卷')
+  await expect(review).not.toContainText(projectedNotes)
+  await review.getByRole('link', { name: '进入本次原生复核' }).click()
+  await expect(page).toHaveURL(url => url.pathname === '/conflict' && url.searchParams.get('task_id') === second && url.searchParams.get('intake_id') === '801')
+  const detail = page.getByRole('dialog', { name: '冲突检测详情' })
+  await expect(detail.getByRole('heading', { name: '人工复核记录' })).toBeVisible()
+  await expect(detail.getByRole('alert')).toContainText('读取本次复核意见失败')
+  await expect(detail.getByText(projectedNotes)).toHaveCount(0)
+  reviewedId = second
+  await detail.getByRole('button', { name: '重试读取意见' }).click()
+  await expect(detail.getByText(projectedNotes, { exact: true })).toBeVisible()
+  await expect(detail.getByText('信息不足', { exact: true })).toBeVisible()
+  await expect(detail.getByRole('button', { name: '提交人工复核结论' })).toHaveCount(0)
+  await expect(detail.getByRole('button', { name: '发起冲突审批' })).toHaveCount(0)
+  await page.goto('/case/create?coach=talk')
+  await open()
+  await send(page, '帮我处理这次利冲复核')
+  await expect(review).toContainText(projectedNotes)
+  await expect(review).toContainText('已记录意见：信息不足')
   expect(writes).toEqual(['POST ' + draft + '/conflict-check'])
 })

@@ -134,3 +134,21 @@ test.each([
   rerender(page(next))
   expect(screen.getByRole('status')).toBeEmptyDOMElement()
 })
+
+test.each(['COVERAGE_LIMITED', 'COMPLETE'])('本次复核按回执覆盖状态 %s 展示建议与已记录的授权意见', async coverageStatus => {
+  const apiRequest = jest.fn<RequestReceipt>().mockResolvedValueOnce({
+    task, result: { ...result, decision: { ...decision, coverageStatus, coverageNotice: '律所登记的检索范围' } },
+  }).mockResolvedValueOnce({ id: 7, checkId: taskId, decision: 'insufficient_information',
+    reviewerName: '本次核查人', createdAt: '2026-12-05T12:00:00Z', notes: '授权披露的复核依据' })
+  render(<SavedConflictReceipt {...props} apiRequest={apiRequest} forReview autoOpen />)
+  const region = screen.getByRole('region', { name: '本次利冲复核' })
+  expect(await screen.findByText('复核依据：授权披露的复核依据')).toBeVisible()
+  expect(region).toHaveTextContent('覆盖说明：律所登记的检索范围')
+  expect(region).toHaveTextContent(decision.recommendation)
+  if (coverageStatus === 'COVERAGE_LIMITED') {
+    expect(screen.getByRole('list', { name: '建议人工核对' })).toHaveTextContent('权威台账')
+    expect(region).toHaveTextContent('调卷')
+    expect(region).toHaveTextContent('双方全称、别名、主体标识及关联方')
+  } else expect(screen.queryByRole('list', { name: '建议人工核对' })).toBeNull()
+  expect(apiRequest.mock.calls).toEqual([['/conflict/tasks/CCT_1/result'], ['/conflict/tasks/CCT_1/review']])
+})

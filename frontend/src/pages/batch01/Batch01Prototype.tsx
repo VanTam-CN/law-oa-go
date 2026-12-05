@@ -1,4 +1,5 @@
 import SavedConflictReceipt, { ConflictHistory } from '@/pages/assistant/SavedConflictReceipt'
+import { verifiedReceiptResult, verifiedReview, reviewDecisionLabels } from '@/pages/assistant/conflictReceipt'
 import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
 import AssistantChat from '@/pages/assistant/AssistantChat'
 import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill, type PreparedIntake, matchingFieldSources, reviewedFieldKeys, type ReviewedFieldKey, type IntakeFieldSources } from '@/pages/assistant/intakeHandoff'
@@ -454,11 +455,7 @@ function conflictDispositionLabel(value: unknown) {
     BLOCKED: '暂停接案',
     WAIVER_PENDING: '豁免评估中',
     WAIVED: '已按条件豁免',
-    no_conflict: '无冲突',
-    confirmed_conflict: '确认冲突',
-    false_positive: '误报',
-    insufficient_information: '信息不足',
-    waiver_requested: '申请豁免',
+    ...reviewDecisionLabels,
   }
   const raw = textValue(value, '')
   return labels[raw] || labels[raw.toUpperCase()] || raw || '未形成结论'
@@ -5284,11 +5281,11 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
   )
   const lastRecheck = React.useRef('')
   const recheckVersion = JSON.stringify([form.intakeId, form.revision])
-  const recheckTaskID = canReuseSavedIntake && !isConflictResultStale && !auxiliaryInput &&
-    !narrowPilot.storageBlocked && !missingCheckFields.length && savedIntake?.status === 'conflict_ready' &&
-    lastRecheck.current !== recheckVersion
+  const currentReceiptID = canReuseSavedIntake && !isConflictResultStale && !auxiliaryInput &&
+    !narrowPilot.storageBlocked && !missingCheckFields.length && savedIntake?.status === 'conflict_ready' && !runtime.reopenRequired
     ? savedReceiptID || (runtime.conflictTask?.revision === form.revision
       ? textValue(runtime.conflictTask?.taskId, '') : '') : ''
+  const recheckTaskID = lastRecheck.current !== recheckVersion ? currentReceiptID : undefined
   const conflictEvidence = primaryConflictEvidence(runtime.conflict)
   const conflictReviewParams = new URLSearchParams()
   if (conflictTaskID) conflictReviewParams.set('task_id', conflictTaskID)
@@ -5641,6 +5638,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
             relatedNames={relatedParties.map(p => p.name)} reviewVersion={editVersion.current}
             isCurrentDraft={sameCoachDraft} reuseSaved={canReuseSavedIntake}
+            reviewReceipt={currentReceiptID ? { taskId: currentReceiptID, apiRequest } : undefined}
             recheck={recheckTaskID ? { taskId: recheckTaskID, apiRequest, run: () => performConflictCheck(recheckTaskID) } : undefined}
             onAnswerText={(key, value) => {
               if (sameCoachDraft() && missingCheckFields.includes(key)) updateForm(key, value)
@@ -6661,6 +6659,12 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
 }
 
 export function ConflictCheckResults() {
+  const [params] = useSearchParams()
+  const focusedReview = params.get('focus') === 'review'
+  return <ConflictResultsPage key={focusedReview ? params.toString() : 'queue'} focusedReview={focusedReview} />
+}
+
+function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const [commandCenter, setCommandCenter] = React.useState<CommandCenterPayload | null>(null)
@@ -6673,7 +6677,12 @@ export function ConflictCheckResults() {
       : '全部结果',
   )
   const [creatingApproval, setCreatingApproval] = React.useState(false)
-  const [latestReview, setLatestReview] = React.useState<Record<string, unknown>>({})
+  const [reviewLoadedFor, setReviewLoadedFor] = React.useState('')
+  const [reviewLoadFailed, setReviewLoadFailed] = React.useState(false)
+  const [reviewAttempt, setReviewAttempt] = React.useState(0)
+  const selectedTask = React.useRef(selectedConflict?.id)
+  selectedTask.current = selectedConflict?.id
+  const [reviewRecord, setLatestReview] = React.useState<Record<string, unknown>>({})
   const [reviewerAssignment, setReviewerAssignment] = React.useState<Record<string, unknown>>({})
   const [reviewerCandidates, setReviewerCandidates] = React.useState<Array<Record<string, any>>>([])
   const [selectedReviewerID, setSelectedReviewerID] = React.useState<number | undefined>()
@@ -6715,6 +6724,30 @@ export function ConflictCheckResults() {
 
   const riskItems = listOf(commandCenter?.risk_queue)
   const requestedTaskID = searchParams.get('task_id') || ''
+  const requestedIntakeID = searchParams.get('intake_id') || ''
+  const focusReviewAnchor = React.useCallback((node: HTMLParagraphElement | null) => node?.focus(), [])
+  const [receiptUnavailable, setReceiptUnavailable] = React.useState(false)
+  React.useEffect(() => {
+    if (!focusedReview) return
+    if (!requestedTaskID || !requestedIntakeID) {
+      setReceiptUnavailable(true)
+      return
+    }
+    const controller = new AbortController()
+    apiRequest<any>(`/conflict/tasks/${encodeURIComponent(requestedTaskID)}/result`, { signal: controller.signal })
+      .then(response => {
+        if (controller.signal.aborted) return
+        const result = verifiedReceiptResult(response, requestedIntakeID, requestedTaskID)
+        setSelectedConflict({
+          id: requestedTaskID, status: 'COMPLETED', check_result: result,
+          title: response.task.caseName, client_name: response.task.clientName,
+          case_type: response.task.caseType, check_time: result.checkTime,
+          has_conflict: result.hasConflict, risk_level: result.riskAssessment?.overallRisk,
+        })
+      })
+      .catch(() => { if (!controller.signal.aborted) setReceiptUnavailable(true) })
+    return () => controller.abort()
+  }, [focusedReview, requestedIntakeID, requestedTaskID])
   const riskFilterLevels: Record<string, string[]> = {
     高风险: ['HIGH', 'CRITICAL'],
     中风险: ['MEDIUM'],
@@ -6737,14 +6770,14 @@ export function ConflictCheckResults() {
           )
 
   React.useEffect(() => {
-    if (!requestedTaskID || !commandCenter) return
+    if (focusedReview || !requestedTaskID || !commandCenter) return
     const requested = listOf(commandCenter.risk_queue).find(
       (item) => textValue(item.id, '') === requestedTaskID,
     )
     if (requested) {
       setSelectedConflict(requested)
     }
-  }, [commandCenter, requestedTaskID])
+  }, [commandCenter, requestedTaskID, focusedReview])
   const contextCaseID = searchParams.get('case_id') || ''
   const contextCaseNumber = searchParams.get('case_number') || ''
   const contextCaseTitle = searchParams.get('case_title') || ''
@@ -6753,7 +6786,7 @@ export function ConflictCheckResults() {
     riskItems.find((item) =>
       conflictMatchesCaseContext(item, contextCaseID, contextCaseNumber, contextCaseTitle),
     )
-  const requestedTaskUnavailable = Boolean(
+  const requestedTaskUnavailable = focusedReview ? receiptUnavailable : Boolean(
     requestedTaskID && commandCenter && !contextConflict,
   )
   const criticalRiskCount = riskItems.filter(
@@ -7055,6 +7088,7 @@ export function ConflictCheckResults() {
       textValue(selectedConflict?.status, '').toUpperCase() === 'STALE' ||
       textValue(selectedDecision.status, '').toUpperCase() === 'STALE',
   )
+  const latestReview = reviewRecord.checkId === selectedConflict?.id ? reviewRecord : {}
   const selectedDecisionView = deriveConflictDecisionViewModel(selectedConflict, {
     stale: selectedIsStale,
     review: latestReview,
@@ -7086,11 +7120,15 @@ export function ConflictCheckResults() {
     reviewerAssignment.reviewer_id || reviewerAssignment.reviewerId,
     0,
   )
-  const currentUserIsAssignedReviewer = isAssignedConflictReviewer(
+  const currentUserIsAssignedReviewer = reviewerAssignment.check_id === selectedConflict?.id && isAssignedConflictReviewer(
     currentUserInfo?.id,
     reviewerAssignment,
   )
 
+  const coverage = selectedDecision.coverageStatus
+  const canSubmitReview = Boolean(canReviewConflict && currentUserInfo?.isActive !== false && currentUserIsAssignedReviewer && reviewerAssignment.id &&
+    reviewLoadedFor === selectedConflict?.id && selectedDecisionView.needsHumanReview && !hasExistingReview &&
+    (coverage === 'COMPLETE' || coverage === 'COVERAGE_LIMITED'))
   const loadSubjectRegistrations = React.useCallback(() => {
     if (!canReviewConflict) {
       setSubjectRegistrations([])
@@ -7133,19 +7171,23 @@ export function ConflictCheckResults() {
   React.useEffect(() => {
     setReviewDecision('')
     setReviewNotes('')
-    setLatestReview(recordValue(selectedCheckResult.review))
+    let active = true
+    setReviewLoadedFor('')
+    setReviewLoadFailed(false)
+    setLatestReview({})
     setReviewerAssignment({})
     setSelectedReviewerID(undefined)
     setLatestWaiver(recordValue(selectedCheckResult.waiver))
     if (!selectedConflict?.id) return
-    apiRequest<any>(`/conflict/tasks/${selectedConflict.id}/review`)
-      .then((response) => {
-        const review = recordValue(response?.review || response)
-        setLatestReview(
-          Object.keys(review).length > 0 ? review : recordValue(selectedCheckResult.review),
-        )
+    const taskID = selectedConflict.id
+    apiRequest<any>(`/conflict/tasks/${encodeURIComponent(taskID)}/review`)
+      .then(response => {
+        if (!active) return
+        const review = verifiedReview(response, taskID)
+        setLatestReview(review || {})
+        setReviewLoadedFor(taskID)
       })
-      .catch(() => setLatestReview(recordValue(selectedCheckResult.review)))
+      .catch(() => { if (active) setReviewLoadFailed(true) })
     const selectedWaiver = recordValue(selectedCheckResult.waiver)
     const shouldLoadWaiver =
       Object.keys(selectedWaiver).length > 0 ||
@@ -7153,16 +7195,18 @@ export function ConflictCheckResults() {
     if (shouldLoadWaiver) {
       apiRequest<any>(`/conflict/tasks/${selectedConflict.id}/waiver`)
         .then((response) => {
+          if (!active) return
           const waiver = recordValue(response)
           setLatestWaiver(Object.keys(waiver).length > 0 ? waiver : selectedWaiver)
         })
-        .catch(() => setLatestWaiver(selectedWaiver))
+        .catch(() => { if (active) setLatestWaiver(selectedWaiver) })
     } else {
       setLatestWaiver(selectedWaiver)
     }
     if (canReviewConflict) {
       apiRequest<any>(`/conflict/tasks/${selectedConflict.id}/reviewer-assignment`)
         .then((response) => {
+          if (!active) return
           const assignment = recordValue(response?.assignment || response)
           setReviewerAssignment(assignment)
           if (assignment.reviewer_id || assignment.reviewerId) {
@@ -7171,15 +7215,17 @@ export function ConflictCheckResults() {
             )
           }
         })
-        .catch(() => setReviewerAssignment({}))
+        .catch(() => { if (active) setReviewerAssignment({}) })
       apiRequest<any>('/conflict/reviewer-candidates')
         .then((response) => {
+          if (!active) return
           const candidates = Array.isArray(response) ? response : listOf(response?.data)
           setReviewerCandidates(candidates as Array<Record<string, any>>)
         })
-        .catch(() => setReviewerCandidates([]))
+        .catch(() => { if (active) setReviewerCandidates([]) })
     }
-  }, [selectedConflict?.id, canReviewConflict])
+    return () => { active = false }
+  }, [selectedConflict?.id, canReviewConflict, reviewAttempt])
 
   const assignConflictReviewer = async () => {
     if (!selectedConflict?.id || !selectedReviewerID) {
@@ -7199,6 +7245,7 @@ export function ConflictCheckResults() {
           }),
         },
       )
+      if (selectedTask.current !== selectedConflict.id) return
       setReviewerAssignment(recordValue(response?.assignment || response))
       message.success('已指定独立复核人；完成复核前不能形成无冲突结论')
     } catch (error) {
@@ -7217,8 +7264,8 @@ export function ConflictCheckResults() {
       message.warning('请填写复核依据，确保结论可以审计')
       return
     }
-    if (canReviewConflict && !reviewerAssignment.id) {
-      message.warning('请先指定独立复核人并完成回避声明')
+    if (!canSubmitReview || submittingReview ||
+        (coverage === 'COVERAGE_LIMITED' && reviewDecision !== 'insufficient_information')) {
       return
     }
     setSubmittingReview(true)
@@ -7227,7 +7274,9 @@ export function ConflictCheckResults() {
         method: 'POST',
         body: JSON.stringify({ decision: reviewDecision, notes: reviewNotes.trim() }),
       })
-      const review = recordValue(response?.review || response)
+      if (selectedTask.current !== selectedConflict.id) return
+      const review = verifiedReview(response, selectedConflict.id)
+      if (!review) throw new Error('未取得本次保存回执，请重开核对复核记录。')
       setLatestReview(review)
       setSelectedConflict((current) =>
         current
@@ -7821,7 +7870,7 @@ export function ConflictCheckResults() {
                     {canReviewConflict ? '处理冲突审批' : '进入冲突审批'}
                   </Button>,
                 ]
-              : selectedDecisionView.needsHumanReview && !canReviewConflict
+              : !focusedReview && selectedDecisionView.needsHumanReview && !canReviewConflict
                 ? [
                     <Button
                       key='review'
@@ -8242,9 +8291,13 @@ export function ConflictCheckResults() {
                 </DataTable>
               </SectionCard>
 
-              {selectedDecisionView.needsHumanReview && (
+              {(selectedDecisionView.needsHumanReview || hasExistingReview || focusedReview) && (
                 <SectionCard title='人工复核记录'>
-                  {latestReview.id ? (
+                  {focusedReview && <p ref={focusReviewAnchor} tabIndex={-1}>本次检测编号：{selectedConflict.id}</p>}
+                  {reviewLoadFailed ? <p role='alert'>读取本次复核意见失败。
+                    <Button onClick={() => setReviewAttempt(value => value + 1)}>重试读取意见</Button>
+                  </p> : reviewLoadedFor !== selectedConflict.id ? <p role='status'>正在读取本次复核意见…</p>
+                  : latestReview.id ? (
                     <div className='batch-info-grid two'>
                       <article>
                         <span>复核结论</span>
@@ -8323,29 +8376,26 @@ export function ConflictCheckResults() {
                       </div>
                       <Select
                         value={reviewDecision || undefined}
+                        aria-label='选择复核结论'
                         placeholder='选择复核结论'
                         style={{ width: '100%' }}
-                        disabled={hasExistingReview || !currentUserIsAssignedReviewer}
+                        disabled={!canSubmitReview}
                         onChange={setReviewDecision}
-                        options={[
-                          { value: 'no_conflict', label: '无冲突' },
-                          { value: 'confirmed_conflict', label: '确认冲突' },
-                          { value: 'false_positive', label: '误报' },
-                          { value: 'insufficient_information', label: '信息不足' },
-                          { value: 'waiver_requested', label: '申请豁免' },
-                        ]}
+                        options={Object.entries(reviewDecisionLabels)
+                          .filter(([value]) => coverage === 'COMPLETE' || (coverage === 'COVERAGE_LIMITED' && value === 'insufficient_information'))
+                          .map(([value, label]) => ({ value, label }))}
                       />
                       <Input.TextArea
                         value={reviewNotes}
                         onChange={(event) => setReviewNotes(event.target.value)}
                         rows={3}
-                        disabled={hasExistingReview || !currentUserIsAssignedReviewer}
+                        disabled={!canSubmitReview}
                         placeholder='填写核对对象、数据来源和判断依据'
                       />
                       <Button
                         type='primary'
                         loading={submittingReview}
-                        disabled={hasExistingReview || !currentUserIsAssignedReviewer}
+                        disabled={!canSubmitReview}
                         onClick={submitConflictReview}
                       >
                         {hasExistingReview ? '已完成复核' : '提交人工复核结论'}
@@ -8353,7 +8403,7 @@ export function ConflictCheckResults() {
                       {hasExistingReview && (
                         <p>当前检测记录已有复核结论。如有新证据，请重新运行冲突检测后再复核。</p>
                       )}
-                      {!hasExistingReview && !currentUserIsAssignedReviewer && (
+                      {!hasExistingReview && assignedReviewerID > 0 && !currentUserIsAssignedReviewer && (
                         <p>
                           已指定独立复核人：
                           {textValue(
@@ -8368,8 +8418,8 @@ export function ConflictCheckResults() {
                     </Space>
                   ) : (
                     <p>
-                      {latestReview.id
-                        ? '独立复核已完成，但当前结论仍不足以放行接案。请进入冲突审批查看后续处置。'
+                      {focusedReview || latestReview.id
+                        ? '复核意见由本次检测指定的独立核查人填写。'
                         : '当前账号不能直接下人工复核结论。请点击下方“发起冲突审批”，由独立冲突核查人完成复核。'}
                     </p>
                   )}

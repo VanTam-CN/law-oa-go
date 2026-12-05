@@ -636,3 +636,58 @@ test.describe('冲突审批快照兼容', () => {
     await expect(page.getByText(/不应展示|不应覆盖顶层/)).toHaveCount(0)
   })
 })
+
+test('指定核查人原生保存信息不足意见，失败可重试，重开只读回本张意见', async ({ page }) => {
+  await seedAuthenticatedUser(page, 'conflictOfficer')
+  const id = 'CCT_CURRENT'
+  const notes = '已核对当前主体，历史合伙档案尚待补充。'
+  let review: Record<string, unknown> | null = null
+  let rejectOnce = true
+  let reviewerId = 6
+  const posts: unknown[] = []
+  await page.route('**/api/v1/conflict/tasks/CCT_CURRENT/*', route => {
+    const path = new URL(route.request().url()).pathname
+    const ok = (data: unknown) => route.fulfill({ json: { success: true, data } })
+    if (path.endsWith('/result')) return ok({
+      task: { taskId: id, checkId: id, intakeId: '801', status: 'COMPLETED' },
+      result: { checkId: id, decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COVERAGE_LIMITED',
+        coverageNotice: '历史合伙档案尚未登记', recommendation: '核准档案范围' } },
+    })
+    if (path.endsWith('/reviewer-assignment')) return ok({ id: 1, check_id: id, reviewer_id: reviewerId, status: 'ACTIVE' })
+    if (path.endsWith('/review') && route.request().method() === 'GET') return ok(review)
+    if (path.endsWith('/review') && route.request().method() === 'POST') {
+      const body = route.request().postDataJSON()
+      posts.push(body)
+      if (rejectOnce) {
+        rejectOnce = false
+        return route.fulfill({ status: 409, json: { success: false, message: '保存被拒绝' } })
+      }
+      review = { ...body, id: 7, checkId: id, reviewerName: '指定核查人', createdAt: '2026-12-05T09:00:00Z' }
+      return ok(review)
+    }
+    return route.abort()
+  })
+  await page.goto('/conflict?focus=review&intake_id=801&task_id=' + id)
+  const dialog = page.getByRole('dialog', { name: '冲突检测详情' })
+  const submit = dialog.getByRole('button', { name: '提交人工复核结论' })
+  const opinion = dialog.getByPlaceholder('填写核对对象、数据来源和判断依据')
+  await expect(dialog.getByText('不能代其提交本次复核结论', { exact: false })).toBeVisible()
+  await expect(submit).toBeDisabled()
+  reviewerId = 5
+  await page.reload()
+  await expect(opinion).toBeEnabled()
+  await dialog.getByRole('combobox', { name: '选择复核结论' }).click()
+  await expect(page.getByRole('option', { name: '无冲突', exact: true })).toHaveCount(0)
+  await page.locator('.ant-select-item-option').filter({ hasText: '信息不足' }).click()
+  await opinion.fill(notes)
+  await submit.click()
+  await expect(page.locator('.ant-message')).toContainText('保存被拒绝')
+  await expect(opinion).toHaveValue(notes)
+  await submit.click()
+  await expect(dialog.getByText(notes, { exact: true })).toBeVisible()
+  await page.reload()
+  await expect(dialog.getByText(notes, { exact: true })).toBeVisible()
+  await expect(dialog.getByText('指定核查人', { exact: true })).toBeVisible()
+  await expect(dialog.getByRole('button', { name: '已完成复核' })).toBeDisabled()
+  expect(posts).toEqual(Array(2).fill({ decision: 'insufficient_information', notes }))
+})
