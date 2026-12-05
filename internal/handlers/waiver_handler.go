@@ -30,15 +30,15 @@ func NewWaiverHandlerWithAuthorization(waiverService *services.WaiverWorkflowSer
 // as the conflict result handlers. Waiver payloads contain sensitive conflict
 // facts, so the waiver endpoint must not become a disclosure or write side
 // channel.
-func (h *WaiverHandler) authorizeConflictTask(c *gin.Context, taskID string) bool {
+func (h *WaiverHandler) authorizeConflictTask(c *gin.Context, taskID string) string {
 	if h.db == nil || h.authz == nil {
 		common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_CONTEXT_AUTHZ_UNAVAILABLE", "冲突案件权限服务未初始化，已阻止豁免操作")
-		return false
+		return ""
 	}
 	taskID = strings.TrimSpace(taskID)
 	if taskID == "" {
 		common.APIBadRequest(c, "冲突检测任务ID不能为空")
-		return false
+		return ""
 	}
 	var record struct {
 		// Read the JSON column in its database representation. The business JSON
@@ -49,42 +49,75 @@ func (h *WaiverHandler) authorizeConflictTask(c *gin.Context, taskID string) boo
 	if err := h.db.WithContext(c.Request.Context()).Table("conflict_check_records").Where("check_id = ?", taskID).Take(&record).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			common.APINotFound(c, "冲突检测任务不存在")
-			return false
+			return ""
 		}
 		common.APIInternalServerError(c, "读取冲突检测案件上下文失败", err.Error())
-		return false
+		return ""
 	}
 	caseIDText := subjectCaseIDFromAggregateSearchParameters(record.SearchParameters)
 	if caseIDText == "" || caseIDText == "0" {
 		var caseIDs []uint
 		if err := h.db.WithContext(c.Request.Context()).Table("cases").Where("conflict_check_id = ? AND deleted_at IS NULL", taskID).Limit(2).Pluck("id", &caseIDs).Error; err != nil {
 			common.NewAPIError(c, http.StatusConflict, "CASE_CONTEXT_REQUIRED", "冲突检测缺少可验证的案件上下文，已阻止豁免操作")
-			return false
+			return ""
 		}
 		if len(caseIDs) != 1 {
 			common.NewAPIError(c, http.StatusConflict, "CASE_CONTEXT_REQUIRED", "冲突检测缺少可验证的案件上下文，已阻止豁免操作")
-			return false
+			return ""
 		}
 		caseIDText = strconv.FormatUint(uint64(caseIDs[0]), 10)
 	}
 	caseID, err := strconv.ParseUint(caseIDText, 10, 32)
 	if err != nil || caseID == 0 {
 		common.NewAPIError(c, http.StatusConflict, "CASE_CONTEXT_INVALID", "冲突检测案件上下文无效，已阻止豁免操作")
-		return false
+		return ""
 	}
 	actor, ok := currentAuthActor(c)
 	if !ok {
-		return false
+		return ""
 	}
 	allowed, authErr := h.authz.CanReadConflictContext(c.Request.Context(), actor, uint(caseID))
 	if authErr != nil {
 		common.APIInternalServerError(c, "案件权限校验失败", authErr.Error())
-		return false
+		return ""
 	}
 	if !allowed {
 		forbidObjectAccess(c)
+		return ""
+	}
+	return caseIDText
+}
+
+// Resolve the waiver's task without refreshing its status before case authorization.
+func (h *WaiverHandler) authorizeWaiverTask(c *gin.Context, id string) bool {
+	if h.db == nil {
+		common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_CONTEXT_AUTHZ_UNAVAILABLE", "案件权限服务暂时不可用")
 		return false
 	}
+	var row struct{ ConflictCheckID string }
+	err := h.db.WithContext(c.Request.Context()).Table("waiver_applications").Select("conflict_check_id").
+		Where("id = ? AND deleted_at IS NULL", id).Take(&row).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		common.APINotFound(c, "豁免申请不存在")
+		return false
+	}
+	if err != nil {
+		common.APIInternalServerError(c, "读取豁免关联回执失败")
+		return false
+	}
+	return h.authorizeConflictTask(c, row.ConflictCheckID) != ""
+}
+
+func (h *WaiverHandler) bindWaiverCase(c *gin.Context, req *services.CreateWaiverRequest) bool {
+	caseID := h.authorizeConflictTask(c, req.ConflictCheckID)
+	if caseID == "" {
+		return false
+	}
+	if req.CaseID != "" && strings.TrimSpace(req.CaseID) != caseID {
+		common.NewAPIError(c, http.StatusConflict, "WAIVER_CASE_MISMATCH", "申请案件与检测回执不一致")
+		return false
+	}
+	req.CaseID = caseID
 	return true
 }
 
@@ -118,7 +151,7 @@ func (h *WaiverHandler) CreateWaiverRequest(c *gin.Context) {
 		return
 	}
 	req.ConflictCheckID = boundCheckID
-	if !h.authorizeConflictTask(c, req.ConflictCheckID) {
+	if !h.bindWaiverCase(c, &req) {
 		return
 	}
 
@@ -152,7 +185,7 @@ func (h *WaiverHandler) CreateConflictWaiverRequest(c *gin.Context) {
 		return
 	}
 	req.ConflictCheckID = taskID
-	if !h.authorizeConflictTask(c, taskID) {
+	if !h.bindWaiverCase(c, &req) {
 		return
 	}
 	application, err := h.waiverService.CreateWaiver(c.Request.Context(), "", contextUserID(c), contextUserName(c), contextUserRole(c), &req)
@@ -176,7 +209,7 @@ func (h *WaiverHandler) CreateConflictWaiverRequest(c *gin.Context) {
 
 func (h *WaiverHandler) GetConflictWaiverRequest(c *gin.Context) {
 	taskID := strings.TrimSpace(c.Param("task_id"))
-	if !h.authorizeConflictTask(c, taskID) {
+	if h.authorizeConflictTask(c, taskID) == "" {
 		return
 	}
 	application, err := h.waiverService.GetConflictWaiver(c.Request.Context(), taskID, contextUserID(c), contextUserRole(c))
@@ -206,6 +239,9 @@ func (h *WaiverHandler) GetWaiverRequest(c *gin.Context) {
 		return
 	}
 
+	if !h.authorizeWaiverTask(c, waiverID) {
+		return
+	}
 	application, err := h.waiverService.GetWaiver(c.Request.Context(), waiverID, contextUserID(c), contextUserRole(c))
 	if err != nil {
 		if errors.Is(err, services.ErrWaiverForbidden) {
@@ -217,9 +253,6 @@ func (h *WaiverHandler) GetWaiverRequest(c *gin.Context) {
 			return
 		}
 		common.APIInternalServerError(c, "获取豁免申请失败", err.Error())
-		return
-	}
-	if !h.authorizeConflictTask(c, application.ConflictCheckID) {
 		return
 	}
 
@@ -238,20 +271,7 @@ func (h *WaiverHandler) DecideWaiverRequest(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", err.Error())
 		return
 	}
-	current, lookupErr := h.waiverService.GetWaiver(c.Request.Context(), waiverID, contextUserID(c), contextUserRole(c))
-	if lookupErr != nil {
-		if errors.Is(lookupErr, services.ErrWaiverForbidden) {
-			common.NewAPIError(c, http.StatusForbidden, "WAIVER_FORBIDDEN", "申请人不得自批，且只有指定复核人或管理人员可以处理豁免")
-			return
-		}
-		if errors.Is(lookupErr, services.ErrWaiverNotFound) {
-			common.APINotFound(c, "豁免申请不存在")
-			return
-		}
-		common.APIInternalServerError(c, "读取豁免申请失败", lookupErr.Error())
-		return
-	}
-	if !h.authorizeConflictTask(c, current.ConflictCheckID) {
+	if !h.authorizeWaiverTask(c, waiverID) {
 		return
 	}
 
