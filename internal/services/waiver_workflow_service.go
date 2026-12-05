@@ -108,6 +108,7 @@ type CreateWaiverRequest struct {
 }
 
 type WaiverDecisionRequest struct {
+	AuthorizedCaseID       string                   `json:"-"`
 	Decision               string                   `json:"decision" binding:"required"`
 	DecisionReason         string                   `json:"decision_reason" binding:"required"`
 	DecisionComments       string                   `json:"decision_comments"`
@@ -208,11 +209,11 @@ const (
 )
 
 var waiverReviewStandardDecisions = map[string]struct{}{
-	"no_conflict":               {},
-	"confirmed_conflict":        {},
-	"false_positive":            {},
-	"insufficient_information":  {},
-	"waiver_requested":          {},
+	"no_conflict":              {},
+	"confirmed_conflict":       {},
+	"false_positive":           {},
+	"insufficient_information": {},
+	"waiver_requested":         {},
 }
 
 // classifyWaiverReviewDecision maps one raw decision value to one of the five
@@ -320,6 +321,9 @@ func (s *WaiverWorkflowService) createWaiver(ctx context.Context, approvalID, ac
 		return nil, fmt.Errorf("%w: only the conflict task owner or a management reviewer may request a waiver", ErrWaiverForbidden)
 	}
 	if err := s.checkWaiverEligibility(ctx, conflictRecord); err != nil {
+		return nil, err
+	}
+	if err := enforceWaiverCaseCoverage(ctx, s.db, req.CaseID, conflictRecord.CheckID); err != nil {
 		return nil, err
 	}
 	decisionStatus := conflictRecordDecisionStatus(conflictRecord)
@@ -507,6 +511,13 @@ func (s *WaiverWorkflowService) decideWaiver(ctx context.Context, initial *model
 			return nil, ErrConflictTaskNotFound
 		}
 		if err := s.checkWaiverEligibility(ctx, conflictRecord); err != nil {
+			return nil, err
+		}
+		caseID := valueOrEmpty(application.CaseID)
+		if caseID != "" && req.AuthorizedCaseID != "" && caseID != req.AuthorizedCaseID {
+			return nil, &ApprovalConflictGateError{"WAIVER_CASE_MISMATCH", "豁免申请与当前授权案件不一致"}
+		}
+		if err := enforceWaiverCaseCoverage(ctx, s.db, firstNonEmpty(req.AuthorizedCaseID, caseID), conflictRecord.CheckID); err != nil {
 			return nil, err
 		}
 	}

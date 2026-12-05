@@ -89,23 +89,23 @@ func (h *WaiverHandler) authorizeConflictTask(c *gin.Context, taskID string) str
 }
 
 // Resolve the waiver's task without refreshing its status before case authorization.
-func (h *WaiverHandler) authorizeWaiverTask(c *gin.Context, id string) bool {
+func (h *WaiverHandler) authorizeWaiverTask(c *gin.Context, id string) string {
 	if h.db == nil {
 		common.NewAPIError(c, http.StatusServiceUnavailable, "CONFLICT_CONTEXT_AUTHZ_UNAVAILABLE", "案件权限服务暂时不可用")
-		return false
+		return ""
 	}
 	var row struct{ ConflictCheckID string }
 	err := h.db.WithContext(c.Request.Context()).Table("waiver_applications").Select("conflict_check_id").
 		Where("id = ? AND deleted_at IS NULL", id).Take(&row).Error
 	if errors.Is(err, gorm.ErrRecordNotFound) {
 		common.APINotFound(c, "豁免申请不存在")
-		return false
+		return ""
 	}
 	if err != nil {
 		common.APIInternalServerError(c, "读取豁免关联回执失败")
-		return false
+		return ""
 	}
-	return h.authorizeConflictTask(c, row.ConflictCheckID) != ""
+	return h.authorizeConflictTask(c, row.ConflictCheckID)
 }
 
 func (h *WaiverHandler) bindWaiverCase(c *gin.Context, req *services.CreateWaiverRequest) bool {
@@ -249,7 +249,7 @@ func (h *WaiverHandler) GetWaiverRequest(c *gin.Context) {
 		return
 	}
 
-	if !h.authorizeWaiverTask(c, waiverID) {
+	if h.authorizeWaiverTask(c, waiverID) == "" {
 		return
 	}
 	application, err := h.waiverService.GetWaiver(c.Request.Context(), waiverID, contextUserID(c), contextUserRole(c))
@@ -281,7 +281,8 @@ func (h *WaiverHandler) DecideWaiverRequest(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", err.Error())
 		return
 	}
-	if !h.authorizeWaiverTask(c, waiverID) {
+	req.AuthorizedCaseID = h.authorizeWaiverTask(c, waiverID)
+	if req.AuthorizedCaseID == "" {
 		return
 	}
 
