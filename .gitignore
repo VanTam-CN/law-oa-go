@@ -402,3 +402,4 @@ frontend/test-results/
 /.claude/
 /.spec-workflow/
 /.cleanup_workspace/
+!internal/services/waiver_gate_regression_test.go

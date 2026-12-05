@@ -162,6 +162,11 @@ func (h *WaiverHandler) CreateWaiverRequest(c *gin.Context) {
 		if writeWaiverGateError(c, err) {
 			return
 		}
+		var reviewerErr *services.ConflictReviewerError
+		if errors.As(err, &reviewerErr) {
+			writeConflictReviewerError(c, err)
+			return
+		}
 		if errors.Is(err, services.ErrWaiverForbidden) {
 			common.NewAPIError(c, http.StatusForbidden, "WAIVER_FORBIDDEN", "无权创建或自批该豁免申请")
 			return
@@ -191,6 +196,11 @@ func (h *WaiverHandler) CreateConflictWaiverRequest(c *gin.Context) {
 	application, err := h.waiverService.CreateWaiver(c.Request.Context(), "", contextUserID(c), contextUserName(c), contextUserRole(c), &req)
 	if err != nil {
 		if writeWaiverGateError(c, err) {
+			return
+		}
+		var reviewerErr *services.ConflictReviewerError
+		if errors.As(err, &reviewerErr) {
+			writeConflictReviewerError(c, err)
 			return
 		}
 		if errors.Is(err, services.ErrWaiverForbidden) {
@@ -278,6 +288,11 @@ func (h *WaiverHandler) DecideWaiverRequest(c *gin.Context) {
 	application, err := h.waiverService.DecideWaiver(c.Request.Context(), waiverID, contextUserID(c), contextUserName(c), contextUserRole(c), &req)
 	if err != nil {
 		if writeWaiverGateError(c, err) {
+			return
+		}
+		var reviewerErr *services.ConflictReviewerError
+		if errors.As(err, &reviewerErr) {
+			writeConflictReviewerError(c, err)
 			return
 		}
 		if errors.Is(err, services.ErrWaiverForbidden) {

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math/rand"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -603,6 +604,29 @@ func waiverTestUsers(t *testing.T, db *gorm.DB) repositories.UserRepository {
 	return repositories.NewUserRepository(db)
 }
 
+// waiverGateFixture prepares the real-database prerequisites of the same-source
+// independence gate (G3) for mock-repository waiver tests: the gate tables, a
+// subject formal case, a mirrored check record, and the review-chain
+// appointment of the registered reviewer 9.
+func waiverGateFixture(t *testing.T, db *gorm.DB, check *models.ConflictCheckRecord, caseID uint) {
+	t.Helper()
+	require.NoError(t, db.AutoMigrate(
+		&models.ConflictCheckRecord{}, &models.ConflictReview{},
+		&models.ConflictReviewerAssignment{}, &models.ComplianceAuditEvent{}, &models.ApprovalRequest{},
+	))
+	ownerID := strconv.FormatUint(uint64(check.UserID), 10)
+	require.NoError(t, db.Create(&models.Case{
+		ID: caseID, CaseNumber: fmt.Sprintf("GATE-%d", caseID), Title: "豁免门禁合成案件",
+		ClientID: 1, LawyerID: check.UserID, CaseType: "civil", Status: "active",
+		CreatedBy: ownerID, ConflictCheckID: check.CheckID,
+	}).Error)
+	require.NoError(t, repositories.NewConflictRepository(db, nil).SaveCheckRecord(context.Background(), check))
+	_, err := AssignConflictReviewer(context.Background(), db, AuthActor{UserID: 9, Role: "conflict_officer"}, check.CheckID, ConflictReviewerAssignmentInput{
+		ReviewerID: 9, RecusalDeclared: true, IndependenceReason: "登记核查岗任命（夹具）",
+	})
+	require.NoError(t, err)
+}
+
 func TestWaiverWorkflowPersistsWithActualRepositories(t *testing.T) {
 	db := setupSQLiteForConflictDetection(t)
 	require.NoError(t, db.AutoMigrate(
@@ -611,14 +635,22 @@ func TestWaiverWorkflowPersistsWithActualRepositories(t *testing.T) {
 		&models.WaiverApprovalRecord{},
 		&models.WaiverSignature{},
 		&models.WaiverMonitoringRecord{},
+		&models.ConflictReviewerAssignment{}, &models.ComplianceAuditEvent{}, &models.ApprovalRequest{},
 	))
 	conflictRepo := repositories.NewConflictRepository(db, nil)
 	waiverRepo := repositories.NewEnhancedConflictRepository(db)
+	users := waiverTestUsers(t, db)
 	require.NoError(t, conflictRepo.SaveCheckRecord(context.Background(), &models.ConflictCheckRecord{
-		CheckID: "actual-waiver-check", SearchParameters: models.JSON{"coverage_status": "COMPLETE", "precision": int64(9007199254740993)}, ClientID: "1", UserID: 7, HasConflict: true,
-		CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED", "evidenceSequence": int64(9007199254740993)}},
+		CheckID: "actual-waiver-check", SearchParameters: models.JSON{"coverage_status": "COMPLETE", "subjectCaseId": "900001", "precision": int64(9007199254740993)}, ClientID: "1", UserID: 7, HasConflict: true,
+		CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED", "evidenceSequence": int64(9007199254740993)}}, CheckStatus: "COMPLETED",
 	}))
-	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, waiverTestUsers(t, db))
+	require.NoError(t, db.Create(&models.Case{ID: 900001, CaseNumber: "GATE-900001", Title: "豁免门禁合成案件", ClientID: 1, LawyerID: 7, CaseType: "civil", Status: "active", CreatedBy: "7", ConflictCheckID: "actual-waiver-check"}).Error)
+	// G3: the applying lawyer may not appoint; the check's registered
+	// independent reviewer is appointed through the review entry's auditable
+	// appointment source before the waiver chain starts.
+	_, err := AssignConflictReviewer(context.Background(), db, AuthActor{UserID: 9, Role: "conflict_officer"}, "actual-waiver-check", ConflictReviewerAssignmentInput{ReviewerID: 9, RecusalDeclared: true, IndependenceReason: "登记核查岗任命（夹具）"})
+	require.NoError(t, err)
+	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, users).WithIndependenceGate(db)
 	review := models.ConflictReview{CheckID: "actual-waiver-check", ReviewerID: 9, ReviewerName: "fixture", Decision: "waiver_requested", Notes: "synthetic", EvidenceHash: "fixture-hash"}
 	require.NoError(t, db.Create(&review).Error)
 	// Any attempt to update the machine receipt or the signed opinion fails the normal workflow.

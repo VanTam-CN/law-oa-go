@@ -89,7 +89,7 @@ func Init(app *gin.Engine, db *gorm.DB, redisClient *rdb.Client) error {
 	enhancedCaseService.SetSubjectRecheckService(subjectRecheckService)
 	teamPermissionService.SetSubjectRecheckService(subjectRecheckService)
 	asyncConflictService := services.NewAsyncConflictCheckService(conflictRepo, conflictService)
-	waiverService := services.NewWaiverWorkflowService(waiverRepo, conflictRepo, inboxRepo, userRepo)
+	waiverService := services.NewWaiverWorkflowService(waiverRepo, conflictRepo, inboxRepo, userRepo).WithIndependenceGate(db)
 
 	// 初始化认证处理器
 	log.Println("🔧 初始化认证处理器...")

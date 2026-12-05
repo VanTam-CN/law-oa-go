@@ -51,6 +51,10 @@ type WaiverWorkflowService struct {
 	conflictRepo repositories.BasicConflictRepository
 	inboxRepo    repositories.InboxRepository
 	userRepo     repositories.UserRepository
+	// db backs the same-source independence gate (conflict_reviewer_service.go).
+	// It is bound to the locked transaction inside withLockedCheck. A nil db
+	// makes the waiver dispatch/decision gates fail closed.
+	db *gorm.DB
 }
 
 func NewWaiverWorkflowService(
@@ -65,6 +69,14 @@ func NewWaiverWorkflowService(
 		inboxRepo:    inboxRepo,
 		userRepo:     userRepo,
 	}
+}
+
+// WithIndependenceGate attaches the database handle used by the same-source
+// independence validation shared with the review entry. Without it, waiver
+// dispatch and decisions fail closed instead of bypassing the gate.
+func (s *WaiverWorkflowService) WithIndependenceGate(db *gorm.DB) *WaiverWorkflowService {
+	s.db = db
+	return s
 }
 
 type CreateWaiverRequest struct {
@@ -117,6 +129,7 @@ func (s *WaiverWorkflowService) withLockedCheck(ctx context.Context, checkID str
 		if tx != nil {
 			bound.waiverRepo = repositories.NewEnhancedConflictRepository(tx)
 			bound.conflictRepo = repositories.NewConflictRepository(tx, nil)
+			bound.db = tx
 			if s.inboxRepo != nil {
 				bound.inboxRepo = repositories.NewInboxRepository(tx)
 			}
@@ -143,6 +156,12 @@ func (s *WaiverWorkflowService) checkWaiverEligibility(ctx context.Context, reco
 	if conflictRecordHasNonWaivableDirectConflict(record) {
 		return fmt.Errorf("%w: a confirmed direct conflict cannot be waived", ErrWaiverForbidden)
 	}
+	// G2: an in-flight or failed detection has no decidable evidence set.
+	// QUEUED/RUNNING/PROCESSING/FAILED/empty must never pass; only the
+	// terminal COMPLETED status of conflict_check_records may continue.
+	if strings.ToUpper(strings.TrimSpace(record.CheckStatus)) != "COMPLETED" {
+		return &ApprovalConflictGateError{"CONFLICT_CHECK_NOT_COMPLETED", "冲突检测尚未完成，不能处理豁免"}
+	}
 	decision := waiverObject(record.CheckResult["decision"])
 	complete := false
 	for _, fields := range []map[string]any{decision, record.CheckResult, record.SearchParameters} {
@@ -160,14 +179,99 @@ func (s *WaiverWorkflowService) checkWaiverEligibility(ctx context.Context, reco
 	}
 	review, err := s.waiverRepo.GetLatestConflictReview(ctx, record.CheckID)
 	if err != nil {
+		// G1: a failed opinion read is not an empty result. The error is
+		// returned as-is so every entry point rejects instead of treating the
+		// outage as "no opinion".
 		return err
 	}
-	embedded, _ := waiverObject(record.CheckResult["review"])["decision"].(string)
-	if strings.EqualFold(strings.TrimSpace(embedded), "insufficient_information") ||
-		(review != nil && strings.EqualFold(strings.TrimSpace(review.Decision), "insufficient_information")) {
+	adverse, uninterpretable := classifyWaiverReviewEvidence(record, review)
+	if adverse {
 		return &ApprovalConflictGateError{"CONFLICT_REVIEW_INSUFFICIENT", "独立复核意见为资料不足，不能处理豁免"}
 	}
+	if uninterpretable {
+		// G1: "present but uninterpretable" pauses. It must not be judged the
+		// same as an absent opinion, and no alias is inferred from display
+		// texts without a documented historical writer plus business
+		// confirmation.
+		return &ApprovalConflictGateError{"CONFLICT_REVIEW_UNINTERPRETABLE", "已有复核意见但结论为空或不可解释，已暂停豁免处理；请先人工核对意见原意"}
+	}
 	return nil
+}
+
+// Review decision vocabulary of migration 000051 (chk_conflict_review_decision).
+const (
+	waiverReviewClassificationAdverse         = "ADVERSE"
+	waiverReviewClassificationLegitimate      = "LEGITIMATE"
+	waiverReviewClassificationUninterpretable = "UNINTERPRETABLE"
+
+	waiverReviewStandardInsufficient = "insufficient_information"
+)
+
+var waiverReviewStandardDecisions = map[string]struct{}{
+	"no_conflict":               {},
+	"confirmed_conflict":        {},
+	"false_positive":            {},
+	"insufficient_information":  {},
+	"waiver_requested":          {},
+}
+
+// classifyWaiverReviewDecision maps one raw decision value to one of the five
+// read outcomes. Empty and unrecognized values are "present but
+// uninterpretable"; only the exact standard codes (after trim and case-fold)
+// are recognized, and insufficient_information is the sole adverse value.
+func classifyWaiverReviewDecision(value string) string {
+	normalized := strings.ToLower(strings.TrimSpace(value))
+	if normalized == "" {
+		return waiverReviewClassificationUninterpretable
+	}
+	if _, ok := waiverReviewStandardDecisions[normalized]; !ok {
+		return waiverReviewClassificationUninterpretable
+	}
+	if normalized == waiverReviewStandardInsufficient {
+		return waiverReviewClassificationAdverse
+	}
+	return waiverReviewClassificationLegitimate
+}
+
+// classifyWaiverReviewEvidence evaluates both opinion sources: the latest
+// independent-table row and the frozen check-result review object. An absent
+// row and an absent review object carry no signal; a present review object
+// without a readable decision (missing key, null, non-string, unknown code) is
+// "present but uninterpretable". A failed read never reaches this helper.
+func classifyWaiverReviewEvidence(record *models.ConflictCheckRecord, review *models.ConflictReview) (adverse, uninterpretable bool) {
+	if review != nil {
+		switch classifyWaiverReviewDecision(review.Decision) {
+		case waiverReviewClassificationAdverse:
+			adverse = true
+		case waiverReviewClassificationUninterpretable:
+			uninterpretable = true
+		}
+	}
+	raw, ok := record.CheckResult["review"]
+	if !ok || raw == nil {
+		return adverse, uninterpretable
+	}
+	object := waiverObject(raw)
+	if object == nil {
+		// A review trace exists but is not a readable object shape.
+		return adverse, true
+	}
+	switch classifyWaiverReviewDecision(firstReviewObjectString(object, "decision")) {
+	case waiverReviewClassificationAdverse:
+		adverse = true
+	case waiverReviewClassificationUninterpretable:
+		uninterpretable = true
+	}
+	return adverse, uninterpretable
+}
+
+func firstReviewObjectString(values map[string]any, key string) string {
+	if value, ok := values[key]; ok && value != nil {
+		if text, ok := value.(string); ok {
+			return text
+		}
+	}
+	return ""
 }
 
 func waiverObject(raw any) map[string]any {
@@ -234,7 +338,7 @@ func (s *WaiverWorkflowService) createWaiver(ctx context.Context, approvalID, ac
 	ownerID := conflictRecordUserID(conflictRecord)
 	reviewerID := strings.TrimSpace(req.AssignedReviewer)
 	if reviewerID == "" {
-		reviewerID = s.resolveWaiverReviewer(actorID, ownerID)
+		reviewerID = s.resolveWaiverReviewer(ctx, conflictRecord, actorID, ownerID)
 	}
 	reviewer, err := s.waiverReviewer(ctx, reviewerID)
 	if err != nil {
@@ -243,6 +347,12 @@ func (s *WaiverWorkflowService) createWaiver(ctx context.Context, approvalID, ac
 	reviewerID = strconv.FormatUint(uint64(reviewer.ID), 10)
 	if reviewerID == actorID || reviewerID == ownerID {
 		return nil, fmt.Errorf("%w: an independent waiver reviewer is required", ErrWaiverForbidden)
+	}
+	// G3: waiver dispatch reuses the review entry's appointment source, so a
+	// waiver chain cannot bypass the direct-management recusal and appointment
+	// validation that every independent review conclusion passes.
+	if err := s.ensureWaiverReviewerAppointment(ctx, req.ConflictCheckID, conflictRecord, reviewer, actorID, actorRole); err != nil {
+		return nil, err
 	}
 	clientID := firstNonEmpty(req.ClientID, conflictRecordValue(conflictRecord, "client_id"))
 	lawyerID := firstNonEmpty(req.LawyerID, conflictRecordUserID(conflictRecord), actorID)
@@ -401,6 +511,15 @@ func (s *WaiverWorkflowService) decideWaiver(ctx context.Context, initial *model
 		}
 	}
 
+	// G3: the waiver decision runs the review entry's same-source independence
+	// gate — reviewer account status/role, applicant separation,
+	// direct-management recusal, and appointment validation — before any
+	// decision record is written. Every outcome is gated: a conflicted or
+	// unappointed reviewer could equally suppress a valid waiver by rejecting.
+	if err := ValidateConflictReviewer(ctx, s.db, application.ConflictCheckID, 0, reviewer.ID, ""); err != nil {
+		return nil, err
+	}
+
 	now := time.Now()
 	comments := req.DecisionComments
 	record := &models.WaiverApprovalRecord{
@@ -482,7 +601,7 @@ func (s *WaiverWorkflowService) waiverReviewer(ctx context.Context, id string) (
 	return user, nil
 }
 
-func (s *WaiverWorkflowService) resolveWaiverReviewer(actorID, ownerID string) string {
+func (s *WaiverWorkflowService) resolveWaiverReviewer(ctx context.Context, record *models.ConflictCheckRecord, actorID, ownerID string) string {
 	if s.userRepo == nil {
 		return ""
 	}
@@ -493,12 +612,111 @@ func (s *WaiverWorkflowService) resolveWaiverReviewer(actorID, ownerID string) s
 		}
 		for _, user := range users {
 			candidate := strconv.FormatUint(uint64(user.ID), 10)
-			if candidate != actorID && candidate != ownerID {
-				return candidate
+			if candidate == actorID || candidate == ownerID {
+				continue
 			}
+			// Same-source recusal pre-filter: a candidate holding a direct
+			// management relation with the applicant or the case parties is
+			// skipped, mirroring ValidateConflictReviewer's involved-party set.
+			if s.db != nil {
+				conflicted, recusalErr := waiverReviewerIndependenceConflict(ctx, s.db, record, &user)
+				if recusalErr != nil || conflicted {
+					continue
+				}
+			}
+			return candidate
 		}
 	}
 	return ""
+}
+
+// waiverReviewerIndependenceConflict mirrors the review entry's recusal scope
+// (conflict_reviewer_service.go:43–120): the involved-party set is the
+// applicant plus the subject case lawyer and creator (or the intake owner),
+// and the same hasDirectManagementConflict helper decides. Read failures fail
+// closed via the returned error.
+func waiverReviewerIndependenceConflict(ctx context.Context, db *gorm.DB, record *models.ConflictCheckRecord, reviewer *models.User) (bool, error) {
+	if db == nil || record == nil || reviewer == nil {
+		return true, nil
+	}
+	subject, err := ResolveConflictSubjectContext(ctx, db, record)
+	if err != nil {
+		return true, err
+	}
+	involvedIDs := []uint{record.UserID}
+	if subject.CaseID > 0 {
+		var caseModel models.Case
+		if err := db.WithContext(ctx).Select("id", "lawyer_id", "created_by").Where("id = ? AND deleted_at IS NULL", subject.CaseID).First(&caseModel).Error; err != nil {
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				return true, newConflictReviewerError("CASE_CONTEXT_UNAVAILABLE", "无法确认冲突检测对应的案件负责人，已阻止豁免处理")
+			}
+			return true, err
+		}
+		if caseModel.LawyerID > 0 {
+			involvedIDs = append(involvedIDs, caseModel.LawyerID)
+		}
+		if createdBy, parseErr := strconv.ParseUint(strings.TrimSpace(caseModel.CreatedBy), 10, 32); parseErr == nil && createdBy > 0 {
+			involvedIDs = append(involvedIDs, uint(createdBy))
+		}
+	} else if subject.IntakeID != "" {
+		ownerID, intakeErr := conflictIntakeOwnerID(ctx, db, subject.IntakeID)
+		if intakeErr != nil {
+			return true, intakeErr
+		}
+		if ownerID > 0 {
+			involvedIDs = append(involvedIDs, ownerID)
+		}
+	}
+	return hasDirectManagementConflict(db.WithContext(ctx), *reviewer, involvedIDs), nil
+}
+
+// ensureWaiverReviewerAppointment connects waiver dispatch to the review
+// chain's appointment source. Authorized review/business-management actors
+// appoint through AssignConflictReviewer, which enforces role, account status,
+// applicant separation, and direct-management recusal before writing the
+// auditable assignment. Any other requester — typically the applying lawyer —
+// may only proceed with an existing active appointment for the same reviewer;
+// the gate never invents an appointment on their behalf.
+func (s *WaiverWorkflowService) ensureWaiverReviewerAppointment(ctx context.Context, checkID string, record *models.ConflictCheckRecord, reviewer *models.User, actorID, actorRole string) error {
+	if s.db == nil {
+		return newConflictReviewerError("REVIEWER_GATE_UNAVAILABLE", "独立复核服务未初始化，已阻止豁免分派")
+	}
+	actorUID, err := strconv.ParseUint(strings.TrimSpace(actorID), 10, 32)
+	if err != nil || actorUID == 0 {
+		return newConflictReviewerError("REVIEWER_ASSIGNMENT_FORBIDDEN", "豁免分派缺少可验证的指定人身份，已阻止")
+	}
+	actor := AuthActor{UserID: uint(actorUID), Role: actorRole}
+	if IsConflictReviewRole(actor.Role) || IsBusinessMatterManagementRole(actor.Role) {
+		_, err := AssignConflictReviewer(ctx, s.db, actor, checkID, ConflictReviewerAssignmentInput{
+			ReviewerID:         reviewer.ID,
+			RecusalDeclared:    true,
+			IndependenceReason: "豁免分派复用独立复核任命校验（同源直接管理关系回避与任命记录）",
+		})
+		return err
+	}
+	assignment, err := GetActiveConflictReviewerAssignment(ctx, s.db, checkID)
+	if err != nil {
+		return err
+	}
+	if assignment == nil {
+		return newConflictReviewerError("REVIEWER_ASSIGNMENT_REQUIRED", "该冲突检测尚未指定独立复核人，请由冲突核查岗或管理合伙人先指定后再申请豁免")
+	}
+	if assignment.ReviewerID != reviewer.ID {
+		return newConflictReviewerError("REVIEWER_ASSIGNMENT_MISMATCH", "豁免分派对象与最新独立复核任命不一致，已阻止")
+	}
+	if !assignment.RecusalDeclared {
+		return newConflictReviewerError("REVIEWER_RECUSAL_REQUIRED", "已任命复核人尚未完成回避与独立性声明，不能处理豁免")
+	}
+	// Re-run the same-source recusal at dispatch time: a management relation
+	// may have changed since the appointment was recorded.
+	conflicted, err := waiverReviewerIndependenceConflict(ctx, s.db, record, reviewer)
+	if err != nil {
+		return err
+	}
+	if conflicted {
+		return newConflictReviewerError("REVIEWER_CONFLICTED", "复核人与申请人或承办律师存在直接管理关系，必须回避")
+	}
+	return nil
 }
 
 func (s *WaiverWorkflowService) effectiveWaiver(ctx context.Context, application *models.WaiverApplication) (*models.WaiverApplication, error) {
