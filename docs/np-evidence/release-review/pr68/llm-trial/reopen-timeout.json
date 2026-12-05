@@ -1,0 +1,569 @@
+{
+  "scope": "Same synthetic use-new draft on CE520F2; browser and application clock intervals in milliseconds. Business data excluded.",
+  "trial_source": "dd529f4b5dd2132c7cf32da83e81b3657714846e",
+  "prior_source": "cd6fb4ca30e0427dae9016dfd23d507ccc9542e8",
+  "trial_index_sha256": "6842bcb6d752243b680bc19892485c36a648a0b11cc01f3433a52a706d9d7887",
+  "server_sha256": "1a0ce44350d31508c75fb921fb6e45a84bc81c7771c65b7b64e7a98defc494ad",
+  "static_config_sha256": "860701c4df60a4296fdf7575ad086d2806405ac30be3fd129a0cc64d67ef2811",
+  "original_incident": {
+    "source": "use-BmDS9D/result.json",
+    "verdict": "FAIL",
+    "phase": "原生退出并重开",
+    "failure": {
+      "phase": "原生退出并重开",
+      "type": "TimeoutError",
+      "message": "page.goto: Timeout 18000ms exceeded."
+    },
+    "stageSequence": [
+      {
+        "method": "POST",
+        "path": "login",
+        "phase": "login",
+        "utc": "2026-12-05T07:40:52.073Z"
+      },
+      {
+        "method": "POST",
+        "path": "preview",
+        "phase": "初始整理",
+        "utc": "2026-12-05T07:41:03.438Z"
+      },
+      {
+        "method": "POST",
+        "path": "drafts",
+        "phase": "保存初始草稿",
+        "utc": "2026-12-05T07:41:25.534Z"
+      },
+      {
+        "method": "PUT",
+        "path": "own-draft",
+        "phase": "更新原草稿",
+        "utc": "2026-12-05T07:41:31.083Z"
+      }
+    ],
+    "lastSave": {
+      "method": "PUT",
+      "stage": "final",
+      "http": 200,
+      "time": "2026-12-05T07:41:31.374Z"
+    },
+    "endUTC": "2026-12-05T07:41:56.718Z",
+    "originalHAR": false,
+    "originalNavigationTiming": false,
+    "preTimeoutOpenRequests": "UNKNOWN",
+    "attribution": "原始文件只保留 goto 的 18 秒 TimeoutError。原始窗口未获得 Caddy 访问行或浏览器逐资源记录。"
+  },
+  "read_only_server_access": {
+    "start": "2026-12-05T07:41:29Z",
+    "end": "2026-12-05T07:41:57Z",
+    "source": "application container access log, other clients may overlap",
+    "rows": [
+      {
+        "utc": "2026-12-05T07:41:31.540758191Z",
+        "method": "PUT",
+        "path": "/api/v1/case-intakes/:bound",
+        "http": 200,
+        "ms": 6.557
+      },
+      {
+        "utc": "2026-12-05T07:41:48.209477539Z",
+        "method": "POST",
+        "path": "/api/v1/case-intakes",
+        "http": 201,
+        "ms": 1511.969
+      }
+    ]
+  },
+  "limitations": [
+    "Original navigation had no per-resource browser trace. New reproductions identify the unfinished JS request.",
+    "Guarded full reloads redownloaded static assets even in the same context. Normal warmed reload and in-app navigation were measured separately.",
+    "The 18-second observation threshold belongs to the browser test.",
+    "Configured 3-second startup hint needs the initial HTML and its inline startup code."
+  ],
+  "asset_body_bytes": {
+    "identity": 1120258,
+    "gzip": 354536
+  },
+  "samples": {
+    "old": [
+      {
+        "kind": "SPA",
+        "channel": "native",
+        "sequence": 1,
+        "mode": "页内点击 1",
+        "started": "2026-12-05T08:03:38.543Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "loginHTTPMs": 671.8,
+        "loginUntilReadyMs": 6249.7,
+        "listVisibleMs": 574.4,
+        "detailThroughValuesMs": 437.2,
+        "valuesAndQuotesVerifiedMs": 1128.5,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:03:38.697Z",
+            "totalMs": 487.8,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 7.347
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:03:39.261Z",
+            "totalMs": 322.9,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 8.132
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "full-warm",
+        "channel": "native",
+        "sequence": null,
+        "mode": "常规暖缓存整页",
+        "started": "2026-12-05T08:03:40.277Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": 280.20000000298023,
+        "domContentLoadedMs": 289.6000000014901,
+        "loadMs": 289.90000000596046,
+        "loginHTTPMs": 671.8,
+        "loginUntilReadyMs": 6249.7,
+        "listVisibleMs": 860.6,
+        "detailThroughValuesMs": 373.6,
+        "valuesAndQuotesVerifiedMs": 1646.5,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 4,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:03:40.728Z",
+            "totalMs": 749.2,
+            "http": 200,
+            "serverWindowMatches": 2
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:03:41.577Z",
+            "totalMs": 296.7,
+            "http": 200,
+            "serverWindowMatches": 2
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "SPA",
+        "channel": "native",
+        "sequence": 2,
+        "mode": "页内点击 2",
+        "started": "2026-12-05T08:03:41.988Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "loginHTTPMs": 671.8,
+        "loginUntilReadyMs": 6249.7,
+        "listVisibleMs": 355.6,
+        "detailThroughValuesMs": 380.8,
+        "valuesAndQuotesVerifiedMs": 836.2,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:03:42.127Z",
+            "totalMs": 301.4,
+            "http": 200,
+            "serverWindowMatches": 2
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:03:42.476Z",
+            "totalMs": 301,
+            "http": 200,
+            "serverWindowMatches": 2
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "cold",
+        "channel": "routed",
+        "sequence": null,
+        "mode": "清缓存整页",
+        "started": "2026-12-05T07:59:13.610Z",
+        "actualTimeout18": true,
+        "documentFirstByteMs": 293.6000000014901,
+        "domContentLoadedMs": 19283.60000000149,
+        "loadMs": 19283.60000000149,
+        "loginHTTPMs": 379.7,
+        "loginUntilReadyMs": 2213.7,
+        "listVisibleMs": 422.4,
+        "detailThroughValuesMs": 535.3,
+        "valuesAndQuotesVerifiedMs": 20342.9,
+        "assetHTTPTransferBytes": 1974625,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T07:59:33.021Z",
+            "totalMs": 373.4,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 44.374
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T07:59:33.454Z",
+            "totalMs": 440.1,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 10.806
+          }
+        ],
+        "at18": [
+          {
+            "path": "/assets/antd-DbMM284H.js",
+            "type": "Script",
+            "headersMs": null
+          }
+        ]
+      },
+      {
+        "kind": "warm",
+        "channel": "routed",
+        "sequence": null,
+        "mode": "同上下文再次整页",
+        "started": "2026-12-05T07:59:54.181Z",
+        "actualTimeout18": true,
+        "documentFirstByteMs": 355.70000000298023,
+        "domContentLoadedMs": 22614.39999999851,
+        "loadMs": 22614.5,
+        "loginHTTPMs": 379.7,
+        "loginUntilReadyMs": 2213.7,
+        "listVisibleMs": 1005.4,
+        "detailThroughValuesMs": 522.4,
+        "valuesAndQuotesVerifiedMs": 24235.8,
+        "assetHTTPTransferBytes": 1974625,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:00:16.919Z",
+            "totalMs": 959.9,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 27.442
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:00:17.919Z",
+            "totalMs": 444.1,
+            "http": 200,
+            "serverWindowMatches": 1,
+            "serverMs": 11.757
+          }
+        ],
+        "at18": [
+          {
+            "path": "/assets/antd-DbMM284H.js",
+            "type": "Script",
+            "headersMs": null
+          }
+        ]
+      }
+    ],
+    "new": [
+      {
+        "kind": "SPA",
+        "channel": "native",
+        "sequence": 1,
+        "mode": "页内点击 1",
+        "started": "2026-12-05T08:07:21.460Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "loginHTTPMs": 425.9,
+        "loginUntilReadyMs": 2229.3,
+        "listVisibleMs": 541.7,
+        "detailThroughValuesMs": 731.2,
+        "valuesAndQuotesVerifiedMs": 1384.1,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:07:21.613Z",
+            "totalMs": 483.6,
+            "http": 200
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:07:22.145Z",
+            "totalMs": 630,
+            "http": 200
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "full-warm",
+        "channel": "native",
+        "sequence": null,
+        "mode": "常规暖缓存整页",
+        "started": "2026-12-05T08:07:23.177Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": 386.1000000014901,
+        "domContentLoadedMs": 401,
+        "loadMs": 401.29999999701977,
+        "loginHTTPMs": 425.9,
+        "loginUntilReadyMs": 2229.3,
+        "listVisibleMs": 1225.4,
+        "detailThroughValuesMs": 379.3,
+        "valuesAndQuotesVerifiedMs": 2131.7,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 4,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:07:23.727Z",
+            "totalMs": 1181.7,
+            "http": 200
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:07:24.961Z",
+            "totalMs": 296.2,
+            "http": 200
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "SPA",
+        "channel": "native",
+        "sequence": 2,
+        "mode": "页内点击 2",
+        "started": "2026-12-05T08:07:25.369Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": null,
+        "domContentLoadedMs": null,
+        "loadMs": null,
+        "loginHTTPMs": 425.9,
+        "loginUntilReadyMs": 2229.3,
+        "listVisibleMs": 335.2,
+        "detailThroughValuesMs": 406.3,
+        "valuesAndQuotesVerifiedMs": 824.3,
+        "assetHTTPTransferBytes": 0,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:07:25.478Z",
+            "totalMs": 288.4,
+            "http": 200
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:07:25.811Z",
+            "totalMs": 321.5,
+            "http": 200
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "cold",
+        "channel": "routed",
+        "sequence": null,
+        "mode": "清缓存整页",
+        "started": "2026-12-05T08:06:35.688Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": 1791.3999999985099,
+        "domContentLoadedMs": 6614.29999999702,
+        "loadMs": 6614.39999999851,
+        "loginHTTPMs": 364.4,
+        "loginUntilReadyMs": 2222.1,
+        "listVisibleMs": 1116.6,
+        "detailThroughValuesMs": 539.4,
+        "valuesAndQuotesVerifiedMs": 8363.8,
+        "assetHTTPTransferBytes": 615418,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:06:42.433Z",
+            "totalMs": 1057.9,
+            "http": 200
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:06:43.549Z",
+            "totalMs": 434,
+            "http": 200
+          }
+        ],
+        "at18": []
+      },
+      {
+        "kind": "warm",
+        "channel": "routed",
+        "sequence": null,
+        "mode": "同上下文再次整页",
+        "started": "2026-12-05T08:06:53.685Z",
+        "actualTimeout18": false,
+        "documentFirstByteMs": 919.8999999985099,
+        "domContentLoadedMs": 8006.5,
+        "loadMs": 8006.60000000149,
+        "loginHTTPMs": 364.4,
+        "loginUntilReadyMs": 2222.1,
+        "listVisibleMs": 1856.5,
+        "detailThroughValuesMs": 380.1,
+        "valuesAndQuotesVerifiedMs": 10327.4,
+        "assetHTTPTransferBytes": 615418,
+        "scriptCacheHits": 0,
+        "businessWrites": 0,
+        "threeValuesAndCitations": true,
+        "apiRequests": [
+          {
+            "path": "/api/v1/case-intakes",
+            "utc": "2026-12-05T08:07:01.815Z",
+            "totalMs": 1755.1,
+            "http": 200
+          },
+          {
+            "path": "/api/v1/case-intakes/:bound",
+            "utc": "2026-12-05T08:07:03.664Z",
+            "totalMs": 297.6,
+            "http": 200
+          }
+        ],
+        "at18": []
+      }
+    ]
+  },
+  "controlled_timeout_retries": {
+    "start": "2026-12-05T08:06:31.262Z",
+    "source": "dd529f4b5dd2132c7cf32da83e81b3657714846e",
+    "index": "6842bcb6d752243b680bc19892485c36a648a0b11cc01f3433a52a706d9d7887",
+    "scope": "use-BmDS9D",
+    "phase": "draft-retry",
+    "verdict": "PASS",
+    "initialLogins": 1,
+    "relogins": 0,
+    "modelAttempts": 0,
+    "businessWriteAttempts": 0,
+    "businessWritesForwarded": 0,
+    "otherDetailAttempts": 0,
+    "externalAttempts": 0,
+    "detailAttempts": 2,
+    "detailForwarded": 1,
+    "events": [
+      {
+        "time": "2026-12-05T08:06:44.690Z",
+        "kind": "pg-matched-bound-draft"
+      },
+      {
+        "time": "2026-12-05T08:06:58.558Z",
+        "kind": "initial-login"
+      },
+      {
+        "time": "2026-12-05T08:07:04.455Z",
+        "kind": "entry-module-controlled-timeout",
+        "forwarded": false
+      },
+      {
+        "time": "2026-12-05T08:07:04.468Z",
+        "kind": "browser-observed-failure",
+        "stage": "entry",
+        "timeout": true
+      },
+      {
+        "time": "2026-12-05T08:07:08.568Z",
+        "kind": "entry-reload-control-visible",
+        "button": "重新加载当前页"
+      },
+      {
+        "time": "2026-12-05T08:07:12.124Z",
+        "kind": "same-url-entry-recovered",
+        "sameURL": true,
+        "documentHTTP": 200,
+        "moduleHTTP": 200
+      },
+      {
+        "time": "2026-12-05T08:07:14.018Z",
+        "kind": "draft-detail-controlled-timeout",
+        "forwarded": false
+      },
+      {
+        "time": "2026-12-05T08:07:14.027Z",
+        "kind": "browser-observed-failure",
+        "stage": "detail",
+        "timeout": true
+      },
+      {
+        "time": "2026-12-05T08:07:14.192Z",
+        "kind": "detail-retry-control-visible",
+        "originalTitleAvailable": true,
+        "errorTextVisible": true
+      },
+      {
+        "time": "2026-12-05T08:07:14.233Z",
+        "kind": "draft-detail-real-retry"
+      },
+      {
+        "time": "2026-12-05T08:07:15.237Z",
+        "kind": "original-draft-restored",
+        "http": 200,
+        "sameID": true,
+        "sameRevision": true,
+        "valuesAndCompleteQuotes": true,
+        "sourceTurns": {
+          "description": 1,
+          "representationNote": 2,
+          "disputeDate": 3
+        },
+        "date": "2026-11-22"
+      }
+    ],
+    "pg": {
+      "fullRowUnchanged": true,
+      "partiesUnchanged": true,
+      "materialsUnchanged": true,
+      "parties": 1,
+      "materials": 3
+    },
+    "end": "2026-12-05T08:07:24.910Z"
+  },
+  "local_checks": {
+    "typecheck": "pass",
+    "production_build": "pass",
+    "startup_browser_cases_passed": 3,
+    "existing_full_C10_suite": "not run: separate PG fixture was not provisioned for this focused run"
+  }
+}
