@@ -24,6 +24,34 @@ function storedRecord(requestId: string): Record<string, unknown> | null {
 }
 beforeEach(() => localStorage.clear())
 
+test('NP 摘要替换已核对的原生摘要后，按严格请求附带所选 NP 来源', async () => {
+  const { api, initialProps, result, rerender } = setup()
+  const baseline = JSON.stringify({ form: { description: '旧摘要', reviewedSources: {
+    description: { value: '旧摘要', quote: '旧摘要', sources: [1] },
+  } } })
+  const description = '新摘要'
+  const edited = JSON.stringify({ form: { description } })
+  const selection = { context_id: 'context-1', expected_context_version: 2, fields: {
+    description: { candidate_id: 'candidate-1', requested_mode: 'candidate_sources' as const, reviewed: true },
+  } }
+  rerender({ ...initialProps, description, baseline, projection: edited })
+  act(() => result.current.apply(description, selection))
+  expect(result.current.eligible).toBe(true)
+  api.mockImplementation(async (_path, init) => ({
+    id: initialProps.intakeID, request_id: init.headers['Idempotency-Key'],
+    revision: 'legacy-intake-1', state: 'committed',
+  }))
+  await act(async () => { await result.current.save() })
+  const [path, init] = api.mock.calls[0]
+  expect([path, init.method]).toEqual(['/case-intakes/intake-1', 'PUT'])
+  expect(JSON.parse(init.body)).toEqual({
+    changed_fields: ['description'], description, expected_revision: initialProps.revision, source_selection: selection,
+  })
+  expect(result.current.pending).toBeNull()
+  rerender({ ...initialProps, description, baseline: edited, projection: baseline })
+  expect(result.current.eligible).toBe(false)
+})
+
 test.each([
   [408, undefined], [408, "SOURCE_SELECTION_STALE"], [429, undefined], [499, undefined], [400, undefined], [400, "INVALID_REQUEST"],
   [401, undefined], [403, "OBJECT_ACCESS_DENIED"], [404, undefined],

@@ -1,4 +1,5 @@
 import { isIntakeRevision, sameExceptDescription } from '@/components/intake/useNarrowPilotSave'
+export { projectionWithDescription } from '@/components/intake/useNarrowPilotSave'
 
 // I13 (implementation-and-acceptance-plan 118-130): the strict
 // description-only channel is a frontend convenience. The server keeps
@@ -47,17 +48,4 @@ export function narrowPilotIntakeEligibility(input: NarrowPilotEligibilityInput)
   if (strictlyQualified(input)) return { mode: 'strict' }
   if (!input.hasSourceHistory) return { mode: 'native' }
   return { mode: 'blocked', reason: '此草稿已有来源保护，仅支持严格摘要保存；存在其他改动或条件不符时请重新加载草稿核对后由负责律师处理' }
-}
-
-// After a strict description-only save the new anchor equals the previous
-// anchor with only the description replaced. Non-editable identity fields
-// never leave memory: they live inside the projection object only.
-export function projectionWithDescription(baselineProjection: string, description: string): string {
-  try {
-    const parsed = JSON.parse(baselineProjection) as { form?: Record<string, unknown> }
-    parsed.form = { ...(parsed.form || {}), description }
-    return JSON.stringify(parsed)
-  } catch {
-    return ''
-  }
 }

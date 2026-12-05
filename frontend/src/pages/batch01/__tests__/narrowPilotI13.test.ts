@@ -20,6 +20,34 @@ test('在职律师 + 本人 draft + 仅摘要变化 + 有来源历史 → strict
   expect(narrowPilotIntakeEligibility(base)).toEqual({ mode: 'strict' })
 })
 
+const descriptionSource = { value: '旧摘要', quote: '旧摘要', sources: [1] }
+const otherSources = {
+  representationNote: { value: '被告', quote: '被告', sources: [2] },
+  disputeDate: { value: '2024-11-22', quote: '11月22日', sources: [3] },
+}
+function reviewedProjection(description: string, reviewedSources?: object, edits = {}) {
+  return JSON.stringify({ form: { description, representationNote: '被告', disputeDate: '2024-11-22', reviewedSources, ...edits } })
+}
+const reviewedBaseline = reviewedProjection('旧摘要', { description: descriptionSource, ...otherSources })
+
+test.each([true, false])('摘要改动伴随旧引文撤销可严格保存，保存锚点同步撤销（有其他引文：%s）', others => {
+  const baseline = others ? reviewedBaseline : reviewedProjection('旧摘要', { description: descriptionSource })
+  const projection = reviewedProjection('新摘要', others ? otherSources : undefined)
+  expect(narrowPilotIntakeEligibility({ ...base, baseline, projection }).mode).toBe('strict')
+  expect(projectionWithDescription(baseline, '新摘要')).toBe(projection)
+})
+
+test.each([
+  ['单独撤销摘要引文', reviewedProjection('旧摘要', otherSources)],
+  ['加入新摘要引文', reviewedProjection('新摘要', { description: { value: '新摘要', quote: '新摘要', sources: [4] }, ...otherSources })],
+  ['修改代表方', reviewedProjection('新摘要', otherSources, { representationNote: '原告' })],
+  ['修改日期', reviewedProjection('新摘要', otherSources, { disputeDate: '2024-11-23' })],
+  ['撤销代表方引文', reviewedProjection('新摘要', { disputeDate: otherSources.disputeDate })],
+  ['修改日期引文', reviewedProjection('新摘要', { ...otherSources, disputeDate: { ...otherSources.disputeDate, sources: [4] } })],
+])('摘要严格保存禁止%s', (_label, projection) => {
+  expect(narrowPilotIntakeEligibility({ ...base, baseline: reviewedBaseline, projection }).mode).toBe('blocked')
+})
+
 test.each([
   ['title 混改', (b: typeof base) => ({ ...b, projection: JSON.stringify({ ...JSON.parse(b.projection), form: { ...JSON.parse(b.projection).form, title: 'B' } }) })],
   ['对方身份号混改（仅内存投影参与）', (b: typeof base) => ({ ...b, projection: JSON.stringify({ ...JSON.parse(b.projection), form: { ...JSON.parse(b.projection).form, opponentIdentityNumber: '912' } }) })],

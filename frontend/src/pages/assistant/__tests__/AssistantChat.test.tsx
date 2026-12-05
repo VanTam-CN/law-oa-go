@@ -506,7 +506,7 @@ test.each([
   expect(conflict).toHaveTextContent(correction)
   expect(conflict).toHaveTextContent('陈述 3')
   expect(document.querySelectorAll('[data-conflict]')).toHaveLength(1)
-  expect(screen.queryByRole('checkbox', { name: '诉讼地' })).toBeNull()
+  expect(box('诉讼地')).not.toBeChecked()
   expect(el('intake-fill-new')).toBeDisabled()
   expect(model).not.toHaveBeenCalled()
   expect(preview).not.toHaveBeenCalled()
@@ -567,6 +567,20 @@ test('只有待核对日期时不能借用候选年份', async () => {
   expect(preview).toHaveBeenCalledTimes(2)
   expect(attr('confirmed', 'disputeDate')).toBeNull()
   expect(attr('conflict', 'disputeDate')).toBeNull()
+})
+
+test('日期更正后未选的诉讼地仍可凭原出处重整并勾选', async () => {
+  await reviewDatedMatter()
+  answer('争议日期从11月20日改为11月22日')
+  fireEvent.click(btn('使用新值'))
+  fireEvent.click(btn('重新整理本案陈述'))
+  await idle()
+  const jurisdiction = box('诉讼地')
+  expect(jurisdiction).not.toBeChecked()
+  fireEvent.click(jurisdiction)
+  expect(attr('confirmed', 'jurisdiction')).toHaveTextContent('广州')
+  expect(attr('confirmed', 'jurisdiction')).toHaveTextContent('陈述 1')
+  expect(attr('confirmed', 'disputeDate')).toHaveTextContent('2024-11-22')
 })
 
 test('以原文摘要交接时只传实际确认过的代表方出处', async () => {

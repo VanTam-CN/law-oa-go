@@ -5006,8 +5006,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
     if (!descriptionOnly) {
       setLastServerSavedProjection(submittedProjection)
     } else {
-      // A strict save only moved the description; the next anchor equals the
-      // previous anchor with that description swapped in.
+      // Advance the saved anchor and revoke the edited description's old quote.
       setLastServerSavedProjection(projectionWithDescription(lastServerSavedProjection, form.description))
     }
     const intake = existingIntakeID ? { ...runtime.intake, ...saved, id: existingIntakeID } : saved

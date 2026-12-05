@@ -27,12 +27,25 @@ function receiptMatchesPending(receipt: Receipt, pending: Pending): boolean {
   return ['committed', 'no_change'].includes(receipt.state) && isIntakeRevision(receipt.revision, pending.intake_id)
 }
 
-export function sameExceptDescription(a: string, b: string): boolean {
-  if (!a || !b) return false
+// Editing the native description also revokes its old quote. Strict saves
+// can record an NP selection but cannot introduce a local reviewed source.
+export function projectionWithDescription(baseline: string, description: string): string {
   try {
-    const left = JSON.parse(a); const right = JSON.parse(b)
-    delete left.form.description; delete right.form.description
-    return JSON.stringify(left) === JSON.stringify(right)
+    const saved = JSON.parse(baseline)
+    const form = saved.form
+    if (form.description !== description && form.reviewedSources?.description) {
+      delete form.reviewedSources.description
+      if (!Object.keys(form.reviewedSources).length) delete form.reviewedSources
+    }
+    form.description = description
+    return JSON.stringify(saved)
+  } catch { return '' }
+}
+
+export function sameExceptDescription(baseline: string, projection: string): boolean {
+  try {
+    const { description } = JSON.parse(projection).form
+    return typeof description === 'string' && projectionWithDescription(baseline, description) === projection
   } catch { return false }
 }
 
@@ -211,7 +224,7 @@ export function useNarrowPilotSave(props: {
     finally { inFlight.current = false; setBusy(false) }
   }
   return {
-    eligible: Boolean(intakeID && revision && sameExceptDescription(projection, baseline)),
+    eligible: Boolean(intakeID && revision && sameExceptDescription(baseline, projection)),
     selection, pending, storageBlocked, notice, busy, save, confirmManual,
     apply: (text: string, value: NarrowPilotApplySelection) => {setConfirmManual(false); setSelection({ description: text, value })},
     invalidate: () => {

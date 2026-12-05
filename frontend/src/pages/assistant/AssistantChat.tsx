@@ -153,7 +153,11 @@ function reviewFields(state: Review, decision: Decision): Review {
     case 'start':
       return { ...state, candidates: [] }
     case 'dateCorrection':
-      return { confirmed, candidates: [decision.field], dismissed: [...dismissed, ...candidates] }
+      return {
+        confirmed,
+        candidates: [...candidates.filter((f) => f.key !== 'disputeDate'), decision.field],
+        dismissed: [...dismissed, ...candidates.filter((f) => f.key === 'disputeDate')],
+      }
     case 'preview': {
       // Only the lawyer's reply can supply a representation note.
       const additions = decision.fields.filter(
