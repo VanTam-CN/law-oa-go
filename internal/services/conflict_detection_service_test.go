@@ -467,14 +467,51 @@ func TestConflictReviewRejectsLimitedCoverage(t *testing.T) {
 		caseRepo:     repositories.NewCaseRepository(db),
 		conflictRepo: repositories.NewConflictRepository(db, nil),
 	}
-	_, err := service.ReviewConflict(context.Background(), "limited-review", "no_conflict", "范围受限不得形成无冲突结论", 8, "独立核查人", nil)
-	if code := assignedReviewerErrorCode(t, err); code != "COVERAGE_LIMITED" {
-		t.Fatalf("expected coverage gate, got %s", code)
+	ctx := context.Background()
+	for _, decision := range []string{"no_conflict", "false_positive", "confirmed_conflict", "waiver_requested"} {
+		_, err := service.ReviewConflict(ctx, "limited-review", decision, "覆盖不足，待核查", 8, "独立核查人", nil)
+		require.Equal(t, "COVERAGE_LIMITED", assignedReviewerErrorCode(t, err), decision)
 	}
 
 	var count int64
 	require.NoError(t, db.Model(&models.ConflictReview{}).Where("check_id = ?", "limited-review").Count(&count).Error)
 	require.Zero(t, count)
+
+	// A prior check on the same matter must never inherit this check's opinion.
+	prior := models.ConflictCheckRecord{
+		CheckID: "earlier-review", UserID: 7, CheckStatus: "COMPLETED",
+		SearchParameters: models.JSON{"subjectCaseId": "101"},
+		CheckResult:      models.JSON{"decision": map[string]interface{}{"coverageStatus": "COVERAGE_LIMITED"}},
+	}
+	require.NoError(t, db.Create(&prior).Error)
+	for _, coverage := range []string{"", "UNKNOWN"} {
+		legacy := prior
+		legacy.CheckID = "legacy-review-" + coverage
+		legacy.CheckResult = models.JSON{"decision": map[string]any{"coverageStatus": coverage}}
+		require.NoError(t, db.Create(&legacy).Error)
+		require.NoError(t, db.Create(&models.ConflictReviewerAssignment{
+			ID: "assignment-" + legacy.CheckID, CheckID: legacy.CheckID, ReviewerID: 8, AssignedBy: 8,
+			Status: models.ConflictReviewerAssignmentActive, RecusalDeclared: true, EffectiveFrom: &now,
+		}).Error)
+		_, err := service.ReviewConflict(ctx, legacy.CheckID, "insufficient_information", "核对覆盖状态", 8, "独立核查人", nil)
+		require.Equal(t, "COVERAGE_LIMITED", assignedReviewerErrorCode(t, err))
+	}
+	const notes = "资料不足，请核对未导入档案中的主体身份。"
+	saved, err := service.ReviewConflict(ctx, "limited-review", "insufficient_information", notes, 8, "独立核查人", nil)
+	require.NoError(t, err)
+	require.NotEmpty(t, saved.EvidenceHash)
+	reopened, err := service.GetConflictReview(ctx, "limited-review")
+	require.NoError(t, err)
+	require.Equal(t, saved.ID, reopened.ID)
+	require.Equal(t, "limited-review", reopened.CheckID)
+	require.Equal(t, uint(8), reopened.ReviewerID)
+	require.Equal(t, "insufficient_information", reopened.Decision)
+	require.Equal(t, notes, reopened.Notes)
+	_, err = service.ReviewConflict(ctx, "limited-review", "insufficient_information", "重复意见", 8, "独立核查人", nil)
+	require.Equal(t, "REVIEW_ALREADY_EXISTS", assignedReviewerErrorCode(t, err))
+	earlierReview, err := service.GetConflictReview(ctx, prior.CheckID)
+	require.NoError(t, err)
+	require.Nil(t, earlierReview)
 }
 
 func TestCoverageLimitedWithoutEvidenceIsNotReportedAsConflictHit(t *testing.T) {

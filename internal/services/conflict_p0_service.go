@@ -402,8 +402,13 @@ func (s *conflictDetectionService) ReviewConflict(ctx context.Context, checkID, 
 		if err := json.Unmarshal(raw, &response); err != nil {
 			return newConflictReviewerError("REVIEW_EVIDENCE_INVALID", "冲突检测证据无法解析，已阻止形成复核结论")
 		}
-		if response.Decision == nil || !strings.EqualFold(strings.TrimSpace(response.Decision.CoverageStatus), "COMPLETE") {
-			return newConflictReviewerError("COVERAGE_LIMITED", "冲突检索范围尚未完成律所确认，不能形成无冲突或豁免复核结论")
+		coverage := ""
+		if response.Decision != nil {
+			coverage = strings.ToUpper(strings.TrimSpace(response.Decision.CoverageStatus))
+		}
+		limitedOpinion := coverage == ConflictCoverageLimited && decision == "insufficient_information"
+		if coverage != ConflictCoverageComplete && !limitedOpinion {
+			return newConflictReviewerError("COVERAGE_LIMITED", "冲突检索覆盖不足或未知，无法记录所选复核结论")
 		}
 		var existing models.ConflictReview
 		if err := tx.Where("check_id = ?", checkID).Order("created_at DESC").First(&existing).Error; err == nil {
