@@ -1,3 +1,4 @@
+import CaseMachineReceipt from '@/pages/conflict/CaseMachineReceipt'
 import SavedConflictReceipt, { ConflictHistory } from '@/pages/assistant/SavedConflictReceipt'
 import { verifiedReceiptResult, verifiedReview, reviewDecisionLabels } from '@/pages/assistant/conflictReceipt'
 import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
@@ -494,6 +495,7 @@ function deriveConflictDecisionViewModel(
     stale?: boolean
     review?: Record<string, unknown>
     waiver?: Record<string, unknown>
+    independentWaiver?: boolean
   } = {},
 ): ConflictDecisionViewModel {
   const checkResult = recordValue(conflict?.check_result || conflict)
@@ -503,7 +505,7 @@ function deriveConflictDecisionViewModel(
       ? recordValue(options.review)
       : recordValue(checkResult.review)
   const waiver =
-    Object.keys(options.waiver || {}).length > 0
+    options.independentWaiver || Object.keys(options.waiver || {}).length > 0
       ? recordValue(options.waiver)
       : recordValue(checkResult.waiver)
   const risk = textValue(
@@ -538,10 +540,10 @@ function deriveConflictDecisionViewModel(
 
   let decision: ConflictDecisionStatus = conflict ? 'REVIEW_REQUIRED' : 'UNTESTED'
   if (options.stale) decision = 'STALE'
-  else if (waiverStatus === 'APPROVED' || rawDecision === 'WAIVED') decision = 'WAIVED'
+  else if (waiverStatus === 'APPROVED' || (!options.independentWaiver && rawDecision === 'WAIVED')) decision = 'WAIVED'
   else if (
     ['UNDER_REVIEW', 'SUBMITTED', 'PENDING'].includes(waiverStatus) ||
-    rawDecision === 'WAIVER_PENDING'
+    (!options.independentWaiver && rawDecision === 'WAIVER_PENDING')
   )
     decision = 'WAIVER_PENDING'
   else if (
@@ -6690,7 +6692,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
   const [reviewDecision, setReviewDecision] = React.useState('')
   const [reviewNotes, setReviewNotes] = React.useState('')
   const [submittingReview, setSubmittingReview] = React.useState(false)
-  const [latestWaiver, setLatestWaiver] = React.useState<Record<string, unknown>>({})
+  const [waiverRead, setWaiverRead] = React.useState<{ taskId: string; record?: Record<string, any> }>()
   const [waiverModalOpen, setWaiverModalOpen] = React.useState(false)
   const [waiverRationale, setWaiverRationale] = React.useState('')
   const [waiverConditions, setWaiverConditions] = React.useState(
@@ -7089,10 +7091,16 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
       textValue(selectedDecision.status, '').toUpperCase() === 'STALE',
   )
   const latestReview = reviewRecord.checkId === selectedConflict?.id ? reviewRecord : {}
+  const formalCaseId = textValue(selectedConflict?.case_id || selectedSearchParameters.subjectCaseId ||
+    selectedSearchParameters.subject_case_id, '')
+  const currentWaiverRead = waiverRead?.taskId === selectedConflict?.id ? waiverRead : undefined
+  const latestWaiver = currentWaiverRead?.record ?? (formalCaseId ? {} : recordValue(selectedCheckResult.waiver))
+  const waiverUnknown = Boolean(formalCaseId && !currentWaiverRead?.record)
   const selectedDecisionView = deriveConflictDecisionViewModel(selectedConflict, {
     stale: selectedIsStale,
     review: latestReview,
     waiver: latestWaiver,
+    independentWaiver: Boolean(formalCaseId),
   })
   const currentUserInfo = getUserInfo()
   const currentRoleCodes = [
@@ -7177,7 +7185,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
     setLatestReview({})
     setReviewerAssignment({})
     setSelectedReviewerID(undefined)
-    setLatestWaiver(recordValue(selectedCheckResult.waiver))
+    setWaiverRead(undefined)
     if (!selectedConflict?.id) return
     const taskID = selectedConflict.id
     apiRequest<any>(`/conflict/tasks/${encodeURIComponent(taskID)}/review`)
@@ -7190,18 +7198,24 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
       .catch(() => { if (active) setReviewLoadFailed(true) })
     const selectedWaiver = recordValue(selectedCheckResult.waiver)
     const shouldLoadWaiver =
-      Object.keys(selectedWaiver).length > 0 ||
+      formalCaseId || Object.keys(selectedWaiver).length > 0 ||
       ['WAIVER_PENDING', 'WAIVED'].includes(selectedDecisionView.decision)
     if (shouldLoadWaiver) {
-      apiRequest<any>(`/conflict/tasks/${selectedConflict.id}/waiver`)
+      apiRequest<any>(`/conflict/tasks/${encodeURIComponent(taskID)}/waiver`)
         .then((response) => {
           if (!active) return
           const waiver = recordValue(response)
-          setLatestWaiver(Object.keys(waiver).length > 0 ? waiver : selectedWaiver)
+          if (formalCaseId && (!waiver.id || waiver.conflict_check_id !== taskID ||
+              (waiver.case_id != null && String(waiver.case_id) !== formalCaseId) || !waiver.status)) {
+            throw new Error('豁免记录与本次检测不符')
+          }
+          setWaiverRead({ taskId: taskID, record: Object.keys(waiver).length ? waiver : selectedWaiver })
         })
-        .catch(() => { if (active) setLatestWaiver(selectedWaiver) })
-    } else {
-      setLatestWaiver(selectedWaiver)
+        .catch(error => {
+          if (!active) return
+          const absent = error instanceof ApiRequestError && error.status === 404 && error.code === 'WAIVER_NOT_FOUND'
+          setWaiverRead({ taskId: taskID, record: formalCaseId ? (absent ? {} : undefined) : selectedWaiver })
+        })
     }
     if (canReviewConflict) {
       apiRequest<any>(`/conflict/tasks/${selectedConflict.id}/reviewer-assignment`)
@@ -7225,7 +7239,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
         .catch(() => { if (active) setReviewerCandidates([]) })
     }
     return () => { active = false }
-  }, [selectedConflict?.id, canReviewConflict, reviewAttempt])
+  }, [selectedConflict?.id, formalCaseId, canReviewConflict, reviewAttempt])
 
   const assignConflictReviewer = async () => {
     if (!selectedConflict?.id || !selectedReviewerID) {
@@ -7324,23 +7338,12 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
             : 'MEDIUM',
         }),
       })
-      setLatestWaiver(recordValue(waiver))
-      setSelectedConflict((current) =>
-        current
-          ? {
-              ...current,
-              check_result: {
-                ...recordValue(current.check_result),
-                waiver,
-                decision: {
-                  ...recordValue(recordValue(current.check_result).decision),
-                  status: 'WAIVER_PENDING',
-                  recommendation: '豁免申请正在复核，批准前不得继续接案。',
-                },
-              },
-            }
-          : current,
-      )
+      if (selectedTask.current !== selectedConflict.id) return
+      if (formalCaseId && (waiver?.conflict_check_id !== selectedConflict.id ||
+          (waiver.case_id != null && String(waiver.case_id) !== formalCaseId))) {
+        throw new Error('返回的豁免记录与本次检测不符，请重开核对')
+      }
+      setWaiverRead({ taskId: selectedConflict.id, record: recordValue(waiver) })
       setWaiverModalOpen(false)
       setWaiverRationale('')
       fetchCommandCenter(new AbortController().signal, true)
@@ -7853,7 +7856,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
             <Button key='close' onClick={() => setSelectedConflict(null)}>
               关闭
             </Button>,
-            ...(selectedDecisionView.decision === 'BLOCKED' && selectedDecisionView.canRequestWaiver
+            ...(!waiverUnknown && selectedDecisionView.decision === 'BLOCKED' && selectedDecisionView.canRequestWaiver
               ? [
                   <Button key='waiver' type='primary' onClick={() => setWaiverModalOpen(true)}>
                     申请豁免评估
@@ -7870,7 +7873,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
                     {canReviewConflict ? '处理冲突审批' : '进入冲突审批'}
                   </Button>,
                 ]
-              : !focusedReview && selectedDecisionView.needsHumanReview && !canReviewConflict
+              : !waiverUnknown && !focusedReview && selectedDecisionView.needsHumanReview && !canReviewConflict
                 ? [
                     <Button
                       key='review'
@@ -7925,6 +7928,9 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
               </div>
 
               <SectionCard title='记录来源'>
+                {formalCaseId && selectedConflict.id && <CaseMachineReceipt
+                  key={JSON.stringify([formalCaseId, selectedConflict.id])} taskId={selectedConflict.id}
+                  caseId={formalCaseId} apiRequest={apiRequest} />}
                 <DataTable>
                   <table>
                     <tbody>
@@ -7951,8 +7957,11 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
                 <div
                   className={`batch-advice ${['BLOCKED', 'STALE'].includes(selectedDecisionView.decision) ? 'danger' : ''}`}
                 >
-                  <strong>{selectedDecisionView.headline}</strong>
-                  <p>{selectedDecisionView.guidance}</p>
+                  {waiverUnknown ? <p role='status'>{currentWaiverRead
+                    ? '当前豁免状态未能核实，请重新打开详情。' : '正在核实当前豁免状态…'}</p> : <>
+                    <strong>{selectedDecisionView.headline}</strong>
+                    <p>{selectedDecisionView.guidance}</p>
+                  </>}
                   {!selectedDecisionView.stale && (
                     <p>
                       {textValue(

@@ -691,3 +691,40 @@ test('指定核查人原生保存信息不足意见，失败可重试，重开�
   await expect(dialog.getByRole('button', { name: '已完成复核' })).toBeDisabled()
   expect(posts).toEqual(Array(2).fill({ decision: 'insufficient_information', notes }))
 })
+
+for (const [status, currentTitle] of [['UNDER_REVIEW', '等待独立复核'], ['APPROVED', '按批准条件继续']]) {
+  test('正式案件工作台读取独立豁免 ' + status + '，历史回执保留原机检建议', async ({ page }) => {
+    await seedAuthenticatedUser(page, 'conflictOfficer')
+    const item = { ...scenarioItems.BLOCKED, case_id: '801', id: 'CCT_CASE_801' }
+    const reads: string[] = []
+    await page.route('**/api/v1/dashboard/command-center**', route => route.fulfill({
+      json: { success: true, data: { risk_queue: [item, scenarioItems.CLEAR] } },
+    }))
+    await page.route('**/api/v1/conflict/tasks/*/waiver', route => {
+      reads.push(new URL(route.request().url()).pathname)
+      return route.fulfill({ json: { success: true, data: {
+        id: 'w-801', conflict_check_id: item.id, case_id: item.case_id, status, approved_conditions: ['隔离相关材料'],
+      } } })
+    })
+    await page.route('**/api/v1/conflict/tasks/*/result', route => {
+      reads.push(new URL(route.request().url()).pathname)
+      return route.fulfill({ json: { success: true, data: {
+        task: { taskId: item.id, checkId: item.id, subjectCaseId: item.case_id, status: 'COMPLETED' },
+        result: { checkId: item.id, decision: { status: 'BLOCKED', recommendation: '原机检建议暂停接案并核实主体' } },
+      } } })
+    })
+    await page.goto('/conflict')
+    const row = page.getByRole('row').filter({ hasText: item.title })
+    await expect(row).toBeVisible()
+    expect(reads).toEqual([])
+    await row.getByRole('button', { name: '查看详情' }).click()
+    const dialog = page.getByRole('dialog', { name: '冲突检测详情' })
+    await expect(dialog.locator('section.ng-panel', { hasText: '接案决策' })).toContainText(currentTitle)
+    await expect(dialog.getByRole('button', { name: '申请豁免评估' })).toHaveCount(0)
+    await dialog.getByRole('button', { name: '查看机检历史回执' }).click()
+    const receipt = dialog.getByRole('region', { name: '机检历史回执' })
+    await expect(receipt).toContainText('BLOCKED')
+    await expect(receipt).toContainText('原机检建议暂停接案并核实主体')
+    expect(reads).toEqual(['waiver', 'result'].map(part => '/api/v1/conflict/tasks/' + item.id + '/' + part))
+  })
+}
