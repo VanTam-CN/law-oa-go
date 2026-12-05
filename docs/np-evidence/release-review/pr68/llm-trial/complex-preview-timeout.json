@@ -1,0 +1,171 @@
+{
+  "trial": "CE520F2 / synthetic intake / 2026-12-05",
+  "application_commit": "84b1549460134f26774a8eb079adf976d70c53e8",
+  "trial_index_sha256": "ab37871d41277cdf8fea1ae402b6c57c8947b4139a4557d4f4d3864dbcc76bd3",
+  "observed_server_binary_sha256": "7520ce5396c963db25a0da4c64697f8205dfb0c28a7d2c86a7079d73efe360fb",
+  "real_browser_requests": [
+    {
+      "attempt": 1,
+      "phase": "baseline",
+      "payload_sha256": "db8cf62339165a7317a6ff4020e5bbb41275d2ac11b17eea286b5aa44fc53a74",
+      "client_request_utc": "2026-12-05T05:42:50.086Z",
+      "http": 200,
+      "code": null,
+      "browser_to_headers_ms": 21976.46,
+      "browser_to_end_ms": 21983.425,
+      "app_total_ms": 21200.706,
+      "process_markers_ms_since_handler": {
+        "preview": 0,
+        "dns": 0,
+        "dns_done": 0,
+        "deadline_start": 0,
+        "tls": 81,
+        "connected": 81,
+        "write_http": 81,
+        "first_http_byte": 21207,
+        "got_headers": 21207,
+        "read_body": 21207,
+        "decode": 21207,
+        "verify_fields": 21207
+      }
+    },
+    {
+      "attempt": 2,
+      "phase": "date-correction",
+      "payload_sha256": "425b0da079bfe21b67d3cab2eb501b7d2fa4097628bb0dc1ebe88776b8bb5eae",
+      "client_request_utc": "2026-12-05T05:43:12.956Z",
+      "http": 200,
+      "code": null,
+      "browser_to_headers_ms": 18761.691,
+      "browser_to_end_ms": 18766.148,
+      "app_total_ms": 18127.221,
+      "process_markers_ms_since_handler": {
+        "preview": 0,
+        "dns": 0,
+        "dns_done": 0,
+        "deadline_start": 0,
+        "tls": 0,
+        "connected": 81,
+        "write_http": 81,
+        "first_http_byte": 18067,
+        "got_headers": 18067,
+        "read_body": 18067,
+        "decode": 18067,
+        "verify_fields": 18067
+      }
+    },
+    {
+      "attempt": 3,
+      "phase": "supplement",
+      "payload_sha256": "2797faa4cb0201c07e009a31c8bef3b4d70acf8484ba156f55b866aaa6b71b12",
+      "client_request_utc": "2026-12-05T05:43:32.958Z",
+      "http": 504,
+      "code": "LLM_NETWORK_ERROR",
+      "browser_to_headers_ms": 38789.252,
+      "browser_to_end_ms": 38793.415,
+      "app_total_ms": 38007.942,
+      "process_markers_ms_since_handler": {
+        "preview": 0,
+        "dns": 0,
+        "dns_done": 81,
+        "deadline_start": 81,
+        "tls": 81,
+        "connected": 161,
+        "write_http": 161,
+        "local_deadline_before_headers": 38066
+      }
+    },
+    {
+      "attempt": 4,
+      "phase": "supplement",
+      "payload_sha256": "2797faa4cb0201c07e009a31c8bef3b4d70acf8484ba156f55b866aaa6b71b12",
+      "client_request_utc": "2026-12-05T05:44:13.595Z",
+      "http": 504,
+      "code": "LLM_NETWORK_ERROR",
+      "browser_to_headers_ms": 39434.687,
+      "browser_to_end_ms": 39442.384,
+      "app_total_ms": 38806.138,
+      "process_markers_ms_since_handler": {
+        "preview": 0,
+        "dns": 806,
+        "dns_done": 806,
+        "deadline_start": 806,
+        "tls": 887,
+        "connected": 968,
+        "write_http": 968,
+        "local_deadline_before_headers": 38867
+      }
+    }
+  ],
+  "settings_read_ms": [
+    652,
+    1086,
+    688,
+    496,
+    443,
+    1665
+  ],
+  "measurement": {
+    "sampling_ms": 80,
+    "method": "Read-only process-specific counters at verified Go executable code locations. Events are observed in polling bins; same-bin timings are unresolved. First HTTP byte is entry to net/http.(*persistConn).readResponse after buffered Peek; TLS handshake bytes are excluded. Payloads, credentials, function arguments and model contents were not collected by the observer.",
+    "correlation": "Sequential browser calls, unique application-log matches by time/status and one established outbound socket per request. No shared request ID.",
+    "branches": {
+      "local_deadline_before_headers": "completion:457",
+      "upstream_http_timeout": "completion:471",
+      "local_deadline_during_body": "completion:479"
+    },
+    "source": "internal/handlers/narrow_pilot_llm.go"
+  },
+  "outcome": {
+    "history_and_confirmed_fields": {
+      "exact-history": true,
+      "confirmed-with-sources-preserved": true,
+      "native-prefill-preserved": true,
+      "timeout-visible": true
+    },
+    "same_payload_real_retries": true,
+    "original_page_real_retry_outcome": "two real HTTP 504",
+    "confirmed_checked": [
+      "description",
+      "representationNote",
+      "disputeDate"
+    ],
+    "native_checked": [
+      "title",
+      "description",
+      "contact"
+    ],
+    "business_writes": 0,
+    "model_field_extraction_gap": "Expected new date candidate absent on HTTP 200",
+    "original_page_native_apply": "NOT_RUN",
+    "unconfirmed_prior_candidates": "The previous unconfirmed title and jurisdiction were absent after the new supplement. This is expected invalidation.",
+    "controlled_browser_error": {
+      "http": 504,
+      "origin": "Playwright injection only",
+      "application_requests": 0
+    },
+    "setup_exception": "A separate first browser login attempt did not reach the preview. No model call occurred in that session."
+  },
+  "limits": "The application-side cause is established for the two observed natural timeouts. Provider queue time and model inference time are not separately observable. Historical 504s have no matching phase trace.",
+  "controlled_followup": {
+    "setup": "A new synthetic browser session, two explicitly supplied baseline response fixtures, then one injected HTTP 504. One real manual retry in that same session. Original natural-timeout page had closed.",
+    "model_calls": 1,
+    "http": 200,
+    "browser_to_end_ms": 18068.272,
+    "payload_sha256": "2797faa4cb0201c07e009a31c8bef3b4d70acf8484ba156f55b866aaa6b71b12",
+    "checks": {
+      "one-real-request": true,
+      "same-history": true,
+      "confirmed-values-and-sources": true,
+      "native-prefilled-fields": true,
+      "ui-accepted-preview": true,
+      "same-url": true
+    }
+  },
+  "independent_review": "Read-only review of four live application-log matches, Go deadline branches, process-stage bins and browser preservation checks. Follow-up checked separately by coordinator.",
+  "local_regression": {
+    "suite": "AssistantChat.test.tsx",
+    "passed": 36
+  },
+  "date_extraction_tracking": "t_1566ba7e"
+}
