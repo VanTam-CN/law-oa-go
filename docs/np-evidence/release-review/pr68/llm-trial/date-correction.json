@@ -1,0 +1,282 @@
+{
+  "application": {
+    "source": "cd6fb4ca30e0427dae9016dfd23d507ccc9542e8",
+    "index": "3441b659f59f7c2c89ba35664820bf64fba013bbec683cbe0e063bceb9b39999",
+    "server": "1a0ce44350d31508c75fb921fb6e45a84bc81c7771c65b7b64e7a98defc494ad",
+    "dir": "releases/date-cd6fb4ca30e0-s"
+  },
+  "trial_database_update_042": {
+    "sha256": "e11392d768bdce41722ffa0b9dbcb01d865d86d03b89ea6437087377d783753a",
+    "old_rows_unchanged": true,
+    "pre_backup_verified_catalog": true,
+    "unique_index_confirmed": true
+  },
+  "local_verification": {
+    "jest": 187,
+    "typescript": "PASS",
+    "browser_regression": 7,
+    "independent_frontend_tests": 120,
+    "handlers_and_router": {
+      "final-base": {
+        "pass": 187,
+        "fail": 0,
+        "skip": 5,
+        "packages": {
+          "law-oa-go/internal/router": "pass",
+          "law-oa-go/internal/handlers": "pass"
+        }
+      },
+      "final-keyed": {
+        "pass": 8,
+        "fail": 0,
+        "skip": 0,
+        "packages": {
+          "law-oa-go/internal/handlers": "pass"
+        }
+      }
+    },
+    "independent_review": "strict summary accompanied by previous quote removal and unrelated title selection after date change, both choices verified"
+  },
+  "scope": "CE520F2 isolated trial with fictional lawyer and fictional intake drafts",
+  "branches": {
+    "保留原值": {
+      "verdict": "PASS",
+      "synthetic_title": "虚构图标授权争议-fdbb6c54-保留",
+      "baseline_preview": "real",
+      "http": {
+        "preview_success": true,
+        "create": 201,
+        "update": 200,
+        "reopen": 200
+      },
+      "source_before": {
+        "description": {
+          "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "disputeDate": {
+          "value": "2026-11-20",
+          "quote": "争议发生于2026年11月20日",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "representationNote": {
+          "value": "我方代表虚构甲杉社（被告）。",
+          "quote": "我方代表虚构甲杉社（被告）。",
+          "statement_numbers": [
+            2
+          ]
+        }
+      },
+      "source_after": {
+        "description": {
+          "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "disputeDate": {
+          "value": "2026-11-20",
+          "quote": "争议发生于2026年11月20日",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "representationNote": {
+          "value": "我方代表虚构甲杉社（被告）。",
+          "quote": "我方代表虚构甲杉社（被告）。",
+          "statement_numbers": [
+            2
+          ]
+        }
+      },
+      "changed_business_fields": [],
+      "changed_field_sources": [],
+      "correction_model_requests": 0,
+      "browser_request_sequence": [
+        {
+          "phase": "login",
+          "action": "forwarded",
+          "route": "login",
+          "method": "POST"
+        },
+        {
+          "phase": "初始整理",
+          "action": "forwarded",
+          "route": "preview",
+          "method": "POST"
+        },
+        {
+          "phase": "保存初始草稿",
+          "action": "forwarded",
+          "route": "drafts",
+          "method": "POST"
+        },
+        {
+          "phase": "更新原草稿",
+          "action": "forwarded",
+          "route": "own-draft",
+          "method": "PUT"
+        }
+      ],
+      "unchanged_business_row_sha256": "18fda827f2c46f36be5c89a0cfe64cf261f22c101846e84d658945ef7267bd2d",
+      "party_rows": {
+        "count": 1,
+        "sha256": "cc37bab985c6ca98a60aba086a85bb0cc6b35a7b5742c35ae0c96b71e6a0c9f6"
+      },
+      "material_rows": {
+        "count": 3,
+        "sha256": "9bd9556477d77efa9763c2f2df3b84b8f704a5e07c82c8405ff605f8f92f744a"
+      },
+      "revision_changed": true,
+      "reopened_same_draft": true,
+      "started": "2026-12-05T07:40:19.848Z",
+      "completed": "2026-12-05T07:42:29.923Z",
+      "reopen_after_network_retry": false,
+      "reopened_screenshot_sha256": "aa328ff630417c4fe18e198edb526e1b7e036259298f00c5f77b72cc64116e31"
+    },
+    "使用新值": {
+      "verdict": "PASS",
+      "synthetic_title": "虚构图标授权争议-fdbb6c54-采用",
+      "baseline_preview": "real",
+      "http": {
+        "preview_success": true,
+        "create": 201,
+        "update": 200,
+        "reopen": 200
+      },
+      "source_before": {
+        "description": {
+          "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "disputeDate": {
+          "value": "2026-11-20",
+          "quote": "争议发生于2026年11月20日",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "representationNote": {
+          "value": "我方代表虚构甲杉社（被告）。",
+          "quote": "我方代表虚构甲杉社（被告）。",
+          "statement_numbers": [
+            2
+          ]
+        }
+      },
+      "source_after": {
+        "description": {
+          "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+          "statement_numbers": [
+            1
+          ]
+        },
+        "disputeDate": {
+          "value": "2026-11-22",
+          "quote": "争议日期从 11 月 20 日改为 11 月 22 日",
+          "statement_numbers": [
+            3
+          ]
+        },
+        "representationNote": {
+          "value": "我方代表虚构甲杉社（被告）。",
+          "quote": "我方代表虚构甲杉社（被告）。",
+          "statement_numbers": [
+            2
+          ]
+        }
+      },
+      "changed_business_fields": [
+        "disputeDate"
+      ],
+      "changed_field_sources": [
+        "disputeDate"
+      ],
+      "correction_model_requests": 0,
+      "browser_request_sequence": [
+        {
+          "phase": "login",
+          "action": "forwarded",
+          "route": "login",
+          "method": "POST"
+        },
+        {
+          "phase": "初始整理",
+          "action": "forwarded",
+          "route": "preview",
+          "method": "POST"
+        },
+        {
+          "phase": "保存初始草稿",
+          "action": "forwarded",
+          "route": "drafts",
+          "method": "POST"
+        },
+        {
+          "phase": "更新原草稿",
+          "action": "forwarded",
+          "route": "own-draft",
+          "method": "PUT"
+        }
+      ],
+      "unchanged_business_row_sha256": "0112f2ceb29e4aae691b4fe9c12958cbcb91ca07f0f6aac711ad276d60ff42e9",
+      "party_rows": {
+        "count": 1,
+        "sha256": "281e00f5b486e14cafa687418c88a7466f3fc0bc57b3d8282235f86b288e2bb4"
+      },
+      "material_rows": {
+        "count": 3,
+        "sha256": "e5977f6030a7b99b95bcccfb2c562eab22047df10df5a76c368a33b309827615"
+      },
+      "revision_changed": true,
+      "reopened_same_draft": true,
+      "started": "2026-12-05T07:40:19.848Z",
+      "completed": "2026-12-05T07:43:51.863Z",
+      "reopen_after_network_retry": true,
+      "reopened_screenshot_sha256": "83efe693facbf4968ec14f63cd41f0a6f0c2ccde2b79b0add5316b184c3d4617"
+    }
+  },
+  "baseline_comparison_exclusions": [
+    "updated_at",
+    "metadata.draft_revision",
+    "metadata.conflict_invalidated_at",
+    "use-new only: metadata.dispute_date and metadata.intake_reviewed_sources.disputeDate"
+  ],
+  "attempts": [
+    {
+      "branch": "use",
+      "phase": "原生退出并重开",
+      "verdict": "FAIL",
+      "failure": {
+        "phase": "原生退出并重开",
+        "type": "TimeoutError",
+        "message": "page.goto: Timeout 18000ms exceeded."
+      }
+    }
+  ],
+  "baseline_preview_server_responses": [
+    {
+      "time": "2026-12-05T07:41:23.950047274Z",
+      "http": 200,
+      "elapsed": "19.869685607s",
+      "route": "POST intake-preview"
+    },
+    {
+      "time": "2026-12-05T07:41:41.309521164Z",
+      "http": 200,
+      "elapsed": "34.268840447s",
+      "route": "POST intake-preview"
+    }
+  ],
+  "independent_live_evidence_review": "Both objects, all three values, quotes and statement numbers compared with PG, request history and same-draft reopen. Recovery restricted to reads."
+}
