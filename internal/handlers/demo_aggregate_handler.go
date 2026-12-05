@@ -295,7 +295,16 @@ func (h *DemoAggregateHandler) ClientMasterProfile(c *gin.Context) {
 	})
 }
 
+func (h *DemoAggregateHandler) CaseIntakeDetail(c *gin.Context) {
+	c.Header("Cache-Control", "private, no-store")
+	h.intakeWorkbench(c, true)
+}
+
 func (h *DemoAggregateHandler) IntakeWorkbench(c *gin.Context) {
+	h.intakeWorkbench(c, false)
+}
+
+func (h *DemoAggregateHandler) intakeWorkbench(c *gin.Context, detail bool) {
 	id := c.Param("id")
 	var intake map[string]interface{}
 	if h.first("case_intakes", id, &intake) != nil {
@@ -402,6 +411,21 @@ func (h *DemoAggregateHandler) IntakeWorkbench(c *gin.Context) {
 	}
 	if hasSourceHistoryErr == nil {
 		response["has_source_history"] = hasSourceHistory || valueString(objectValue(current["metadata"]), npDescriptionSourceRevisionKey) != ""
+	}
+	if detail {
+		metadata, _ := decodeIntakeMetadata(intake["metadata"])
+		if sources := validStoredReviewedSources(intake["description"], metadata); len(sources) > 0 {
+			actor, ok := currentUserIDString(c)
+			if !ok {
+				return
+			}
+			if err := activeReviewingLawyer(c, h.db, actor, valueString(intake, "created_by")); err == nil {
+				response["reviewed_sources"] = sources
+			} else if !errors.Is(err, gorm.ErrRecordNotFound) {
+				common.NewAPIError(c, 503, "INTAKE_REVIEWER_UNAVAILABLE", "无法核对律师身份")
+				return
+			}
+		}
 	}
 	common.APISuccess(c, response)
 }
@@ -1855,7 +1879,7 @@ func (h *DemoAggregateHandler) clientRelatedParties(c *gin.Context, clientID, cl
 			"name":              row["name"],
 			"relationship_type": row["relationship_type"],
 			"depth":             row["depth"],
-			"metadata":          redactAggregateSensitiveValue(row["metadata"]),
+			"metadata":          redactAggregateMetadataValue(row["metadata"]),
 		})
 	}
 	return items
@@ -1902,12 +1926,24 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", "需要 JSON 对象")
 		return
 	}
+	if rejectReviewedMetadata(c, payload["metadata"]) {
+		return
+	}
+	_, reviewRequested := payload["reviewed_sources"]
 	idempotencyKey := strings.TrimSpace(c.GetHeader("Idempotency-Key"))
 	if len(idempotencyKey) > 120 {
 		common.APIBadRequest(c, "幂等键无效", "Idempotency-Key 长度不能超过 120 个字符")
 		return
 	}
-	if idempotencyKey != "" && h.hasColumn("case_intakes", "idempotency_key") && h.respondIntakeCreateReplay(c, idempotencyKey, createdBy) {
+	if reviewRequested && idempotencyKey != "" && !authorizeReviewedWrite(c, h.db, createdBy, createdBy) {
+		return
+	}
+	hasKey := idempotencyKey != "" && h.hasColumn("case_intakes", "idempotency_key")
+	if reviewRequested && idempotencyKey != "" && !hasKey {
+		common.NewAPIError(c, 503, "INTAKE_IDEMPOTENCY_UNAVAILABLE", "无法保证重复请求只创建一次")
+		return
+	}
+	if hasKey && h.respondIntakeCreateReplay(c, idempotencyKey, createdBy) {
 		return
 	}
 	parties := mapSliceValue(payload["parties"])
@@ -1966,7 +2002,7 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 	metadata[intakeDraftRevisionKey] = nextRevision
 	intakePayload["metadata"] = jsonStringValue(metadata)
 	intakePayload["created_by"] = createdBy
-	if idempotencyKey != "" && h.hasColumn("case_intakes", "idempotency_key") {
+	if hasKey {
 		intakePayload["idempotency_key"] = idempotencyKey
 	}
 	intakePayload["created_at"] = now
@@ -1982,6 +2018,12 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 			bound := h.intakeWriteTransaction(tx)
 			if clientID := intakeClientID(intakePayload["client_id"]); clientID > 0 && !bound.authorizeIntakeClient(c, clientID) {
 				return gorm.ErrInvalidTransaction
+			}
+			if reviewRequested {
+				if !authorizeReviewedWrite(c, tx, createdBy, createdBy) || !applyReviewedSources(c, metadata, intakePayload["description"], payload) {
+					return gorm.ErrInvalidTransaction
+				}
+				intakePayload["metadata"] = jsonStringValue(metadata)
 			}
 			if err := tx.Table("case_intakes").Create(intakePayload).Error; err != nil {
 				return err
@@ -2027,14 +2069,14 @@ func (h *DemoAggregateHandler) CreateCaseIntake(c *gin.Context) {
 		if c.Writer.Written() {
 			return
 		}
-		if idempotencyKey != "" && h.hasColumn("case_intakes", "idempotency_key") && h.respondIntakeCreateReplay(c, idempotencyKey, createdBy) {
+		if hasKey && h.respondIntakeCreateReplay(c, idempotencyKey, createdBy) {
 			return
 		}
 		if isSubjectWorkflowError(err) {
 			writeSubjectWorkflowError(c, err)
 			return
 		}
-		common.APIInternalServerError(c, "创建接案失败", err.Error())
+		common.APIInternalServerError(c, "创建接案失败", "事务未完成")
 		return
 	}
 	safeParties := make([]map[string]interface{}, 0, len(parties))
@@ -2065,6 +2107,10 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 		common.APIBadRequest(c, "请求参数错误", "需要 JSON 对象")
 		return
 	}
+	if rejectReviewedMetadata(c, rawPayload["metadata"]) {
+		return
+	}
+	_, reviewRequested := rawPayload["reviewed_sources"]
 	if h.narrowPilot != nil && h.narrowPilot.HandleUpdate(c, rawPayload) {
 		return
 	}
@@ -2096,7 +2142,7 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 	}
 	payload := filterMap(rawPayload, allowedCaseIntakeUpdateFields)
 	_, narrowUpdatePresent := rawPayload["opponent_identity_update"]
-	if !narrowUpdatePresent && len(payload) == 0 && len(parties) == 0 && len(materials) == 0 {
+	if !reviewRequested && !narrowUpdatePresent && len(payload) == 0 && len(parties) == 0 && len(materials) == 0 {
 		common.APIBadRequest(c, "请求参数错误", "没有可更新的字段")
 		return
 	}
@@ -2141,6 +2187,9 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 		takeover := role == "lawyer" && status == "assistant_draft"
 		if !canViewAllMatterData(c) && valueString(existing, "created_by") != actorID && !takeover {
 			forbidObjectAccess(c)
+			return gorm.ErrInvalidTransaction
+		}
+		if reviewRequested && !authorizeReviewedWrite(c, tx, actorID, valueString(existing, "created_by")) {
 			return gorm.ErrInvalidTransaction
 		}
 		clientID := intakeClientID(existing["client_id"])
@@ -2189,6 +2238,10 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 			common.NewAPIError(c, http.StatusConflict, "UPDATE_PROTOCOL_REQUIRED", "此草稿已有来源历史，不能使用全量保存")
 			return gorm.ErrInvalidTransaction
 		}
+		// Validate stored references against the locked original before applying new values.
+		if _, present := metadata[intakeReviewedSourcesKey]; present {
+			metadata[intakeReviewedSourcesKey] = validStoredReviewedSources(existing["description"], metadata)
+		}
 		if value, present := payload["metadata"]; present {
 			patch, ok := value.(map[string]interface{})
 			if !ok {
@@ -2225,6 +2278,13 @@ func (h *DemoAggregateHandler) UpdateCaseIntake(c *gin.Context) {
 		if takeover {
 			payload["created_by"] = actorID
 			payload["status"] = npDraftStatus
+		}
+		description := existing["description"]
+		if value, sent := payload["description"]; sent {
+			description = value
+		}
+		if !applyReviewedSources(c, metadata, description, rawPayload) {
+			return gorm.ErrInvalidTransaction
 		}
 		metadata[intakeDraftRevisionKey] = next
 		payload["metadata"] = jsonStringValue(metadata)

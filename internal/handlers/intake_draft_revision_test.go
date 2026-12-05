@@ -110,7 +110,7 @@ func newDraftRevisionRouter(h *DemoAggregateHandler) *gin.Engine {
 		c.Next()
 	})
 	r.GET("/api/v1/case-intakes", h.ListIntakeDrafts)
-	r.GET("/api/v1/case-intakes/:id", h.IntakeWorkbench)
+	r.GET("/api/v1/case-intakes/:id", h.CaseIntakeDetail)
 	r.POST("/api/v1/case-intakes/:id/facts-confirmation", h.ConfirmIntakeFacts)
 	r.PUT("/api/v1/case-intakes/:id", h.UpdateCaseIntake)
 	return r

@@ -1005,7 +1005,7 @@ func registerIntakeRoutes(protected *gin.RouterGroup, demoAggregateHandler *hand
 		// Recovery detail reuses the intake-workbench aggregate (owner
 		// scope + ethical-wall client authorization + sanitized facts) so
 		// a fresh browser session can resume a saved draft by id.
-		caseIntakes.GET("/:id", demoAggregateHandler.IntakeWorkbench)
+		caseIntakes.GET("/:id", demoAggregateHandler.CaseIntakeDetail)
 		caseIntakes.PUT("/:id", demoAggregateHandler.UpdateCaseIntake)
 		caseIntakes.POST("/:id/facts-confirmation", demoAggregateHandler.ConfirmIntakeFacts)
 		caseIntakes.POST("/:id/conflict-check", demoAggregateHandler.StartIntakeConflictCheck)

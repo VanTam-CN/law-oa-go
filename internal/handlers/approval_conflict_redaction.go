@@ -13,11 +13,17 @@ import (
 // cannot be the disclosure boundary because the same response is also used by
 // exports and other clients.
 func projectApprovalForViewer(approval *models.ApprovalRequest, role string) *models.ApprovalRequest {
-	if approval == nil || services.IsConflictReviewRole(role) {
+	if approval == nil {
 		return approval
 	}
 
 	projected := *approval
+	meta, _ := stripReviewedFields(approval.Metadata)
+	result, _ := stripReviewedFields(approval.ConflictResult)
+	projected.Metadata, projected.ConflictResult = meta.(string), result.(string)
+	if services.IsConflictReviewRole(role) {
+		return &projected
+	}
 	projected.Metadata = redactApprovalJSON(projected.Metadata)
 	projected.ConflictResult = redactApprovalJSON(projected.ConflictResult)
 	return &projected
@@ -27,6 +33,7 @@ func projectApprovalForViewer(approval *models.ApprovalRequest, role string) *mo
 // immutable snapshot endpoint. Conflict officers and authorized business
 // management roles retain the frozen evidence needed for independent review.
 func projectApprovalSnapshotForViewer(value interface{}, role string) interface{} {
+	value, _ = stripReviewedFields(value)
 	if services.IsConflictReviewRole(role) {
 		return value
 	}

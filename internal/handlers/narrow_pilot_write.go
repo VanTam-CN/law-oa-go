@@ -314,6 +314,13 @@ func (n *NarrowPilotHandler) strictUpdate(c *gin.Context, actor, key string, req
 			} else {
 				sourceRevision = ""
 			}
+			if stored, exists := metadata[intakeReviewedSourcesKey]; exists && existingDescription != desired {
+				if _, ok := stored.(map[string]any); ok {
+					metadataUpdate = gorm.Expr("(? #- '{intake_reviewed_sources,description}')", metadataUpdate)
+				} else {
+					metadataUpdate = gorm.Expr("(? - ?::text)", metadataUpdate, intakeReviewedSourcesKey)
+				}
+			}
 			if err := tx.Table("case_intakes").Where("id=?", id).Updates(map[string]interface{}{"description": desired, "metadata": metadataUpdate, "updated_at": time.Now()}).Error; err != nil {
 				return err
 			}

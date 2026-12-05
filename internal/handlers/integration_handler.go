@@ -179,6 +179,9 @@ func (h *IntegrationHandler) validateCaseIntakeApproval(c *gin.Context, req *ser
 	if req == nil {
 		return false
 	}
+	if rejectReviewedMetadata(c, req.Metadata) || rejectReviewedMetadata(c, req.CaseCreationConfig) {
+		return false
+	}
 	typeCaseCreation := strings.EqualFold(strings.TrimSpace(req.Type), "case_creation") ||
 		strings.EqualFold(strings.TrimSpace(req.WorkflowType), "case_creation")
 	if req.ConflictCheckConfig != nil && req.CaseCreationConfig == nil {

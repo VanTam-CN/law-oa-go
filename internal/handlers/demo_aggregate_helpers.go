@@ -536,6 +536,8 @@ func sanitizeAggregateRow(table string, row map[string]interface{}) map[string]i
 	case "clients":
 		result = sanitizeClientAggregateRow(result)
 	case "case_intake_parties", "case_materials", "case_intakes":
+		delete(result, intakeReviewedSourcesKey)
+		delete(result, "reviewed_sources")
 		if value, ok := result["metadata"]; ok {
 			result["metadata"] = redactAggregateMetadataValue(value)
 		}
@@ -601,6 +603,9 @@ func sanitizeClientAggregateRow(row map[string]interface{}) map[string]interface
 }
 
 func isAggregateSecretKey(key string) bool {
+	if key == intakeReviewedSourcesKey || key == "reviewed_sources" {
+		return true
+	}
 	normalized := strings.ToLower(strings.NewReplacer("_", "", "-", "", " ", "").Replace(strings.TrimSpace(key)))
 	for _, marker := range []string{"password", "passwd", "secret", "token", "apikey", "privatekey", "ciphertext", "digest", "identifier", "identitynumber", "idcard", "socialcreditcode"} {
 		if strings.Contains(normalized, marker) {
@@ -641,24 +646,28 @@ func redactAggregateSensitiveValue(value interface{}) interface{} {
 // precision preserved; a scalar, an unknown shape, or JSON that fails to
 // decode is replaced by a fixed placeholder so nothing unread is echoed.
 func redactAggregateMetadataValue(value interface{}) interface{} {
-	switch typed := value.(type) {
-	case nil:
+	if value == nil {
 		return nil
-	case string:
-		var decoded interface{}
-		if err := decodeIntakeMetadataJSON([]byte(typed), &decoded); err != nil {
-			return "已脱敏"
-		}
-		return redactAggregateSensitiveValue(decoded)
-	case []byte:
-		var decoded interface{}
-		if err := decodeIntakeMetadataJSON(typed, &decoded); err != nil {
-			return "已脱敏"
-		}
-		return redactAggregateSensitiveValue(decoded)
-	default:
-		return redactAggregateSensitiveValue(value)
 	}
+	switch raw := value.(type) {
+	case string:
+		if decodeIntakeMetadataJSON([]byte(raw), &value) != nil {
+			return "已脱敏"
+		}
+	case []byte:
+		if decodeIntakeMetadataJSON(raw, &value) != nil {
+			return "已脱敏"
+		}
+	}
+	switch decoded := value.(type) {
+	case gin.H:
+		value = map[string]any(decoded)
+	case map[string]any, []any:
+	default:
+		return "已脱敏"
+	}
+	clean, _ := stripReviewedFields(value)
+	return redactAggregateSensitiveValue(clean)
 }
 
 func maskAggregatePhone(value string) string {
