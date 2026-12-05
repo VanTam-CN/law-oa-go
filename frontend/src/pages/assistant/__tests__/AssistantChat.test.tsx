@@ -236,6 +236,29 @@ test('字段改值展示两份出处；保留、采用及省略、重试均保�
   )
 })
 
+test('补充陈述超时后原地重试同一份问答，已确认字段及出处保持原样', async () => {
+  const { preview, onFillNew } = mount()
+  await startWithRep()
+  fireEvent.click(box('案件名称'))
+  const confirmed = () => ['title', 'representationNote'].map(key => attr('confirmed', key)?.textContent)
+  const original = confirmed()
+  const supplement = '补充陈述：虚构材料仍待核对。'
+  preview.mockRejectedValueOnce({ status: 504, code: 'LLM_NETWORK_ERROR' })
+  answer(supplement)
+  await idle()
+  expect(screen.getByText(/等候模型答复超时/)).toBeVisible()
+  expect(confirmed()).toEqual(original)
+  const submitted = preview.mock.lastCall[0]
+  expect(submitted.statements).toEqual([matter, rep, supplement])
+  fireEvent.click(btn('重新整理本案陈述'))
+  await idle()
+  expect(preview).toHaveBeenCalledTimes(3)
+  expect(preview.mock.lastCall[0]).toEqual(submitted)
+  expect(screen.queryByText(/等候模型答复超时/)).toBeNull()
+  expect(confirmed()).toEqual(original)
+  expect(onFillNew).not.toHaveBeenCalled()
+})
+
 test('整理失败后原文回退保留已确认摘要与独立代表方', async () => {
   const { preview, onFillNew } = mount(
     jest.fn().mockResolvedValue({
