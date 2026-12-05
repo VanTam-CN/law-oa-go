@@ -183,3 +183,25 @@ it('keeps the native validation notice in sync while the lawyer fills missing fi
   expect(region.getByRole('alert')).toHaveTextContent('案件名称')
   expect((global.fetch as jest.Mock).mock.calls.every(([, init]) => !init?.method || init.method === 'GET')).toBe(true)
 })
+
+it.each(['conflict_ready', 'draft'])('keeps a restored %s receipt separate from a current check', async status => {
+  enter('lawyer')
+  const fetch = global.fetch as jest.Mock
+  fetch.mockImplementation(async (path: string) => ok(path.endsWith('/case-intakes/101')
+    ? { ...detail, intake: { ...intake, status, metadata: { ...intake.metadata, conflict_check_id: 'CCT_saved' } } }
+    : serverDrafts(path)))
+  fireEvent.click(screen.getByText('打开服务端草稿'))
+  fireEvent.click(await screen.findByRole('button', { name: '合成草稿' }))
+  await screen.findByText(/当前草稿 · TEST-101/)
+  const receipt = screen.queryByRole('button', { name: '查看上次检测回执' })
+  if (status === 'conflict_ready') {
+    expect(receipt).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: '查看待补项' }))
+    fireEvent.click(screen.getByRole('button', { name: '定位到上次检测回执' }))
+    await waitFor(() => expect(receipt).toHaveFocus())
+  } else {
+    expect(receipt).toBeNull()
+  }
+  expect(screen.getByRole('button', { name: '提交审批并等待成案' })).toBeDisabled()
+  expect(fetch.mock.calls.every(([path, init]) => !path.includes('/result') && (!init?.method || init.method === 'GET'))).toBe(true)
+})

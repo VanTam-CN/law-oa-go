@@ -11,6 +11,7 @@ export type IntakeCoachProps = {
   form: Pick<IntakeFormState, 'title' | 'description' | 'disputeDate' | 'representationNote'>
   missing: readonly ConflictCheckRequiredField[]
   conflictState: 'unchecked' | 'stale' | 'checked' | 'review' | 'limited'
+  hasSavedReceipt?: boolean
   reopenRequired?: boolean
   onRevealStep: (step: number) => void
   onApply: (fields: IntakePrefill) => void
@@ -79,7 +80,11 @@ const targets: Record<ConflictCheckRequiredField | 'description', Target> = {
   },
 }
 
-function nextTarget({ missing, conflictState }: IntakeCoachProps): Target {
+function nextTarget({ missing, conflictState, hasSavedReceipt }: IntakeCoachProps): Target {
+  if (hasSavedReceipt && !missing.length) return {
+    step: 1, id: 'intake-coach-saved-receipt', label: '上次检测回执',
+    instruction: '打开上次检测回执，核对当时的检索范围和人工复核要求。',
+  }
   if (missing.includes('client')) return targets.client
   if (missing.includes('title')) return targets.title
   if (missing.length) return targets[missing[0]]
@@ -271,6 +276,21 @@ export default function IntakeCoach(props: IntakeCoachProps) {
       setNotice('')
       return
     }
+    if (/^(?:查看(?:上次)?(?:利冲|检测)回执|上次(?:利冲|检测)结果(?:是什么|呢)?)[？?]?$/.test(command)) {
+      setInput('')
+      if (props.reopenRequired) {
+        setNotice('请重新打开最新草稿，再查看检测回执。')
+      } else if (receipt) {
+        setNotice('已定位到本次检测回执。')
+        locate({ id: 'intake-coach-receipt', label: '检测回执' })
+      } else if (props.hasSavedReceipt) {
+        setNotice('点击“查看上次检测回执”，读取当时的结果。')
+        locate({ id: 'intake-coach-saved-receipt', label: '上次检测回执' })
+      } else {
+        setNotice('当前表单没有可查看的检测回执。')
+      }
+      return
+    }
     if (matter) {
       const note = representationQuote(raw, true, matter)
       if (!note && command !== '尚待确定') {
@@ -454,6 +474,11 @@ export default function IntakeCoach(props: IntakeCoachProps) {
                   </p>
                 ) : (
                   <>
+                    {props.hasSavedReceipt && (
+                      <button type='button' onClick={() => locate({ id: 'intake-coach-saved-receipt', label: '上次检测回执' })}>
+                        定位到上次检测回执
+                      </button>
+                    )}
                     {receipt && (
                       <>
                         <p>{receipt}</p>

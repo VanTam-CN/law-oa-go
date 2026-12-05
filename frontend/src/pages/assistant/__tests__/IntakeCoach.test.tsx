@@ -349,3 +349,14 @@ test('切换手工、教练与复杂整理保留已有输入', () => {
   fireEvent.change(command(), { target: { value: '' } })
   expect(props.onPendingChange).toHaveBeenLastCalledWith(false)
 })
+
+test('询问上次结果只定位回执，缺少回执时也不发起检测', async () => {
+  const { props, update } = setup()
+  send('上次利冲结果是什么？')
+  expect(screen.getByRole('status')).toHaveTextContent('没有可查看的检测回执')
+  update({ conflictState: 'limited' })
+  send('查看检测回执')
+  await waitFor(() => expect(document.getElementById('intake-coach-receipt')).toHaveFocus())
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onSave).not.toHaveBeenCalled()
+})

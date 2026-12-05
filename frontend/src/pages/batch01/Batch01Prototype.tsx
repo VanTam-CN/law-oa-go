@@ -1,3 +1,4 @@
+import SavedConflictReceipt from '@/pages/assistant/SavedConflictReceipt'
 import IntakeCoach, { type IntakeCoachMode } from '@/pages/assistant/IntakeCoach'
 import AssistantChat from '@/pages/assistant/AssistantChat'
 import { prepareIntakeHandoff, readIntakeHandoff, releaseIntakeHandoff, type IntakePrefill } from '@/pages/assistant/intakeHandoff'
@@ -1172,6 +1173,7 @@ interface IntakeRelatedParty {
 const revisionConflictNotice = '草稿版本已变化，原检测回执已失效。请重新打开服务端草稿核对，当前输入已保留。'
 
 interface IntakeRuntimeState {
+  restoredCheckID?: string
   reopenRequired?: boolean
   registeredOpponentScope?: string
   intake?: any
@@ -4700,6 +4702,9 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
         status: payload.intake?.status,
         created_by: payload.intake?.created_by,
       },
+      restoredCheckID: payload.intake?.status === 'conflict_ready' &&
+        typeof payload.intake.metadata?.conflict_check_id === 'string'
+        ? payload.intake.metadata.conflict_check_id.trim() : undefined,
       reopenRequired: false,
       registeredOpponentScope: registeredOpponentScope(payload, restored),
       conflict: undefined,
@@ -4994,6 +4999,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     setRuntime((current) => ({
       ...current,
       intake,
+      restoredCheckID: undefined,
       registeredOpponentScope: preservesRegisteredOpponent ? runtime.registeredOpponentScope : undefined,
       ...(invalidated
         ? { conflict: undefined, conflictTask: undefined, conflictInputFingerprint: undefined, approval: undefined, integrationStatus: undefined }
@@ -5045,7 +5051,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
     }
     const confirmedIntake = { ...intake, status: 'lawyer_facts_confirmed', revision: confirmedRevision }
     setForm((current) => ({ ...current, revision: confirmedRevision }))
-    setRuntime((current) => ({ ...current, intake: confirmedIntake, conflict: undefined, conflictTask: undefined }))
+    setRuntime((current) => ({ ...current, intake: confirmedIntake, restoredCheckID: undefined, conflict: undefined, conflictTask: undefined }))
     if (currentProjectionRef.current !== currentProjection) return
     const task = await withDraftRevision(apiRequest<any>(`/case-intakes/${intakeID}/conflict-check`, {
       method: 'POST',
@@ -5240,6 +5246,8 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
   const conflictDecisionView = deriveConflictDecisionViewModel(runtime.conflict, {
     stale: isConflictResultStale,
   })
+  const savedReceiptID = form.intakeId && form.intakeId === runtime.intake?.id &&
+    !runtime.conflict && !runtime.reopenRequired ? runtime.restoredCheckID : undefined
   const conflictRiskText = runtime.reopenRequired ? '需重开草稿' : runtime.conflict
     ? conflictDecisionStatusLabel(conflictDecisionView)
     : '未检测'
@@ -5577,7 +5585,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
       {coachMode && coachCanConfirm && <>
         <div onChangeCapture={() => { editVersion.current++ }}>
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
-            form={form} missing={missingCheckFields} reopenRequired={runtime.reopenRequired} onRevealStep={setActiveStep}
+            form={form} missing={missingCheckFields} hasSavedReceipt={Boolean(savedReceiptID)} reopenRequired={runtime.reopenRequired} onRevealStep={setActiveStep}
             conflictState={isConflictResultStale ? 'stale' : !runtime.conflict ? 'unchecked'
               : conflictDecisionView.coverageLimited ? 'limited' : conflictDecisionView.canSubmit ? 'checked' : 'review'}
             onApply={applyCoachFields} onSave={handleCreateIntake} onCheck={handleRunConflictCheck}
@@ -5598,7 +5606,9 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: IntakePrefill; memo
           {runtime.reopenRequired && currentNotice !== revisionConflictNotice && <p role='alert'>{revisionConflictNotice}</p>}
           <p>检查范围：{isConflictResultStale || !runtime.conflict ? '检索本所已登记的当事人和企业关联关系，实际覆盖以检测回执为准。'
             : conflictDecisionView.coverageLimited ? '覆盖受限，需人工核实未覆盖的档案。' : '本次登记范围覆盖完整。'}</p>
-          <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>
+          {savedReceiptID && form.intakeId && <SavedConflictReceipt key={JSON.stringify([currentUserID, form.intakeId, savedReceiptID, restoreGeneration])}
+            intakeId={form.intakeId} taskId={savedReceiptID} apiRequest={apiRequest} />}
+          {!savedReceiptID && <p role='status'>{checkingConflict ? '正在办理本次利益冲突检查…' : conflictDecisionView.headline}　{checkingConflict ? '' : conflictDecisionView.guidance}</p>}
           {currentNotice && <p role='alert'>{currentNotice}</p>}
         </section>
       </>}
