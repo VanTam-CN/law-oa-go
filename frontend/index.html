@@ -7,7 +7,20 @@
     <title>示例律师事务所OA</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <section id="startup-recovery" hidden aria-label="页面加载" style="margin: 2rem 1rem">
+        <p>页面尚未打开。你可以继续等待，也可以重新加载。</p>
+        <button type="button" onclick="window.location.reload()" style="min-height: 44px; padding: 0 1rem; font: inherit">
+          重新加载当前页
+        </button>
+      </section>
+    </div>
+    <script>
+      window.setTimeout(() => {
+        const hint = document.getElementById('startup-recovery')
+        if (hint) hint.hidden = false
+      }, 3000)
+    </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>
