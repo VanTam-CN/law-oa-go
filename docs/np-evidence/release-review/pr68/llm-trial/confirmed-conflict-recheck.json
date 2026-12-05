@@ -1,0 +1,152 @@
+{
+  "scope": "CE520F2 trial, previously corrected synthetic intake, unchanged content, fresh sign-in to reopen both receipts",
+  "release": {
+    "source": "86f1c9233264ad5985c9d5929855a1b4c6f75a81",
+    "index": "6b60faebe7f3913295593ea05c2ed9edf2d2fb1de4257a92171c6fe42f767478",
+    "server": "9b2da91f5077bb11155f995e8af08ce09e72c1cbd4fab9437a40b607298ae52f",
+    "dir": "releases/recheck-86f1c9233264",
+    "trial_caddy_sha256": "860701c4df60a4296fdf7575ad086d2806405ac30be3fd129a0cc64d67ef2811"
+  },
+  "request_intent": {
+    "at": "2026-12-05T09:13:06.357Z",
+    "method": "POST",
+    "path": "/api/v1/case-intakes/:bound/conflict-check",
+    "sentRevision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6",
+    "previousCheck": "CCT_731a7492-0160-4c71-84ec-e70d19f33b16"
+  },
+  "prior_receipt": {
+    "task": "CCT_731a7492-0160-4c71-84ec-e70d19f33b16",
+    "review": true,
+    "status": "COMPLETED",
+    "coverage": "COVERAGE_LIMITED",
+    "decision": "REVIEW_REQUIRED",
+    "revision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+    "rowSHA256": "0372b82597d76134e38464e5af4781abea9817aaad31e6a6704ddd1a302f2908"
+  },
+  "server_business_requests": {
+    "start": "2026-12-05T09:12:35.603Z",
+    "end": "2026-12-05T09:13:46.432Z",
+    "controlReads": 2,
+    "writes": [
+      {
+        "utc": "2026-12-05T09:13:06.936213432Z",
+        "method": "POST",
+        "stage": "conflict-check",
+        "http": 200,
+        "duration": "29.172368ms"
+      }
+    ]
+  },
+  "real_browser": {
+    "mode": "--authorized-once",
+    "started": "2026-12-05T09:12:35.603Z",
+    "events": [
+      {
+        "time": "2026-12-05T09:12:50.184Z",
+        "phase": "确认前核对上次回执",
+        "method": "POST",
+        "path": "login",
+        "action": "forwarded"
+      },
+      {
+        "time": "2026-12-05T09:13:19.203Z",
+        "phase": "重开读取两张回执",
+        "method": "POST",
+        "path": "login",
+        "action": "forwarded"
+      }
+    ],
+    "blocked": 0,
+    "previewAfterBaseline": 0,
+    "release": "86f1c9233264ad5985c9d5929855a1b4c6f75a81",
+    "index": "6b60faebe7f3913295593ea05c2ed9edf2d2fb1de4257a92171c6fe42f767478",
+    "phase": "重开读取两张回执",
+    "originalReceiptGate": {
+      "buttonWhilePending": "absent",
+      "checkedBeforeGET": "2026-12-05T09:12:54.159Z",
+      "http": 200,
+      "received": "2026-12-05T09:12:54.682Z",
+      "buttonReady": "2026-12-05T09:12:54.686Z"
+    },
+    "previewVerified": true,
+    "revisionAfter": "4b7fd31f-7eef-47fa-a5fd-c4cc48fef5e8",
+    "tasks": [
+      {
+        "task": "CCT_39b8e0df-29be-4317-8d7d-602ff9667eb9",
+        "review": true,
+        "status": "COMPLETED",
+        "coverage": "COVERAGE_LIMITED",
+        "decision": "REVIEW_REQUIRED",
+        "revision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6",
+        "rowSHA256": "a235027e0ae98d657348f29232429e1246f1752e07d180030600183b94e44f06"
+      },
+      {
+        "task": "CCT_731a7492-0160-4c71-84ec-e70d19f33b16",
+        "review": true,
+        "status": "COMPLETED",
+        "coverage": "COVERAGE_LIMITED",
+        "decision": "REVIEW_REQUIRED",
+        "revision": "8ff95fde-0998-4c8c-abdf-f873eb8f5f8f",
+        "rowSHA256": "0372b82597d76134e38464e5af4781abea9817aaad31e6a6704ddd1a302f2908"
+      }
+    ],
+    "sentRevision": "4ff2619f-fc09-43e9-9098-1e28a06dcda6",
+    "reopenedTwo": true,
+    "forwardedRechecks": 1,
+    "verdict": "PASS"
+  },
+  "preexisting_confirmed_sources": {
+    "description": {
+      "quote": "案情摘要为虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。",
+      "sources": [
+        1
+      ],
+      "value": "虚构青桐社与虚构甲杉社因游戏素材授权范围发生争议。虚构青桐社委托制作一组图标，虚构甲杉社将图标用于演示版以外的宣传页，双方对宣传使用是否另获许可各执一词。"
+    },
+    "disputeDate": {
+      "quote": "争议日期从 11 月 20 日改为 11 月 22 日",
+      "sources": [
+        3
+      ],
+      "value": "2026-11-22"
+    },
+    "representationNote": {
+      "quote": "我方代表虚构甲杉社（被告）。",
+      "sources": [
+        2
+      ],
+      "value": "我方代表虚构甲杉社（被告）。"
+    }
+  },
+  "screenshot_sha256": {
+    "确认前上次真实回执.png": "9db52b48a12a7676970f0290b0ae5910e006ce28db40fc12f3dc0b27547c98c7",
+    "重开三字段与出处.png": "843113b9312e034e90c7a76923bebcad69392606dd201dbc4dedd4291ffebad3",
+    "重开上次检测回执.png": "e041b486054a629f3c6b2ff5a9702f1e15922a2d0d2777e6a0b0f14f7efe612a",
+    "重开本次检测回执.png": "3947bf06ae675305edb85e60ba91dab8a5e5510ceca664a5373daed4aa7494b6"
+  },
+  "isolated_checks": {
+    "frontend_unit": 127,
+    "browser_mocked": 9,
+    "pg_regression": {
+      "top_level": 13,
+      "subtests": 10,
+      "skips": 0
+    },
+    "independent_concurrent_same_version": {
+      "accepted": 1,
+      "conflict_409": 1,
+      "receipts_added": 1
+    },
+    "old_receipt_unchanged": true,
+    "degraded_coverage_tested": true,
+    "unavailable_result_503_rollback_tested": true
+  },
+  "same_draft": {
+    "code": "INT-20261205074126070-ee22f5ed038134e7",
+    "confirmed_fields_and_exact_sources_unchanged": true,
+    "facts_version_unchanged": true,
+    "linked_approvals_change": 0,
+    "linked_cases_change": 0,
+    "original_receipt_row_unchanged": true
+  }
+}
