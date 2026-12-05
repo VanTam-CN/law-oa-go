@@ -6,9 +6,25 @@ import (
 	"time"
 
 	"gorm.io/gorm"
+	"gorm.io/gorm/clause"
 
 	"law-oa-go/internal/models"
 )
+
+// The independent review writer takes the same check-row lock before inserting a review.
+func (r *enhancedConflictRepository) WithLockedWaiverCheck(ctx context.Context, checkID string, fn func(*gorm.DB) error) error {
+	return r.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var check models.ConflictCheckRecord
+		if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).Select("check_id").Where("check_id = ?", checkID).Take(&check).Error; err != nil {
+			return err
+		}
+		return fn(tx)
+	})
+}
+
+func (r *enhancedConflictRepository) GetLatestConflictReview(ctx context.Context, checkID string) (*models.ConflictReview, error) {
+	return NewIntegrationRepository(r.db).GetLatestConflictReview(ctx, checkID)
+}
 
 // 豁免管理仓库实现
 func (r *enhancedConflictRepository) CreateWaiverApplication(ctx context.Context, application *models.WaiverApplication) error {
@@ -49,7 +65,7 @@ func (r *enhancedConflictRepository) GetWaiverApplicationByNumber(ctx context.Co
 }
 
 func (r *enhancedConflictRepository) UpdateWaiverApplication(ctx context.Context, application *models.WaiverApplication) error {
-	if err := r.db.WithContext(ctx).Save(application).Error; err != nil {
+	if err := r.db.WithContext(ctx).Omit(clause.Associations).Save(application).Error; err != nil {
 		return fmt.Errorf("更新豁免申请失败: %w", err)
 	}
 	return nil

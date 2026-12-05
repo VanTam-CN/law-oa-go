@@ -940,6 +940,7 @@ func TestAsyncConflictCheckService_CreateTaskAndGetResult(t *testing.T) {
 type waiverWorkflowRepoMock struct {
 	applications map[string]*models.WaiverApplication
 	records      map[string][]*models.WaiverApprovalRecord
+	review       *models.ConflictReview
 }
 
 func newWaiverWorkflowRepoMock() *waiverWorkflowRepoMock {
@@ -947,6 +948,14 @@ func newWaiverWorkflowRepoMock() *waiverWorkflowRepoMock {
 		applications: make(map[string]*models.WaiverApplication),
 		records:      make(map[string][]*models.WaiverApprovalRecord),
 	}
+}
+
+func (r *waiverWorkflowRepoMock) WithLockedWaiverCheck(_ context.Context, _ string, run func(*gorm.DB) error) error {
+	return run(nil)
+}
+
+func (r *waiverWorkflowRepoMock) GetLatestConflictReview(context.Context, string) (*models.ConflictReview, error) {
+	return r.review, nil
 }
 
 func (r *waiverWorkflowRepoMock) CreateWaiverApplication(_ context.Context, application *models.WaiverApplication) error {
@@ -1002,12 +1011,13 @@ func TestWaiverWorkflowService_StatusTransitions(t *testing.T) {
 	waiverRepo := newWaiverWorkflowRepoMock()
 	conflictRepo := newAsyncConflictRepoMock()
 	require.NoError(t, conflictRepo.SaveCheckRecord(ctx, &models.ConflictCheckRecord{
-		CheckID:     "check-001",
-		ClientID:    "client-001",
-		CaseName:    "股权收购专项",
-		HasConflict: true,
-		RiskLevel:   "HIGH",
-		UserID:      42,
+		CheckID:          "check-001",
+		SearchParameters: models.JSON{"coverage_status": "COMPLETE"},
+		ClientID:         "client-001",
+		CaseName:         "股权收购专项",
+		HasConflict:      true,
+		RiskLevel:        "HIGH",
+		UserID:           42,
 		CheckResult: models.JSON{
 			"riskAssessment": map[string]interface{}{
 				"riskLevel": "HIGH",
@@ -1016,12 +1026,12 @@ func TestWaiverWorkflowService_StatusTransitions(t *testing.T) {
 		},
 	}))
 
-	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, nil)
+	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, waiverTestUsers(t, setupSQLiteForConflictDetection(t)))
 	durationDays := 180
 	application, err := service.CreateWaiver(ctx, "approval-001", "7", "申请律师", "admin", &CreateWaiverRequest{
 		ConflictCheckID:    "check-001",
 		Rationale:          "客户已充分知情，且可通过隔离措施降低风险。",
-		AssignedReviewer:   "compliance-reviewer",
+		AssignedReviewer:   "9",
 		ProposedConditions: []string{"建立信息隔离墙", "限制项目组访问范围"},
 		ReviewPriority:     "HIGH",
 		DurationDays:       &durationDays,
@@ -1047,9 +1057,8 @@ func TestWaiverWorkflowService_StatusTransitions(t *testing.T) {
 	assert.Equal(t, "FINAL_APPROVAL", valueOrEmpty(decided.CurrentStage))
 	updatedConflict, err := conflictRepo.GetCheckRecord(ctx, "check-001")
 	require.NoError(t, err)
-	decision, ok := updatedConflict.CheckResult["decision"].(map[string]interface{})
-	require.True(t, ok)
-	assert.Equal(t, "WAIVED", decision["status"])
+	require.NotContains(t, updatedConflict.CheckResult, "decision")
+	require.NotContains(t, updatedConflict.CheckResult, "waiver")
 
 	records, err := waiverRepo.GetWaiverApprovalRecords(ctx, application.ID)
 	require.NoError(t, err)
@@ -1066,8 +1075,8 @@ func TestWaiverWorkflowService_StatusTransitions(t *testing.T) {
 	assert.Equal(t, WaiverStatusExpired, expired.Status)
 	updatedConflict, err = conflictRepo.GetCheckRecord(ctx, "check-001")
 	require.NoError(t, err)
-	decision = updatedConflict.CheckResult["decision"].(map[string]interface{})
-	assert.Equal(t, "BLOCKED", decision["status"])
+	require.NotContains(t, updatedConflict.CheckResult, "decision")
+	require.Equal(t, WaiverStatusApproved, waiverRepo.applications[application.ID].Status)
 }
 
 func TestWaiverWorkflowService_EnforcesOwnershipAndSeparationOfDuties(t *testing.T) {
@@ -1075,9 +1084,9 @@ func TestWaiverWorkflowService_EnforcesOwnershipAndSeparationOfDuties(t *testing
 	waiverRepo := newWaiverWorkflowRepoMock()
 	conflictRepo := newAsyncConflictRepoMock()
 	require.NoError(t, conflictRepo.SaveCheckRecord(ctx, &models.ConflictCheckRecord{
-		CheckID: "check-secure", ClientID: "client-secure", UserID: 7, CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED"}},
+		CheckID: "check-secure", SearchParameters: models.JSON{"coverage_status": "COMPLETE"}, ClientID: "client-secure", UserID: 7, CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED"}},
 	}))
-	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, nil)
+	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, waiverTestUsers(t, setupSQLiteForConflictDetection(t)))
 	require.NoError(t, conflictRepo.SaveCheckRecord(ctx, &models.ConflictCheckRecord{
 		CheckID: "check-unbound", UserID: 7, CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED"}},
 	}))
@@ -1086,7 +1095,7 @@ func TestWaiverWorkflowService_EnforcesOwnershipAndSeparationOfDuties(t *testing
 	})
 	require.ErrorContains(t, err, "缺少客户或承办律师绑定")
 	require.NoError(t, conflictRepo.SaveCheckRecord(ctx, &models.ConflictCheckRecord{
-		CheckID: "check-clear", ClientID: "client-clear", UserID: 7, CheckResult: models.JSON{"decision": map[string]interface{}{"status": "CLEAR"}},
+		CheckID: "check-clear", SearchParameters: models.JSON{"coverage_status": "COMPLETE"}, ClientID: "client-clear", UserID: 7, CheckResult: models.JSON{"decision": map[string]interface{}{"status": "CLEAR"}},
 	}))
 	_, err = service.CreateWaiver(ctx, "", "7", "申请律师", "lawyer", &CreateWaiverRequest{
 		ConflictCheckID: "check-clear", Rationale: "无冲突记录不应申请豁免", AssignedReviewer: "9", ProposedConditions: []string{"无"},
@@ -1110,14 +1119,88 @@ func TestWaiverWorkflowService_EnforcesOwnershipAndSeparationOfDuties(t *testing
 	record, err := conflictRepo.GetCheckRecord(ctx, "check-secure")
 	require.NoError(t, err)
 	decision := record.CheckResult["decision"].(map[string]interface{})
-	assert.Equal(t, "WAIVER_PENDING", decision["status"])
+	assert.Equal(t, "BLOCKED", decision["status"])
 
 	_, err = service.DecideWaiver(ctx, application.ID, "7", "申请律师", "admin", &WaiverDecisionRequest{
 		Decision: "approve", DecisionReason: "尝试自批",
 	})
-	require.ErrorContains(t, err, "cannot approve")
+	require.ErrorIs(t, err, ErrWaiverForbidden)
 	_, err = service.DecideWaiver(ctx, application.ID, "8", "无关人员", "lawyer", &WaiverDecisionRequest{
 		Decision: "approve", DecisionReason: "无权审批",
 	})
-	require.ErrorContains(t, err, "assigned reviewer")
+	require.ErrorIs(t, err, ErrWaiverForbidden)
+}
+
+func TestWaiverReviewerAndApprovalGate(t *testing.T) {
+	ctx := context.Background()
+	db := setupSQLiteForConflictDetection(t)
+	users := waiverTestUsers(t, db)
+	waivers := newWaiverWorkflowRepoMock()
+	checks := newAsyncConflictRepoMock()
+	service := NewWaiverWorkflowService(waivers, checks, nil, users)
+	check := &models.ConflictCheckRecord{
+		CheckID: "review-gates", ClientID: "1", UserID: 7, HasConflict: true,
+		SearchParameters: models.JSON{"coverage_status": "COMPLETE"},
+		CheckResult:      models.JSON{"decision": models.JSON{"status": "REVIEW_REQUIRED", "coverageStatus": "COVERAGE_LIMITED"}},
+	}
+	require.NoError(t, checks.SaveCheckRecord(ctx, check))
+	req := &CreateWaiverRequest{ConflictCheckID: check.CheckID, Rationale: "synthetic", ProposedConditions: []string{"separate teams"}, AssignedReviewer: "9"}
+	create := func() (*models.WaiverApplication, error) {
+		return service.CreateWaiver(ctx, "", "7", "owner", "lawyer", req)
+	}
+	assertGate := func(err error, code string) {
+		t.Helper()
+		var gate *ApprovalConflictGateError
+		require.ErrorAs(t, err, &gate)
+		require.Equal(t, code, gate.Code)
+	}
+	_, err := create()
+	assertGate(err, "CONFLICT_COVERAGE_INCOMPLETE")
+	check.CheckResult["decision"] = models.JSON{"coverageStatus": "COMPLETE"}
+	check.CheckResult["review"] = models.JSON{"decision": "insufficient_information"}
+	require.NoError(t, checks.UpdateCheckRecord(ctx, check))
+	_, err = create()
+	assertGate(err, "CONFLICT_REVIEW_INSUFFICIENT")
+	delete(check.CheckResult, "review")
+	require.NoError(t, checks.UpdateCheckRecord(ctx, check))
+	for _, id := range []string{"7", "8", "10", "99999", "invalid"} {
+		req.AssignedReviewer = id
+		_, err = create()
+		require.ErrorIs(t, err, ErrWaiverForbidden, id)
+	}
+	require.Empty(t, waivers.applications)
+	req.AssignedReviewer = "9"
+	app, err := create()
+	require.NoError(t, err)
+	decide := func(actor, action string) (*models.WaiverApplication, error) {
+		return service.DecideWaiver(ctx, app.ID, actor, "forged", "director", &WaiverDecisionRequest{Decision: action, DecisionReason: "synthetic"})
+	}
+	waivers.review = &models.ConflictReview{CheckID: check.CheckID, Decision: "insufficient_information"}
+	_, err = create()
+	assertGate(err, "CONFLICT_REVIEW_INSUFFICIENT")
+	_, err = decide("8", "APPROVE")
+	require.ErrorIs(t, err, ErrWaiverForbidden)
+	require.NoError(t, db.Model(&models.User{}).Where("id = 9").Update("status", "inactive").Error)
+	_, err = decide("9", "REJECT")
+	require.ErrorIs(t, err, ErrWaiverForbidden)
+	require.NoError(t, db.Model(&models.User{}).Where("id = 9").Updates(map[string]any{"role": "lawyer", "status": "active"}).Error)
+	_, err = decide("9", "APPROVE")
+	require.ErrorIs(t, err, ErrWaiverForbidden)
+	require.NoError(t, db.Model(&models.User{}).Where("id = 9").Update("role", "conflict_officer").Error)
+	_, err = decide("9", "APPROVED")
+	require.ErrorContains(t, err, "unsupported waiver decision")
+	_, err = decide("9", "APPROVE")
+	assertGate(err, "CONFLICT_REVIEW_INSUFFICIENT")
+	require.Empty(t, waivers.records[app.ID])
+	require.Equal(t, WaiverStatusUnderReview, waivers.applications[app.ID].Status)
+	for _, action := range []string{"REQUEST_CHANGES", "ESCALATE", "REJECT"} {
+		changed, err := decide("9", action)
+		require.NoError(t, err)
+		if action == "REJECT" {
+			require.Equal(t, WaiverStatusRejected, changed.Status)
+		} else {
+			require.Equal(t, WaiverStatusUnderReview, changed.Status)
+		}
+	}
+	require.Len(t, waivers.records[app.ID], 3)
 }

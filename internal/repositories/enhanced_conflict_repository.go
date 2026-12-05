@@ -104,6 +104,8 @@ type ConflictClassificationRepository interface {
 
 // 豁免管理仓库接口
 type WaiverManagementRepository interface {
+	WithLockedWaiverCheck(ctx context.Context, checkID string, fn func(*gorm.DB) error) error
+	GetLatestConflictReview(ctx context.Context, checkID string) (*models.ConflictReview, error)
 	// 豁免申请管理
 	CreateWaiverApplication(ctx context.Context, application *models.WaiverApplication) error
 	GetWaiverApplication(ctx context.Context, id string) (*models.WaiverApplication, error)

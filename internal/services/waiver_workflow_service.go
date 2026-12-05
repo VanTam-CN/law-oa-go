@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
+	"gorm.io/gorm"
 	"law-oa-go/internal/models"
 	"law-oa-go/internal/repositories"
 )
@@ -35,6 +36,8 @@ var (
 )
 
 type WaiverWorkflowRepository interface {
+	WithLockedWaiverCheck(ctx context.Context, checkID string, fn func(*gorm.DB) error) error
+	GetLatestConflictReview(ctx context.Context, checkID string) (*models.ConflictReview, error)
 	CreateWaiverApplication(ctx context.Context, application *models.WaiverApplication) error
 	GetWaiverApplication(ctx context.Context, id string) (*models.WaiverApplication, error)
 	GetWaiverApplicationsByConflictCheck(ctx context.Context, conflictCheckID string) ([]*models.WaiverApplication, error)
@@ -107,10 +110,86 @@ type WaiverDecisionRequest struct {
 	FollowUpActions        []map[string]interface{} `json:"follow_up_actions"`
 }
 
+func (s *WaiverWorkflowService) withLockedCheck(ctx context.Context, checkID string, run func(*WaiverWorkflowService) (*models.WaiverApplication, error)) (*models.WaiverApplication, error) {
+	var result *models.WaiverApplication
+	err := s.waiverRepo.WithLockedWaiverCheck(ctx, checkID, func(tx *gorm.DB) error {
+		bound := *s
+		if tx != nil {
+			bound.waiverRepo = repositories.NewEnhancedConflictRepository(tx)
+			bound.conflictRepo = repositories.NewConflictRepository(tx, nil)
+			if s.inboxRepo != nil {
+				bound.inboxRepo = repositories.NewInboxRepository(tx)
+			}
+			if s.userRepo != nil {
+				bound.userRepo = repositories.NewUserRepository(tx)
+			}
+		}
+		var err error
+		result, err = run(&bound)
+		return err
+	})
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, ErrConflictTaskNotFound
+	}
+	if err != nil {
+		return nil, err
+	}
+	return result, nil
+}
+
+// Legacy checks may store coverage in search_parameters and the review in check_result.
+// An explicit adverse signal cannot be overridden by another representation.
+func (s *WaiverWorkflowService) checkWaiverEligibility(ctx context.Context, record *models.ConflictCheckRecord) error {
+	if conflictRecordHasNonWaivableDirectConflict(record) {
+		return fmt.Errorf("%w: a confirmed direct conflict cannot be waived", ErrWaiverForbidden)
+	}
+	decision := waiverObject(record.CheckResult["decision"])
+	complete := false
+	for _, fields := range []map[string]any{decision, record.CheckResult, record.SearchParameters} {
+		for _, key := range []string{"coverageStatus", "coverage_status"} {
+			if value, ok := fields[key]; ok {
+				if !strings.EqualFold(strings.TrimSpace(fmt.Sprint(value)), ConflictCoverageComplete) {
+					return &ApprovalConflictGateError{"CONFLICT_COVERAGE_INCOMPLETE", "冲突检测覆盖不足或未知，不能处理豁免"}
+				}
+				complete = true
+			}
+		}
+	}
+	if !complete {
+		return &ApprovalConflictGateError{"CONFLICT_COVERAGE_INCOMPLETE", "缺少可验证的完整覆盖记录，不能处理豁免"}
+	}
+	review, err := s.waiverRepo.GetLatestConflictReview(ctx, record.CheckID)
+	if err != nil {
+		return err
+	}
+	embedded, _ := waiverObject(record.CheckResult["review"])["decision"].(string)
+	if strings.EqualFold(strings.TrimSpace(embedded), "insufficient_information") ||
+		(review != nil && strings.EqualFold(strings.TrimSpace(review.Decision), "insufficient_information")) {
+		return &ApprovalConflictGateError{"CONFLICT_REVIEW_INSUFFICIENT", "独立复核意见为资料不足，不能处理豁免"}
+	}
+	return nil
+}
+
+func waiverObject(raw any) map[string]any {
+	switch v := raw.(type) {
+	case models.JSON:
+		return v
+	case map[string]any:
+		return v
+	}
+	return nil
+}
+
 func (s *WaiverWorkflowService) CreateWaiver(ctx context.Context, approvalID, actorID, actorName, actorRole string, req *CreateWaiverRequest) (*models.WaiverApplication, error) {
 	if strings.TrimSpace(req.ConflictCheckID) == "" {
 		return nil, errors.New("conflict_check_id is required")
 	}
+	return s.withLockedCheck(ctx, req.ConflictCheckID, func(bound *WaiverWorkflowService) (*models.WaiverApplication, error) {
+		return bound.createWaiver(ctx, approvalID, actorID, actorName, actorRole, req)
+	})
+}
+
+func (s *WaiverWorkflowService) createWaiver(ctx context.Context, approvalID, actorID, actorName, actorRole string, req *CreateWaiverRequest) (*models.WaiverApplication, error) {
 	if strings.TrimSpace(req.Rationale) == "" {
 		return nil, errors.New("rationale is required")
 	}
@@ -136,28 +215,33 @@ func (s *WaiverWorkflowService) CreateWaiver(ctx context.Context, approvalID, ac
 	if strconv.FormatUint(uint64(conflictRecord.UserID), 10) != actorID && !isConflictManagementRole(actorRole) {
 		return nil, fmt.Errorf("%w: only the conflict task owner or a management reviewer may request a waiver", ErrWaiverForbidden)
 	}
+	if err := s.checkWaiverEligibility(ctx, conflictRecord); err != nil {
+		return nil, err
+	}
 	decisionStatus := conflictRecordDecisionStatus(conflictRecord)
 	if !conflictRecord.HasConflict && decisionStatus != "BLOCKED" && decisionStatus != "REVIEW_REQUIRED" {
 		return nil, errors.New("waiver is only available for a blocked or review-required conflict check")
 	}
-	if conflictRecordHasNonWaivableDirectConflict(conflictRecord) {
-		return nil, fmt.Errorf("%w: a confirmed direct conflict cannot be waived", ErrWaiverForbidden)
-	}
 	existing, err := s.waiverRepo.GetWaiverApplicationsByConflictCheck(ctx, req.ConflictCheckID)
-	if err == nil {
-		for _, application := range existing {
-			if application != nil && application.Status != WaiverStatusRejected {
-				if err := s.updateConflictWaiverState(ctx, conflictRecord, application); err != nil {
-					return nil, err
-				}
-				return application, nil
-			}
+	if err != nil {
+		return nil, err
+	}
+	for _, application := range existing {
+		if application != nil && application.Status != WaiverStatusRejected {
+			return s.effectiveWaiver(ctx, application)
 		}
 	}
-	if strings.TrimSpace(req.AssignedReviewer) == "" {
-		req.AssignedReviewer = s.resolveWaiverReviewer(actorID)
+	ownerID := conflictRecordUserID(conflictRecord)
+	reviewerID := strings.TrimSpace(req.AssignedReviewer)
+	if reviewerID == "" {
+		reviewerID = s.resolveWaiverReviewer(actorID, ownerID)
 	}
-	if req.AssignedReviewer == "" || req.AssignedReviewer == actorID {
+	reviewer, err := s.waiverReviewer(ctx, reviewerID)
+	if err != nil {
+		return nil, err
+	}
+	reviewerID = strconv.FormatUint(uint64(reviewer.ID), 10)
+	if reviewerID == actorID || reviewerID == ownerID {
 		return nil, fmt.Errorf("%w: an independent waiver reviewer is required", ErrWaiverForbidden)
 	}
 	clientID := firstNonEmpty(req.ClientID, conflictRecordValue(conflictRecord, "client_id"))
@@ -209,7 +293,7 @@ func (s *WaiverWorkflowService) CreateWaiver(ctx context.Context, approvalID, ac
 		SubmissionDate:           &now,
 		ReviewPriority:           reviewPriority,
 		CurrentStage:             &stage,
-		AssignedReviewer:         &req.AssignedReviewer,
+		AssignedReviewer:         &reviewerID,
 		ReviewDeadline:           waiverTimePtr(now.Add(48 * time.Hour)),
 		CreatedBy:                actorID,
 		UpdatedBy:                &actorID,
@@ -238,9 +322,6 @@ func (s *WaiverWorkflowService) CreateWaiver(ctx context.Context, approvalID, ac
 	if err := s.waiverRepo.CreateWaiverApplication(ctx, application); err != nil {
 		return nil, err
 	}
-	if err := s.updateConflictWaiverState(ctx, conflictRecord, application); err != nil {
-		return nil, err
-	}
 	_ = s.createWaiverReviewInbox(ctx, application, approvalID)
 
 	return application, nil
@@ -258,7 +339,7 @@ func (s *WaiverWorkflowService) GetConflictWaiver(ctx context.Context, conflictC
 	if err != nil || len(applications) == 0 {
 		return nil, ErrWaiverNotFound
 	}
-	return s.expireWaiverIfNeeded(ctx, applications[0])
+	return s.effectiveWaiver(ctx, applications[0])
 }
 
 func (s *WaiverWorkflowService) GetWaiver(ctx context.Context, waiverID, actorID, actorRole string) (*models.WaiverApplication, error) {
@@ -269,19 +350,34 @@ func (s *WaiverWorkflowService) GetWaiver(ctx context.Context, waiverID, actorID
 	if application.CreatedBy != actorID && valueOrEmpty(application.AssignedReviewer) != actorID && !isConflictManagementRole(actorRole) {
 		return nil, fmt.Errorf("%w: waiver is not accessible to current user", ErrWaiverForbidden)
 	}
-	return s.expireWaiverIfNeeded(ctx, application)
+	return s.effectiveWaiver(ctx, application)
 }
 
-func (s *WaiverWorkflowService) DecideWaiver(ctx context.Context, waiverID, actorID, actorName, actorRole string, req *WaiverDecisionRequest) (*models.WaiverApplication, error) {
+func (s *WaiverWorkflowService) DecideWaiver(ctx context.Context, waiverID, actorID, _, _ string, req *WaiverDecisionRequest) (*models.WaiverApplication, error) {
 	application, err := s.waiverRepo.GetWaiverApplication(ctx, waiverID)
 	if err != nil {
 		return nil, ErrWaiverNotFound
 	}
-	if valueOrEmpty(application.AssignedReviewer) != actorID && !isConflictManagementRole(actorRole) {
-		return nil, fmt.Errorf("%w: only the assigned reviewer or a management reviewer may decide this waiver", ErrWaiverForbidden)
+	return s.withLockedCheck(ctx, application.ConflictCheckID, func(bound *WaiverWorkflowService) (*models.WaiverApplication, error) {
+		return bound.decideWaiver(ctx, application, actorID, req)
+	})
+}
+
+func (s *WaiverWorkflowService) decideWaiver(ctx context.Context, initial *models.WaiverApplication, actorID string, req *WaiverDecisionRequest) (*models.WaiverApplication, error) {
+	application, err := s.waiverRepo.GetWaiverApplication(ctx, initial.ID)
+	if err != nil || application.ConflictCheckID != initial.ConflictCheckID {
+		return nil, ErrWaiverNotFound
 	}
-	if application.CreatedBy == actorID {
-		return nil, fmt.Errorf("%w: waiver requester cannot approve their own request", ErrWaiverForbidden)
+	reviewer, err := s.waiverReviewer(ctx, actorID)
+	if err != nil {
+		return nil, err
+	}
+	actorID = strconv.FormatUint(uint64(reviewer.ID), 10)
+	if application.CreatedBy == actorID || application.LawyerID == actorID {
+		return nil, fmt.Errorf("%w: waiver requester or responsible lawyer cannot approve their own request", ErrWaiverForbidden)
+	}
+	if valueOrEmpty(application.AssignedReviewer) != actorID && !isConflictManagementRole(reviewer.Role) {
+		return nil, fmt.Errorf("%w: only the assigned reviewer or a management reviewer may decide this waiver", ErrWaiverForbidden)
 	}
 	if application.Status != WaiverStatusUnderReview {
 		return nil, errors.New("only an under-review waiver may be decided")
@@ -295,8 +391,17 @@ func (s *WaiverWorkflowService) DecideWaiver(ctx context.Context, waiverID, acto
 		return nil, errors.New("decision_reason is required")
 	}
 
+	if decision == WaiverDecisionApprove {
+		conflictRecord, err := s.conflictRepo.GetCheckRecord(ctx, application.ConflictCheckID)
+		if err != nil || conflictRecord == nil {
+			return nil, ErrConflictTaskNotFound
+		}
+		if err := s.checkWaiverEligibility(ctx, conflictRecord); err != nil {
+			return nil, err
+		}
+	}
+
 	now := time.Now()
-	approverTitle := req.ApproverTitle
 	comments := req.DecisionComments
 	record := &models.WaiverApprovalRecord{
 		BaseModel: models.BaseModel{
@@ -305,9 +410,8 @@ func (s *WaiverWorkflowService) DecideWaiver(ctx context.Context, waiverID, acto
 		WaiverApplicationID:    application.ID,
 		ApprovalStage:          firstNonEmpty(valueOrEmpty(application.CurrentStage), "COMPLIANCE_REVIEW"),
 		ApproverID:             actorID,
-		ApproverName:           firstNonEmpty(req.ApproverName, actorName, "未知审批人"),
-		ApproverTitle:          optionalString(approverTitle),
-		ApproverRole:           firstNonEmpty(req.ApproverRole, "COMPLIANCE_OFFICER"),
+		ApproverName:           firstNonEmpty(reviewer.Name, reviewer.Username),
+		ApproverRole:           reviewer.Role,
 		Decision:               decision,
 		DecisionReason:         req.DecisionReason,
 		DecisionComments:       optionalString(comments),
@@ -357,25 +461,39 @@ func (s *WaiverWorkflowService) DecideWaiver(ctx context.Context, waiverID, acto
 	if err := s.waiverRepo.UpdateWaiverApplication(ctx, application); err != nil {
 		return nil, err
 	}
-	conflictRecord, _ := s.conflictRepo.GetCheckRecord(ctx, application.ConflictCheckID)
-	if conflictRecord != nil {
-		if err := s.updateConflictWaiverState(ctx, conflictRecord, application); err != nil {
-			return nil, err
-		}
-	}
-
-	return s.waiverRepo.GetWaiverApplication(ctx, waiverID)
+	return s.waiverRepo.GetWaiverApplication(ctx, application.ID)
 }
 
-func (s *WaiverWorkflowService) resolveWaiverReviewer(actorID string) string {
-	for _, role := range []string{"compliance", "risk_control", "risk", "director", "partner", "admin", "super_admin"} {
+func (s *WaiverWorkflowService) waiverReviewer(ctx context.Context, id string) (*models.User, error) {
+	n, err := strconv.ParseUint(id, 10, strconv.IntSize)
+	if err != nil || n == 0 || s.userRepo == nil {
+		return nil, ErrWaiverForbidden
+	}
+	user, err := s.userRepo.FindByID(ctx, uint(n))
+	if err != nil {
+		if errors.Is(err, repositories.ErrUserNotFound) {
+			return nil, ErrWaiverForbidden
+		}
+		return nil, err
+	}
+	if user == nil || user.Status != "active" || !IsConflictReviewRole(user.Role) {
+		return nil, ErrWaiverForbidden
+	}
+	return user, nil
+}
+
+func (s *WaiverWorkflowService) resolveWaiverReviewer(actorID, ownerID string) string {
+	if s.userRepo == nil {
+		return ""
+	}
+	for _, role := range []string{"compliance", "risk_control", "risk", "director", "partner", "conflict_officer", "management"} {
 		users, err := s.userRepo.FindByRole(role, 10)
 		if err != nil {
 			continue
 		}
 		for _, user := range users {
 			candidate := strconv.FormatUint(uint64(user.ID), 10)
-			if candidate != actorID {
+			if candidate != actorID && candidate != ownerID {
 				return candidate
 			}
 		}
@@ -383,90 +501,34 @@ func (s *WaiverWorkflowService) resolveWaiverReviewer(actorID string) string {
 	return ""
 }
 
-func (s *WaiverWorkflowService) updateConflictWaiverState(ctx context.Context, record *models.ConflictCheckRecord, application *models.WaiverApplication) error {
-	if record.CheckResult == nil {
-		record.CheckResult = models.JSON{}
-	}
-	waiver := models.JSON{
-		"id": application.ID, "applicationNumber": application.ApplicationNumber,
-		"status": application.Status, "currentStage": valueOrEmpty(application.CurrentStage),
-		"assignedReviewer": valueOrEmpty(application.AssignedReviewer), "updatedAt": time.Now(),
-		"expiryAt": application.RequestedExpiryDate,
-	}
-	record.CheckResult["waiver"] = waiver
-	decision, _ := record.CheckResult["decision"].(map[string]interface{})
-	if decision == nil {
-		if typed, ok := record.CheckResult["decision"].(models.JSON); ok {
-			decision = map[string]interface{}(typed)
-		} else {
-			decision = map[string]interface{}{}
-		}
-	}
-	switch application.Status {
-	case WaiverStatusApproved:
-		decision["status"] = "WAIVED"
-		decision["recommendation"] = "豁免已经批准，可按批准条件继续接案；相关限制、监督和伦理墙要求必须持续执行。"
-	case WaiverStatusReviewOverdue:
-		decision["status"] = "BLOCKED"
-		decision["recommendation"] = "豁免年度复核已逾期，当前受控动作已阻止；完成新的独立复核并重新批准前不得继续。"
-	case WaiverStatusRejected:
-		decision["status"] = "BLOCKED"
-		decision["recommendation"] = "豁免申请已拒绝，当前接案继续保持阻止状态。"
-	case WaiverStatusExpired:
-		decision["status"] = "BLOCKED"
-		decision["recommendation"] = "原豁免已经到期，必须重新评估风险并取得新的批准后才能继续接案。"
-	default:
-		decision["status"] = "WAIVER_PENDING"
-		decision["recommendation"] = "豁免申请正在复核，批准前不得继续接案。"
-	}
-	record.CheckResult["decision"] = decision
-	record.UpdatedAt = time.Now()
-	return s.conflictRepo.UpdateCheckRecord(ctx, record)
-}
-
-func (s *WaiverWorkflowService) expireWaiverIfNeeded(ctx context.Context, application *models.WaiverApplication) (*models.WaiverApplication, error) {
+func (s *WaiverWorkflowService) effectiveWaiver(ctx context.Context, application *models.WaiverApplication) (*models.WaiverApplication, error) {
 	if application == nil || application.Status != WaiverStatusApproved {
 		return application, nil
 	}
+	view := *application
 	now := time.Now()
 	if application.RequestedExpiryDate != nil && !application.RequestedExpiryDate.After(now) {
-		application.Status = WaiverStatusExpired
-		if err := s.waiverRepo.UpdateWaiverApplication(ctx, application); err != nil {
-			return nil, err
-		}
-		return s.refreshConflictWaiverState(ctx, application)
+		view.Status = WaiverStatusExpired
+		return &view, nil
 	}
 	records, err := s.waiverRepo.GetWaiverApprovalRecords(ctx, application.ID)
 	if err != nil {
 		return nil, err
 	}
-	var latestApproval *models.WaiverApprovalRecord
-	for _, candidate := range records {
-		if candidate == nil || candidate.Decision != WaiverDecisionApprove || candidate.Status != "ACTIVE" {
-			continue
-		}
-		latestApproval = candidate
-		break
+	// A legacy approval without a current signed decision and a review date
+	// cannot establish a usable exception.
+	if len(records) == 0 || records[0] == nil || records[0].Decision != WaiverDecisionApprove || records[0].Status != "ACTIVE" {
+		view.Status = WaiverStatusReviewOverdue
+		return &view, nil
 	}
-	// A legacy APPROVED application without an approval record or review date
-	// cannot be treated as a valid exception. This is deliberately a blocking
-	// migration state instead of an implicit one-year extension.
-	if latestApproval == nil || latestApproval.NextReviewDate == nil || !latestApproval.NextReviewDate.After(now) {
-		application.Status = WaiverStatusReviewOverdue
-		if err := s.waiverRepo.UpdateWaiverApplication(ctx, application); err != nil {
-			return nil, err
-		}
-		return s.refreshConflictWaiverState(ctx, application)
+	approval := records[0]
+	if approval.ExpiryDate != nil && !approval.ExpiryDate.After(now) {
+		view.Status = WaiverStatusExpired
+		return &view, nil
 	}
-	return application, nil
-}
-
-func (s *WaiverWorkflowService) refreshConflictWaiverState(ctx context.Context, application *models.WaiverApplication) (*models.WaiverApplication, error) {
-	record, _ := s.conflictRepo.GetCheckRecord(ctx, application.ConflictCheckID)
-	if record != nil {
-		if err := s.updateConflictWaiverState(ctx, record, application); err != nil {
-			return nil, err
-		}
+	if approval.NextReviewDate == nil || !approval.NextReviewDate.After(now) {
+		view.Status = WaiverStatusReviewOverdue
+		return &view, nil
 	}
 	return application, nil
 }
@@ -620,7 +682,7 @@ func firstJSONValue(values map[string]interface{}, keys ...string) interface{} {
 
 func normalizeWaiverDecision(decision string) string {
 	switch strings.ToUpper(strings.TrimSpace(decision)) {
-	case "APPROVE", "APPROVED":
+	case "APPROVE":
 		return WaiverDecisionApprove
 	case "REJECT", "REJECTED":
 		return WaiverDecisionReject

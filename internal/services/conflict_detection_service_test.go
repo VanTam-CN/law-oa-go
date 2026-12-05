@@ -588,10 +588,25 @@ func TestClientRelationConflictRequiresAdversePartyMatch(t *testing.T) {
 	assert.Equal(t, "CLIENT_RELATION", conflicts[0].Evidence[0].SourceType)
 }
 
+func waiverTestUsers(t *testing.T, db *gorm.DB) repositories.UserRepository {
+	t.Helper()
+	for _, user := range []models.User{
+		{ID: 7, Role: "lawyer", Status: "active"},
+		{ID: 8, Role: "admin", Status: "active"},
+		{ID: 9, Role: "conflict_officer", Status: "active", Name: "系统登记的核查人"},
+		{ID: 10, Role: "partner", Status: "inactive"},
+	} {
+		user.Username = fmt.Sprintf("waiver-test-%d", user.ID)
+		user.Email = user.Username + "@example.test"
+		require.NoError(t, db.Create(&user).Error)
+	}
+	return repositories.NewUserRepository(db)
+}
+
 func TestWaiverWorkflowPersistsWithActualRepositories(t *testing.T) {
 	db := setupSQLiteForConflictDetection(t)
 	require.NoError(t, db.AutoMigrate(
-		&models.ConflictCheckRecord{},
+		&models.ConflictCheckRecord{}, &models.ConflictReview{},
 		&models.WaiverApplication{},
 		&models.WaiverApprovalRecord{},
 		&models.WaiverSignature{},
@@ -600,10 +615,16 @@ func TestWaiverWorkflowPersistsWithActualRepositories(t *testing.T) {
 	conflictRepo := repositories.NewConflictRepository(db, nil)
 	waiverRepo := repositories.NewEnhancedConflictRepository(db)
 	require.NoError(t, conflictRepo.SaveCheckRecord(context.Background(), &models.ConflictCheckRecord{
-		CheckID: "actual-waiver-check", ClientID: "1", UserID: 7, HasConflict: true,
-		CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED"}},
+		CheckID: "actual-waiver-check", SearchParameters: models.JSON{"coverage_status": "COMPLETE", "precision": int64(9007199254740993)}, ClientID: "1", UserID: 7, HasConflict: true,
+		CheckResult: models.JSON{"decision": map[string]interface{}{"status": "BLOCKED", "evidenceSequence": int64(9007199254740993)}},
 	}))
-	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, nil)
+	service := NewWaiverWorkflowService(waiverRepo, conflictRepo, nil, waiverTestUsers(t, db))
+	review := models.ConflictReview{CheckID: "actual-waiver-check", ReviewerID: 9, ReviewerName: "fixture", Decision: "waiver_requested", Notes: "synthetic", EvidenceHash: "fixture-hash"}
+	require.NoError(t, db.Create(&review).Error)
+	// Any attempt to update the machine receipt or the signed opinion fails the normal workflow.
+	for _, table := range []string{"conflict_check_records", "conflict_reviews"} {
+		require.NoError(t, db.Exec(fmt.Sprintf("CREATE TRIGGER freeze_%[1]s BEFORE UPDATE ON %[1]s BEGIN SELECT RAISE(ABORT, 'immutable receipt'); END", table)).Error)
+	}
 	days := 90
 	application, err := service.CreateWaiver(context.Background(), "", "7", "申请律师", "lawyer", &CreateWaiverRequest{
 		ConflictCheckID: "actual-waiver-check", Rationale: "已取得知情同意，申请按隔离和监督条件进行独立评估。",
@@ -616,13 +637,29 @@ func TestWaiverWorkflowPersistsWithActualRepositories(t *testing.T) {
 	assert.Equal(t, WaiverStatusUnderReview, stored.Status)
 
 	decided, err := service.DecideWaiver(context.Background(), application.ID, "9", "合规复核人", "compliance", &WaiverDecisionRequest{
-		Decision: "APPROVE", DecisionReason: "书面同意和隔离措施完整，可以按条件批准。",
+		ApproverName: "请求自报姓名", ApproverTitle: "请求自报职称", ApproverRole: "director", Decision: "APPROVE", DecisionReason: "书面同意和隔离措施完整，可以按条件批准。",
 	})
 	require.NoError(t, err)
 	assert.Equal(t, WaiverStatusApproved, decided.Status)
 	record, err := conflictRepo.GetCheckRecord(context.Background(), "actual-waiver-check")
 	require.NoError(t, err)
-	assert.Equal(t, "WAIVED", record.CheckResult["decision"].(map[string]interface{})["status"])
+	assert.Equal(t, "BLOCKED", record.CheckResult["decision"].(map[string]interface{})["status"])
+	require.Len(t, decided.ApprovalRecords, 1)
+	approval := decided.ApprovalRecords[0]
+	require.Equal(t, "9", approval.ApproverID)
+	require.Equal(t, "系统登记的核查人", approval.ApproverName)
+	require.Equal(t, "conflict_officer", approval.ApproverRole)
+	require.Nil(t, approval.ApproverTitle)
+	var evidence struct{ CheckResult, SearchParameters string }
+	require.NoError(t, db.Table("conflict_check_records").Select("check_result,search_parameters").Where("check_id = ?", review.CheckID).Take(&evidence).Error)
+	require.Contains(t, evidence.CheckResult, "9007199254740993")
+	require.Contains(t, evidence.SearchParameters, "9007199254740993")
+	var reviews []models.ConflictReview
+	require.NoError(t, db.Where("check_id = ?", review.CheckID).Find(&reviews).Error)
+	require.Len(t, reviews, 1)
+	require.Equal(t, review.EvidenceHash, reviews[0].EvidenceHash)
+	require.Equal(t, review.Decision, reviews[0].Decision)
+
 }
 
 func TestWaiverWorkflowRejectsConfirmedDirectConflict(t *testing.T) {
@@ -634,7 +671,7 @@ func TestWaiverWorkflowRejectsConfirmedDirectConflict(t *testing.T) {
 	conflictRepo := repositories.NewConflictRepository(db, nil)
 	waiverRepo := repositories.NewEnhancedConflictRepository(db)
 	require.NoError(t, conflictRepo.SaveCheckRecord(context.Background(), &models.ConflictCheckRecord{
-		CheckID: "direct-conflict-no-waiver", UserID: 7, HasConflict: true,
+		CheckID: "direct-conflict-no-waiver", ClientID: "1", UserID: 7, HasConflict: true,
 		CheckResult: models.JSON{
 			"decision": map[string]interface{}{"status": "BLOCKED"},
 			"conflictCases": []interface{}{map[string]interface{}{
