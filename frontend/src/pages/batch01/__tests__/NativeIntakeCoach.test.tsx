@@ -178,8 +178,7 @@ it.each(['save', 'facts-confirmation', 'conflict-check'])(
 it('keeps the native validation notice in sync while the lawyer fills missing fields', async () => {
   const { container } = enter('lawyer')
   const region = within(screen.getByRole('region', { name: '当前草稿利冲检查' }))
-  fireEvent.change(container.querySelector('#intake-coach-command')!, { target: { value: '查利冲' } })
-  fireEvent.click(container.querySelector('#intake-coach-send')!)
+  fireEvent.click(screen.getByRole('button', { name: '保存并进行利益冲突检查' }))
   expect(await region.findByRole('alert')).toHaveTextContent('案件名称')
   const title = container.querySelector('#intake-title')!
   fireEvent.change(title, { target: { value: '虚构案名' } })

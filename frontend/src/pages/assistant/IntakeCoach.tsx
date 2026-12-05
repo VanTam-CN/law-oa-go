@@ -8,7 +8,13 @@ export type IntakeCoachMode = 'guide' | 'assist' | 'manual'
 export type IntakeCoachProps = {
   mode: IntakeCoachMode
   onModeChange: (mode: IntakeCoachMode) => void
-  form: Pick<IntakeFormState, 'title' | 'description' | 'disputeDate' | 'representationNote'>
+  form: Pick<IntakeFormState, 'title' | 'description' | 'disputeDate' | 'representationNote'> &
+    Partial<Pick<IntakeFormState, 'intakeId' | 'intakeCode' | 'revision' | 'clientName' | 'opponentName' | 'opponentAliases'>>
+  relatedNames?: string[]
+  reviewVersion?: number
+  isCurrentDraft?: () => boolean
+  reuseSaved?: boolean
+  onAnswerText?: (key: 'title' | 'opponentName', value: string) => void
   missing: readonly ConflictCheckRequiredField[]
   conflictState: 'unchecked' | 'stale' | 'checked' | 'review' | 'limited'
   hasSavedReceipt?: boolean
@@ -134,6 +140,17 @@ const receiptGuidance = {
   limited: '本次检查覆盖受限，请查看回执，人工核实未覆盖的事项。',
 }
 
+const questions: Record<ConflictCheckRequiredField, string> = {
+  title: '案件名称是什么？',
+  client: '我方当事人对应哪个客户档案？',
+  opponentName: '对方当事人的全称是什么？',
+  opponentIdentityNumber: '请在原生表单核对并填写对方身份标识。',
+  lawyer: '由哪位律师负责？',
+  caseType: '这个案件属于哪种类型？',
+  businessArea: '本案属于哪个业务领域？',
+  subArea: '具体属于哪个子领域？',
+}
+
 function nativeDate(raw: string) {
   const m =
     /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(raw) ?? /^(\d{4})年(\d{1,2})月(\d{1,2})日$/.exec(raw)
@@ -155,6 +172,10 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const [opened, setOpened] = useState(false)
   const [located, setLocated] = useState<IntakeCoachMode | null>(null)
   const [showChecklist, setShowChecklist] = useState(false)
+  const [checking, setChecking] = useState(false)
+  const checkDraft = useRef(props.isCurrentDraft)
+  const checkHeading = useRef<HTMLHeadingElement>(null)
+  const field = props.missing[0]
   const commandBox = useRef<HTMLTextAreaElement>(null)
   const receipt =
     props.conflictState === 'unchecked' || props.conflictState === 'stale'
@@ -167,7 +188,11 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const frame = useRef(0)
   const timer = useRef(0)
   const blocked = !!busy || acting
-  const pending = Boolean(input.trim() || matter || candidates.length)
+  const commandPending = Boolean(input.trim() || matter || candidates.length)
+  const pending = commandPending || checking
+  useEffect(() => {
+    setChecking(false)
+  }, [mode, busy, props.reopenRequired, form.intakeId, form.revision])
   const pendingChange = useRef(props.onPendingChange)
   pendingChange.current = props.onPendingChange
   useEffect(() => {
@@ -309,13 +334,12 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         command,
       )
     ) {
-      if (props.reopenRequired || props.missing.length) setShowChecklist(true)
-      if (props.reopenRequired) {
-        setNotice('')
-        setInput('')
-        return
-      }
-      void execute('check')
+      setInput('')
+      setNotice('')
+      setLocated(null)
+      setShowChecklist(!!props.reopenRequired)
+      checkDraft.current = props.isCurrentDraft
+      setChecking(!props.reopenRequired)
       return
     }
     if (/^(?:请|帮我|请帮我)?(?:保存(?:草稿)?|先(?:存|保存)草稿)$/.test(command)) {
@@ -407,7 +431,55 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         </div>
       )}
       <div className='ic-body' hidden={mode !== 'assist'}>
-        {!advanced && (
+        {checking && !busy && !props.reopenRequired && (
+          <section className='ic-review' aria-label={field ? '补充利冲资料' : '核对本次利冲检查'}>
+            <h3 ref={checkHeading} tabIndex={-1} aria-live='polite'>{field ? questions[field] : '核对本次利冲检查'}</h3>
+            {field ? (
+              <>
+                {(field === 'title' || field === 'opponentName') && props.onAnswerText ? (
+                  <form key={field} onSubmit={event => {
+                    event.preventDefault()
+                    const value = String(new FormData(event.currentTarget).get('answer') ?? '').trim()
+                    if (checkDraft.current?.() === false) return setChecking(false)
+                    if (value && !blocked) props.onAnswerText?.(field, value)
+                  }}>
+                    <input name='answer' aria-label={questions[field]} required />
+                    <button type='submit' disabled={blocked}>填入并继续</button>
+                  </form>
+                ) : <p>{targets[field].instruction}</p>}
+                <button type='button' disabled={blocked} onClick={() => locate(targets[field])}>
+                  定位到{targets[field].label}
+                </button>
+              </>
+            ) : (
+              <div key={props.reviewVersion}>
+                <p>当前草稿：{form.intakeCode || form.intakeId || '尚未保存'}　案名：{form.title}</p>
+                <p>我方客户：{form.clientName}　对方当事人：{form.opponentName}</p>
+                {form.opponentAliases && <p>对方别名：{form.opponentAliases}</p>}
+                <p>关联方：{props.relatedNames?.join('、') || '未登记'}</p>
+                <p>争议发生日：{form.disputeDate || '未填写'}　我方代表：{form.representationNote || '未填写'}</p>
+                <p>{props.reuseSaved ? '使用已保存的当前草稿' : '将先保存当前表单'}，再确认当事人事实并运行利益冲突检查。</p>
+                <button type='button' disabled={blocked} onClick={() => {
+                  if (blocked || running.current || props.reopenRequired || props.missing.length) return
+                  if (checkDraft.current?.() === false) return setChecking(false)
+                  // Release this confirmation before the native save snapshots the edit version.
+                  pendingChange.current?.(commandPending)
+                  setChecking(false)
+                  void execute('check')
+                }}>确认并查利冲</button>
+              </div>
+            )}
+            {located === 'assist' && <button type='button' className='ic-next' onClick={() => {
+              setLocated(null)
+              checkHeading.current?.focus()
+            }}>返回对话</button>}
+            <button type='button' onClick={() => {
+              setChecking(false)
+              setLocated(null)
+            }}>取消本次利冲检查</button>
+          </section>
+        )}
+        {!advanced && !checking && (
           <>
             <form
               onSubmit={(e) => {
@@ -581,7 +653,7 @@ export default function IntakeCoach(props: IntakeCoachProps) {
           </>
         )}
         {children && (
-          <div className='ic-advanced'>
+          <div className='ic-advanced' hidden={checking}>
             <button
               type='button'
               disabled={blocked || !!candidates.length}

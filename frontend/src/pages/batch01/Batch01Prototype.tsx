@@ -5621,6 +5621,11 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
       {coachMode && coachCanConfirm && <>
         <div onChangeCapture={() => { editVersion.current++ }}>
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
+            relatedNames={relatedParties.map(p => p.name)} reviewVersion={editVersion.current}
+            isCurrentDraft={sameCoachDraft} reuseSaved={canReuseSavedIntake}
+            onAnswerText={(key, value) => {
+              if (sameCoachDraft() && missingCheckFields.includes(key)) updateForm(key, value)
+            }}
             form={form} missing={missingCheckFields} hasSavedReceipt={Boolean(savedReceiptID)} reopenRequired={runtime.reopenRequired} onRevealStep={setActiveStep}
             conflictState={isConflictResultStale ? 'stale' : !runtime.conflict ? 'unchecked'
               : conflictDecisionView.coverageLimited ? 'limited' : conflictDecisionView.canSubmit ? 'checked' : 'review'}

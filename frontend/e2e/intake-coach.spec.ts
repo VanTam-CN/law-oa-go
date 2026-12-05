@@ -67,13 +67,26 @@ test('教我办先定位客户，切换帮我办后只回填已核对的字段',
   expect(writes).toEqual([])
 })
 
-test('帮我办查利冲时，缺项在原生表单提示，零模型和正式写入', async ({ page }) => {
+test('帮我查利冲逐项问案名和对方，证件只定位原生输入，取消零写入', async ({ page }) => {
   const writes = await enterCoach(page, 'talk')
-  await send(page, '查利冲')
-  const missing = page.getByRole('region', { name: '当前草稿利冲检查' }).getByRole('alert')
-  await expect(missing).toContainText('案件名称')
-  await expect(missing).toContainText('对方当事人')
-  await expect(page.getByText(/接案草稿已创建/)).toHaveCount(0)
+  await send(page, '帮我查利冲')
+  const questions = page.getByRole('region', { name: '补充利冲资料' })
+  await questions.getByRole('textbox', { name: '案件名称是什么？' }).fill(title)
+  await questions.getByRole('button', { name: '填入并继续' }).click()
+  await expect(page.locator('#intake-title')).toHaveValue(title)
+  await questions.getByRole('button', { name: '定位到我方当事人（客户）' }).click()
+  await expect(page.locator('#intake-client')).toBeFocused()
+  await selectIntakeOption(page.locator('#intake-client'), client)
+  await questions.getByRole('textbox', { name: '对方当事人的全称是什么？' }).fill('合成对方公司')
+  await questions.getByRole('button', { name: '填入并继续' }).click()
+  await expect(page.locator('#intake-opponent')).toHaveValue('合成对方公司')
+  await expect(questions.getByRole('textbox')).toHaveCount(0)
+  await questions.getByRole('button', { name: '定位到对方身份标识' }).click()
+  await expect(page.locator('#intake-opponent-identity-number')).toBeFocused()
+  await page.locator('#intake-opponent-identity-number').fill('91310000TESTWORKFLOW01')
+  await expect(questions).not.toContainText('91310000TESTWORKFLOW01')
+  await questions.getByRole('button', { name: '取消本次利冲检查' }).click()
+  await expect(questions).toHaveCount(0)
   expect(writes).toEqual([])
 })
 
@@ -124,7 +137,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
   })
 }
 
-test('资料齐全时忽略否定和转述，明确查利冲才写入并在当前表单展示回执', async ({ page }) => {
+test('补齐资料自动核对当前对象，显式确认后才保存、确认事实并查利冲', async ({ page }) => {
   const writes = await enterCoach(page, 'talk')
   await fillCaseDetails(page)
   await selectIntakeOption(page.locator('#intake-client'), client)
@@ -137,12 +150,28 @@ test('资料齐全时忽略否定和转述，明确查利冲才写入并在当�
     expect(writes).toEqual([])
   }
 
+  for (const change of ['争议日期改为2026年11月22日', '更正，我方代表被告。']) {
+    await send(page, change)
+    await page.getByRole('button', { name: '使用新值', exact: true }).click()
+  }
+  await page.locator('#intake-opponent').fill('')
+  await send(page, '查利冲')
+  await page.getByRole('textbox', { name: '对方当事人的全称是什么？' }).fill('合成对方公司')
+  await page.getByRole('button', { name: '填入并继续' }).click()
+  const review = page.getByRole('region', { name: '核对本次利冲检查' })
+  for (const expected of [title, client, '合成对方公司', '2026-11-22', '我方代表被告', '尚未保存']) {
+    await expect(review).toContainText(expected)
+  }
+  await expect(review).not.toContainText('91310000TESTWORKFLOW01')
+  expect(writes).toEqual([])
   const [created, receipt] = await Promise.all([
     page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname === intake),
     page.waitForResponse(response => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/conflict-check')),
-    send(page, '查利冲'),
+    review.getByRole('button', { name: '确认并查利冲' }).click(),
   ])
   expect(created.ok()).toBe(true)
+  await expect(page.locator('.ant-message-success').filter({ hasText: '接案草稿已创建：' })).toBeVisible()
+  expect(await page.getByText('原请求已保存，当前还有未保存修改。', { exact: true }).count()).toBe(0)
   const { data: draftReceipt } = await created.json()
   expect(draftReceipt.id).toBeTruthy()
   expect(receipt.ok()).toBe(true)
@@ -158,4 +187,30 @@ test('资料齐全时忽略否定和转述，明确查利冲才写入并在当�
   await expect(page.getByText('检测任务编号：' + data.checkId, { exact: true })).toBeVisible()
   const savedDraft = intake + '/' + draftReceipt.id
   expect(writes).toEqual(['POST ' + intake, 'POST ' + savedDraft + '/facts-confirmation', 'POST ' + savedDraft + '/conflict-check'])
+})
+
+
+test('确认后保存期间真正修改案名，保留编辑并停止当事人确认和检测', async ({ page }) => {
+  const writes = await enterCoach(page, 'talk')
+  await fillCaseDetails(page)
+  await selectIntakeOption(page.locator('#intake-client'), client)
+  await selectIntakeOption(page.getByRole('combobox', { name: '负责律师预览' }), '张律师 · 争议解决部')
+  await send(page, '查利冲')
+  let resume!: () => void
+  const hold = new Promise<void>(resolve => { resume = resolve })
+  await page.route('**/api/v1/case-intakes', async route => {
+    if (route.request().method() === 'POST') await hold
+    await route.fallback()
+  })
+  try {
+    await Promise.all([
+      page.waitForRequest(request => request.method() === 'POST' && new URL(request.url()).pathname === intake),
+      page.getByRole('button', { name: '确认并查利冲' }).click(),
+    ])
+    await page.locator('#intake-title').fill('保存后新案名')
+  } finally { resume() }
+  await expect(page.getByText('原请求已保存，当前还有未保存修改。', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '保存并退出' })).toBeEnabled()
+  await expect(page.locator('#intake-title')).toHaveValue('保存后新案名')
+  expect(writes).toEqual(['POST ' + intake])
 })

@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import IntakeCoach, { type IntakeCoachProps } from '../IntakeCoach'
 
@@ -51,7 +50,10 @@ test.each([
 ] as const)('明确指令“%s”只交给对应的原生操作一次', async (text, action) => {
   const { props } = setup()
   send(text)
-  await waitFor(() => expect(command()).toHaveValue(''))
+  if (action === 'onCheck') {
+    expect(props.onCheck).not.toHaveBeenCalled()
+    fireEvent.click(button('确认并查利冲'))
+  }
   expect(props[action]).toHaveBeenCalledTimes(1)
   expect(props[action === 'onCheck' ? 'onSave' : 'onCheck']).not.toHaveBeenCalled()
   expect(props.onApply).not.toHaveBeenCalled()
@@ -89,16 +91,15 @@ test('操作中防重复发送，失败保留指令供重试', async () => {
   )
   setup({ onCheck })
   send('帮我查一下利冲')
-  expect(button('办理')).toBeDisabled()
-  fireEvent.click(button('办理'))
+  const confirm = button('确认并查利冲')
+  fireEvent.click(confirm)
+  fireEvent.click(confirm)
   expect(onCheck).toHaveBeenCalledTimes(1)
   fail()
-  await waitFor(() => expect(button('办理')).toBeEnabled())
-  expect(command()).toHaveValue('帮我查一下利冲')
-  expect(screen.getByRole('status')).toHaveTextContent('重试')
-  fireEvent.click(button('办理'))
-  await waitFor(() => expect(command()).toHaveValue(''))
-  expect(onCheck).toHaveBeenCalledTimes(2)
+  await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('重试'))
+  send('查利冲')
+  fireEvent.click(button('确认并查利冲'))
+  await waitFor(() => expect(onCheck).toHaveBeenCalledTimes(2))
 })
 
 test('空表先定位客户，后续按钮定位案名和律师，摘要可跳过', async () => {
@@ -124,59 +125,44 @@ test('空表先定位客户，后续按钮定位案名和律师，摘要可跳�
 
 const checklist = () => screen.getByRole('region', { name: '利冲检查下一步' })
 
-test('缺项查利冲只调用原生校验；清单跨步骤定位，末项补齐仍可回到未发送的指令', async () => {
-  const validate = jest.fn()
-  const save = jest.fn()
-  const apply = jest.fn()
-  function NativeSteps() {
-    const [step, reveal] = useState(0)
-    const [missing, setMissing] = useState<IntakeCoachProps['missing']>(['client', 'lawyer'])
-    const field = step === 0 ? 'client' : 'lawyer'
-    return (
-      <>
-        <IntakeCoach
-          mode='assist'
-          onModeChange={jest.fn()}
-          form={{ title: '', description: '', disputeDate: '' }}
-          missing={missing}
-          conflictState='unchecked'
-          onRevealStep={reveal}
-          onCheck={validate}
-          onSave={save}
-          onApply={apply}
-        />
-        <input
-          key={field}
-          id={'intake-' + field}
-          onChange={() => setMissing((current) => current.filter((key) => key !== field))}
-        />
-      </>
-    )
-  }
-  render(<NativeSteps />)
+test('逐项补充后只核对当前表单；取消、参数变更及忙态均不能使用旧确认', () => {
+  const { props, update } = setup({ missing: ['title', 'client'], onAnswerText: jest.fn() })
+  send('帮我查利冲')
+  expect(props.onCheck).not.toHaveBeenCalled()
+  const reply = screen.getByRole('textbox', { name: '案件名称是什么？' })
+  fireEvent.change(reply, { target: { value: '甲乙纠纷' } })
+  fireEvent.click(button('填入并继续'))
+  expect(props.onAnswerText).toHaveBeenCalledWith('title', '甲乙纠纷')
+  update({ missing: ['client'] })
+  expect(button('定位到我方当事人（客户）')).toBeVisible()
+  expect(within(screen.getByRole('region', { name: '补充利冲资料' })).queryByRole('textbox')).toBeNull()
+  update({ missing: [], reviewVersion: 1 })
+  const old = button('确认并查利冲')
+  update({ missing: [], reviewVersion: 2, form: { ...props.form, disputeDate: '2026-11-22', representationNote: '我代表被告' } })
+  expect(old).not.toBeInTheDocument()
+  fireEvent.click(old)
+  expect(screen.getByRole('region', { name: '核对本次利冲检查' })).toHaveTextContent('我代表被告')
+  fireEvent.click(button('取消本次利冲检查'))
+  expect(screen.queryByRole('button', { name: '确认并查利冲' })).toBeNull()
   send('查利冲')
-  await waitFor(() => expect(command()).toBeEnabled())
-  expect(validate).toHaveBeenCalledTimes(1)
-  expect(within(checklist()).getAllByRole('button')).toHaveLength(2)
-  fireEvent.change(command(), { target: { value: '待补充的案情' } })
-  for (const [key, label] of [
-    ['client', '我方当事人（客户）'],
-    ['lawyer', '负责律师'],
-  ]) {
-    fireEvent.click(within(checklist()).getByRole('button', { name: label }))
-    await waitFor(() => expect(document.getElementById('intake-' + key)).toHaveFocus())
-    const native = document.getElementById('intake-' + key)!
-    expect(native).toHaveClass('intake-coach-highlight')
-    fireEvent.change(native, { target: { value: '合成资料' } })
-    expect(within(checklist()).queryByRole('button', { name: label })).toBeNull()
-    fireEvent.click(button('返回对话'))
-    expect(command()).toHaveFocus()
-    expect(command()).toHaveValue('待补充的案情')
-  }
-  expect(checklist()).toHaveTextContent('必填信息已齐备')
-  expect(validate).toHaveBeenCalledTimes(1)
-  expect(save).not.toHaveBeenCalled()
-  expect(apply).not.toHaveBeenCalled()
+  update({ busy: true })
+  expect(screen.queryByRole('button', { name: '确认并查利冲' })).toBeNull()
+  update({ busy: false })
+  expect(screen.queryByRole('button', { name: '确认并查利冲' })).toBeNull()
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(props.onSave).not.toHaveBeenCalled()
+})
+
+test('切换草稿请求一经发起，旧草稿核对按钮不能执行，即使新详情还没返回', () => {
+  const isCurrentDraft = jest.fn().mockReturnValue(true)
+  const { props, update } = setup({ isCurrentDraft })
+  send('帮我查利冲')
+  const old = button('确认并查利冲')
+  isCurrentDraft.mockReturnValue(false)
+  update({ isCurrentDraft: () => true })
+  fireEvent.click(old)
+  expect(props.onCheck).not.toHaveBeenCalled()
+  expect(screen.queryByRole('button', { name: '确认并查利冲' })).toBeNull()
 })
 
 test('一键查看与收起待补项保留在办问答和未提交的代表方答复', () => {
