@@ -132,5 +132,76 @@
     "browser_scenarios": 8,
     "typecheck": "PASS",
     "pilot_build": "PASS"
-  }
+  },
+  "independent_pg_review": {
+    "at": "2026-12-05T08:35:46.005835+00:00",
+    "status": "conflict_ready",
+    "baseline_unchanged": false,
+    "checks": 1,
+    "bound": true,
+    "confirmed_by_owner": true,
+    "confirmation_time_present": true,
+    "run": "run-f05y2L",
+    "revision_hashes": [
+      "3a2ec4baa861",
+      "fe013655e617",
+      "85040bb9133a",
+      "f68d6d5c4f91"
+    ],
+    "four_distinct": true,
+    "save_response_matches_pre_facts": true,
+    "pre_facts_is_draft": true,
+    "facts_confirmed": true,
+    "check_header_matches": true,
+    "facts_stamp_retained": true,
+    "db_rev_matches_completion": true,
+    "bound_receipt_matches": true,
+    "one_matching_record": true,
+    "http": [
+      200,
+      200,
+      200
+    ],
+    "record_input_matches": true,
+    "record_status": "COMPLETED",
+    "decision": "REVIEW_REQUIRED",
+    "coverage": "COVERAGE_LIMITED",
+    "decision_matches": true,
+    "coverage_matches": true,
+    "probe_verdict": "PASS",
+    "history": 200,
+    "phase": "新会话重开历史回执"
+  },
+  "server_request_count_crosscheck": {
+    "start": "2026-12-05T08:29:40Z",
+    "end": "2026-12-05T08:35:16Z",
+    "controlReads": 3,
+    "writes": [
+      {
+        "utc": "2026-12-05T08:34:50.963808949Z",
+        "method": "PUT",
+        "stage": "save",
+        "http": 200,
+        "duration": "8.981687ms"
+      },
+      {
+        "utc": "2026-12-05T08:34:54.864693144Z",
+        "method": "POST",
+        "stage": "facts-confirmation",
+        "http": 200,
+        "duration": "4.581196ms"
+      },
+      {
+        "utc": "2026-12-05T08:34:57.499988458Z",
+        "method": "POST",
+        "stage": "conflict-check",
+        "http": 200,
+        "duration": "27.726181ms"
+      }
+    ]
+  },
+  "untested_paths": [
+    "API clients omitting the revision header",
+    "Repeating a completed check without changes when a prior check id is already linked"
+  ]
 }
