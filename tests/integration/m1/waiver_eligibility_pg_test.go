@@ -137,7 +137,7 @@ func (f *waiverHTTPFixture) createBody() map[string]any {
 	}
 }
 
-func (f *waiverHTTPFixture) checkPrecision(t *testing.T, stage string) {
+func (f *waiverHTTPFixture) checkPrecision(t *testing.T, stage string) string {
 	t.Helper()
 	var marker struct{ Search, Evidence string }
 	require.NoError(t, f.db.Raw(`SELECT (search_parameters->'precision')::text AS search,
@@ -146,6 +146,7 @@ func (f *waiverHTTPFixture) checkPrecision(t *testing.T, stage string) {
 	t.Logf("%s PG numeric tokens: search=%s evidence=%s", stage, marker.Search, marker.Evidence)
 	assert.Equal(t, conflictPGBigPrecision, marker.Search)
 	assert.Equal(t, conflictPGBigPrecision, marker.Evidence)
+	return marker.Evidence
 }
 
 // Seed a legacy in-flight application directly: a fixed creation gate must not prevent
@@ -192,7 +193,7 @@ func TestWaiverEligibilityHTTP(t *testing.T) {
 	}{
 		{"limited", "COMPLETE", "COVERAGE_LIMITED", "", "CONFLICT_COVERAGE_INCOMPLETE", []string{"task", "approval", "pending"}},
 		{"insufficient", "COMPLETE", "COMPLETE", "insufficient_information", "CONFLICT_REVIEW_INSUFFICIENT", []string{"task", "approval", "pending"}},
-		{"case_limited", "COVERAGE_LIMITED", "COMPLETE", "waiver_requested", "CONFLICT_COVERAGE_INCOMPLETE", []string{"task", "pending"}},
+		{"case_limited", "COVERAGE_LIMITED", "COMPLETE", "waiver_requested", "CONFLICT_COVERAGE_INCOMPLETE", []string{"task", "approval", "pending"}},
 	} {
 		for _, entry := range risk.entries {
 			t.Run(risk.name+"/"+entry, func(t *testing.T) {
@@ -272,12 +273,14 @@ func TestWaiverEligibilityHTTP(t *testing.T) {
 	})
 	t.Run("eligible", func(t *testing.T) {
 		f := newWaiverHTTPFixture(t, "COMPLETE", "COMPLETE", "waiver_requested")
-		f.checkPrecision(t, "before")
+		pgSequence := f.checkPrecision(t, "before")
 		original := f.request(t, f.officerToken, "GET", f.taskRoute("result"), nil, 200, "")["result"].(map[string]any)
 		httpEvidence, ok := original["evidence"].([]any)
 		require.True(t, ok)
 		require.Len(t, httpEvidence, 1)
-		t.Logf("original HTTP evidence archiveSequence=%v", httpEvidence[0].(map[string]any)["archiveSequence"])
+		sequence := httpEvidence[0].(map[string]any)["archiveSequence"]
+		t.Logf("original HTTP evidence archiveSequence=%v", sequence)
+		assert.Equal(t, json.Number(pgSequence), sequence, "wire evidence sequence must match the exact PostgreSQL value")
 		decision, ok := original["decision"].(map[string]any)
 		require.True(t, ok)
 		require.Equal(t, "COMPLETE", decision["coverageStatus"])
