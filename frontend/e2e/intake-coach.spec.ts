@@ -316,3 +316,58 @@ test('同案复查先核对回执，单次检测后重开逐张查看两个历�
   await expect(review).toContainText('已记录意见：信息不足')
   expect(writes).toEqual(['POST ' + draft + '/conflict-check'])
 })
+
+test('独审：已开页面期间服务端完成另一次检测', async ({ page }) => {
+  const writes = await enterCoach(page, 'talk')
+  const draft = intake + '/801'
+  const first = 'CCT_FIRST', second = 'CCT_SECOND'
+  const firstRevision = '11111111-1111-4111-8111-111111111111'
+  const secondRevision = '22222222-2222-4222-8222-222222222222'
+  let latest = first
+  let returnedId = 801
+  let denyRead = false
+  const readResults: string[] = []
+  await page.route('**/api/v1/case-intakes**', async route => {
+    const path = new URL(route.request().url()).pathname
+    const ok = (data: unknown) => route.fulfill({ json: { success: true, data } })
+    if (path === intake && route.request().method() === 'GET') return ok({ items: [{ id: 801, title }], total: 1 })
+    if (path === draft && denyRead) return route.fulfill({ status: 403, json: { success: false } })
+    if (path === draft && route.request().method() === 'GET') return ok({
+      intake: { id: returnedId, title, intake_code: 'IN-801', created_by: 2, client_id: 1, case_type: 'civil', status: 'conflict_ready',
+        metadata: { business_area: '公司与并购', sub_area: '投资与融资', conflict_check_id: latest } },
+      revision: latest === first ? firstRevision : secondRevision, has_source_history: false, client: { name: client },
+      opponent_party: { party_role: 'opposing_party', entity_name: '合成对方', identity_status: '已登记（受保护）' },
+    })
+    return route.abort()
+  })
+  await page.route('**/api/v1/conflict/tasks/*/result', route => {
+    const id = new URL(route.request().url()).pathname.split('/').at(-2)!
+    readResults.push(id)
+    return route.fulfill({ json: { data: { task: { intakeId: '801', taskId: id, checkId: id, status: 'COMPLETED' },
+      result: { checkId: id, decision: { status: id === first ? 'CLEAR' : 'REVIEW_REQUIRED', coverageStatus: id === first ? 'COMPLETE' : 'COVERAGE_LIMITED',
+        coverageNotice: '本次已覆盖律所登记的数据源', recommendation: '请核准相关主体角色' } } } } })
+  })
+  await page.route('**/api/v1/conflict/tasks/*/review', route => route.fulfill({ json: { success: true, data: null } }))
+  await page.getByRole('button', { name: '打开服务端草稿' }).click()
+  await page.getByRole('button', { name: title, exact: true }).click()
+  await expect(page.getByText('当前草稿 · IN-801', { exact: true })).toBeVisible()
+
+  latest = second
+  const command = '帮我处理这次利冲复核'
+  await send(page, command)
+  const link = page.getByRole('link', { name: '进入本次原生复核' })
+  await expect(link).toBeVisible()
+  expect(new URL((await link.getAttribute('href'))!, page.url()).searchParams.get('task_id'), '服务器当前回执应为第二张').toBe(second)
+
+  returnedId = 802
+  await send(page, command)
+  await expect(page.getByRole('status').filter({ hasText: '无法核实当前草稿的回执' })).toBeVisible()
+  await expect(link).toHaveCount(0)
+  returnedId = 801
+  denyRead = true
+  await send(page, command)
+  await expect(page.getByRole('status').filter({ hasText: '无法核实当前草稿的回执' })).toBeVisible()
+  await expect(link).toHaveCount(0)
+  expect(readResults).toEqual([second])
+  expect(writes).toEqual([])
+})

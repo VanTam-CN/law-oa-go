@@ -5281,11 +5281,23 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
   )
   const lastRecheck = React.useRef('')
   const recheckVersion = JSON.stringify([form.intakeId, form.revision])
-  const currentReceiptID = canReuseSavedIntake && !isConflictResultStale && !auxiliaryInput &&
-    !narrowPilot.storageBlocked && !missingCheckFields.length && savedIntake?.status === 'conflict_ready' && !runtime.reopenRequired
+  const canReadReviewBinding = canReuseSavedIntake && !isConflictResultStale && !auxiliaryInput &&
+    !narrowPilot.storageBlocked && !runtime.reopenRequired
+  const currentReceiptID = canReadReviewBinding && !missingCheckFields.length && savedIntake?.status === 'conflict_ready'
     ? savedReceiptID || (runtime.conflictTask?.revision === form.revision
       ? textValue(runtime.conflictTask?.taskId, '') : '') : ''
   const recheckTaskID = lastRecheck.current !== recheckVersion ? currentReceiptID : undefined
+  const refreshReviewBinding = async () => {
+    const intakeId = form.intakeId
+    if (!canReadReviewBinding || !intakeId) throw new Error('草稿不可用')
+    const data = await apiRequest<any>(`/case-intakes/${encodeURIComponent(intakeId)}`, { cache: 'no-store' })
+    const intake = data?.intake
+    const taskId = intake?.metadata?.conflict_check_id
+    if (textValue(intake?.id, '') !== intakeId || textValue(intake?.created_by, '') !== currentUserID ||
+        intake?.status !== 'conflict_ready' || !isIntakeRevision(data?.revision, intakeId) ||
+        typeof taskId !== 'string' || !taskId.trim()) throw new Error('草稿回执无法核实')
+    return taskId.trim()
+  }
   const conflictEvidence = primaryConflictEvidence(runtime.conflict)
   const conflictReviewParams = new URLSearchParams()
   if (conflictTaskID) conflictReviewParams.set('task_id', conflictTaskID)
@@ -5638,7 +5650,7 @@ function IntakeEditor({ prepared, memoryOnly }: { prepared?: PreparedIntake; mem
           <IntakeCoach key={restoreGeneration} mode={coachMode} onModeChange={changeCoachMode}
             relatedNames={relatedParties.map(p => p.name)} reviewVersion={editVersion.current}
             isCurrentDraft={sameCoachDraft} reuseSaved={canReuseSavedIntake}
-            reviewReceipt={currentReceiptID ? { taskId: currentReceiptID, apiRequest } : undefined}
+            reviewReceipt={canReadReviewBinding ? { refresh: refreshReviewBinding, apiRequest } : undefined}
             recheck={recheckTaskID ? { taskId: recheckTaskID, apiRequest, run: () => performConflictCheck(recheckTaskID) } : undefined}
             onAnswerText={(key, value) => {
               if (sameCoachDraft() && missingCheckFields.includes(key)) updateForm(key, value)
@@ -6709,6 +6721,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
   const [selectedRegistryEntityID, setSelectedRegistryEntityID] = React.useState<number | undefined>()
 
   React.useEffect(() => {
+    if (focusedReview) return
     const controller = new AbortController()
     setLoading(true)
     fetchCommandCenter(controller.signal, true)
@@ -6720,16 +6733,21 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
       })
       .finally(() => setLoading(false))
     return () => controller.abort()
-  }, [])
+  }, [focusedReview])
 
   const riskItems = listOf(commandCenter?.risk_queue)
   const requestedTaskID = searchParams.get('task_id') || ''
   const requestedIntakeID = searchParams.get('intake_id') || ''
   const focusReviewAnchor = React.useCallback((node: HTMLParagraphElement | null) => node?.focus(), [])
+  const [receiptAttempt, setReceiptAttempt] = React.useState(0)
+  const [readingReceipt, setReadingReceipt] = React.useState(true)
   const [receiptUnavailable, setReceiptUnavailable] = React.useState(false)
   React.useEffect(() => {
     if (!focusedReview) return
+    setReceiptUnavailable(false)
+    setReadingReceipt(true)
     if (!requestedTaskID || !requestedIntakeID) {
+      setReadingReceipt(false)
       setReceiptUnavailable(true)
       return
     }
@@ -6746,8 +6764,9 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
         })
       })
       .catch(() => { if (!controller.signal.aborted) setReceiptUnavailable(true) })
+      .finally(() => { if (!controller.signal.aborted) setReadingReceipt(false) })
     return () => controller.abort()
-  }, [focusedReview, requestedIntakeID, requestedTaskID])
+  }, [focusedReview, requestedIntakeID, requestedTaskID, receiptAttempt])
   const riskFilterLevels: Record<string, string[]> = {
     高风险: ['HIGH', 'CRITICAL'],
     中风险: ['MEDIUM'],
@@ -7130,14 +7149,14 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
     reviewLoadedFor === selectedConflict?.id && selectedDecisionView.needsHumanReview && !hasExistingReview &&
     (coverage === 'COMPLETE' || coverage === 'COVERAGE_LIMITED'))
   const loadSubjectRegistrations = React.useCallback(() => {
-    if (!canReviewConflict) {
+    if (focusedReview || !canReviewConflict) {
       setSubjectRegistrations([])
       return
     }
     apiRequest<Array<Record<string, any>>>('/conflict/subject-entity-registrations')
       .then((rows) => setSubjectRegistrations(Array.isArray(rows) ? rows : []))
       .catch(() => setSubjectRegistrations([]))
-  }, [canReviewConflict])
+  }, [canReviewConflict, focusedReview])
 
   React.useEffect(() => {
     loadSubjectRegistrations()
@@ -7288,7 +7307,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
       )
       setReviewDecision('')
       setReviewNotes('')
-      fetchCommandCenter(new AbortController().signal, true)
+      if (!focusedReview) fetchCommandCenter(new AbortController().signal, true)
         .then(setCommandCenter)
         .catch(() => null)
       message.success('人工复核结论已记录')
@@ -7512,7 +7531,17 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
 
   return (
     <div className='batch-page conflict-page'>
-      <PageHeader
+      {focusedReview ? <PageHeader
+        eyebrow='利益冲突 / 人工复核'
+        title='本次利冲复核'
+        subtitle={receiptUnavailable ? '未找到本次检测回执，或当前账号无权访问。' : `检测编号：${requestedTaskID}`}
+        actions={<Space>
+          {!selectedConflict && <Button loading={readingReceipt} onClick={() => setReceiptAttempt(value => value + 1)}>
+            {receiptUnavailable ? '重试读取本次回执' : '打开本次复核'}
+          </Button>}
+          <Button onClick={() => navigate('/conflict')}>返回冲突清单</Button>
+        </Space>}
+      /> : <PageHeader
         eyebrow='利益冲突 / 冲突检测 / 检测清单'
         title='利益冲突检测清单'
         subtitle={`冲突任务队列，最近刷新：${loading ? '正在加载' : formatDateTime(commandCenter?.generated_at)}`}
@@ -7525,9 +7554,10 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
             打印/导出 PDF
           </Button>
         }
-      />
+      />}
 
       <div className='ng-content'>
+        {!focusedReview && <>
         {canReviewConflict && (
           <SectionCard title={`新主体登记待确认（${subjectRegistrations.length}）`}>
             <DataTable>
@@ -7844,6 +7874,7 @@ function ConflictResultsPage({ focusedReview }: { focusedReview: boolean }) {
             </SectionCard>
           </aside>
         </div>
+        </>}
 
         <Modal
           title='冲突检测详情'

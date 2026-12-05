@@ -691,3 +691,33 @@ test('指定核查人原生保存信息不足意见，失败可重试，重开�
   await expect(dialog.getByRole('button', { name: '已完成复核' })).toBeDisabled()
   expect(posts).toEqual(Array(2).fill({ decision: 'insufficient_information', notes }))
 })
+
+test('独审：关闭单案详情后地址和所选任务是否保持一致', async ({ page }) => {
+  await seedAuthenticatedUser(page, 'lawyer')
+  const b = scenarioItems.CLEAR
+  const a = 'CCT_SYNTHETIC_A'
+  let queueReads = 0
+  await page.route('**/api/v1/dashboard/command-center**', route => {
+    queueReads++
+    return route.fulfill({ json: { success: true, data: { summary: {}, risk_queue: [b] } } })
+  })
+  await page.route('**/api/v1/conflict/tasks/*/result', route => route.fulfill({ json: { success: true, data: {
+    task: { taskId: a, checkId: a, intakeId: 'I-A', status: 'COMPLETED' },
+    result: { checkId: a, hasConflict: false, decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COVERAGE_LIMITED' } },
+  } } }))
+  await page.route('**/api/v1/conflict/tasks/*/review', route => route.fulfill({ json: { success: true, data: null } }))
+  await page.goto('/conflict?focus=review&task_id=' + a + '&intake_id=I-A')
+  const dialog = page.getByRole('dialog', { name: '冲突检测详情' })
+  await expect(dialog.getByText('本次检测编号：' + a)).toBeVisible()
+  await dialog.locator('.ant-modal-close').click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByRole('row').filter({ hasText: b.title })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '查看详情' })).toHaveCount(0)
+  await page.getByRole('button', { name: '打开本次复核' }).click()
+  await expect(dialog.getByText('本次检测编号：' + a)).toBeVisible()
+  await dialog.getByRole('button', { name: /^关\s*闭$/ }).click()
+  expect(queueReads).toBe(0)
+  await page.getByRole('button', { name: '返回冲突清单' }).click()
+  await expect(page).toHaveURL(url => url.pathname === '/conflict' && !url.search)
+  await expect(page.getByRole('row').filter({ hasText: b.title })).toBeVisible()
+})
