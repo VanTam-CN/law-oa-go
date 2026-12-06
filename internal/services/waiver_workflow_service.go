@@ -340,11 +340,7 @@ func (s *WaiverWorkflowService) createWaiver(ctx context.Context, approvalID, ac
 		}
 	}
 	ownerID := conflictRecordUserID(conflictRecord)
-	reviewerID := strings.TrimSpace(req.AssignedReviewer)
-	if reviewerID == "" {
-		reviewerID = s.resolveWaiverReviewer(ctx, conflictRecord, actorID, ownerID)
-	}
-	reviewer, err := s.waiverReviewer(ctx, reviewerID)
+	reviewer, reviewerID, err := s.resolveAssignedWaiverReviewer(ctx, req.ConflictCheckID, conflictRecord, req.AssignedReviewer, actorID, ownerID)
 	if err != nil {
 		return nil, err
 	}
@@ -639,6 +635,31 @@ func (s *WaiverWorkflowService) resolveWaiverReviewer(ctx context.Context, recor
 		}
 	}
 	return ""
+}
+
+// resolveAssignedWaiverReviewer keeps explicit dispatch on its existing
+// fail-closed path. When the page omits the reviewer, the service uses the
+// currently active appointment instead of role-based guessing, so one extra
+// unappointed compliance account can never capture the assignment.
+func (s *WaiverWorkflowService) resolveAssignedWaiverReviewer(ctx context.Context, checkID string, record *models.ConflictCheckRecord, explicitReviewer, actorID, ownerID string) (*models.User, string, error) {
+	reviewerID := strings.TrimSpace(explicitReviewer)
+	if reviewerID == "" {
+		assignment, err := GetActiveConflictReviewerAssignment(ctx, s.db, checkID)
+		if err != nil {
+			return nil, "", err
+		}
+		if assignment == nil {
+			return nil, "", newConflictReviewerError("REVIEWER_ASSIGNMENT_REQUIRED", "该冲突检测尚未指定独立复核人，请由冲突核查岗或管理合伙人先指定后再申请豁免")
+		}
+		reviewerID = strconv.FormatUint(uint64(assignment.ReviewerID), 10)
+	} else {
+		reviewerID = s.resolveWaiverReviewer(ctx, record, actorID, ownerID)
+	}
+	reviewer, err := s.waiverReviewer(ctx, reviewerID)
+	if err != nil {
+		return nil, "", err
+	}
+	return reviewer, reviewerID, err
 }
 
 // waiverReviewerIndependenceConflict mirrors the review entry's recusal scope
