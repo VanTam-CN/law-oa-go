@@ -294,6 +294,18 @@ func TestWaiverGateDispatchIndependence(t *testing.T) {
 		assert.Equal(t, uint(13), assignment.AssignedBy)
 	})
 
+	t.Run("management actor without appointment keeps role-based dispatch", func(t *testing.T) {
+		f := newGateIndependenceFixture(t, 0)
+		application, err := f.service.CreateWaiver(context.Background(), "", "13", "合规负责人", "compliance", &CreateWaiverRequest{
+			ConflictCheckID: f.checkID, Rationale: "无任命时按角色选人", ProposedConditions: []string{"隔离"},
+		})
+		require.NoError(t, err)
+		assert.Equal(t, "11", valueOrEmpty(application.AssignedReviewer), "unappointed omission must keep the original role-based candidate order")
+		var assignment models.ConflictReviewerAssignment
+		require.NoError(t, f.db.Where("check_id = ? AND reviewer_id = ?", f.checkID, 11).First(&assignment).Error)
+		assert.Equal(t, uint(13), assignment.AssignedBy)
+	})
+
 	t.Run("manager of the owner is recused on explicit dispatch", func(t *testing.T) {
 		f := newGateIndependenceFixture(t, 11) // user 11 manages the owner (7)
 		_, err := f.service.CreateWaiver(context.Background(), "", "13", "合规负责人", "compliance", &CreateWaiverRequest{
