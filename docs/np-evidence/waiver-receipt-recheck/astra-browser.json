@@ -1,0 +1,15 @@
+{
+  "source": "c466ea38c21bff15baa0e9b30305fc6d3c419f09",
+  "log_sha256": "3ea9985daa160d1f2abc75ba7657e053ffc807d58adb5c4e1774fa9f27191755",
+  "summary": [
+    "  5 passed (11.6s)"
+  ],
+  "cases": [
+    "✓  1 e2e/conflict-actions.spec.ts:695:1 › 独审：关闭单案详情后地址和所选任务是否保持一致 (1.7s)",
+    "✓  2 e2e/conflict-actions.spec.ts:762:3 › 独审：切换单案后 A 的 result 晚到仍保留 B (534ms)",
+    "✓  3 e2e/conflict-actions.spec.ts:762:3 › 独审：切换单案后 A 的 review 晚到仍保留 B (554ms)",
+    "✓  4 e2e/intake-coach.spec.ts:219:1 › 同案复查先核对回执，单次检测后重开逐张查看两个历史版本 (4.2s)",
+    "✓  5 e2e/intake-coach.spec.ts:320:1 › 独审：已开页面期间服务端完成另一次检测 (2.2s)"
+  ],
+  "assertions": []
+}

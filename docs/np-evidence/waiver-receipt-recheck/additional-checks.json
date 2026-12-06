@@ -1,0 +1,44 @@
+[
+  {
+    "check": "build",
+    "command": "go build ./...",
+    "source": "c466ea38",
+    "result": "exit 0",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "backend",
+    "command": "go test -count=1 ./internal/services ./internal/repositories ./internal/models",
+    "source": "c466ea38",
+    "result": "3 packages passed",
+    "log_sha256": "1d283458562e48068212648445205fb35830f50f0257e9589a1c82acabbce765"
+  },
+  {
+    "check": "handlers",
+    "command": "go test -count=1 -run 'Test(Project|ConflictHandlerSimple)' ./internal/handlers",
+    "source": "c466ea38",
+    "result": "pass",
+    "log_sha256": "4bf0f0665eadfa3eee6bfcfff619011d7f6bee4b6458d7d945c26570863eeb40"
+  },
+  {
+    "check": "frontend_types",
+    "command": "tsc --noEmit",
+    "source": "c466ea38",
+    "result": "exit 0",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "check": "frontend_unit",
+    "command": "jest IntakeCoach.test.tsx SavedConflictReceipt.test.tsx",
+    "source": "c466ea38",
+    "result": "2 suites, 67 passed",
+    "log_sha256": "9271f55cb06ce72393b2da7ac21daaec2e22354b7a814f30a97c3cd1e507d474"
+  },
+  {
+    "check": "frontend_browser",
+    "command": "playwright test intake-coach.spec.ts conflict-actions.spec.ts (Chromium; synthetic responses)",
+    "source": "c466ea38",
+    "result": "33 passed",
+    "log_sha256": "62efcd3a0c2204436987ac092e1cdf6f08a50b42e9a66ab28f6293c3baa5207f"
+  }
+]

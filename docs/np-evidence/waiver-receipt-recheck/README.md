@@ -24,3 +24,7 @@ npx playwright test e2e/intake-coach.spec.ts e2e/conflict-actions.spec.ts -g '�
 ```
 
 时间线及逐项结果见本目录的 baseline 与 candidate JSON。测试提交 8fe42ecb 有一处用例拼接语法错误；c5b62c9c 修正后实际执行的 3 绿 2 红作为浏览器基线。中间候选 f1184296 有一次浏览器上下文创建超时，未计入业务通过；最终固定源码按原时限重跑五项。正式试用机本轮没有接入。
+
+## 独审结论
+
+6.2 Astra 对固定源码独立执行相同套件。九种拒绝、原件保全、角色隔离及五条浏览器均通过。合成试用的本地前置条件满足。详见 [独审简报](astra-review.md)。
