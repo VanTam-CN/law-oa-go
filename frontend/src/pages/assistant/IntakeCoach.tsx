@@ -24,7 +24,7 @@ export type IntakeCoachProps = {
   onApply: (fields: IntakePrefill) => void
   onSave: () => unknown
   onCheck: () => unknown
-  reviewReceipt?: { taskId: string; apiRequest: (path: string) => Promise<any> }
+  reviewReceipt?: { refresh: () => Promise<string>; apiRequest: (path: string) => Promise<any> }
   recheck?: { taskId: string; apiRequest: (path: string) => Promise<any>; run: () => unknown }
   onPendingChange?: (pending: boolean) => void
   busy?: boolean
@@ -176,9 +176,15 @@ export default function IntakeCoach(props: IntakeCoachProps) {
   const [located, setLocated] = useState<IntakeCoachMode | null>(null)
   const [showChecklist, setShowChecklist] = useState(false)
   const [checking, setChecking] = useState<false | 'check' | 'recheck'>(false)
-  const [reviewTask, setReviewTask] = useState('')
-  const currentReviewTask = props.reviewReceipt?.taskId
-  useEffect(() => { setReviewTask('') }, [currentReviewTask, mode, form.revision, busy])
+  const [reviewBinding, setReviewBinding] = useState<{
+    intakeId: string; revision?: string; taskId?: string; isCurrent?: () => boolean
+  }>()
+  const reviewAttempt = useRef(0)
+  const canReview = Boolean(props.reviewReceipt)
+  useEffect(() => {
+    setReviewBinding(undefined)
+    return () => { reviewAttempt.current++ }
+  }, [canReview, mode, form.intakeId, form.revision, busy, advanced])
   const checkDraft = useRef(props.isCurrentDraft)
   const checkHeading = useRef<HTMLHeadingElement>(null)
   const field = props.missing[0]
@@ -314,14 +320,28 @@ export default function IntakeCoach(props: IntakeCoachProps) {
     const raw = input.trim()
     if (!raw || blocked || running.current || candidates.length) return
     const command = raw.replace(/[。！!]$/u, '')
-    setReviewTask('')
+    const attempt = ++reviewAttempt.current
+    setReviewBinding(undefined)
     if (/^(?:请帮我|帮我|请)?处理这次利冲复核$/.test(command) && !matter) {
       setInput('')
       setShowChecklist(false)
-      if (currentReviewTask && !props.reopenRequired) {
-        setReviewTask(currentReviewTask)
+      const intakeId = form.intakeId
+      const isCurrent = props.isCurrentDraft
+      if (props.reviewReceipt && intakeId && !props.reopenRequired && isCurrent?.() !== false) {
+        const binding = { intakeId, revision: form.revision, isCurrent }
+        setReviewBinding(binding)
         setNotice('')
-      } else setNotice('请打开当前已检测且未修改的草稿，再处理这次复核。')
+        const stillCurrent = () => mounted.current && attempt === reviewAttempt.current && isCurrent?.() !== false
+        void props.reviewReceipt.refresh().then(taskId => {
+          if (!stillCurrent()) return
+          setReviewBinding({ ...binding, taskId })
+          setNotice('')
+        }).catch(() => {
+          if (!stillCurrent()) return
+          setReviewBinding(undefined)
+          setNotice('无法核实当前草稿的回执，请重新打开草稿或重试复核指令。')
+        })
+      } else setNotice('请打开当前未修改的服务端草稿，再处理这次复核。')
       return
     }
     if (/^(?:还[差缺]什么|下一步(?:怎么做)?)[？?]?$/.test(command)) {
@@ -463,11 +483,14 @@ export default function IntakeCoach(props: IntakeCoachProps) {
         </div>
       )}
       <div className='ic-body' hidden={mode !== 'assist'}>
-        {reviewTask && reviewTask === currentReviewTask && props.reviewReceipt && form.intakeId &&
-          !busy && !props.reopenRequired && !advanced && !commandPending && (
-          <SavedConflictReceipt intakeId={form.intakeId} taskId={reviewTask}
+        {reviewBinding && reviewBinding.intakeId === form.intakeId && reviewBinding.revision === form.revision &&
+          reviewBinding.isCurrent?.() !== false && props.reviewReceipt &&
+          !busy && !props.reopenRequired && !advanced && !commandPending && (!reviewBinding.taskId ?
+          <p role='status'>正在核对服务端草稿的当前回执…</p> :
+          <SavedConflictReceipt intakeId={reviewBinding.intakeId} taskId={reviewBinding.taskId}
             apiRequest={props.reviewReceipt.apiRequest} autoOpen forReview>
-            <a href={'/conflict?' + new URLSearchParams({ task_id: reviewTask, intake_id: form.intakeId, focus: 'review' })}>
+            <a href={'/conflict?' + new URLSearchParams({ task_id: reviewBinding.taskId, intake_id: reviewBinding.intakeId, focus: 'review' })}
+              onClick={event => { if (reviewBinding.isCurrent?.() === false) event.preventDefault() }}>
               进入本次原生复核
             </a>
           </SavedConflictReceipt>
