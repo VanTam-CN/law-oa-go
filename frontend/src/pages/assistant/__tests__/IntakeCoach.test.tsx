@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import IntakeCoach, { type IntakeCoachProps } from '../IntakeCoach'
 
 function setup(overrides: Partial<IntakeCoachProps> = {}) {
@@ -345,4 +345,31 @@ test('询问上次结果只定位回执，缺少回执时也不发起检测', as
   await waitFor(() => expect(document.getElementById('intake-coach-receipt')).toHaveFocus())
   expect(props.onCheck).not.toHaveBeenCalled()
   expect(props.onSave).not.toHaveBeenCalled()
+})
+
+test('重发复核指令及切换草稿时，晚到的绑定不能打开旧回执', async () => {
+  const form = { intakeId: '801', title: 'A', description: '', disputeDate: '' }
+  let resolveOld!: (id: string) => void
+  const delayed = () => new Promise<string>(resolve => { resolveOld = resolve })
+  const refresh = jest.fn().mockImplementationOnce(delayed).mockResolvedValueOnce('second').mockImplementationOnce(delayed)
+  const apiRequest = jest.fn(async (path: string) => {
+    if (path.endsWith('/review')) return null
+    return {
+      task: { intakeId: '801', taskId: 'second', checkId: 'second', status: 'COMPLETED' },
+      result: { checkId: 'second', decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COVERAGE_LIMITED' } },
+    }
+  })
+  const { update } = setup({ form, reviewReceipt: { refresh, apiRequest } })
+  const command = '帮我处理这次利冲复核'
+  send(command)
+  send(command)
+  const link = await screen.findByRole('link', { name: '进入本次原生复核' })
+  expect(link).toHaveAttribute('href', '/conflict?task_id=second&intake_id=801&focus=review')
+  await act(async () => resolveOld('first'))
+  expect(link).toBeVisible()
+  send(command)
+  update({ form: { ...form, intakeId: '802' } })
+  await act(async () => resolveOld('first'))
+  expect(screen.queryByRole('link')).toBeNull()
+  expect(apiRequest.mock.calls).toEqual([['/conflict/tasks/second/result'], ['/conflict/tasks/second/review']])
 })

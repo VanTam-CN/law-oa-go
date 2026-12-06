@@ -692,6 +692,37 @@ test('指定核查人原生保存信息不足意见，失败可重试，重开�
   expect(posts).toEqual(Array(2).fill({ decision: 'insufficient_information', notes }))
 })
 
+})
+
+test('独审：关闭单案详情后地址和所选任务是否保持一致', async ({ page }) => {
+  await seedAuthenticatedUser(page, 'lawyer')
+  const b = scenarioItems.CLEAR
+  const a = 'CCT_SYNTHETIC_A'
+  let queueReads = 0
+  await page.route('**/api/v1/dashboard/command-center**', route => {
+    queueReads++
+    return route.fulfill({ json: { success: true, data: { summary: {}, risk_queue: [b] } } })
+  })
+  await page.route('**/api/v1/conflict/tasks/*/result', route => route.fulfill({ json: { success: true, data: {
+    task: { taskId: a, checkId: a, intakeId: 'I-A', status: 'COMPLETED' },
+    result: { checkId: a, hasConflict: false, decision: { status: 'REVIEW_REQUIRED', coverageStatus: 'COVERAGE_LIMITED' } },
+  } } }))
+  await page.route('**/api/v1/conflict/tasks/*/review', route => route.fulfill({ json: { success: true, data: null } }))
+  await page.goto('/conflict?focus=review&task_id=' + a + '&intake_id=I-A')
+  const dialog = page.getByRole('dialog', { name: '冲突检测详情' })
+  await expect(dialog.getByText('本次检测编号：' + a)).toBeVisible()
+  await dialog.locator('.ant-modal-close').click()
+  await expect(dialog).toHaveCount(0)
+  await expect(page.getByRole('row').filter({ hasText: b.title })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '查看详情' })).toHaveCount(0)
+  await page.getByRole('button', { name: '打开本次复核' }).click()
+  await expect(dialog.getByText('本次检测编号：' + a)).toBeVisible()
+  await dialog.getByRole('button', { name: /^关\s*闭$/ }).click()
+  expect(queueReads).toBe(0)
+  await page.getByRole('button', { name: '返回冲突清单' }).click()
+  await expect(page).toHaveURL(url => url.pathname === '/conflict' && !url.search)
+  await expect(page.getByRole('row').filter({ hasText: b.title })).toBeVisible()
+})
 for (const [status, currentTitle] of [['UNDER_REVIEW', '等待独立复核'], ['APPROVED', '按批准条件继续']]) {
   test('正式案件工作台读取独立豁免 ' + status + '，历史回执保留原机检建议', async ({ page }) => {
     await seedAuthenticatedUser(page, 'conflictOfficer')
@@ -726,5 +757,44 @@ for (const [status, currentTitle] of [['UNDER_REVIEW', '等待独立复核'], ['
     await expect(receipt).toContainText('BLOCKED')
     await expect(receipt).toContainText('原机检建议暂停接案并核实主体')
     expect(reads).toEqual(['waiver', 'result'].map(part => '/api/v1/conflict/tasks/' + item.id + '/' + part))
+  })
+}
+
+for (const held of ['result','review']) {
+  test('独审：切换单案后 A 的 '+held+' 晚到仍保留 B', async ({page}) => {
+    await seedAuthenticatedUser(page, 'lawyer')
+    await page.addInitScript(({held}) => {
+      const w = window as any
+      const fetchNormally = window.fetch.bind(window)
+      window.fetch = async (input, init) => {
+        const url = new URL(input instanceof Request ? input.url : String(input),location.origin)
+        const parts = url.pathname.match(/^\/api\/v1\/conflict\/tasks\/(QA-[AB])\/(result|review)$/)
+        if (!parts) return fetchNormally(input,init)
+        const [, id, kind] = parts
+        if (id==='QA-A' && kind===held) await new Promise<void>(resolve => {w.releaseReviewFixture=resolve})
+        const intakeId = id==='QA-A' ? '801' : '802'
+        const data = kind==='result' ? {
+          task:{taskId:id,checkId:id,intakeId,status:'COMPLETED'},
+          result:{checkId:id,decision:{status:'REVIEW_REQUIRED',coverageStatus:'COVERAGE_LIMITED'}},
+        } : {id:1,checkId:id,decision:'insufficient_information',reviewerName:'合成核查人',notes:'合成意见 '+id,createdAt:'2026-12-05T09:00:00Z'}
+        return new Response(JSON.stringify({success:true,data}),{headers:{'Content-Type':'application/json'}})
+      }
+    },{held})
+    await page.goto('/conflict?focus=review&intake_id=801&task_id=QA-A')
+    await page.waitForFunction(() => typeof (window as any).releaseReviewFixture==='function')
+    await page.evaluate(() => {
+      history.pushState(null,'','/conflict?focus=review&intake_id=802&task_id=QA-B')
+      dispatchEvent(new PopStateEvent('popstate'))
+    })
+    const dialog=page.getByRole('dialog',{name:'冲突检测详情'})
+    await expect(dialog.getByText('合成意见 QA-B',{exact:true})).toBeVisible()
+    await page.evaluate(async () => {
+      ;(window as any).releaseReviewFixture()
+      await new Promise<void>(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
+    })
+    await expect(page).toHaveURL(url=>url.searchParams.get('task_id')==='QA-B')
+    await expect(dialog.getByText('本次检测编号：QA-B')).toBeVisible()
+    await expect(dialog.getByText('合成意见 QA-B',{exact:true})).toBeVisible()
+    await expect(page.getByText(/合成意见 QA-A|本次检测编号：QA-A/)).toHaveCount(0)
   })
 }
