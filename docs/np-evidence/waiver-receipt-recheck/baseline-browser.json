@@ -1,0 +1,19 @@
+{
+  "source": "c5b62c9c97aee6dd501f1ac4b6efcc543a452b9c",
+  "log_sha256": "0dc6e86d9b4e8de996a80f31c6b655c710fb01f1c2d3c5253ebcff55d838b350",
+  "summary": [
+    "  2 failed",
+    "  3 passed (15.5s)"
+  ],
+  "cases": [
+    "✘  1 e2e/conflict-actions.spec.ts:695:1 › 独审：关闭单案详情后地址和所选任务是否保持一致 (5.9s)",
+    "✓  2 e2e/conflict-actions.spec.ts:762:3 › 独审：切换单案后 A 的 result 晚到仍保留 B (617ms)",
+    "✓  3 e2e/conflict-actions.spec.ts:762:3 › 独审：切换单案后 A 的 review 晚到仍保留 B (549ms)",
+    "✓  4 e2e/intake-coach.spec.ts:219:1 › 同案复查先核对回执，单次检测后重开逐张查看两个历史版本 (4.0s)",
+    "✘  5 e2e/intake-coach.spec.ts:320:1 › 独审：已开页面期间服务端完成另一次检测 (1.9s)"
+  ],
+  "assertions": [
+    "Expected: 0\n    Received: 1",
+    "Expected: \"CCT_SECOND\"\n    Received: \"CCT_FIRST\""
+  ]
+}

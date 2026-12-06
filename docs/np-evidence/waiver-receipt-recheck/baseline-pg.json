@@ -1,0 +1,169 @@
+{
+  "source": "5a22b11bc039f6f6a2e927cc8ce36694a8d7b897",
+  "pg": "16.10 (Homebrew)|127.0.0.1|64",
+  "log_sha256": "4b3a1ef49c5e33036b8885afd712fd332647c9862a5229b80c6a0f622b4e54e0",
+  "results": [
+    [
+      "FAIL",
+      "TestWaiverEligibilityHTTP"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/limited/task"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/limited/approval"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/limited/pending"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/insufficient/task"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/insufficient/approval"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/insufficient/pending"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/case_limited/task"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/case_limited/approval"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/case_limited/pending"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/approval_check_mismatch"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/case_check_replaced"
+    ],
+    [
+      "PASS",
+      "TestWaiverEligibilityHTTP/case_update_lock"
+    ],
+    [
+      "FAIL",
+      "TestWaiverEligibilityHTTP/eligible"
+    ],
+    [
+      "FAIL",
+      "TestWaiverOmittedReviewerNativeApprovePG"
+    ]
+  ],
+  "snapshots": [
+    [
+      "2b4923dfa1859e8d1e47e44275725c0a976ceece2b1f9112d66a739a3342cf66",
+      "2b4923dfa1859e8d1e47e44275725c0a976ceece2b1f9112d66a739a3342cf66"
+    ],
+    [
+      "76878ac9721ffd0a30f7cf389adbeff98d613d5196f2f754a187a63dcf4dce1c",
+      "76878ac9721ffd0a30f7cf389adbeff98d613d5196f2f754a187a63dcf4dce1c"
+    ],
+    [
+      "bbc824656a827c1f9a1a7059d935e5f137b924bb3dabaccb6f2ee3ecd9d0733c",
+      "bbc824656a827c1f9a1a7059d935e5f137b924bb3dabaccb6f2ee3ecd9d0733c"
+    ],
+    [
+      "d7177c14ae6f8623cd52590317d2ca3250c70b0c1539de8bbe108854b861f8c5",
+      "d7177c14ae6f8623cd52590317d2ca3250c70b0c1539de8bbe108854b861f8c5"
+    ],
+    [
+      "52c105d5951a1f3c09f8adfac19adbccdf13a87ea3cb6e8e43be151c23d63913",
+      "52c105d5951a1f3c09f8adfac19adbccdf13a87ea3cb6e8e43be151c23d63913"
+    ],
+    [
+      "32248aee9006b4818bd2b2981c9ea01a257ac545d1fa84ccf0c8829df15d8412",
+      "32248aee9006b4818bd2b2981c9ea01a257ac545d1fa84ccf0c8829df15d8412"
+    ],
+    [
+      "fd19a6fca8c678394965c7815f8b19fc3ba6331fb94964a2393e2bea6c4f34b1",
+      "fd19a6fca8c678394965c7815f8b19fc3ba6331fb94964a2393e2bea6c4f34b1"
+    ],
+    [
+      "fdd8946b3ae4124ed0d88cfea9264af246e02cbf59d785670328670d455e1e25",
+      "fdd8946b3ae4124ed0d88cfea9264af246e02cbf59d785670328670d455e1e25"
+    ],
+    [
+      "f3ae19722b2ae81dc78d04d0a19094e3435a91b8b93ea3ae0173238db56b2713",
+      "f3ae19722b2ae81dc78d04d0a19094e3435a91b8b93ea3ae0173238db56b2713"
+    ],
+    [
+      "5cb7cda45a8adf1d1eb5ceb8208ce1bfbce73b0b944a2e5f26169347e0486545",
+      "5cb7cda45a8adf1d1eb5ceb8208ce1bfbce73b0b944a2e5f26169347e0486545"
+    ]
+  ],
+  "original_records": [
+    [
+      "applied",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5"
+    ],
+    [
+      "approved",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5"
+    ],
+    [
+      "reopened",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5",
+      "1faa854a6af915c836287a4564631a8ca1fa2785c273560f8d5b6a21ece626c5"
+    ]
+  ],
+  "wire_sequence": [
+    "9007199254740992"
+  ],
+  "database_sequence": [
+    [
+      "9007199254740993",
+      "9007199254740993"
+    ],
+    [
+      "9007199254740993",
+      "9007199254740993"
+    ],
+    [
+      "9007199254740993",
+      "9007199254740993"
+    ],
+    [
+      "9007199254740993",
+      "9007199254740993"
+    ]
+  ],
+  "http_counts": {
+    "POST /conflict/tasks/{id}/approval 200": 14,
+    "POST /conflict/tasks/{id}/reviewer-assignment 200": 25,
+    "POST /conflict/tasks/{id}/waiver 409 CONFLICT_COVERAGE_INCOMPLETE": 2,
+    "POST /approvals/{id}/waiver-request 409 CONFLICT_COVERAGE_INCOMPLETE": 2,
+    "POST /waivers/{id}/decision 409 CONFLICT_COVERAGE_INCOMPLETE": 2,
+    "POST /conflict/tasks/{id}/review 200": 11,
+    "POST /conflict/tasks/{id}/waiver 409 CONFLICT_REVIEW_INSUFFICIENT": 1,
+    "POST /approvals/{id}/waiver-request 409 CONFLICT_REVIEW_INSUFFICIENT": 1,
+    "POST /waivers/{id}/decision 409 CONFLICT_REVIEW_INSUFFICIENT": 1,
+    "POST /approvals/{id}/waiver-request 409 WAIVER_APPROVAL_CHECK_MISMATCH": 1,
+    "POST /conflict/tasks/{id}/waiver 409 WAIVER_CASE_CHECK_MISMATCH": 1,
+    "POST /conflict/tasks/{id}/waiver 409 WAIVER_CASE_BUSY": 1,
+    "GET /conflict/tasks/{id}/result 200": 4,
+    "GET /conflict/tasks/{id}/review 200": 4,
+    "POST /approvals/{id}/waiver-request 200": 1,
+    "POST /waivers/{id}/decision 403 WAIVER_FORBIDDEN": 1,
+    "POST /waivers/{id}/decision 200": 1,
+    "GET /conflict/tasks/{id}/waiver 200": 1,
+    "GET /waivers/{id} 200": 1,
+    "POST /conflict/tasks/{id}/waiver 409 REVIEWER_ASSIGNMENT_MISMATCH": 1
+  }
+}
