@@ -125,7 +125,7 @@ func (s *asyncConflictCheckService) GetTask(ctx context.Context, taskID string) 
 }
 
 func (s *asyncConflictCheckService) GetTaskResult(ctx context.Context, taskID string) (*ConflictCheckTaskResultResponse, error) {
-	record, err := s.conflictRepo.GetCheckRecord(ctx, taskID)
+	record, err := s.conflictRepo.GetTaskResultRecord(ctx, taskID)
 	if err != nil {
 		return nil, err
 	}

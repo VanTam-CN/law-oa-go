@@ -83,6 +83,10 @@ func (r *intakeRevisionAsyncRepo) GetCheckRecord(_ context.Context, checkID stri
 	return &copyRecord, nil
 }
 
+func (r *intakeRevisionAsyncRepo) GetTaskResultRecord(ctx context.Context, checkID string) (*models.ConflictCheckRecord, error) {
+	return r.GetCheckRecord(ctx, checkID)
+}
+
 func (r *intakeRevisionAsyncRepo) UpdateCheckRecord(_ context.Context, record *models.ConflictCheckRecord) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()

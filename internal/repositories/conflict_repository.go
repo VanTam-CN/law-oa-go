@@ -26,6 +26,7 @@ type BasicConflictRepository interface {
 	SaveCheckRecord(ctx context.Context, record *models.ConflictCheckRecord) error
 	// 获取单条冲突检测记录
 	GetCheckRecord(ctx context.Context, checkID string) (*models.ConflictCheckRecord, error)
+	GetTaskResultRecord(ctx context.Context, checkID string) (*models.ConflictCheckRecord, error)
 	// 更新冲突检测记录
 	UpdateCheckRecord(ctx context.Context, record *models.ConflictCheckRecord) error
 	// 将 QUEUED 任务条件更新为 RUNNING，未命中已有行时报错
@@ -674,6 +675,41 @@ func (r *conflictRepository) GetCheckRecord(ctx context.Context, checkID string)
 		return nil, fmt.Errorf("获取冲突检测记录失败: %w", err)
 	}
 	return &record, nil
+}
+
+// GetTaskResultRecord reads the task and the receipt in one snapshot. Only this
+// projection needs the original number tokens for the result response.
+func (r *conflictRepository) GetTaskResultRecord(ctx context.Context, checkID string) (*models.ConflictCheckRecord, error) {
+	var row struct {
+		models.ConflictCheckRecord
+		Receipt []byte `gorm:"column:check_result"`
+	}
+	err := r.db.WithContext(ctx).Table("conflict_check_records").Where("check_id = ?", checkID).Take(&row).Error
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return nil, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if len(row.Receipt) != 0 {
+		var value any
+		decoder := json.NewDecoder(bytes.NewReader(row.Receipt))
+		decoder.UseNumber()
+		if err := decoder.Decode(&value); err != nil {
+			return nil, err
+		}
+		switch result := value.(type) {
+		case map[string]any:
+			row.CheckResult = result
+		case []any:
+			// Historical array receipts use the same envelope as models.JSON.Scan.
+			row.CheckResult = models.JSON{"uses": result}
+		case nil:
+		default:
+			return nil, fmt.Errorf("invalid conflict receipt type %T", value)
+		}
+	}
+	return &row.ConflictCheckRecord, nil
 }
 
 // UpdateCheckRecord 更新冲突检测记录

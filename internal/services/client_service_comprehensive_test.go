@@ -800,6 +800,10 @@ func (r *asyncConflictRepoMock) GetCheckRecord(_ context.Context, checkID string
 	return &copied, nil
 }
 
+func (r *asyncConflictRepoMock) GetTaskResultRecord(ctx context.Context, checkID string) (*models.ConflictCheckRecord, error) {
+	return r.GetCheckRecord(ctx, checkID)
+}
+
 func (r *asyncConflictRepoMock) UpdateCheckRecord(_ context.Context, record *models.ConflictCheckRecord) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
