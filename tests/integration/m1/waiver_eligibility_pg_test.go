@@ -67,7 +67,7 @@ func newWaiverHTTPFixture(t *testing.T, caseCoverage, coverage, opinion string) 
 	task := "CCT_" + uuid.NewString()
 	seed := seedConflictPGFixture(t, db, true, task)
 	insertConflictPGRecord(t, db, seed, task, seed.revision)
-	machine := map[string]any{"checkId": task, "hasConflict": true, "decision": map[string]any{
+	machine := map[string]any{"checkId": task, "hasConflict": true, "duration": json.Number(conflictPGBigPrecision), "decision": map[string]any{
 		"status": "REVIEW_REQUIRED", "coverageStatus": coverage, "requiresManualReview": true,
 		"recommendation": "Synthetic indirect relationship requires independent assessment.",
 		"coverageNotice": "Synthetic archive scope: " + coverage, "ruleCodes": []string{"AFFILIATE_RELATIONSHIP"}},
@@ -281,6 +281,11 @@ func TestWaiverEligibilityHTTP(t *testing.T) {
 		sequence := httpEvidence[0].(map[string]any)["archiveSequence"]
 		t.Logf("original HTTP evidence archiveSequence=%v", sequence)
 		assert.Equal(t, json.Number(pgSequence), sequence, "wire evidence sequence must match the exact PostgreSQL value")
+		var pgDuration string
+		require.NoError(t, f.db.Raw("SELECT check_result->>'duration' FROM conflict_check_records WHERE check_id=?", f.task).Scan(&pgDuration).Error)
+		ownerResult := f.request(t, f.ownerToken, "GET", f.taskRoute("result"), nil, 200, "")["result"].(map[string]any)
+		assert.Equal(t, json.Number(pgDuration), ownerResult["duration"], "numeric fields visible to the lawyer must also remain exact")
+		assert.NotContains(t, ownerResult, "evidence", "the owner view must keep its existing field boundary")
 		decision, ok := original["decision"].(map[string]any)
 		require.True(t, ok)
 		require.Equal(t, "COMPLETE", decision["coverageStatus"])
