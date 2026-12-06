@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -716,11 +717,15 @@ func projectConflictTaskResultForViewer(c *gin.Context, result *services.Conflic
 		return
 	}
 	raw, err := json.Marshal(result.Result)
+	// Only publish the role-filtered result if the entire projection succeeds.
+	result.Result = nil
 	if err != nil {
 		return
 	}
 	var response models.ConflictCheckResponse
-	if err := json.Unmarshal(raw, &response); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
+	if err := decoder.Decode(&response); err != nil {
 		return
 	}
 	projectConflictResponseForViewer(c, &response)
@@ -729,7 +734,9 @@ func projectConflictTaskResultForViewer(c *gin.Context, result *services.Conflic
 		return
 	}
 	var projectedResult models.JSON
-	if err := json.Unmarshal(projected, &projectedResult); err == nil {
+	decoder = json.NewDecoder(bytes.NewReader(projected))
+	decoder.UseNumber()
+	if err := decoder.Decode(&projectedResult); err == nil {
 		result.Result = projectedResult
 	}
 }

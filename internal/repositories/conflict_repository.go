@@ -692,6 +692,9 @@ func (r *conflictRepository) GetTaskResultRecord(ctx context.Context, checkID st
 		return nil, err
 	}
 	if len(row.Receipt) != 0 {
+		if !json.Valid(row.Receipt) {
+			return nil, errors.New("invalid conflict receipt JSON")
+		}
 		var value any
 		decoder := json.NewDecoder(bytes.NewReader(row.Receipt))
 		decoder.UseNumber()
