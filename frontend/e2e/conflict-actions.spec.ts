@@ -692,8 +692,6 @@ test('指定核查人原生保存信息不足意见，失败可重试，重开�
   expect(posts).toEqual(Array(2).fill({ decision: 'insufficient_information', notes }))
 })
 
-})
-
 test('独审：关闭单案详情后地址和所选任务是否保持一致', async ({ page }) => {
   await seedAuthenticatedUser(page, 'lawyer')
   const b = scenarioItems.CLEAR
